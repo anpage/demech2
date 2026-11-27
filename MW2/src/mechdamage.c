@@ -324,12 +324,11 @@ void DestroyMech(MechS32 p_killer, Mech* p_mech)
 }
 #endif
 
-#ifdef MW2_EXTERNAL_HEAT
+#if defined(MW2_EXTERNAL_HEAT) && !defined(MW2_HEAT_WITHOUT_EXTERNAL)
 // GBL's: the heat from outside joins the frame's, and an overheated mech dies after 1810 ticks (1.1:
 // 4525). Its test for a mech shut down past 100 degrees, which would blow it up, comes after the
 // test for 100 degrees and never holds.
 // FUNCTION: MW2GBL 0x1001eeb7
-// FUNCTION: MW2PREMERCS 0x1003d968
 void CalculateHeat(Mech* p_mech)
 {
 	MechS32 delta;
@@ -436,6 +435,7 @@ void CalculateHeat(Mech* p_mech)
 // (state 3), and above 100 the ammunition may explode (with bit 8) or the mech is destroyed after
 // 25 seconds; the local player hears the warnings. Cooling below 65 ends the shutdown.
 // FUNCTION: MW2 0x10007e86
+// FUNCTION: MW2PREMERCS 0x1003d968
 // FUNCTION: MW2MATROX 0x10010727
 // FUNCTION: MW23DFX 0x10015f50
 // FUNCTION: MW2ATI 0x10016360
@@ -519,7 +519,11 @@ void CalculateHeat(Mech* p_mech)
 				DestroyMech(p_mech->m_player->m_index, p_mech);
 			}
 		}
+#ifdef MW2_HEAT_WITHOUT_EXTERNAL
+		else if (g_currentClock - p_mech->m_stateTime > 1810) {
+#else
 		else if (g_currentClock - p_mech->m_stateTime > 4525) {
+#endif
 			KillMech(p_mech->m_player->m_index, p_mech);
 		}
 	}
@@ -568,7 +572,6 @@ void CalculateHeat(Mech* p_mech)
 // outcome is 4 unless they ejected, and in a network game only the local mech's death is played
 // out here.
 // FUNCTION: MW2GBL 0x1001f3bd
-// FUNCTION: MW2PREMERCS 0x1003de0d
 void KillMech(MechS32 p_killer, Mech* p_mech)
 {
 	MechS32 leader;
@@ -735,6 +738,7 @@ void KillMech(MechS32 p_killer, Mech* p_mech)
 #else
 // Destroys p_mech, on behalf of player p_killer (-2: its player left the game).
 // FUNCTION: MW2 0x1000832b
+// FUNCTION: MW2PREMERCS 0x1003de0d
 // FUNCTION: MW2MATROX 0x10010bd8
 // FUNCTION: MW23DFX 0x10016280
 // FUNCTION: MW2ATI 0x10016690
@@ -743,7 +747,9 @@ void KillMech(MechS32 p_killer, Mech* p_mech)
 void KillMech(MechS32 p_killer, Mech* p_mech)
 {
 	MechS32 leader;
+#ifndef MW2_KILL_OUTCOME
 	MechS32 next;
+#endif
 	MechChar text[80];
 
 	if (p_mech->m_player->m_index == g_localPlayerId && g_difficulty->m_invulnerable) {
@@ -759,9 +765,15 @@ void KillMech(MechS32 p_killer, Mech* p_mech)
 	}
 
 	p_mech->m_player->m_killer = p_killer;
+#ifdef MW2_KILL_OUTCOME
+	if (p_killer >= 0 && p_killer < 8 && p_mech->m_player->m_index < 8) {
+		g_careerRecord.m_kills[p_killer][p_mech->m_player->m_index]++;
+	}
+#else
 	if (p_mech->m_player->m_killer >= 0 && p_mech->m_player->m_killer < 8 && p_mech->m_player->m_index < 8) {
 		g_careerRecord.m_kills[p_mech->m_player->m_killer][p_mech->m_player->m_index]++;
 	}
+#endif
 
 	ChooseNetworkWinner();
 	if (p_mech->m_powerState == 5) {
@@ -775,8 +787,16 @@ void KillMech(MechS32 p_killer, Mech* p_mech)
 		else if (p_mech->m_player->m_index == g_localPlayerId) {
 			g_careerRecord.m_outcome = 2;
 			PlayCockpitSound(0xc, -1);
+#ifdef MW2_KILL_OUTCOME
+			p_mech->m_powerState = 4;
+#endif
 		}
 	}
+#ifdef MW2_KILL_OUTCOME
+	else if (p_mech->m_player->m_index == g_localPlayerId) {
+		g_careerRecord.m_outcome = 4;
+	}
+#endif
 
 	if (p_killer == g_localPlayerId) {
 		if (p_mech->m_player->m_type == c_playerTypeMech) {
@@ -813,10 +833,12 @@ void KillMech(MechS32 p_killer, Mech* p_mech)
 			}
 		}
 	}
+#ifndef MW2_KILL_OUTCOME
 	else {
 		next = p_mech->m_player->m_index;
 		next++;
 	}
+#endif
 
 	if (p_mech->m_player->m_flags & 0x1400) {
 		if (p_mech->m_player->m_type == c_playerTypeMech) {
@@ -1521,7 +1543,6 @@ void DestroyCriticalSlot(MechS32 p_attacker, Mech* p_mech, MechU32 p_section, Me
 // GBL's: counts the hit for the player whose shot hit last (g_lastHitShooter), then forgets them,
 // and in a network game damages only the local mech.
 // FUNCTION: MW2GBL 0x10020941
-// FUNCTION: MW2PREMERCS 0x1003f712
 void ApplyDamageToMech(MechS32 p_attacker, Mech* p_mech, MechScalar p_damage, MechS32 p_section)
 {
 	MechS32 side;
@@ -1680,6 +1701,7 @@ void ApplyDamageToMech(MechS32 p_attacker, Mech* p_mech, MechScalar p_damage, Me
 // only damages its own mech.
 // The original ends in an explicit return (the jmp to the epilogue).
 // FUNCTION: MW2 0x1000991b
+// FUNCTION: MW2PREMERCS 0x1003f712
 // FUNCTION: MW2MATROX 0x10012243
 // FUNCTION: MW23DFX 0x100171d0
 // FUNCTION: MW2ATI 0x100175d0

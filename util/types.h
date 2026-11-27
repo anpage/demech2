@@ -1000,6 +1000,8 @@ double __cdecl fabs(double);
 #define MW2_RECENTER_NO_RETEST
 /* FirstMech starts each part's damage level from its armor, divided by the enemy skill and the player's side */
 #define MW2_SKILL_DAMAGE_LEVELS
+/* CalculateHeat is 1.1's but for GBL's 1810 ticks to kill an overheated mech: it doesn't add Mech::m_externalHeat */
+#define MW2_HEAT_WITHOUT_EXTERNAL
 /* The pause sound is another sound of the PRJ's (PlayPauseSound) */
 #define MW2_PAUSE_SOUND 0x149
 /* FindIniSection and GetIniValue open MW2.INI by that name in capitals */
@@ -1101,10 +1103,9 @@ double __cdecl fabs(double);
 #define MW2_BEARING_LABS
 /* EjectPlayer tells the local player with cockpit message 4 when the mech goes without ejecting */
 #define MW2_SELF_DESTRUCT_MESSAGE
-/* A mech's kill counts for the player whose shot hit it last, the local player's outcome is 4 unless
-   they ejected, and in a network game only the local mech's death is played out (KillMech, which
-   DestroySection and DestroyCriticalSlot call whatever the game) */
-#define MW2_KILLS_BY_LAST_SHOOTER
+/* KillMech counts a kill for p_killer, as 1.1 does, but gives the local player outcome 4 unless they ejected, and
+   an ejection outside a hostile atmosphere power state 4, as GBL does */
+#define MW2_KILL_OUTCOME
 /* A critical hit on a flamer and on the AMS has a message of its own (DestroyCriticalSlot) */
 #define MW2_MORE_CRITICAL_HITS
 /* The AI's attack and target states stop the group fire as well as the fire (AiStateAttack,
@@ -1116,9 +1117,6 @@ double __cdecl fabs(double);
    LogPlayerStatusLines, the object matrices, LayoutWeaponPanels, the mech view panel, StartSample,
    FindSession) */
 #define MW2_STRUCT_COPY_MEMCPY
-/* Only the local player inspects its target, which counts as inspected once anyone has, and the
-   inspect request stays set (UpdateTarget) */
-#define MW2_LOCAL_INSPECTION
 /* DdrawCreateSurfaces sets no DDSD_CAPS in its surface descriptions */
 #define MW2_DDRAW_NO_CAPS_FLAG
 /* The cheat codes are a table with the messages each shows, all stored XORed with 0xa, the messages

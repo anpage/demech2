@@ -1133,7 +1133,11 @@ void ManeuverStupid(Player* p_player, MechS16 p_target)
 #ifdef MW2_FLOAT_SCALARS
 		p_player->m_steering->m_throttle = GetApproachThrottle(p_player, 15000);
 #else
+#ifdef MW2_PILOT_SKILLS
+		range = p_player->m_unk0x1b0;
+#else
 		range = 15000;
+#endif
 		p_player->m_steering->m_throttle = GetApproachThrottle(p_player, range);
 #endif
 		heading = SteerToTarget(p_player);
@@ -1143,7 +1147,12 @@ void ManeuverStupid(Player* p_player, MechS16 p_target)
 		heading = GetTargetBearing(p_player);
 	}
 
-#ifdef MW2_STATIC_MANEUVER_TABLES
+#if defined(MW2_PILOT_SKILLS)
+	// The early Mercenaries build's avoids within the pilot's range, 4500 at most.
+	if ((p_player->m_unk0x1b0 < 4500 ? p_player->m_unk0x1b0 : 4500) > p_player->m_targetInfo.m_distance) {
+		p_player->m_nextManeuver = c_maneuverAvoid;
+	}
+#elif defined(MW2_STATIC_MANEUVER_TABLES)
 	if (p_player->m_unk0x1b0 <= 15000) {
 		if (p_player->m_targetInfo.m_distance < 4500) {
 			p_player->m_nextManeuver = c_maneuverAvoid;

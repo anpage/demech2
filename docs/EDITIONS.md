@@ -299,7 +299,7 @@ tests an `MW2_` macro the table doesn't define, and when no target compiles a br
 
 ## Features
 
-From the table in `util/types.h` (269 features) and the 1663 conditional sites of the simulators' sources (`MW2/`, `common/`, `3rdparty/vfx`). A feature's cell is its value where it has one.
+From the table in `util/types.h` (271 features) and the 1670 conditional sites of the simulators' sources (`MW2/`, `common/`, `3rdparty/vfx`). A feature's cell is its value where it has one.
 
 ### The ATI, S3, Matrox, PowerVR and 3Dfx editions (`MW2_ACCEL`)
 
@@ -595,6 +595,8 @@ Every edition that has one of these has them all, so no binary separates one fro
 | `MW2_THING_KILLS_FORGET_SHOOTER` |  |  |  |  |  |  | yes |  | 2 | A game thing's destruction counts for the local team whoever's shot destroyed it, and forgets the shooter (KillGameThing) |
 | `MW2_BUILDINGS_FALL_AT_ONCE` |  |  |  |  |  |  | yes |  | 3 | A shot destroys a game thing whose shape is of kind 0xb0 at once, and every destroyed thing leaves effect 0x20b (DamageGameThing) |
 | `MW2_DESTROY_BLOWS_FIRST_BIN` |  |  |  |  |  |  | yes |  | 3 | A destroyed mech blows the critical slot of its first ammunition bin, a bin blows whatever its weapon's ammunition, and its pilot ejects when auto-eject is on or the mech isn't the local player's (DestroyMech, DestroyCriticalSlot) |
+| `MW2_KILLS_BY_LAST_SHOOTER` |  |  |  |  |  |  | yes |  | 5 | A mech's kill counts for the player whose shot hit it last, the local player's outcome is 4 unless they ejected, and in a network game only the local mech's death is played out (KillMech, which DestroySection and DestroyCriticalSlot call whatever the game) |
+| `MW2_LOCAL_INSPECTION` |  |  |  |  |  |  | yes |  | 1 | Only the local player inspects its target, which counts as inspected once anyone has, and the inspect request stays set (UpdateTarget) |
 | `MW2_REMOTE_PLAYER_AI_MODE` |  |  |  |  |  |  | yes |  | 1 | A player the stream creates for another machine or the AI gets AI mode 1 in a network game and 2 otherwise (BwdExecuteStream) |
 
 ### The Pre-Mercs and GBL editions (`MW2_GBL`, `MW2_PREMERCS`)
@@ -618,11 +620,9 @@ Every edition that has one of these has them all, so no binary separates one fro
 | `MW2_ABS_CALLS` |  |  | yes |  |  |  | yes |  | 7 | *Artefact.* Weapons.c, ai.c, maneuvers.c and gridobject.c call the C runtime's abs, which GBL's other units expand (MW2_GBL's pragma above), and bandpoly.c, AssignStarTarget and ChooseArtResolution its labs |
 | `MW2_BEARING_LABS` |  |  | yes |  |  |  | yes |  | 1 | *Artefact.* GetBearingAndRange compares with the C runtime's labs |
 | `MW2_SELF_DESTRUCT_MESSAGE` |  |  | yes |  |  |  | yes |  | 1 | EjectPlayer tells the local player with cockpit message 4 when the mech goes without ejecting |
-| `MW2_KILLS_BY_LAST_SHOOTER` |  |  | yes |  |  |  | yes |  | 5 | A mech's kill counts for the player whose shot hit it last, the local player's outcome is 4 unless they ejected, and in a network game only the local mech's death is played out (KillMech, which DestroySection and DestroyCriticalSlot call whatever the game) |
 | `MW2_MORE_CRITICAL_HITS` |  |  | yes |  |  |  | yes |  | 2 | A critical hit on a flamer and on the AMS has a message of its own (DestroyCriticalSlot) |
 | `MW2_AI_STOPS_GROUP_FIRE` |  |  | yes |  |  |  | yes |  | 2 | The AI's attack and target states stop the group fire as well as the fire (AiStateAttack, AiStateMove) |
 | `MW2_STRUCT_COPY_MEMCPY` |  |  | yes |  |  |  | yes |  | 43 | *Artefact.* GBL's source copies some structures with memcpy, which its build calls, where the optimized editions show a structure assignment: nav points, rays, players, matrices, weapon slots, render settings, sample headers and session descriptions (RemoveNavPoint, CopyRay, LogPlayerStatusLines, the object matrices, LayoutWeaponPanels, the mech view panel, StartSample, FindSession) |
-| `MW2_LOCAL_INSPECTION` |  |  | yes |  |  |  | yes |  | 1 | Only the local player inspects its target, which counts as inspected once anyone has, and the inspect request stays set (UpdateTarget) |
 | `MW2_CHEAT_TABLE` |  |  | yes |  |  |  | yes |  | 4 | The cheat codes are a table with the messages each shows, all stored XORed with 0xa, the messages decoded at the first key typed; GBL has codes of its own, and six of them do nothing (g_cheatCodes, HandleCheatInput) |
 | `MW2_INI_COMMENTS` |  |  | yes |  |  |  | yes |  | 4 | GetIniValue cuts a value at a ';' and trims it, unless its second argument asks for the raw value (which error.c's call doesn't pass) |
 | `MW2_NO_MOUSE_ERRORS` |  |  | yes |  |  |  | yes |  | 1 | ReportInputDeviceError reports nothing about the mouse |
@@ -681,11 +681,12 @@ Every edition that has one of these has them all, so no binary separates one fro
 | `MW2_WEATHER_RECORD` |  |  | yes |  |  |  |  |  | 6 | A BWD stream's WTHR record starts rain or snow (StartPrecipitation, premercs/precipitation.c) |
 | `MW2_AI_LEAD_TARGET` |  |  | yes |  |  |  |  |  | 3 | The AI leads its target when Player::m_leadsTarget is set (LeadAITarget: where the target will be when the shot reaches it), fires below its pilot's heat limit and locks on by its lock chance (RollAILock), and decides the group's fire apart (DecideAIGroupFire) |
 | `MW2_SOUND_CONFIG_DEFAULTS` |  |  | yes |  |  |  |  |  | 1 | LoadSndCfg makes default sound settings (full volumes, every detail on, mcga.dll) when it can't read MW2SND.CFG, where the later builds clear them |
-| `MW2_PILOT_SKILLS` |  |  | yes |  |  |  |  |  | 6 | The pilot table is indexed by the gpspec's seventh AI parameter (Player::m_pilotIndex) and gives a mech's AI its maneuver table, range, group fire, heat limit, lock chance and aim (InitializePilot); there are 17 maneuver tables, the pilot table's from 9 on |
+| `MW2_PILOT_SKILLS` |  |  | yes |  |  |  |  |  | 8 | The pilot table is indexed by the gpspec's seventh AI parameter (Player::m_pilotIndex) and gives a mech's AI its maneuver table, range, group fire, heat limit, lock chance and aim (InitializePilot); there are 17 maneuver tables, the pilot table's from 9 on |
 | `MW2_MANEUVER_13` |  |  | yes |  |  |  |  |  | 4 | Maneuver 13 (FUN_1004da17, in player type 7's table) closes on the target as ManeuverCircle does |
 | `MW2_PAUSE_UNTIL_KEY` |  |  | yes |  |  |  |  |  | 2 | FUN_1006ba63 pauses with 1.1's pause sound and the banner until a key is pressed |
 | `MW2_GROUP_CYCLE_NOT_FIRING` |  |  | yes |  |  |  |  |  | 2 | The local mech cycles its weapon group in UpdateLocalMech only while the group isn't firing, and in LateUpdateMech, after the shots, while it is |
 | `MW2_SKILL_DAMAGE_LEVELS` |  |  | yes |  |  |  |  |  | 2 | FirstMech starts each part's damage level from its armor, divided by the enemy skill and the player's side |
+| `MW2_HEAT_WITHOUT_EXTERNAL` |  |  | yes |  |  |  |  |  | 2 | CalculateHeat is 1.1's but for GBL's 1810 ticks to kill an overheated mech: it doesn't add Mech::m_externalHeat |
 | `MW2_PAUSE_SOUND` |  |  | 0x149 |  |  |  |  |  | 1 | The pause sound is another sound of the PRJ's (PlayPauseSound) |
 | `MW2_INI_UPPER_NAME` |  |  | yes |  |  |  |  |  | 2 | FindIniSection and GetIniValue open MW2.INI by that name in capitals |
 | `MW2_ERROR_TEXT_RAW` |  |  | yes |  |  |  |  |  | 1 | An error's text is the raw value of its code in the "SystemError" section, its comment kept (FormatErrorMessage) |
@@ -706,6 +707,7 @@ Every edition that has one of these has them all, so no binary separates one fro
 | `MW2_DEPTH_ENTRY_UNK_MEMBERS` |  |  | yes |  |  |  |  |  | 4 | The depth sort's entries are 0x20 bytes, 0x18 nothing decompiled reads (DepthEntry::m_unk0x08) |
 | `MW2_DODGE_TORSO_PITCH` |  |  | yes |  |  |  |  |  | 1 | DodgeShot takes the shot's pitch from the target's and the torso's, modulo 360 degrees, not the target's alone scaled |
 | `MW2_SHOTS_FELL_BUILDINGS` |  |  | yes |  |  |  |  |  | 1 | A shot fells a game thing whose hit shape is of kind 0xb0 at once (DamageGameThing; GBL's MW2_BUILDINGS_FALL_AT_ONCE tests the static object's shape, and adds an effect) |
+| `MW2_KILL_OUTCOME` |  |  | yes |  |  |  |  |  | 5 | KillMech counts a kill for p_killer, as 1.1 does, but gives the local player outcome 4 unless they ejected, and an ejection outside a hostile atmosphere power state 4, as GBL does |
 
 ## Where each feature is tested
 
@@ -953,11 +955,12 @@ Every edition that has one of these has them all, so no binary separates one fro
 - `MW2_WEATHER_RECORD`: `MW2/src/simmain.c`: `SimMain` (2), file scope; `MW2/src/world.c`: `BwdExecuteStream`, file scope (2)
 - `MW2_AI_LEAD_TARGET`: `MW2/include/aiweapons.h`: file scope; `MW2/src/aiweapons.c`: file scope, the definitions of `DecideAIFire`, `DecideAIGroupFire`, `LeadAITarget`, `RollAILock`, `RunAIWeapons`, `RunAIWeaponsDirect`, `RunAIWeaponsLeading`
 - `MW2_SOUND_CONFIG_DEFAULTS`: `MW2/src/config.c`: the definition of `LoadSndCfg`
-- `MW2_PILOT_SKILLS`: `MW2/include/maneuvers.h`: file scope; `MW2/src/ai.c`: file scope (2), the definitions of `InitializeAI`, `InitializePilot`; `MW2/src/maneuvers.c`: file scope (2)
+- `MW2_PILOT_SKILLS`: `MW2/include/maneuvers.h`: file scope; `MW2/src/ai.c`: file scope (2), the definitions of `InitializeAI`, `InitializePilot`; `MW2/src/maneuvers.c`: `ManeuverStupid` (2), file scope (2)
 - `MW2_MANEUVER_13`: `MW2/include/maneuvers.h`: `enum`, file scope; `MW2/src/maneuvers.c`: `StartManeuver`, the definition of `FUN_1004da17`
 - `MW2_PAUSE_UNTIL_KEY`: `MW2/src/pausebanner.c`: file scope, the definition of `FUN_1006ba63`
 - `MW2_GROUP_CYCLE_NOT_FIRING`: `MW2/src/mechclass.c`: `LateUpdateMech`, `UpdateLocalMech`
 - `MW2_SKILL_DAMAGE_LEVELS`: `MW2/src/mechclass.c`: `FirstMech` (2)
+- `MW2_HEAT_WITHOUT_EXTERNAL`: `MW2/src/mechdamage.c`: `CalculateHeat`, the definition of `CalculateHeat`
 - `MW2_PAUSE_SOUND`: `MW2/src/pausebanner.c`: `PlayPauseSound`
 - `MW2_INI_UPPER_NAME`: `MW2/src/inifile.c`: `FindIniSection`, `GetIniValue`
 - `MW2_ERROR_TEXT_RAW`: `MW2/src/error.c`: `FormatErrorMessage`
@@ -978,6 +981,7 @@ Every edition that has one of these has them all, so no binary separates one fro
 - `MW2_DEPTH_ENTRY_UNK_MEMBERS`: `MW2/include/depthsort.h`: `DepthEntry`; `MW2/src/depthsort.c`: file scope, the definitions of `IsDrawnBefore`, `SortDepthEntries`; `MW2/src/recordstacks.c`: `InitializeDrawBuffer`
 - `MW2_DODGE_TORSO_PITCH`: `MW2/src/maneuvers.c`: `DodgeShot`
 - `MW2_SHOTS_FELL_BUILDINGS`: `MW2/src/shots.c`: `DamageGameThing`
+- `MW2_KILL_OUTCOME`: `MW2/src/mechdamage.c`: `KillMech` (5)
 
 ## Functions with a definition per edition
 
@@ -986,8 +990,8 @@ Where an edition's version of a function differs in its control flow or in more 
 | Function | File | Selected by | Definitions |
 |---|---|---|---|
 | `AddShapeFace` | `MW2/src/shape.c` | `defined(MW2_POWERVR)` | PowerVR; 1.1, ATI, Pre-Mercs, S3, Matrox, GBL and 3Dfx |
-| `ApplyDamageToMech` | `MW2/src/mechdamage.c` | `defined(MW2_KILLS_BY_LAST_SHOOTER)` | Pre-Mercs and GBL; 1.1, ATI, S3, Matrox, PowerVR and 3Dfx |
-| `CalculateHeat` | `MW2/src/mechdamage.c` | `defined(MW2_EXTERNAL_HEAT)` | Pre-Mercs and GBL; 1.1, ATI, S3, Matrox, PowerVR and 3Dfx |
+| `ApplyDamageToMech` | `MW2/src/mechdamage.c` | `defined(MW2_KILLS_BY_LAST_SHOOTER)` | GBL; 1.1, ATI, Pre-Mercs, S3, Matrox, PowerVR and 3Dfx |
+| `CalculateHeat` | `MW2/src/mechdamage.c` | `defined(MW2_EXTERNAL_HEAT) && !defined(MW2_HEAT_WITHOUT_EXTERNAL)` | GBL; 1.1, ATI, Pre-Mercs, S3, Matrox, PowerVR and 3Dfx |
 | `ChooseArtResolution` | `MW2/src/setres.c` | `defined(MW2_ART_RESOLUTION_NEAREST)` | 3Dfx; S3; 1.1, ATI, Pre-Mercs, Matrox, PowerVR and GBL |
 | `ChoosePlayerDetailLevels` | `MW2/src/classtable.c` | `defined(MW2_POWERVR)` | PowerVR; 1.1, ATI, Pre-Mercs, S3, Matrox, GBL and 3Dfx |
 | `ClipPolygonToScreen` | `MW2/src/depthsort.c` | `defined(MW2_TILED_SKY)` | Pre-Mercs; 1.1 and GBL |
@@ -1038,7 +1042,7 @@ Where an edition's version of a function differs in its control flow or in more 
 | `InitializeAI` | `MW2/src/ai.c` | `defined(MW2_PILOT_SKILLS)` | Pre-Mercs; 1.1, ATI, S3, Matrox, PowerVR, GBL and 3Dfx |
 | `InitializeManeuvers` | `MW2/src/maneuvers.c` | `defined(MW2_STATIC_MANEUVER_TABLES)` | Pre-Mercs and GBL; 1.1, ATI, S3, Matrox, PowerVR and 3Dfx |
 | `JoystickPoll` | `MW2/src/joystick.c` | `defined(MW2_JOYSTICK_AXIS_SUMS)` | Matrox; PowerVR; 1.1, ATI, Pre-Mercs, S3, GBL and 3Dfx |
-| `KillMech` | `MW2/src/mechdamage.c` | `defined(MW2_KILLS_BY_LAST_SHOOTER)` | Pre-Mercs and GBL; 1.1, ATI, S3, Matrox, PowerVR and 3Dfx |
+| `KillMech` | `MW2/src/mechdamage.c` | `defined(MW2_KILLS_BY_LAST_SHOOTER)` | GBL; 1.1, ATI, Pre-Mercs, S3, Matrox, PowerVR and 3Dfx |
 | `LoadSkyGroundSettings` | `MW2/src/polydraw.c` | `defined(MW2_S3)` | S3; ATI, Matrox, PowerVR and 3Dfx |
 | `LoadSndCfg` | `MW2/src/config.c` | `defined(MW2_SOUND_CONFIG_DEFAULTS)` | Pre-Mercs; 1.1, ATI, S3, Matrox, PowerVR, GBL and 3Dfx |
 | `PlayPositionalSound` | `MW2/src/soundfx.c` | `defined(MW2_POSITIONAL_SOUND_FLAGS)` | Pre-Mercs and GBL; 1.1, ATI, S3, Matrox, PowerVR and 3Dfx |
@@ -1057,7 +1061,7 @@ Where an edition's version of a function differs in its control flow or in more 
 | `TurnBillboards` | `MW2/src/eyepoint.c` | `defined(MW2_SHAPE_GRID)` | Pre-Mercs; 1.1, ATI, S3, Matrox, PowerVR, GBL and 3Dfx |
 | `UpdateEffects` | `MW2/src/shots.c` | `defined(MW2_WEAPON_FUNCTIONS)` | Pre-Mercs and GBL; 1.1, ATI, S3, Matrox, PowerVR and 3Dfx |
 | `UpdateMech` | `MW2/src/mechclass.c` | `defined(MW2_FLOAT_SCALARS)` | ATI, S3, Matrox, PowerVR and 3Dfx; 1.1, Pre-Mercs and GBL |
-| `UpdateTarget` | `MW2/src/targeting.c` | `defined(MW2_LOCAL_INSPECTION)` | Pre-Mercs and GBL; 1.1, ATI, S3, Matrox, PowerVR and 3Dfx |
+| `UpdateTarget` | `MW2/src/targeting.c` | `defined(MW2_LOCAL_INSPECTION)` | GBL; 1.1, ATI, Pre-Mercs, S3, Matrox, PowerVR and 3Dfx |
 | `UpdateWeaponFireState` | `MW2/src/weapons.c` | `defined(MW2_WEAPON_FUNCTIONS)` | Pre-Mercs and GBL; 1.1, ATI, S3, Matrox, PowerVR and 3Dfx |
 
 ## Sites that test an edition
