@@ -183,6 +183,7 @@ MechS32 g_powerRequest = 0;
 // The local player's heading at the last tick, while the torso recenters (LateUpdateMech).
 // GLOBAL: MW2 0x100a2c0c
 // GLOBAL: MW2GBL 0x100b5a00
+// GLOBAL: MW2PREMERCS 0x100b1fe8
 // GLOBAL: MW2MATROX 0x100a45cc
 // GLOBAL: MW23DFX 0x1024c574
 // GLOBAL: MW2S3 0x10076fa4
@@ -202,6 +203,7 @@ MechS32 g_mechPoweredUp = 0;
 // The clock at the last MASC malfunction roll (LateUpdateMech).
 // GLOBAL: MW2 0x100a2c14
 // GLOBAL: MW2GBL 0x100b5a08
+// GLOBAL: MW2PREMERCS 0x100b1ff0
 // GLOBAL: MW2MATROX 0x100a45d0
 // GLOBAL: MW23DFX 0x1024c578
 // GLOBAL: MW2POWERVR 0x101ab76c
@@ -250,6 +252,13 @@ MechS32 g_collisionSoundPlayed;
 void FirstMech(struct Player* p_player)
 {
 	Mech* mech;
+#ifdef MW2_SKILL_DAMAGE_LEVELS
+	MechS32 divisor;
+	MechS32 rear;
+	MechS32 front;
+	MechS32 i;
+	MechSection* section;
+#endif
 
 	mech = p_player->m_mech;
 	if (!mech) {
@@ -281,6 +290,9 @@ void FirstMech(struct Player* p_player)
 	mech->m_lastSelectedWeapon = 0;
 	mech->m_collisionTicks = 0;
 	mech->m_flags |= 0x2000;
+#ifdef MW2_MECH_UNK_MEMBERS
+	mech->m_headHits = 0;
+#endif
 	mech->m_powerState = 0;
 	mech->m_stateTime = 0;
 	mech->m_unk0x90 = 0;
@@ -295,6 +307,17 @@ void FirstMech(struct Player* p_player)
 	mech->m_newVelocityZ = 0;
 	mech->m_unk0xf0 = 0;
 	mech->m_mobility = FIXED_RAW(0x10000);
+#ifdef MW2_MECH_UNK_MEMBERS
+	mech->m_unk0x114 = 0;
+	mech->m_unk0x118 = 0;
+	mech->m_unk0x11c = 0;
+	mech->m_unk0x120 = 0;
+	mech->m_unk0x124 = 0;
+	mech->m_unk0x128 = 0;
+	mech->m_unk0x12c = 0;
+	mech->m_unk0x130 = 0;
+	mech->m_unk0x134 = 0;
+#endif
 	MoveObj(mech->m_player->m_obj, 0, mech->m_height, 0);
 	UpdateObj(mech->m_player->m_obj);
 	GetObjWorldAngles(
@@ -334,6 +357,77 @@ void FirstMech(struct Player* p_player)
 	mech->m_topSpeed = mech->m_topSpeed / g_gravityScale;
 #else
 	mech->m_topSpeed = FixedDiv16(mech->m_topSpeed, g_gravityScale);
+#endif
+#ifdef MW2_SKILL_DAMAGE_LEVELS
+	// The parts start damaged by their armor, which counts less the easier the enemy skill (and the
+	// friendlier the player) makes it.
+	switch (g_difficulty->m_enemySkill) {
+	case 0:
+		if (mech->m_player->m_index == g_localPlayerId) {
+			divisor = 4;
+		}
+		else if (!GetPlayerSide(mech->m_player->m_index)) {
+			divisor = 3;
+		}
+		else {
+			divisor = 1;
+		}
+		break;
+	case 1:
+		if (mech->m_player->m_index == g_localPlayerId) {
+			divisor = 4;
+		}
+		else if (!GetPlayerSide(mech->m_player->m_index)) {
+			divisor = 3;
+		}
+		else {
+			divisor = 3;
+		}
+		break;
+	case 2:
+		if (mech->m_player->m_index == g_localPlayerId) {
+			divisor = 4;
+		}
+		else if (!GetPlayerSide(mech->m_player->m_index)) {
+			divisor = 4;
+		}
+		else {
+			divisor = 4;
+		}
+		break;
+	}
+
+	section = mech->m_sections;
+	for (i = 0; i < 8; i++) {
+		if (section->m_flags & 0x800) {
+			if (section->m_flags & 0xf) {
+				front =
+					15 - (section->m_internal + section->m_armor[0] / divisor) * 3 / ((section->m_flags & 0xf) << 16);
+			}
+			else {
+				front = 0;
+			}
+
+			if (section->m_flags & 0xf0) {
+				rear =
+					15 - (section->m_internal + section->m_armor[1] / divisor) * 3 / ((section->m_flags & 0xf0) << 8);
+			}
+			else {
+				rear = 0;
+			}
+
+			if (front < rear) {
+				front = rear;
+			}
+
+			RaisePartDamageLevel(mech->m_player->m_obj, front, i + 1);
+			if (!section->m_internal) {
+				DestroySectionEx(-1, mech, i + 1, 1);
+			}
+		}
+
+		section++;
+	}
 #endif
 }
 

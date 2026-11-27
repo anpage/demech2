@@ -998,6 +998,8 @@ double __cdecl fabs(double);
 /* Artefact: LateUpdateMech's torso recentring records the heading without testing isLocal again (it
    holds there) */
 #define MW2_RECENTER_NO_RETEST
+/* FirstMech starts each part's damage level from its armor, divided by the enemy skill and the player's side */
+#define MW2_SKILL_DAMAGE_LEVELS
 /* The pause sound is another sound of the PRJ's (PlayPauseSound) */
 #define MW2_PAUSE_SOUND 0x149
 /* FindIniSection and GetIniValue open MW2.INI by that name in capitals */

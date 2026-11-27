@@ -75,9 +75,16 @@ typedef struct Mech {
 	MechU16 m_unk0x112; // 0x112 — bit 0: hit by a NARC shot (UpdateShot)
 #endif
 #ifdef MW2_MECH_UNK_MEMBERS
-	undefined m_unk0x114[0x120 - 0x114]; // 0x114
+	MechS32 m_unk0x114;                  // 0x114 — cleared by FirstMech, as are the next eight
+	MechS32 m_unk0x118;                  // 0x118
+	MechS32 m_unk0x11c;                  // 0x11c
 	MechS32 m_unk0x120;                  // 0x120 — set at random when a leg goes (DestroySectionEx)
-	undefined m_unk0x124[0x13c - 0x124]; // 0x124
+	MechS32 m_unk0x124;                  // 0x124
+	MechS32 m_unk0x128;                  // 0x128
+	MechS32 m_unk0x12c;                  // 0x12c
+	MechS32 m_unk0x130;                  // 0x130
+	MechS32 m_unk0x134;                  // 0x134
+	undefined4 m_unk0x138;               // 0x138
 	MechS32 m_headHits;                  // 0x13c — head hits that shut the mech down instead (DestroySection)
 	undefined m_unk0x140[0x1a3 - 0x140]; // 0x140
 #endif

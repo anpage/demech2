@@ -88,6 +88,7 @@ MechS32 g_overrideShutdown = 0;
 // Set by game key 0x11.
 // GLOBAL: MW2 0x100aa2a0
 // GLOBAL: MW2GBL 0x1009daf0
+// GLOBAL: MW2PREMERCS 0x100b5818
 // GLOBAL: MW2MATROX 0x100a7cc8
 // GLOBAL: MW23DFX 0x1025051c
 // GLOBAL: MW2ATI 0x1018482c
@@ -991,49 +992,59 @@ void RunGameKey(MechS32 p_key)
 		g_quitStage += 2;
 		break;
 	case 0x2:
-#ifndef MW2_MFD_PANELS
+#ifdef MW2_MFD_PANELS
+		CycleMfdMode(g_cockpitPanels[2]);
+#else
 		CycleMechViewMode();
 #endif
 		if (g_players[g_localPlayerId]->m_flags & 0x2000) {
 			PlaySoundEffect(0xdc, 100, 0x40, 0, 0x32);
 		}
 		break;
-	case 0x3:
+	case GAME_KEY_ACTION(0x3):
 		g_mechViewMode = g_mechViewMode == 2 ? 0 : 2;
 
 		if (g_players[g_localPlayerId]->m_flags & 0x2000) {
 			PlaySoundEffect(0xdc, 100, 0x40, 1, 0x32);
 		}
 		break;
-	case 0x4:
+	case GAME_KEY_ACTION(0x4):
 		g_mechViewMode = g_mechViewMode == 3 ? 0 : 3;
 
 		if (g_players[g_localPlayerId]->m_flags & 0x2000) {
 			PlaySoundEffect(0xdc, 100, 0x40, 2, 0x32);
 		}
 		break;
-	case 0x5:
+	case GAME_KEY_ACTION(0x5):
+#ifdef MW2_MFD_PANELS
+		g_mechViewMode = g_mechViewMode == 5 ? 0 : 5;
+#else
 		g_mechViewMode = g_mechViewMode == 4 ? 0 : 4;
+#endif
 
 		if (g_players[g_localPlayerId]->m_flags & 0x2000) {
 			PlaySoundEffect(0xdc, 100, 0x40, 3, 0x32);
 		}
 		break;
-	case 0x6:
+	case GAME_KEY_ACTION(0x6):
+#ifdef MW2_MFD_PANELS
+		g_mechViewMode = g_mechViewMode == 7 ? 0 : 7;
+#else
 		g_mechViewMode = g_mechViewMode == 5 ? 0 : 5;
+#endif
 
 		if (g_players[g_localPlayerId]->m_flags & 0x2000) {
 			PlaySoundEffect(0xdc, 100, 0x40, 4, 0x32);
 		}
 		break;
-	case 0x7:
+	case GAME_KEY_ACTION(0x7):
 		g_mechViewMode = g_mechViewMode == 1 ? 0 : 1;
 
 		if (g_players[g_localPlayerId]->m_flags & 0x2000) {
 			PlaySoundEffect(0xdc, 100, 0x40, 6, 0x32);
 		}
 		break;
-	case 0x8:
+	case GAME_KEY_ACTION(0x8):
 		g_targetPanelMode++;
 		if (g_targetPanelMode > 2) {
 			g_targetPanelMode = 0;
@@ -1043,7 +1054,7 @@ void RunGameKey(MechS32 p_key)
 			PlaySoundEffect(0xdc, 100, 0x40, 7, 0x32);
 		}
 		break;
-	case 0x9:
+	case GAME_KEY_ACTION(0x9):
 		if (!(g_players[g_localPlayerId]->m_flags & 2)) {
 			if (GetViewMode() || IsSatelliteView()) {
 				LeaveSatelliteView();
@@ -1058,95 +1069,95 @@ void RunGameKey(MechS32 p_key)
 			}
 		}
 		break;
-	case 0xe:
+	case GAME_KEY_ACTION(0xe):
 		if (TrackLastShot()) {
 			SetViewMode(c_viewOrdinance);
 		}
 		break;
-	case 0x11:
+	case GAME_KEY_ACTION(0x11):
 		g_feetToTorso = 1;
 		break;
-	case 0x12:
+	case GAME_KEY_ACTION(0x12):
 		g_localSteering.m_inspectTarget = 1;
 		break;
-	case 0x13:
+	case GAME_KEY_ACTION(0x13):
 		g_showHud = !g_showHud;
 
 		if (g_players[g_localPlayerId]->m_flags & 0x2000) {
 			PlaySoundEffect(0xdc, 100, 0x40, 8, 0x32);
 		}
 		break;
-	case 0x14:
+	case GAME_KEY_ACTION(0x14):
 		g_jettisonAmmoRequested = 1;
 		break;
-	case 0x17:
+	case GAME_KEY_ACTION(0x17):
 		g_sinkZoomFactorReset = 1;
 		break;
-	case 0x1a:
-	case 0x1b:
-	case 0x1c:
-	case 0x1d:
-	case 0x1e:
-	case 0x1f:
-	case 0x20:
-	case 0x21:
-	case 0x22:
-	case 0x23:
-		step = p_key - 0x1a;
+	case GAME_KEY_ACTION(0x1a):
+	case GAME_KEY_ACTION(0x1b):
+	case GAME_KEY_ACTION(0x1c):
+	case GAME_KEY_ACTION(0x1d):
+	case GAME_KEY_ACTION(0x1e):
+	case GAME_KEY_ACTION(0x1f):
+	case GAME_KEY_ACTION(0x20):
+	case GAME_KEY_ACTION(0x21):
+	case GAME_KEY_ACTION(0x22):
+	case GAME_KEY_ACTION(0x23):
+		step = p_key - GAME_KEY_ACTION(0x1a);
 		break;
-	case 0x24:
+	case GAME_KEY_ACTION(0x24):
 		g_localSteering.m_advanceGamething = 1;
 		break;
-	case 0x25:
+	case GAME_KEY_ACTION(0x25):
 		g_localSteering.m_previousGamething = 1;
 		break;
-	case 0x26:
+	case GAME_KEY_ACTION(0x26):
 		g_localSteering.m_resetGamething = 1;
 		break;
-	case 0x27:
+	case GAME_KEY_ACTION(0x27):
 		ResetTargeting();
 		break;
-	case 0x28:
+	case GAME_KEY_ACTION(0x28):
 		g_localSteering.m_advanceNav = 1;
 		break;
-	case 0x29:
+	case GAME_KEY_ACTION(0x29):
 		g_localSteering.m_previousNav = 1;
 		break;
-	case 0x2a:
+	case GAME_KEY_ACTION(0x2a):
 		g_localSteering.m_resetNav = 1;
 		break;
-	case 0x2b:
+	case GAME_KEY_ACTION(0x2b):
 		g_localSteering.m_advanceGamepiece = 1;
 		break;
-	case 0x2c:
+	case GAME_KEY_ACTION(0x2c):
 		g_localSteering.m_previousGamepiece = 1;
 		break;
-	case 0x2d:
+	case GAME_KEY_ACTION(0x2d):
 		g_localSteering.m_resetGamepiece = 1;
 		break;
-	case 0x2e:
+	case GAME_KEY_ACTION(0x2e):
 		CycleCockpitView();
 		break;
-	case 0x2f:
+	case GAME_KEY_ACTION(0x2f):
 		ZoomMapView(1);
 		break;
-	case 0x30:
+	case GAME_KEY_ACTION(0x30):
 		ZoomMapView(2);
 		break;
-	case 0x31:
+	case GAME_KEY_ACTION(0x31):
 		ZoomMapView(0);
 		break;
-	case 0x32:
+	case GAME_KEY_ACTION(0x32):
 		ToggleSatelliteView();
 		break;
 	case GAME_KEY_ACTION(0x33):
 		RequestMenu(4);
 		break;
-	case 0x34:
+	case GAME_KEY_ACTION(0x34):
 		ToggleMenu(5);
 		break;
 #ifdef MW2_PT_MENU_KEYS
-	case 0x35:
+	case GAME_KEY_ACTION(0x35):
 #endif
 	case GAME_KEY_ACTION(0x42):
 		g_showObjectives = 0;
@@ -1158,7 +1169,7 @@ void RunGameKey(MechS32 p_key)
 		}
 		break;
 #ifdef MW2_PT_MENU_KEYS
-	case 0x36:
+	case GAME_KEY_ACTION(0x36):
 #endif
 	case GAME_KEY_ACTION(0x43):
 		g_showObjectives = 0;
@@ -1170,7 +1181,7 @@ void RunGameKey(MechS32 p_key)
 		}
 		break;
 #ifdef MW2_PT_MENU_KEYS
-	case 0x37:
+	case GAME_KEY_ACTION(0x37):
 #endif
 	case GAME_KEY_ACTION(0x44):
 		g_showObjectives = 0;
@@ -1211,10 +1222,10 @@ void RunGameKey(MechS32 p_key)
 			g_chatRecipient = 7;
 		}
 		break;
-	case 0x3b:
+	case GAME_KEY_ACTION(0x3b):
 		EjectPlayer(g_players[g_localPlayerId]->m_mech, 1);
 		break;
-	case 0x3c:
+	case GAME_KEY_ACTION(0x3c):
 		if (g_players[g_localPlayerId]->m_flags & 0x2000) {
 			if (g_autoEject) {
 				g_autoEject = 0;
@@ -1228,7 +1239,7 @@ void RunGameKey(MechS32 p_key)
 			}
 		}
 		break;
-	case 0x3d:
+	case GAME_KEY_ACTION(0x3d):
 #ifndef MW2_POWER_KEYS_ONE_CASE
 #ifdef MW2_POWER_STATE_7_KEYS
 		if (mech->m_powerState == 7) {
@@ -1244,7 +1255,7 @@ void RunGameKey(MechS32 p_key)
 		}
 		break;
 #endif
-	case 0x3e:
+	case GAME_KEY_ACTION(0x3e):
 #ifdef MW2_POWER_STATE_7_KEYS
 		if (mech->m_powerState == 7) {
 			break;
@@ -1264,10 +1275,10 @@ void RunGameKey(MechS32 p_key)
 			g_powerRequest = -1;
 		}
 		break;
-	case 0x3f:
+	case GAME_KEY_ACTION(0x3f):
 		g_localSteering.m_reverse = !g_localSteering.m_reverse;
 		break;
-	case 0x40:
+	case GAME_KEY_ACTION(0x40):
 		g_overrideShutdown = 1;
 		break;
 #ifndef MW2_NO_WIREFRAME_KEY
@@ -1283,19 +1294,19 @@ void RunGameKey(MechS32 p_key)
 		break;
 #endif
 #ifdef MW2_AMS_KEY
-	case 0xa9:
+	case GAME_KEY_ACTION(0xa8):
 		ToggleAms();
 		break;
 #endif
 	case GAME_KEY_ACTION(0xa6):
 		SetInfrared(0, !g_infraredOn);
 		break;
-	case 0x41:
+	case GAME_KEY_ACTION(0x41):
 		g_chatRecipient = 0;
 		g_showObjectives = !g_showObjectives;
 		break;
 #ifdef MW2_CHAT_KEY
-	case 0x42:
+	case GAME_KEY_ACTION(0x41) + 1:
 		g_chatRecipient = !g_chatRecipient;
 		break;
 #endif
