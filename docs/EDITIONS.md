@@ -299,7 +299,7 @@ tests an `MW2_` macro the table doesn't define, and when no target compiles a br
 
 ## Features
 
-From the table in `util/types.h` (268 features) and the 1642 conditional sites of the simulators' sources (`MW2/`, `common/`, `3rdparty/vfx`). A feature's cell is its value where it has one.
+From the table in `util/types.h` (268 features) and the 1657 conditional sites of the simulators' sources (`MW2/`, `common/`, `3rdparty/vfx`). A feature's cell is its value where it has one.
 
 ### The ATI, S3, Matrox, PowerVR and 3Dfx editions (`MW2_ACCEL`)
 
@@ -473,7 +473,6 @@ Every edition that has one of these has them all, so no binary separates one fro
 |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|--:|---|
 | `MW2_SKY_GROUND_COLORS` |  | yes |  |  |  |  |  | yes | 1 | DrawSkyAndGround sets the sky and ground palette entries |
 | `MW2_SKY_GROUND_ALL_CASES` |  | yes |  |  |  |  |  | yes | 1 | DrawSkyAndGround goes through the horizon's cases when it draws neither the sky nor the ground |
-| `MW2_RECENTER_NO_RETEST` |  | yes |  |  |  |  |  | yes | 1 | *Artefact.* LateUpdateMech's torso recentring records the heading without testing isLocal again (it holds there) |
 | `MW2_DEBUG_LOG_FORMATS` |  | yes |  |  |  |  |  | yes | 1 | The debug log prints the sky's and the ground's colours on one line |
 
 ### The ATI, Pre-Mercs, GBL and 3Dfx editions (`MW2_3DFX`, `MW2_ATI`, `MW2_GBL`, `MW2_PREMERCS`)
@@ -487,6 +486,12 @@ Every edition that has one of these has them all, so no binary separates one fro
 | Feature | 1.1 | ATI | Pre-Mercs | S3 | Matrox | PowerVR | GBL | 3Dfx | Sites | What it does |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|--:|---|
 | `MW2_DRAG_DIVIDED_ONCE` |  |  |  | yes |  | yes |  | yes | 1 | UpdateMech's air drag divides by the length once, then scales both axes by it |
+
+### The ATI, Pre-Mercs and 3Dfx editions (`MW2_3DFX`, `MW2_ATI`, `MW2_PREMERCS`)
+
+| Feature | 1.1 | ATI | Pre-Mercs | S3 | Matrox | PowerVR | GBL | 3Dfx | Sites | What it does |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|--:|---|
+| `MW2_RECENTER_NO_RETEST` |  | yes | yes |  |  |  |  | yes | 1 | *Artefact.* LateUpdateMech's torso recentring records the heading without testing isLocal again (it holds there) |
 
 ### The ATI, Pre-Mercs, PowerVR and GBL editions (`MW2_ATI`, `MW2_POWERVR`, `MW2_GBL`, `MW2_PREMERCS`)
 
@@ -641,8 +646,8 @@ Every edition that has one of these has them all, so no binary separates one fro
 
 | Feature | 1.1 | ATI | Pre-Mercs | S3 | Matrox | PowerVR | GBL | 3Dfx | Sites | What it does |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|--:|---|
-| `MW2_SHAPE_GRID` |  |  | yes |  |  |  |  |  | 40 | The scene's shapes are filed in a grid of 12 by 12 cells, 25000 units each, around the origin, each shape keeping its cell (Shape::m_gridX, m_gridZ; shapelists.c) |
-| `MW2_PLAYER_UNK_MEMBERS` |  |  | yes |  |  |  |  |  | 5 | Players have 0x46 bytes more than GBL's, in three places (Player::m_navTargetInfo, m_unk0x184, m_unk0x1a0 and m_unk0x1a4) |
+| `MW2_SHAPE_GRID` |  |  | yes |  |  |  |  |  | 46 | The scene's shapes are filed in a grid of 12 by 12 cells, 25000 units each, around the origin, each shape keeping its cell (Shape::m_gridX, m_gridZ; shapelists.c) |
+| `MW2_PLAYER_UNK_MEMBERS` |  |  | yes |  |  |  |  |  | 6 | Players have 0x46 bytes more than GBL's, in three places (Player::m_navTargetInfo, m_unk0x184, m_unk0x1a0 and m_unk0x1a4) |
 | `MW2_MECH_UNK_MEMBERS` |  |  | yes |  |  |  |  |  | 6 | Mechs, their weapon slots and their ammunition bins have 0x8f, 0xc and 8 bytes more than GBL's (Mech::m_unk0x114, WeaponSlot::m_unk0x64 and m_unk0x6c, AmmoBin::m_unk0x14 and WeaponBin::m_unk0x14) |
 | `MW2_COCKPIT_PANEL_UNK_MEMBERS` |  |  | yes |  |  |  |  |  | 6 | Cockpit panels are 0xf0 bytes, with a member and a setter of their own first (CockpitPanel::m_unk0x30, m_unk0xc4) |
 | `MW2_THIRTY_FOUR_PANELS` |  |  | yes |  |  |  |  |  | 5 | The cockpit has 34 panels, not 30, laid out anew: four more at the end, and the mech view's transition on five more of them (c_panelCount; g_cockpitPanelPanes) |
@@ -650,13 +655,13 @@ Every edition that has one of these has them all, so no binary separates one fro
 | `MW2_HIDDEN_HUD_HIDES_NETWORK_PANEL` |  |  | yes |  |  |  |  |  | 1 | While the HUD is hidden (g_showHud), UpdateCockpit doesn't draw the network panel either |
 | `MW2_MFD_GAME_KEYS` |  |  | yes |  |  |  |  |  | 4 | 21 more game keys: the MFDs' (MFD_CYCLE_A to _F, MFDS_RESET, SAVE_HUD, TOGGLE_COMPASS, TOGGLE_WEAPONS), the starmates' orders (STARMATE_SET_ALL to STARMATE_SHUTDOWN), two more weapon groups and FIRE_CYCLE_WEAPON_GROUP, which renumber the others (GAME_KEY_ACTION; g_gameKeyNames) |
 | `MW2_NETWORK_KEEPS_DAMAGE_RULES` |  |  | yes |  |  |  |  |  | 1 | A network game keeps the difficulty file's heat tracking, ammunition and damage settings (LoadDifficultyCfg doesn't force them) |
-| `MW2_SATELLITE_KIND_FOUR_BITS` |  |  | yes |  |  |  |  |  | 1 | SatelliteDrawPolygon takes a polygon's kind from bits 12-15 of its flags, not 12-14, as the 3D editions do |
+| `MW2_SATELLITE_KIND_FOUR_BITS` |  |  | yes |  |  |  |  |  | 2 | SatelliteDrawPolygon and SatelliteFaceColor take a polygon's kind from bits 12-15 of its flags, not 12-14, as the 3D editions do |
 | `MW2_RELOAD_RESETS_TORSO` |  |  | yes |  |  |  |  |  | 3 | ReloadPlayerMech presses the torso's reset buttons and clears the mech's NARC mark (Mech::m_unk0x112), and copies its fourth argument over its third |
 | `MW2_NAV_TARGET_KEPT` |  |  | yes |  |  |  |  |  | 6 | A player keeps a second target, the nav point TargetNavPoint last targeted and CycleTarget chose (Player::m_navTargetInfo), which the local player's autopilot steers for (GetTargetBearing), and retargeting hands the steering to the autopilot only while it has none (CycleTarget, TargetAtReticle) |
 | `MW2_AIM_AT_FEET` |  |  | yes |  |  |  |  |  | 1 | A player with Player::m_unk0x1b4 1 targets a mech at its feet: its object's origin less its height (TargetGamePiece) |
 | `MW2_STAR_QUEUES_TARGET` |  |  | yes |  |  |  |  |  | 1 | AssignStarObjective queues the members' state with the objective's target (the leader they follow), not 2 |
 | `MW2_LEAVE_STATE_STOPS_GROUP_FIRE` |  |  | yes |  |  |  |  |  | 1 | LeaveAIState releases the group fire button too (PlayerSteering::m_weaponFireGroup) |
-| `MW2_MFD_PANELS` |  |  | yes |  |  |  |  |  | 31 | The mech view panel is seven MFDs, each showing one of thirteen modes (CockpitPanel::m_mfdMode) in a pane of its own (m_weapon): the damage outline, armor bars, rear, eye, overhead, satellite and tracked shot views, the target and the speed, jump jet, heat and heat rate panels; SAVE_HUD keeps their modes in MERCS.HUD (mechviewpanel.c) |
+| `MW2_MFD_PANELS` |  |  | yes |  |  |  |  |  | 32 | The mech view panel is seven MFDs, each showing one of thirteen modes (CockpitPanel::m_mfdMode) in a pane of its own (m_weapon): the damage outline, armor bars, rear, eye, overhead, satellite and tracked shot views, the target and the speed, jump jet, heat and heat rate panels; SAVE_HUD keeps their modes in MERCS.HUD (mechviewpanel.c) |
 | `MW2_NO_HUD_ALTIMETER` |  |  | yes |  |  |  |  |  | 3 | The HUD has no altimeter (DrawAltimeter): the jump jet MFD shows the altitude |
 | `MW2_LOCK_BOXES` |  |  | yes |  |  |  |  |  | 12 | A box closes in on the local player's new target, turning as it shrinks and trailed by two more, before the brackets show (UpdateLockBox, hud.c); the HUD marks the nav target too (DrawNavTargetMarker) |
 | `MW2_TILED_SKY` |  |  | yes |  |  |  |  |  | 13 | The software renderer textures the sky and the ground (skygnd.par: LoadSkyGroundSettings, DrawSkyQuad, DrawGroundQuad, as the accelerated editions do), clipping their quads to depths (ClipPolygonDepth) |
@@ -667,7 +672,7 @@ Every edition that has one of these has them all, so no binary separates one fro
 | `MW2_LANCEMATE_VOICES` |  |  | yes |  |  |  |  |  | 3 | The lancemates acknowledge orders and report kills in voices of their own (g_lancemateVoices, SayLancemateAck, SayLancemateKill) |
 | `MW2_LOCAL_STAR_UNSET` |  |  | yes |  |  |  |  |  | 1 | The local star starts at -1, as 1.1's does (g_localStar), though the stars count from 0 (MW2_LOCAL_STAR_FROM_ZERO) |
 | `MW2_CLAN_AND_IS_WEAPONS` |  |  | yes |  |  |  |  |  | 3 | The weapons are the Clans' (GBL's, renamed and retuned) and 31 of the Inner Sphere (WEAPON_DEF_COUNT 66, g_weaponDefs) |
-| `MW2_SHOT_TRACERS` |  |  | yes |  |  |  |  |  | 7 | SpawnShot fires with no ammunition left under the unlimited-ammunition cheat, and starts a tracer ahead of each machine-gun shot (premercs/tracers.c) |
+| `MW2_SHOT_TRACERS` |  |  | yes |  |  |  |  |  | 11 | SpawnShot fires with no ammunition left under the unlimited-ammunition cheat, and starts a tracer ahead of each machine-gun shot (premercs/tracers.c) |
 | `MW2_SHOT_OWNS_EFFECT` |  |  | yes |  |  |  |  |  | 5 | A shot's effect belongs to its shooter, as 1.1's does: DetonateShot takes no owner (UpdateShot) |
 | `MW2_RESET_EFFECT_KEEPS_OWNER` |  |  | yes |  |  |  |  |  | 1 | ResetEffectSlot leaves the effect's owner as it was |
 | `MW2_SHAPE_ACCESSORS_UNCHECKED` |  |  | yes |  |  |  |  |  | 3 | SetShapeState, GetShapeState and SetShapeKind don't test the shape for NULL |
@@ -677,9 +682,9 @@ Every edition that has one of these has them all, so no binary separates one fro
 | `MW2_AI_LEAD_TARGET` |  |  | yes |  |  |  |  |  | 3 | The AI leads its target when Player::m_leadsTarget is set (LeadAITarget: where the target will be when the shot reaches it), fires below its pilot's heat limit and locks on by its lock chance (RollAILock), and decides the group's fire apart (DecideAIGroupFire) |
 | `MW2_SOUND_CONFIG_DEFAULTS` |  |  | yes |  |  |  |  |  | 1 | LoadSndCfg makes default sound settings (full volumes, every detail on, mcga.dll) when it can't read MW2SND.CFG, where the later builds clear them |
 | `MW2_PILOT_SKILLS` |  |  | yes |  |  |  |  |  | 6 | The pilot table is indexed by the gpspec's seventh AI parameter (Player::m_pilotIndex) and gives a mech's AI its maneuver table, range, group fire, heat limit, lock chance and aim (InitializePilot); there are 17 maneuver tables, the pilot table's from 9 on |
-| `MW2_MANEUVER_13` |  |  | yes |  |  |  |  |  | 2 | Maneuver 13 (FUN_1004da17, in player type 7's table) closes on the target as ManeuverCircle does |
+| `MW2_MANEUVER_13` |  |  | yes |  |  |  |  |  | 4 | Maneuver 13 (FUN_1004da17, in player type 7's table) closes on the target as ManeuverCircle does |
 | `MW2_PAUSE_UNTIL_KEY` |  |  | yes |  |  |  |  |  | 2 | FUN_1006ba63 pauses with 1.1's pause sound and the banner until a key is pressed |
-| `MW2_GROUP_CYCLE_NOT_FIRING` |  |  | yes |  |  |  |  |  | 1 | The local mech cycles its weapon group only while the group isn't firing (UpdateLocalMech) |
+| `MW2_GROUP_CYCLE_NOT_FIRING` |  |  | yes |  |  |  |  |  | 2 | The local mech cycles its weapon group in UpdateLocalMech only while the group isn't firing, and in LateUpdateMech, after the shots, while it is |
 | `MW2_PAUSE_SOUND` |  |  | 0x149 |  |  |  |  |  | 1 | The pause sound is another sound of the PRJ's (PlayPauseSound) |
 | `MW2_INI_UPPER_NAME` |  |  | yes |  |  |  |  |  | 2 | FindIniSection and GetIniValue open MW2.INI by that name in capitals |
 | `MW2_ERROR_TEXT_RAW` |  |  | yes |  |  |  |  |  | 1 | An error's text is the raw value of its code in the "SystemError" section, its comment kept (FormatErrorMessage) |
@@ -912,8 +917,8 @@ Every edition that has one of these has them all, so no binary separates one fro
 - `MW2_SOUND_INFO_FILL_MINUS_ONE`: `MW2/src/soundlimits.c`: `InitSoundInfo`
 - `MW2_DDRAW_STOP_KEEPS_MODE`: `MW2/src/directdraw.c`: `DdrawStop`
 - `MW2_REMOTE_MECHS_STAY`: `MW2/src/mechclass.c`: `UpdateMech`
-- `MW2_SHAPE_GRID`: `MW2/include/object.h`: file scope; `MW2/include/shape.h`: `Shape`; `MW2/include/shapelists.h`: file scope (4); `MW2/src/collision.c`: `FindNearestShape` (2), `GetHighestSurface`, `GetTerrainHeight` (2), `TestSceneryCollision` (3), `TestSegmentCollision` (3); `MW2/src/depthsort.c`: file scope, the definition of `DrawShapeListFrom`; `MW2/src/mapview.c`: `DrawMapViewScene` (2); `MW2/src/object.c`: the definition of `UpdateObj`, the definitions of `UpdateObj`, `UpdateObjTree`; `MW2/src/shapelists.c`: `AddSceneShape` (3), `EnableShapeCollision`, `FreeSceneShapes`, `InitShapeLists` (2), `ShowDensityShapes` (2), `ShowShape` (2), `UnlinkShape`, file scope (3), the definitions of `DisableShapeGrid`, `EnableShapeGrid`, `InitShapeGridNeighbours`, `ListAllShapeGridCells`, `ListShapeGridCellsAhead`, `ListShapeGridCellsAround`, the definitions of `GetShapeGridHead`, `GetShapeGridList`, `MoveObjTreeOffGrid`, `MoveObjTreeToCell`, `UpdateShapeGridCell`
-- `MW2_PLAYER_UNK_MEMBERS`: `MW2/include/players.h`: `Player` (3); `MW2/src/ai.c`: file scope; `MW2/src/poolsizes.c`: `BuildStaticMemoryTable`
+- `MW2_SHAPE_GRID`: `MW2/include/object.h`: file scope; `MW2/include/shape.h`: `Shape`; `MW2/include/shapelists.h`: file scope (4); `MW2/src/collision.c`: `FindNearestShape` (2), `GetHighestSurface`, `GetTerrainHeight` (2), `TestSceneryCollision` (3), `TestSegmentCollision` (3); `MW2/src/depthsort.c`: file scope, the definition of `DrawShapeListFrom`; `MW2/src/eyepoint.c`: the definition of `TurnBillboards`; `MW2/src/mapview.c`: `DrawMapViewScene` (2); `MW2/src/mechcollision.c`: the definition of `CollideWithBuildings`; `MW2/src/object.c`: the definition of `UpdateObj`, the definitions of `UpdateObj`, `UpdateObjTree`; `MW2/src/render.c`: `DrawScene` (2), `SecondRender`; `MW2/src/shapelists.c`: `AddSceneShape` (3), `EnableShapeCollision`, `FreeSceneShapes`, `InitShapeLists` (2), `ShowDensityShapes` (2), `ShowShape` (2), `UnlinkShape`, file scope (3), the definitions of `DisableShapeGrid`, `EnableShapeGrid`, `InitShapeGridNeighbours`, `ListAllShapeGridCells`, `ListShapeGridCellsAhead`, `ListShapeGridCellsAround`, the definitions of `GetShapeGridHead`, `GetShapeGridList`, `MoveObjTreeOffGrid`, `MoveObjTreeToCell`, `UpdateShapeGridCell`; `MW2/src/shots.c`: the definition of `HeatMechsNearFires`
+- `MW2_PLAYER_UNK_MEMBERS`: `MW2/include/players.h`: `Player` (3); `MW2/src/ai.c`: file scope; `MW2/src/players.c`: `InitPlayer`; `MW2/src/poolsizes.c`: `BuildStaticMemoryTable`
 - `MW2_MECH_UNK_MEMBERS`: `MW2/include/ammobin.h`: `AmmoBin`; `MW2/include/mech.h`: `Mech`; `MW2/include/weaponslot.h`: `WeaponBin`, `WeaponSlot` (2); `MW2/src/mechclass.c`: file scope
 - `MW2_COCKPIT_PANEL_UNK_MEMBERS`: `MW2/include/cockpitpanel.h`: `CockpitPanel` (2), file scope; `MW2/src/cockpitpanel.c`: `InitCockpitPanel`, file scope, the definition of `SetCockpitPanelMfdMode`
 - `MW2_THIRTY_FOUR_PANELS`: `MW2/include/cockpitpanel.h`: `enum`; `MW2/src/cockpitpanels.c`: file scope (4)
@@ -921,13 +926,13 @@ Every edition that has one of these has them all, so no binary separates one fro
 - `MW2_HIDDEN_HUD_HIDES_NETWORK_PANEL`: `MW2/src/cockpitpanels.c`: `UpdateCockpit`
 - `MW2_MFD_GAME_KEYS`: `MW2/src/inputmap.c`: `g_gameKeyNames` (4)
 - `MW2_NETWORK_KEEPS_DAMAGE_RULES`: `MW2/src/config.c`: `LoadDifficultyCfg`
-- `MW2_SATELLITE_KIND_FOUR_BITS`: `MW2/src/cockpit.c`: `SatelliteDrawPolygon`
+- `MW2_SATELLITE_KIND_FOUR_BITS`: `MW2/src/cockpit.c`: `SatelliteDrawPolygon`, file scope
 - `MW2_RELOAD_RESETS_TORSO`: `MW2/src/mechreload.c`: `ReloadPlayerMech` (3)
 - `MW2_NAV_TARGET_KEPT`: `MW2/src/ai.c`: `GetTargetBearing`; `MW2/src/mechdamage.c`: file scope; `MW2/src/targeting.c`: `CycleTarget` (2), `TargetAtReticle`, `TargetNavPoint`
 - `MW2_AIM_AT_FEET`: `MW2/src/targeting.c`: `TargetGamePiece`
 - `MW2_STAR_QUEUES_TARGET`: `MW2/src/ai.c`: `AssignStarObjective`
 - `MW2_LEAVE_STATE_STOPS_GROUP_FIRE`: `MW2/src/ai.c`: `LeaveAIState`
-- `MW2_MFD_PANELS`: `MW2/include/bargauges.h`: file scope (2); `MW2/include/cockpit.h`: file scope; `MW2/include/damagepanel.h`: file scope; `MW2/include/fadepal.h`: file scope; `MW2/include/mechviewpanel.h`: file scope; `MW2/include/targeting.h`: file scope; `MW2/src/bargauges.c`: file scope, the definitions of `DrawDialTick`, `DrawHeatBar`, `DrawHeatRateBar`, `DrawJumpFuelBar`, `DrawThrottleGauge`, `DrawVerticalBar`, `ScaleBarGauges`, `ScaleHeatBar`, `ScaleHeatRateBar`, `ScaleJumpFuelBar`, `ScaleThrottleGauge`; `MW2/src/cockpit.c`: the definition of `DrawFieldOfViewToPane`, the definition of `DrawSatelliteToPane`, the definition of `RequestCockpitLayout`; `MW2/src/cockpitpanels.c`: the definition of `FUN_1004ad0f`, the definition of `InitCockpitPanels`; `MW2/src/damagepanel.c`: the definitions of `DrawArmorBars`, `DrawDamageOutline`, `InitDamagePanel`; `MW2/src/fadepal.c`: file scope, the definition of `RenderViewToPane`, the definitions of `RenderViewToPane`, `RenderViewToPaneFor`; `MW2/src/gamekeys.c`: `RunGameKey`; `MW2/src/mechviewpanel.c`: file scope (3), the definition of `SetEyeViewRenderSettings`, the definitions of `ApplyMfdModes`, `ClearMfdModes`, `CycleMechViewMode`, `CycleMfdMode`, `DrawMechViewPanel`, `LoadMfdModes`, `RememberMfdModes`, `ResetMfdModes`, `RestoreMfdModes`, `SaveMfdModes`, the definitions of `DrawMechViewPanel`, `FUN_10010b10`, `FUN_10010d50`; `MW2/src/statuspanels.c`: `DrawHeatPanel`, `DrawHeatRatePanel`, `DrawJetsPanel`, `DrawSpeedPanel`; `MW2/src/targeting.c`: file scope; `MW2/src/targetpanel.c`: file scope
+- `MW2_MFD_PANELS`: `MW2/include/bargauges.h`: file scope (2); `MW2/include/cockpit.h`: file scope; `MW2/include/damagepanel.h`: file scope; `MW2/include/fadepal.h`: file scope; `MW2/include/mechviewpanel.h`: file scope; `MW2/include/targeting.h`: file scope; `MW2/src/bargauges.c`: file scope, the definitions of `DrawDialTick`, `DrawHeatBar`, `DrawHeatRateBar`, `DrawJumpFuelBar`, `DrawThrottleGauge`, `DrawVerticalBar`, `ScaleBarGauges`, `ScaleHeatBar`, `ScaleHeatRateBar`, `ScaleJumpFuelBar`, `ScaleThrottleGauge`; `MW2/src/cockpit.c`: the definition of `DrawFieldOfViewToPane`, the definition of `DrawSatelliteToPane`, the definition of `RequestCockpitLayout`; `MW2/src/cockpitpanels.c`: the definition of `FUN_1004ad0f`, the definition of `InitCockpitPanels`; `MW2/src/damagepanel.c`: the definitions of `DrawArmorBars`, `DrawDamageOutline`, `InitDamagePanel`; `MW2/src/fadepal.c`: file scope, the definition of `RenderViewToPane`, the definitions of `RenderViewToPane`, `RenderViewToPaneFor`; `MW2/src/gamekeys.c`: `RunGameKey`; `MW2/src/mechviewpanel.c`: file scope (3), the definition of `SetEyeViewRenderSettings`, the definitions of `ApplyMfdModes`, `ClearMfdModes`, `CycleMechViewMode`, `CycleMfdMode`, `DrawMechViewPanel`, `LoadMfdModes`, `RememberMfdModes`, `ResetMfdModes`, `RestoreMfdModes`, `SaveMfdModes`, the definitions of `DrawMechViewPanel`, `FUN_10010b10`, `FUN_10010d50`; `MW2/src/statuspanels.c`: `DrawHeatPanel`, `DrawHeatRatePanel`, `DrawJetsPanel`, `DrawSpeedPanel`; `MW2/src/targeting.c`: file scope; `MW2/src/targetpanel.c`: file scope; `MW2/src/weaponpanel.c`: the definition of `DrawWeaponPanel`
 - `MW2_NO_HUD_ALTIMETER`: `MW2/src/hud.c`: `DrawHud`, `DrawHudAt`, the definition of `DrawAltimeter`
 - `MW2_LOCK_BOXES`: `MW2/include/hud.h`: file scope; `MW2/include/polydraw.h`: file scope; `MW2/src/hud.c`: `DrawObjectBrackets` (3), `DrawPlayerBrackets` (2), `DrawTargetMarker`, `InitHudGauges`, file scope (2), the definitions of `DrawLockBox`, `DrawNavTargetMarker`, `RotateHudPoint`, `UpdateLockBox`
 - `MW2_TILED_SKY`: `MW2/include/animation.h`: file scope (2); `MW2/include/depthsort.h`: file scope; `MW2/include/objectanim.h`: file scope; `MW2/include/polydraw.h`: file scope (2); `MW2/src/animation.c`: the definition of `FUN_10051dfe`; `MW2/src/depthsort.c`: the definitions of `ClipPolygonToScreen`, `ClipPolygonToScreenEdges`; `MW2/src/faceprojection.c`: the definition of `ClipEdgeToFarPlane`; `MW2/src/polydraw.c`: file scope (3), the definitions of `ClipPolygonDepth`, `DrawFaceFlat`, `DrawGroundQuad`, `DrawSkyQuad`, `DrawTiledPolygon`, `FUN_10059503`, `LoadSkyGroundSettings`, `ReadTextLine`
@@ -938,7 +943,7 @@ Every edition that has one of these has them all, so no binary separates one fro
 - `MW2_LANCEMATE_VOICES`: `MW2/include/speech.h`: file scope; `MW2/src/speech.c`: file scope, the definitions of `SayLancemateAck`, `SayLancemateKill`, `SayLancemateName`, `SayLancemateReport`
 - `MW2_LOCAL_STAR_UNSET`: `MW2/src/team.c`: file scope
 - `MW2_CLAN_AND_IS_WEAPONS`: `MW2/include/weapondata.h`: file scope; `MW2/src/mekfile.c`: `GetMechValue`; `MW2/src/weapondata.c`: file scope
-- `MW2_SHOT_TRACERS`: `MW2/src/shots.c`: `UpdateShot`, file scope; `MW2/src/simmain.c`: `SimMain` (2), file scope; `MW2/src/weapons.c`: file scope, the definition of `SpawnShot`
+- `MW2_SHOT_TRACERS`: `MW2/src/faceshade.c`: `GetFaceColor` (2); `MW2/src/polydraw.c`: `DrawScenePolygon`, file scope; `MW2/src/shots.c`: `UpdateShot`, file scope; `MW2/src/simmain.c`: `SimMain` (2), file scope; `MW2/src/weapons.c`: file scope, the definition of `SpawnShot`
 - `MW2_SHOT_OWNS_EFFECT`: `MW2/include/shots.h`: file scope; `MW2/src/shots.c`: `DetonateShot` (2), `UpdateShot` (2)
 - `MW2_RESET_EFFECT_KEEPS_OWNER`: `MW2/src/shots.c`: `ResetEffectSlot`
 - `MW2_SHAPE_ACCESSORS_UNCHECKED`: `MW2/src/shape.c`: `GetShapeState`, `SetShapeKind`, `SetShapeState`
@@ -948,9 +953,9 @@ Every edition that has one of these has them all, so no binary separates one fro
 - `MW2_AI_LEAD_TARGET`: `MW2/include/aiweapons.h`: file scope; `MW2/src/aiweapons.c`: file scope, the definitions of `DecideAIFire`, `DecideAIGroupFire`, `LeadAITarget`, `RollAILock`, `RunAIWeapons`, `RunAIWeaponsDirect`, `RunAIWeaponsLeading`
 - `MW2_SOUND_CONFIG_DEFAULTS`: `MW2/src/config.c`: the definition of `LoadSndCfg`
 - `MW2_PILOT_SKILLS`: `MW2/include/maneuvers.h`: file scope; `MW2/src/ai.c`: file scope (2), the definitions of `InitializeAI`, `InitializePilot`; `MW2/src/maneuvers.c`: file scope (2)
-- `MW2_MANEUVER_13`: `MW2/include/maneuvers.h`: file scope; `MW2/src/maneuvers.c`: the definition of `FUN_1004da17`
+- `MW2_MANEUVER_13`: `MW2/include/maneuvers.h`: `enum`, file scope; `MW2/src/maneuvers.c`: `StartManeuver`, the definition of `FUN_1004da17`
 - `MW2_PAUSE_UNTIL_KEY`: `MW2/src/pausebanner.c`: file scope, the definition of `FUN_1006ba63`
-- `MW2_GROUP_CYCLE_NOT_FIRING`: `MW2/src/mechclass.c`: `UpdateLocalMech`
+- `MW2_GROUP_CYCLE_NOT_FIRING`: `MW2/src/mechclass.c`: `LateUpdateMech`, `UpdateLocalMech`
 - `MW2_PAUSE_SOUND`: `MW2/src/pausebanner.c`: `PlayPauseSound`
 - `MW2_INI_UPPER_NAME`: `MW2/src/inifile.c`: `FindIniSection`, `GetIniValue`
 - `MW2_ERROR_TEXT_RAW`: `MW2/src/error.c`: `FormatErrorMessage`
@@ -984,6 +989,7 @@ Where an edition's version of a function differs in its control flow or in more 
 | `ChooseArtResolution` | `MW2/src/setres.c` | `defined(MW2_ART_RESOLUTION_NEAREST)` | 3Dfx; S3; 1.1, ATI, Pre-Mercs, Matrox, PowerVR and GBL |
 | `ChoosePlayerDetailLevels` | `MW2/src/classtable.c` | `defined(MW2_POWERVR)` | PowerVR; 1.1, ATI, Pre-Mercs, S3, Matrox, GBL and 3Dfx |
 | `ClipPolygonToScreen` | `MW2/src/depthsort.c` | `defined(MW2_TILED_SKY)` | Pre-Mercs; 1.1 and GBL |
+| `CollideWithBuildings` | `MW2/src/mechcollision.c` | `defined(MW2_SHAPE_GRID)` | Pre-Mercs; 1.1, ATI, S3, Matrox, PowerVR, GBL and 3Dfx |
 | `DdrawCreateSurfaces` | `MW2/src/directdraw.c` | `defined(MW2_S3)` | S3; 1.1, ATI, Pre-Mercs and GBL |
 | `DdrawPaletteFade` | `MW2/src/directdraw.c` | `defined(MW2_FADE_STEPS_ONLY)` | ATI and S3; 1.1, Pre-Mercs, PowerVR and GBL |
 | `DdrawWritePaletteEntries` | `MW2/src/directdraw.c` | `defined(MW2_DDRAW_PALETTE_UNSET)` | ATI, S3 and PowerVR; 1.1, Pre-Mercs and GBL |
@@ -1008,6 +1014,7 @@ Where an edition's version of a function differs in its control flow or in more 
 | `DrawTargetMarker` | `MW2/src/hud.c` | `!defined(MW2_HUD_MARKER_LAG)` | 1.1, ATI, Pre-Mercs, S3, Matrox, GBL and 3Dfx; PowerVR |
 | `DrawThrottleGauge` | `MW2/src/bargauges.c` | `defined(MW2_MFD_PANELS)` | Pre-Mercs; 1.1, ATI, S3, Matrox, PowerVR, GBL and 3Dfx |
 | `DrawVerticalBar` | `MW2/src/bargauges.c` | `defined(MW2_MFD_PANELS)` | Pre-Mercs; 1.1, ATI, S3, Matrox, PowerVR, GBL and 3Dfx |
+| `DrawWeaponPanel` | `MW2/src/weaponpanel.c` | `defined(MW2_MFD_PANELS)` | Pre-Mercs; 1.1, ATI, S3, Matrox, PowerVR, GBL and 3Dfx |
 | `FireWeaponGroup` | `MW2/src/weapons.c` | `defined(MW2_WEAPON_FUNCTIONS)` | Pre-Mercs and GBL; 1.1, ATI, S3, Matrox, PowerVR and 3Dfx |
 | `FirstRender` | `MW2/src/render.c` | `defined(MW2_POWERVR)` | PowerVR; 1.1, ATI, Pre-Mercs, S3, Matrox, GBL and 3Dfx |
 | `FUN_100519b0` | `MW2/src/animation.c` | `defined(MW2_POWERVR)` | PowerVR; ATI, S3, Matrox and 3Dfx |
@@ -1023,6 +1030,7 @@ Where an edition's version of a function differs in its control flow or in more 
 | `FUN_100751a9` | `MW2/src/cockpit.c` | `defined(MW2_S3)` | S3; ATI, Matrox, PowerVR and 3Dfx |
 | `FUN_1008fad0` | `MW2/src/simmain.c` | `defined(MW2_POWERVR)` | PowerVR; ATI, S3, Matrox and 3Dfx |
 | `HandleCheatInput` | `MW2/src/gamekeys.c` | `defined(MW2_CHEAT_TABLE)` | Pre-Mercs and GBL; 1.1, ATI, S3, Matrox, PowerVR and 3Dfx |
+| `HeatMechsNearFires` | `MW2/src/shots.c` | `defined(MW2_SHAPE_GRID)` | Pre-Mercs; 1.1, ATI, S3, Matrox, PowerVR, GBL and 3Dfx |
 | `InitCockpitPanels` | `MW2/src/cockpitpanels.c` | `defined(MW2_MFD_PANELS)` | Pre-Mercs; 1.1, ATI, S3, Matrox, PowerVR, GBL and 3Dfx |
 | `InitDamagePanel` | `MW2/src/damagepanel.c` | `defined(MW2_MFD_PANELS)` | Pre-Mercs; 1.1, ATI, S3, Matrox, PowerVR, GBL and 3Dfx |
 | `InitializeAI` | `MW2/src/ai.c` | `defined(MW2_PILOT_SKILLS)` | Pre-Mercs; 1.1, ATI, S3, Matrox, PowerVR, GBL and 3Dfx |
@@ -1044,6 +1052,7 @@ Where an edition's version of a function differs in its control flow or in more 
 | `SpawnEffectEx` | `MW2/src/shots.c` | `defined(MW2_WEAPON_FUNCTIONS)` | Pre-Mercs and GBL; 1.1, ATI, S3, Matrox, PowerVR and 3Dfx |
 | `SpawnShot` | `MW2/src/weapons.c` | `defined(MW2_SHOT_TRACERS)` | Pre-Mercs; GBL; 1.1, ATI, S3, Matrox, PowerVR and 3Dfx |
 | `SwitchCockpitView` | `MW2/src/cockpit.c` | `defined(MW2_POWERVR)` | PowerVR; 1.1, ATI, Pre-Mercs, S3, Matrox, GBL and 3Dfx |
+| `TurnBillboards` | `MW2/src/eyepoint.c` | `defined(MW2_SHAPE_GRID)` | Pre-Mercs; 1.1, ATI, S3, Matrox, PowerVR, GBL and 3Dfx |
 | `UpdateEffects` | `MW2/src/shots.c` | `defined(MW2_WEAPON_FUNCTIONS)` | Pre-Mercs and GBL; 1.1, ATI, S3, Matrox, PowerVR and 3Dfx |
 | `UpdateMech` | `MW2/src/mechclass.c` | `defined(MW2_FLOAT_SCALARS)` | ATI, S3, Matrox, PowerVR and 3Dfx; 1.1, Pre-Mercs and GBL |
 | `UpdateTarget` | `MW2/src/targeting.c` | `defined(MW2_LOCAL_INSPECTION)` | Pre-Mercs and GBL; 1.1, ATI, S3, Matrox, PowerVR and 3Dfx |

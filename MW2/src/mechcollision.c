@@ -455,9 +455,108 @@ MechS32 CollideWithMechs(Mech* p_mech, MechScalar* p_x, MechScalar* p_y, MechSca
 // Pushes the point (*p_x, *p_y, *p_z) of p_mech out of the first building (a shape of type 6)
 // it overlaps and bounces its velocity away. A shape of kind 0x50 isn't solid: it only gets a
 // push and a sound. Returns 1 on a collision, with *p_hit the shape.
+#ifdef MW2_SHAPE_GRID
+// FUNCTION: MW2PREMERCS 0x1002c4d5
+MechS32 CollideWithBuildings(Mech* p_mech, MechScalar* p_x, MechScalar* p_y, MechScalar* p_z, Shape** p_hit)
+{
+	MechScalar dz;
+	Shape* root;
+	MechScalar reach;
+	MechScalar dist;
+	Shape* shape;
+	MechScalar bounce;
+	MechScalar dx;
+	MechScalar dy;
+	SceneObject* obj;
+	MechS32 index;
+	MechS32 i;
+
+	// The early Mercenaries build's looks at the shape grid's cells around the point.
+	i = 0;
+	ListShapeGridCellsAround(*p_x, *p_z);
+	for (root = g_shapeGridLists[i]; root; root = g_shapeGridLists[i]) {
+		i++;
+		if (!root) {
+			return 0;
+		}
+
+		*p_hit = NULL;
+		for (shape = root->m_nextCollider; shape; shape = shape->m_nextCollider) {
+			if (shape->m_collisionType != 6 || shape->m_kind & 0x100) {
+				continue;
+			}
+
+			dx = *p_x - shape->m_centerX;
+			dy = *p_y - shape->m_centerY;
+			dz = *p_z - shape->m_centerZ;
+			reach = p_mech->m_radius + shape->m_radius;
+			dist = ApproximateVectorLength(dx, dy, dz);
+			if (dist < reach) {
+				if ((shape->m_kind & 0xf0) == 0x50) {
+					obj = shape->m_object;
+					dist = ApproximateVectorLength(p_mech->m_velocityX, p_mech->m_velocityY, p_mech->m_velocityZ);
+					if (dist > 0) {
+						index = AddDebrisPiece(obj, 1);
+						if (index >= 0) {
+							MechScalar x;
+							MechScalar y;
+							MechScalar z;
+
+							PushDebrisPiece(
+								index,
+								p_mech->m_velocityX * 2,
+								p_mech->m_velocityY * 2,
+								p_mech->m_velocityZ * 2
+							);
+							GetObjPosition(obj, &x, &y, &z);
+							x -= g_eyepoint->m_x;
+							y -= g_eyepoint->m_y;
+							z -= g_eyepoint->m_z;
+							PlaySoundAt(x, y, z, 0xb5, g_inCockpitView);
+						}
+					}
+
+					return 0;
+				}
+
+				if (dist == 0) {
+					g_segmentNormalX = g_segmentNormalY = 0;
+					g_segmentNormalZ = 0x10000;
+				}
+				else {
+					g_segmentNormalX = FixedDiv16(dx, dist);
+					g_segmentNormalY = FixedDiv16(dy, dist);
+					g_segmentNormalZ = FixedDiv16(dz, dist);
+				}
+
+				*p_x = shape->m_centerX + FixedMul16(g_segmentNormalX, reach);
+				*p_y = shape->m_centerY + FixedMul16(g_segmentNormalY, reach);
+				*p_z = shape->m_centerZ + FixedMul16(g_segmentNormalZ, reach);
+				bounce = FIXED_SHR(
+					-ApproximateVectorLength(p_mech->m_newVelocityX, p_mech->m_newVelocityY, p_mech->m_newVelocityZ),
+					2
+				);
+				if (bounce > 8) {
+					bounce = -bounce >> 1;
+				}
+				else {
+					bounce = -4;
+				}
+
+				p_mech->m_velocityX = FixedMul16(g_segmentNormalX, bounce);
+				p_mech->m_velocityY = FixedMul16(g_segmentNormalY, bounce);
+				p_mech->m_velocityZ = FixedMul16(g_segmentNormalZ, bounce);
+				*p_hit = shape;
+				return 1;
+			}
+		}
+	}
+
+	return 0;
+}
+#else
 // FUNCTION: MW2 0x10076295
 // FUNCTION: MW2GBL 0x10028475
-// FUNCTION: MW2PREMERCS 0x1002c4d5
 // FUNCTION: MW2MATROX 0x1007649e
 // FUNCTION: MW23DFX 0x1000be60
 // FUNCTION: MW2ATI 0x1000c5d0
@@ -588,6 +687,7 @@ MechS32 CollideWithBuildings(Mech* p_mech, MechScalar* p_x, MechScalar* p_y, Mec
 
 	return 0;
 }
+#endif
 
 // Damages p_mech and p_other by their collision, when the difficulty has collision damage and
 // they met faster than 200000.

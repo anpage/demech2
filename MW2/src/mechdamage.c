@@ -50,6 +50,7 @@ MechS32 g_autoEject = 0;
 // The armor per damage level of other players' sections (the local player's: g_localArmorPerLevel).
 // GLOBAL: MW2 0x100a1594
 // GLOBAL: MW2GBL 0x100a04b8
+// GLOBAL: MW2PREMERCS 0x100b1a28
 // GLOBAL: MW2MATROX 0x100a461c
 // GLOBAL: MW23DFX 0x1024bfc0
 // GLOBAL: MW2ATI 0x10180340

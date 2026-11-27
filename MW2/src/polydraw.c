@@ -19,6 +19,9 @@
 #include "types.h"
 #include "vfx3d.h"
 #include "vfxa.h"
+#ifdef MW2_SHOT_TRACERS
+#include "premercs/tracers.h"
+#endif
 
 #ifdef MW2_A3D
 #include "accel/a3d.h"
@@ -937,9 +940,19 @@ void DrawScenePolygon(MechS32 p_count, MechU32* p_points, MechU32 p_flags)
 	MechS32 shade;
 	MechS32 fraction;
 
+#ifdef MW2_SHOT_TRACERS
+	// Mode 8 is an effect's face, which draws the effect (premercs/tracers.c).
+	mode = p_flags & 0xf000;
+	point = p_points;
+	switch (mode) {
+	case 0x8000:
+		DrawTracer(p_flags & 0xfff);
+		break;
+#else
 	mode = p_flags & 0x7000;
 	point = p_points;
 	switch (mode) {
+#endif
 	case 0:
 	case 0x1000:
 		p_flags &= 0xff;

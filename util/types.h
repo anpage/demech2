@@ -912,7 +912,8 @@ double __cdecl fabs(double);
 /* A network game keeps the difficulty file's heat tracking, ammunition and damage settings (LoadDifficultyCfg
    doesn't force them) */
 #define MW2_NETWORK_KEEPS_DAMAGE_RULES
-/* SatelliteDrawPolygon takes a polygon's kind from bits 12-15 of its flags, not 12-14, as the 3D editions do */
+/* SatelliteDrawPolygon and SatelliteFaceColor take a polygon's kind from bits 12-15 of its flags, not 12-14, as the
+   3D editions do */
 #define MW2_SATELLITE_KIND_FOUR_BITS
 /* ReloadPlayerMech presses the torso's reset buttons and clears the mech's NARC mark (Mech::m_unk0x112), and copies
    its fourth argument over its third */
@@ -991,8 +992,12 @@ double __cdecl fabs(double);
 #define MW2_MANEUVER_13
 /* FUN_1006ba63 pauses with 1.1's pause sound and the banner until a key is pressed */
 #define MW2_PAUSE_UNTIL_KEY
-/* The local mech cycles its weapon group only while the group isn't firing (UpdateLocalMech) */
+/* The local mech cycles its weapon group in UpdateLocalMech only while the group isn't firing, and in
+   LateUpdateMech, after the shots, while it is */
 #define MW2_GROUP_CYCLE_NOT_FIRING
+/* Artefact: LateUpdateMech's torso recentring records the heading without testing isLocal again (it
+   holds there) */
+#define MW2_RECENTER_NO_RETEST
 /* The pause sound is another sound of the PRJ's (PlayPauseSound) */
 #define MW2_PAUSE_SOUND 0x149
 /* FindIniSection and GetIniValue open MW2.INI by that name in capitals */

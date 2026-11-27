@@ -2145,9 +2145,72 @@ void SaveCareerRecord(void)
 // Heats up the mechs near burning game things (shapes of type 0x10), the more the closer.
 // MW2MATROX: in floats, with the heat scaled by FIXED_TO_SCALAR and a quarter where 1.1 shifts
 // by 3.
+#ifdef MW2_SHAPE_GRID
+// FUNCTION: MW2PREMERCS 0x10087b4b
+void HeatMechsNearFires(void)
+{
+	Shape* root;
+	Player* player;
+	MechScalar radius;
+	MechScalar distance;
+	MechScalar x;
+	MechScalar y;
+	MechScalar z;
+	Mech* mech;
+	MechScalar dx;
+	MechScalar dy;
+	Shape* shape;
+	MechScalar dz;
+	MechScalar heat;
+	MechS32 i;
+	MechScalar reach;
+	MechS32 cell;
+
+	cell = 0;
+	root = g_sceneShapes;
+	if (!root) {
+		return;
+	}
+
+	// The early Mercenaries build's walks every cell of the shape grid.
+	ListAllShapeGridCells();
+	for (root = g_shapeGridLists[cell]; root; root = g_shapeGridLists[cell]) {
+		cell++;
+		for (shape = root->m_next; shape; shape = shape->m_next) {
+			if ((shape->m_kind & 0xf0) != 0x10) {
+				continue;
+			}
+
+			radius = GetShapeBounds(shape, &x, &y, &z) * 2;
+			i = g_playerCount;
+			while (i--) {
+				if (g_netRole && i != g_localPlayerId) {
+					continue;
+				}
+
+				player = g_players[i];
+				if ((player->m_flags & 2) || (player->m_flags & 4)) {
+					continue;
+				}
+
+				mech = player->m_mech;
+				dx = player->m_position.m_x - x;
+				dy = player->m_position.m_y - y;
+				dz = player->m_position.m_z - z;
+				reach = mech->m_radius + radius;
+				distance = ApproximateVectorLength(dx, dy, dz);
+				if (distance < reach) {
+					heat = radius;
+					heat = heat - heat * distance / reach >> 3;
+					mech->m_deltaHeat += heat * g_deltaTime;
+				}
+			}
+		}
+	}
+}
+#else
 // FUNCTION: MW2 0x1006c362
 // FUNCTION: MW2GBL 0x1007e303
-// FUNCTION: MW2PREMERCS 0x10087b4b
 // FUNCTION: MW2MATROX 0x1006cf8d
 // FUNCTION: MW23DFX 0x10046e70
 // FUNCTION: MW2ATI 0x100445a0
@@ -2212,6 +2275,7 @@ void HeatMechsNearFires(void)
 		}
 	}
 }
+#endif
 
 // Sets off a nuke at the player's position: the palette flash, the effect, and the blast that
 // grows over the next ticks (UpdateNuke).

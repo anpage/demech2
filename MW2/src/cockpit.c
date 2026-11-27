@@ -1762,7 +1762,7 @@ MechS32 MapShapeFilter(Shape* p_shape)
 	return skip;
 }
 
-#ifdef MW2_FACE_KIND_BIT15
+#if defined(MW2_FACE_KIND_BIT15) || defined(MW2_SATELLITE_KIND_FOUR_BITS)
 #define FACE_KIND_MASK 0xf000
 #else
 #define FACE_KIND_MASK 0x7000

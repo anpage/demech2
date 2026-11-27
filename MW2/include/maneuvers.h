@@ -27,7 +27,10 @@ enum {
 	c_maneuverWpeek = 9,   // jump up, fire and come down
 	c_maneuverAvoid = 10,  // back away from what it is stuck on
 	c_maneuverSprint = 11, // jump aside, dodging a shot (DodgeShot)
-	c_maneuverCircle = 12  // circle the goal
+	c_maneuverCircle = 12, // circle the goal
+#ifdef MW2_MANEUVER_13
+	c_maneuver13 = 13 // the early Mercenaries build's: close on the target (FUN_1004da17)
+#endif
 };
 
 // The functions and globals of maneuvers.c that other units use.

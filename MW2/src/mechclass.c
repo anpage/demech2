@@ -97,6 +97,7 @@ MechS32 g_infiniteJumpFuel = 0;
 // Set by a game key: run JettisonAmmo on the local mech next tick.
 // GLOBAL: MW2 0x100a2be8
 // GLOBAL: MW2GBL 0x100b59dc
+// GLOBAL: MW2PREMERCS 0x100b1fc4
 // GLOBAL: MW2MATROX 0x100a45a4
 // GLOBAL: MW23DFX 0x1024c54c
 // GLOBAL: MW2ATI 0x101808cc
@@ -107,6 +108,7 @@ MechS32 g_jettisonAmmoRequested = 0;
 // Set by the MASC game key: toggle the local mech's MASC next tick.
 // GLOBAL: MW2 0x100a2bec
 // GLOBAL: MW2GBL 0x100b59e0
+// GLOBAL: MW2PREMERCS 0x100b1fc8
 // GLOBAL: MW2MATROX 0x100a45a8
 // GLOBAL: MW23DFX 0x1024c550
 // GLOBAL: MW2ATI 0x101808d0
@@ -131,6 +133,7 @@ MechS32 g_unk0x100a2bf4 = 0;
 
 // GLOBAL: MW2 0x100a2bf8
 // GLOBAL: MW2GBL 0x100b59ec
+// GLOBAL: MW2PREMERCS 0x100b1fd4
 // GLOBAL: MW2MATROX 0x100a45b4
 // GLOBAL: MW23DFX 0x1024c55c
 // GLOBAL: MW2S3 0x10076f8c
@@ -169,6 +172,7 @@ MechS32 g_localMechLost = 0;
 // A power request for the local mech: 1 powers it up, -1 shuts it down.
 // GLOBAL: MW2 0x100a2c08
 // GLOBAL: MW2GBL 0x100b59fc
+// GLOBAL: MW2PREMERCS 0x100b1fe4
 // GLOBAL: MW2MATROX 0x100a45c4
 // GLOBAL: MW23DFX 0x1024c56c
 // GLOBAL: MW2ATI 0x101808ec
@@ -215,6 +219,7 @@ MechS32 g_localMechDestroyed = 0;
 
 // GLOBAL: MW2 0x100a2c1c
 // GLOBAL: MW2GBL 0x100b5a10
+// GLOBAL: MW2PREMERCS 0x100b1ff8
 // GLOBAL: MW2MATROX 0x100a45d8
 // GLOBAL: MW23DFX 0x1024c580
 // GLOBAL: MW2S3 0x10076fb0
@@ -1366,6 +1371,12 @@ void LateUpdateMech(Mech* p_mech)
 
 	if (mech->m_powerState == 2) {
 		UpdateWeaponFireState(mech);
+#ifdef MW2_GROUP_CYCLE_NOT_FIRING
+		if (mech->m_player->m_steering->m_weaponCycleGroup && isLocal &&
+			mech->m_player->m_steering->m_weaponFireGroup) {
+			CycleLocalWeaponGroup();
+		}
+#endif
 	}
 
 	if (g_debugSlot >= 0 && g_debugSection >= 0 && mech->m_player->m_index == g_localPlayerId) {
@@ -1706,7 +1717,7 @@ void LateUpdateMech(Mech* p_mech)
 #endif
 
 #ifdef MW2_RECENTER_NO_RETEST
-		// isLocal holds here: the ATI and 3Dfx editions don't test it again.
+		// isLocal holds here: the ATI and 3Dfx editions and the early Mercenaries build don't test it again.
 		g_recenterLastHeading = mech->m_player->m_heading;
 #else
 		if (isLocal) {

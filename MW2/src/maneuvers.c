@@ -879,6 +879,11 @@ void StartManeuver(Player* p_player)
 		p_player->m_maneuverEnd = g_currentClock + 0x46b4;
 		PlacePatrolNavs(p_player);
 		break;
+#ifdef MW2_MANEUVER_13
+	case c_maneuver13:
+		p_player->m_maneuverEnd = g_currentClock + 0x46b4;
+		break;
+#endif
 	default:
 		break;
 	}

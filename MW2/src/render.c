@@ -78,6 +78,7 @@ MechS32 g_drawModeIndex = INITIAL_DRAW_MODE;
 
 // GLOBAL: MW2 0x100a2450
 // GLOBAL: MW2GBL 0x100a0dc0
+// GLOBAL: MW2PREMERCS 0x100ae9f0
 // GLOBAL: MW2MATROX 0x100a4a00
 // GLOBAL: MW23DFX 0x102498e0
 // GLOBAL: MW2S3 0x10064068
@@ -474,6 +475,50 @@ void FirstRender(void)
 // FUNCTION: MW2POWERVR 0x10004130
 void SecondRender(void)
 {
+#ifdef MW2_SHAPE_GRID
+	Shape* root;
+	Shape* shape;
+	MechS32 i;
+	Shape* next;
+
+	i = 0;
+	root = g_sceneShapes;
+	if (!root) {
+		return;
+	}
+
+	// The early Mercenaries build's walks every cell of the shape grid.
+	ListAllShapeGridCells();
+	for (root = g_shapeGridLists[i]; root; root = g_shapeGridLists[i]) {
+		i++;
+		for (shape = root->m_next; shape; shape = shape->m_next) {
+			if ((shape->m_kind & 0xf0) == 0x90) {
+				g_skyObject = GetShapeObject(shape);
+				DetachObjTreeShapes(g_skyObject);
+				break;
+			}
+		}
+
+		for (shape = root->m_next; shape; shape = shape->m_next) {
+			if ((shape->m_kind & 0xf0) == 0xa0) {
+				g_cockpitObject = GetShapeObject(shape);
+				break;
+			}
+		}
+
+		for (shape = root->m_next; shape; shape = next) {
+			next = shape->m_next;
+			if ((shape->m_kind & 0xf0) == 0x70) {
+				HideShape(shape);
+				DisableShapeCollision(shape);
+			}
+
+			if (shape->m_collisionType == 4) {
+				DisableShapeCollision(shape);
+			}
+		}
+	}
+#else
 	Shape* root;
 	Shape* shape;
 	Shape* next;
@@ -509,6 +554,7 @@ void SecondRender(void)
 			DisableShapeCollision(shape);
 		}
 	}
+#endif
 }
 
 // The 3D view's pane wipe: the accelerated editions' take a 16-bit pixel (A3D_PANE_WIPE).
@@ -554,6 +600,10 @@ void DrawScene(void)
 {
 	MechScalar saved;
 	MechS32 pass;
+#ifdef MW2_SHAPE_GRID
+	Shape* list;
+	MechS32 i;
+#endif
 
 	if (g_framePane) {
 		memset(g_mainPixelBuffer.m_buffer, g_backgroundColor, g_refreshModePixelCount);
@@ -602,7 +652,17 @@ void DrawScene(void)
 		g_renderSettings.m_shapeFilter = CullSceneShape;
 	}
 
+#ifdef MW2_SHAPE_GRID
+	// The early Mercenaries build's draws the shape grid's cells ahead of the eyepoint.
+	ListShapeGridCellsAhead(g_eyepoint);
+	i = 0;
+	for (list = g_shapeGridLists[i]; list; list = g_shapeGridLists[i]) {
+		DrawShapeList(list);
+		i++;
+	}
+#else
 	DrawShapeList(g_sceneShapes);
+#endif
 	g_drawnPolygonCount += g_depthEntryCount;
 	if (g_inCockpitView && g_cockpitObject) {
 		saved = g_eyepoint->m_nearPlane;
