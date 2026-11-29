@@ -27,7 +27,9 @@ instruction. Each kind is a rewrite that keeps what the code computes:
                run of instructions, not a single load), or of an address's base and index
                (g_paths[index].m_points[i]'s two scaled indices), evaluated in the other order,
                each with its own registers renamed one to one; integer add, imul, and, or, xor of
-               two registers, and x87 faddp, fmulp (fsubp, fdivp with their reversed forms)
+               two registers, and x87 faddp, fmulp (fsubp, fdivp with their reversed forms); of
+               an address's base and index or an add, also with one computation's last sub moved
+               to the other term (x*319 as x*320 - x: the - x lands on the sum's first register)
   sums         the terms of an integer chain (mov r, a; add r, b; add r, c, or imul, and, or, xor)
                in another order, each term the computation that gives it and the instruction that
                combines it: a sum of calls, x*FixedMul16(a, b) + ..., moves whole
@@ -190,7 +192,8 @@ def family(name):
 def dead_after(code, position, name, callees=None, exits=None):
     """Whether a register (or "flags") is dead after `position`: on every path, written before it
     is read (following jumps to positions in the function; a call may read it, a return or a jump
-    out of the function does). Conservative. With `callees` (address: decorated name), a call
+    out of the function does; a switch's jump through its table in the function goes to each
+    entry). Conservative. With `callees` (address: decorated name), a call
     reads only the registers its callee's name says it takes, and clobbers eax, ecx and edx. With
     `exits`, a return reads only those (the return value's and the preserved registers)."""
     seen = set()
@@ -221,6 +224,10 @@ def dead_after(code, position, name, callees=None, exits=None):
                 return False
             if ins.mnemonic.startswith("j"):
                 targets = [op[1] for op in ins.ops if op[0] == "label"]
+                table = ins.ops[0] if ins.mnemonic == "jmp" and len(ins.ops) == 1 and ins.ops[0][0] == "mem" else None
+                if table and isinstance(table[5], tuple) and table[5][0] == "label" and table[5][1] < len(code) \
+                        and code[table[5][1]].kind == "table":
+                    targets = [op[1] for op in code[table[5][1]].ops]  # a switch's jump table in the function
                 if not targets:
                     return False  # an indirect jump or one out of the function
                 work += targets
@@ -1046,6 +1053,12 @@ def identity(mapping):
     return mapping is not None and all(k == v for k, v in mapping.items())
 
 
+def is_zeroing(ins):
+    """xor r, r or sub r, r: a register set to 0, reading nothing."""
+    return ins.kind == "code" and ins.mnemonic in ("xor", "sub") and len(ins.ops) == 2 and ins.ops[0] == ins.ops[1] \
+        and ins.ops[0][0] == "reg"
+
+
 def window_free(code, start, end):
     """Whether nothing jumps into code[start+1 .. end]."""
     for ins in code:
@@ -1146,6 +1159,114 @@ def operand_swaps(ours, theirs, k, image, callees, loose=False, exits=None):
                         candidate.reads = (use.reads - set(results)) | {mapping[r1], mapping[r2]}
                     new = [rename_ins(x, m2) for x in second.code] + [rename_ins(x, m1) for x in first.code] + [candidate]
                     out.append(("operands", i, new))
+    return out
+
+
+def folded_subs(ours, theirs, k, image, callees, loose=False, exits=None):
+    """The `operands` rewrites whose two computations add up with a subtraction folded across them:
+    an address's base and index, or add r1, r2, where one computation's last instruction subtracts
+    one of its registers from the sum's other term. 4.1 scales by 319 as x*320 - x, and computing
+    the other index first puts the - x on the other register: g_objectiveTable[s].m_objectives[j]
+    (HandleDebugKey, LogStarMissionLines). Integer addition is associative, so the sub may follow
+    the computation of its operand, on that computation's own value, or both computations, on
+    either term: the sum is the same. Each computation must be one `operands` could move, the
+    terms, the subtrahend and the flags dead after the use."""
+    out = []
+    n = len(ours)
+    matches = (lambda a, b: identity(unify_registers([a], [b], image, True))) if loose else (lambda a, b: same(a, b, image))
+    for u in range(k, min(n, k + 48)):
+        use = ours[u]
+        if use.kind != "code" or u < 3 or "flags" in use.reads:
+            continue
+        regs = [family(op[1]) for op in use.ops if op[0] == "reg" and op[1] in PART]
+        if use.mnemonic == "add" and len(use.ops) == 2 and len(regs) == 2 and regs[0] != regs[1]:
+            results = regs
+        else:
+            memory = [op for op in use.ops if op[0] == "mem"]
+            if len(memory) != 1 or not memory[0][2] or not memory[0][3] or memory[0][4] != 1:
+                continue
+            results = [family(memory[0][2]), family(memory[0][3])]
+            if results[0] == results[1] or {"ebp", "esp"} & set(results):
+                continue
+        through = {f for f in use.reads if f in GPR} - set(results)
+        output = {f for f in use.writes if f in GPR}
+        # Registers zeroed for the use (xor edx, edx before mov dl, [eax+ecx+g]) stay where they are.
+        w = u
+        while w > 0 and is_zeroing(ours[w - 1]) and family(ours[w - 1].ops[0][1]) not in results:
+            w -= 1
+        suffix = ours[w:u]
+        zeroed = {family(x.ops[0][1]) for x in suffix}
+        for i in range(w - 3, max(-1, w - 64), -1):
+            if i > k or not window_free(ours, i, u):
+                continue
+            for s in range(i, w):
+                sub = ours[s]
+                if sub.mnemonic != "sub" or len(sub.ops) != 2 or sub.ops[0][0] != "reg" or sub.ops[1][0] != "reg":
+                    continue
+                target, x = family(sub.ops[0][1]), family(sub.ops[1][1])
+                if target not in results or x == target:
+                    continue
+                rest = ours[i:s] + ours[s + 1 : w]
+                for j in range(1, len(rest)):
+                    p, q = Segment.of(rest[:j], callees, image), Segment.of(rest[j:], callees, image)
+                    if p is None or q is None or not p.whole or not q.whole or p.depth or q.depth or p.peak or q.peak:
+                        continue
+                    if p.live_in & q.writes or q.live_in & p.writes or through & (p.writes | q.writes):
+                        continue
+                    rp = next((r for r in results if r in p.writes and r not in q.writes), None)
+                    rq = next((r for r in results if r in q.writes and r != rp), None)
+                    # The subtrahend's computation: the one that last wrote it before the sub.
+                    last = next((t for t in range(s - 1, i - 1, -1) if x in ours[t].writes), None)
+                    owner = None if last is None else p if last - i < j else q
+                    if rp is None or rq is None or owner is None:
+                        continue
+                    # Ours must use the sub as a term alone: nothing after it touches its target, and
+                    # its owner doesn't write the subtrahend again.
+                    owner_at = range(i, i + j + (1 if s < i + j else 0)) if owner is p else range(i + j + (1 if s < i + j else 0), w)
+                    if any(target in ours[t].reads or target in ours[t].writes or t in owner_at and x in ours[t].writes
+                           for t in range(s + 1, u)):
+                        continue
+                    if any(f not in output and not dead_after(ours, u, f, callees, exits)
+                           for f in p.writes | q.writes | {"flags"}):
+                        continue
+                    # The original's order: q's computation, then p's, with the sub right after its
+                    # owner (on the owner's own term) or after both (on either term).
+                    m_q = unify_registers(q.code, theirs[i : i + len(q.code)], image, loose)
+                    if m_q is None or not fits(q, m_q):
+                        continue
+                    layouts = [(True, rq)] if owner is q else []
+                    layouts += [(False, rp), (False, rq)]
+                    for sub_between, term in layouts:
+                        at_p = i + len(q.code) + (1 if sub_between else 0)
+                        m_p = unify_registers(p.code, theirs[at_p : at_p + len(p.code)], image, loose)
+                        if m_p is None or not fits(p, m_p):
+                            continue
+                        mapping = {rp: m_p.get(rp, rp), rq: m_q.get(rq, rq)}
+                        w_p = {m_p.get(f, f) for f in p.writes}
+                        w_q = {m_q.get(f, f) for f in q.writes}
+                        if w_q & (p.live_in | through) or w_p & (through | {mapping[rq]}) or zeroed & set(mapping.values()):
+                            continue  # the one evaluated first would clobber what the other still needs
+                        new_x = (m_p if owner is p else m_q).get(x, x)
+                        if not sub_between and owner is q and new_x in w_p:
+                            continue  # p would clobber the subtrahend before the sub
+                        folded = rename_ins(sub, {target: mapping[term], x: new_x})
+                        body_q = [rename_ins(y, m_q) for y in q.code]
+                        body_p = [rename_ins(y, m_p) for y in p.code]
+                        new = (body_q + [folded] + body_p if sub_between else body_q + body_p + [folded]) + [copy(x) for x in suffix]
+                        candidate = rename_ins(use, mapping)
+                        uses = [candidate]
+                        if use.mnemonic == "add":
+                            uses.append(copy(candidate, ops=candidate.ops[::-1]))
+                        else:
+                            mem = next(n_ for n_, op in enumerate(candidate.ops) if op[0] == "mem")
+                            op = candidate.ops[mem]
+                            ops = list(candidate.ops)
+                            ops[mem] = op[:2] + (op[3], op[2]) + op[4:]
+                            uses.append(copy(candidate, ops=ops))
+                        for c in uses:
+                            if matches(c, theirs[u]) and len(new) == u - i and all(matches(y, z) for y, z in zip(new, theirs[i:u])):
+                                c.reads = (use.reads - set(results)) | {mapping[rp], mapping[rq]}
+                                out.append(("operands", i, new + [c]))
     return out
 
 
@@ -2008,7 +2129,8 @@ def classify(lifted, local_list, optimized_unit, steps=None):
         if bad is None:
             break
         for kind, first, new in sum_terms(ours, theirs, bad, image, lifted.callees, True, exits) + \
-                operand_swaps(ours, theirs, bad, image, lifted.callees, True, exits):
+                operand_swaps(ours, theirs, bad, image, lifted.callees, True, exits) + \
+                folded_subs(ours, theirs, bad, image, lifted.callees, True, exits):
             if identity(unify_registers(new, theirs[first : first + len(new)], image, True)):
                 early.append((kind, first, [show(i) for i in ours[first : first + len(new)]], [show(i) for i in new]))
                 ours = ours[:first] + new + ours[first + len(new) :]
@@ -2051,6 +2173,7 @@ def rewrite(lifted, ours, local_list, optimized_unit, steps, scheduled):
                 yield ("commutative", chain[0], chain[1])
             yield from sum_terms(ours, theirs, k, image, lifted.callees, exits=exits)
             yield from operand_swaps(ours, theirs, k, image, lifted.callees, exits=exits)
+            yield from folded_subs(ours, theirs, k, image, lifted.callees, exits=exits)
 
         for kind, first, new in candidates():
             window = range(first, first + len(new))

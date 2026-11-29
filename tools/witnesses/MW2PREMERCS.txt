@@ -443,6 +443,7 @@
 0x1006afb3 StartExternalIO network.c rename desc=zqaf guid=zqae result=zqag unk0x04=zqad
 0x1006b492 ElectMaster network.c early int~g_clockMode 6
 0x1006b940 IsInsideWindow mouse.c pad 11
+0x1006bc1a HandleDebugKey pausebanner.c pad 4
 0x1006c687 TypedCodeMatches gamekeys.c rename c=zqaf n=zqae typed=zqad
 0x1006c6fe DecodeCheatMessages gamekeys.c pad 11 rename i=zqaf j=zqag length=zqae message=zqad
 0x1006c7e6 HandleCheatInput gamekeys.c rename target=zqad victim=zqae
