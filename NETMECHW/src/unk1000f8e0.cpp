@@ -60,7 +60,7 @@ MechS32 FUN_1000f8e0(HWND p_dialog)
 	desc.dwSize = sizeof(desc);
 	desc.dwMaxPlayers = 8;
 	desc.dwFlags = DPOPEN_OPENSESSION;
-	desc.guidSession = g_unk0x100230f8;
+	desc.guidSession = g_sessionGuid;
 	strcpy(desc.szPassword, "");
 	strcpy(desc.szSessionName, g_unk0x1001ca90.m_playerName);
 
@@ -89,7 +89,7 @@ MechS32 FUN_1000f8e0(HWND p_dialog)
 	Sleep(2000);
 
 	g_unk0x1001ca90.m_directPlay->EnumPlayers(desc.dwSession, AddSessionPlayer, NULL, DPENUMPLAYERS_REMOTE);
-	FUN_1000afa8(0, &player);
+	GetPlayerInSlot(0, &player);
 	g_unk0x1001ca90.m_directPlay->SaveSession("Last Number Dialed");
 	strncpy(unused, g_unk0x1001ca90.m_playerName, sizeof(unused));
 
@@ -107,7 +107,7 @@ MechS32 FUN_1000f8e0(HWND p_dialog)
 
 	strcpy(name, g_unk0x1001ca90.m_playerName);
 	name[DPSHORTNAMELEN] = '\0';
-	FUN_1000b400(g_unk0x1001ca90.m_playerId, name);
+	PlayerJoined(g_unk0x1001ca90.m_playerId, name);
 	SetBusyCursor(FALSE);
 	return TRUE;
 }
@@ -137,7 +137,7 @@ MechS32 FUN_1000fca7(HWND p_dialog)
 	g_unk0x1001ca90.m_sessionDesc.dwSize = sizeof(g_unk0x1001ca90.m_sessionDesc);
 	g_unk0x1001ca90.m_sessionDesc.dwMaxPlayers = 8;
 	g_unk0x1001ca90.m_sessionDesc.dwFlags = DPOPEN_CREATESESSION;
-	g_unk0x1001ca90.m_sessionDesc.guidSession = g_unk0x100230f8;
+	g_unk0x1001ca90.m_sessionDesc.guidSession = g_sessionGuid;
 	strcpy(g_unk0x1001ca90.m_sessionDesc.szPassword, "");
 	strcpy(g_unk0x1001ca90.m_sessionDesc.szSessionName, g_unk0x1001ca90.m_playerName);
 
@@ -177,7 +177,7 @@ MechS32 FUN_1000fca7(HWND p_dialog)
 
 	strcpy(name, g_unk0x1001ca90.m_playerName);
 	name[DPSHORTNAMELEN] = '\0';
-	FUN_1000b400(g_unk0x1001ca90.m_playerId, name);
+	PlayerJoined(g_unk0x1001ca90.m_playerId, name);
 
 	g_unk0x1002312c = CreateThread(NULL, 0, BroadcastSettingsThread, HostMessageHandler, 0, &g_unk0x1001ce14);
 	g_unk0x1001ca90.m_isHost = TRUE;

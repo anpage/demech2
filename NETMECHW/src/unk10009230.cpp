@@ -68,7 +68,7 @@ void FUN_10009230(HWND p_dialog)
 	LRESULT index;
 	LRESULT data;
 
-	EnterCriticalSection(&g_unk0x1001ee60);
+	EnterCriticalSection(&g_settingsLock);
 	flags = g_unk0x1001ca90.m_settings.m_options.m_bits;
 
 	g_unk0x1001efac = GetDlgItem(p_dialog, 0x41c);
@@ -118,7 +118,7 @@ void FUN_10009230(HWND p_dialog)
 	sprintf(text, "%4.2f", g_unk0x10023518);
 	SetDlgItemText(p_dialog, 0x3fb, text);
 
-	LeaveCriticalSection(&g_unk0x1001ee60);
+	LeaveCriticalSection(&g_settingsLock);
 }
 
 // Takes the value of the control p_control of the options pane p_dialog into the game options;
@@ -130,7 +130,7 @@ MechS32 FUN_10009615(HWND p_dialog, MechS32 p_control)
 	BOOL translated;
 	LRESULT index;
 
-	EnterCriticalSection(&g_unk0x1001ee60);
+	EnterCriticalSection(&g_settingsLock);
 	switch (p_control) {
 	case 0x3fb:
 		g_unk0x1001ca90.m_settings.m_unk0x4b = (MechU8) (g_unk0x10023518 * 16.0);
@@ -164,7 +164,7 @@ MechS32 FUN_10009615(HWND p_dialog, MechS32 p_control)
 		break;
 	}
 
-	LeaveCriticalSection(&g_unk0x1001ee60);
+	LeaveCriticalSection(&g_settingsLock);
 	return TRUE;
 }
 
@@ -203,7 +203,7 @@ BOOL CALLBACK FUN_100098a2(HWND p_dialog, UINT p_message, WPARAM p_wParam, LPARA
 	switch (p_message) {
 	case WM_INITDIALOG:
 		ShowWindow(p_dialog, SW_HIDE);
-		EnterCriticalSection(&g_unk0x1001ee60);
+		EnterCriticalSection(&g_settingsLock);
 		g_unk0x1001ca90.m_settings.m_unk0x00 |= 2;
 		g_unk0x1001efa8 = (HBITMAP) LoadImage(
 			g_hInstance,
@@ -237,11 +237,15 @@ BOOL CALLBACK FUN_100098a2(HWND p_dialog, UINT p_message, WPARAM p_wParam, LPARA
 		}
 
 		FUN_10009838(p_dialog);
-		LeaveCriticalSection(&g_unk0x1001ee60);
+		LeaveCriticalSection(&g_settingsLock);
 		return TRUE;
 	case WM_SHOWWINDOW:
 		if (p_wParam) {
-			SetDlgItemText(p_dialog, 0x432, g_unk0x1001ca90.m_unk0x00 == 2 ? "Ha&ng Up" : LoadResString(0x77));
+			SetDlgItemText(
+				p_dialog,
+				0x432,
+				g_unk0x1001ca90.m_providerKind == IronLantern0x160::c_providerModem ? "Ha&ng Up" : LoadResString(0x77)
+			);
 			FUN_1000a4f6(p_dialog);
 			g_chatLog.Attach(p_dialog);
 			g_chatLog.Restore();
@@ -300,7 +304,7 @@ BOOL CALLBACK FUN_100098a2(HWND p_dialog, UINT p_message, WPARAM p_wParam, LPARA
 				FUN_10009615(p_dialog, 0x3fb);
 			}
 			else if (command == 0x427) {
-				EnterCriticalSection(&g_unk0x1001ee60);
+				EnterCriticalSection(&g_settingsLock);
 				g_unk0x1001ca90.m_settings.m_unk0x49 += upDown->iDelta * 5;
 				if (g_unk0x1001ca90.m_settings.m_unk0x49 < 25) {
 					g_unk0x1001ca90.m_settings.m_unk0x49 = 100;
@@ -310,7 +314,7 @@ BOOL CALLBACK FUN_100098a2(HWND p_dialog, UINT p_message, WPARAM p_wParam, LPARA
 				}
 
 				SetDlgItemInt(p_dialog, 0x3f8, g_unk0x1001ca90.m_settings.m_unk0x49, FALSE);
-				LeaveCriticalSection(&g_unk0x1001ee60);
+				LeaveCriticalSection(&g_settingsLock);
 				FUN_10009615(p_dialog, 0x3f8);
 				return FALSE;
 			}
@@ -372,7 +376,7 @@ BOOL CALLBACK FUN_100098a2(HWND p_dialog, UINT p_message, WPARAM p_wParam, LPARA
 			break;
 		case 0x43a:
 			if (FUN_10009838(p_dialog)) {
-				EnterCriticalSection(&g_unk0x1001ee60);
+				EnterCriticalSection(&g_settingsLock);
 				g_unk0x1001ca90.m_settings.m_unk0x00 |= 1;
 				if (g_unk0x1001ca90.m_settings.m_unk0x00 & 2) {
 					if ((g_unk0x1001ca90.m_unk0x15c == 4) | (g_unk0x1001ca90.m_unk0x15c == 0)) {
@@ -389,7 +393,7 @@ BOOL CALLBACK FUN_100098a2(HWND p_dialog, UINT p_message, WPARAM p_wParam, LPARA
 					FUN_10005023(g_unk0x1001ca90.m_unk0x15c);
 				}
 
-				LeaveCriticalSection(&g_unk0x1001ee60);
+				LeaveCriticalSection(&g_settingsLock);
 			}
 
 			break;
@@ -410,10 +414,10 @@ BOOL CALLBACK FUN_100098a2(HWND p_dialog, UINT p_message, WPARAM p_wParam, LPARA
 				index = SendMessage(g_unk0x1001efac, LB_GETCURSEL, 0, 0);
 				mission = SendMessage(g_unk0x1001efac, LB_GETITEMDATA, index, 0);
 				FUN_1000a73b(g_unk0x1001efb0, (MechChar*) mission);
-				EnterCriticalSection(&g_unk0x1001ee60);
+				EnterCriticalSection(&g_settingsLock);
 				strncpy(g_unk0x1001ca90.m_settings.m_unk0x44, (MechChar*) mission, 4);
 				g_unk0x1001ca90.m_settings.m_unk0x00 |= 2;
-				LeaveCriticalSection(&g_unk0x1001ee60);
+				LeaveCriticalSection(&g_settingsLock);
 			}
 
 			break;
@@ -424,10 +428,10 @@ BOOL CALLBACK FUN_100098a2(HWND p_dialog, UINT p_message, WPARAM p_wParam, LPARA
 				index = SendMessage(g_unk0x1001efc8, LB_GETCURSEL, 0, 0);
 				mission = SendMessage(g_unk0x1001efc8, LB_GETITEMDATA, index, 0);
 				FUN_1000a73b(g_unk0x1001efb0, (MechChar*) mission);
-				EnterCriticalSection(&g_unk0x1001ee60);
+				EnterCriticalSection(&g_settingsLock);
 				strncpy(g_unk0x1001ca90.m_settings.m_unk0x44, (MechChar*) mission, 4);
 				g_unk0x1001ca90.m_settings.m_unk0x00 &= ~2;
-				LeaveCriticalSection(&g_unk0x1001ee60);
+				LeaveCriticalSection(&g_settingsLock);
 			}
 
 			break;
@@ -478,7 +482,7 @@ void FUN_1000a4f6(HWND p_hWnd)
 	RegisterHotKey(p_hWnd, 4, MOD_ALT, 'C');
 	RegisterHotKey(p_hWnd, 5, MOD_ALT, 'S');
 
-	if (g_unk0x1001ca90.m_unk0x00 == 2) {
+	if (g_unk0x1001ca90.m_providerKind == IronLantern0x160::c_providerModem) {
 		RegisterHotKey(p_hWnd, 1, MOD_ALT, 'N');
 	}
 	else {

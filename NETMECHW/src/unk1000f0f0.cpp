@@ -148,7 +148,7 @@ void FUN_1000f27f(MechS32 p_index, MechU8 p_unk0x0c, MechU8 p_unk0x0d)
 	node.m_mechId = FindResourceIdByName(0xe, node.m_mechFile);
 	node.m_unk0x0c = p_unk0x0c;
 	node.m_unk0x0d = p_unk0x0d;
-	node.m_remote = FUN_1000b02b(g_unk0x1001ca90.m_playerId) == p_index ? FALSE : TRUE;
+	node.m_remote = FindPlayerSlot(g_unk0x1001ca90.m_playerId) == p_index ? FALSE : TRUE;
 	node.m_unk0x10 = 0;
 	node.m_unk0x12 = 0;
 	node.m_unk0x14 = 0;

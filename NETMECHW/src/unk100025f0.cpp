@@ -100,11 +100,11 @@ BOOL CALLBACK FUN_1000268a(HWND p_dialog, UINT p_message, WPARAM p_wParam, LPARA
 			g_chatLog.Restore();
 			FUN_100025f0(p_dialog, TRUE);
 			g_unk0x1001ca90.m_unk0x15c = 7;
-			EnterCriticalSection(&g_unk0x1001ee60);
+			EnterCriticalSection(&g_settingsLock);
 			EnableWindow(GetDlgItem(p_dialog, 0x434), g_unk0x1001ca90.m_settings.m_unk0x00 & 2);
 			EnableWindow(GetDlgItem(p_dialog, 0x438), g_unk0x1001ca90.m_settings.m_unk0x00 & 2);
 			EnableWindow(GetDlgItem(p_dialog, 0x7d3), g_unk0x1001ca90.m_settings.m_unk0x00 & 2);
-			LeaveCriticalSection(&g_unk0x1001ee60);
+			LeaveCriticalSection(&g_settingsLock);
 		}
 		else {
 			UnregisterLobbyHotKeys(p_dialog);
@@ -330,7 +330,7 @@ void FUN_10002ec3(HWND p_dialog)
 		g_unk0x1002338c = variant;
 	}
 
-	EnterCriticalSection(&g_unk0x1001ee60);
+	EnterCriticalSection(&g_settingsLock);
 	if (!g_unk0x10023394) {
 		sprintf(name, "%3.3s%02dSTD", g_unk0x1001c318[mech].m_code, variant);
 		strcpy(g_unk0x1001ca90.m_mechFile, name);
@@ -338,27 +338,27 @@ void FUN_10002ec3(HWND p_dialog)
 	else {
 		sprintf(name, "%3.3s%02dUSR", g_unk0x1001c318[mech].m_code, variant - g_unk0x1001fe74);
 		CopyPlayerMech(name);
-		EnterCriticalSection(&g_unk0x1001ca78);
+		EnterCriticalSection(&g_playersLock);
 		sprintf(
 			g_unk0x1001ca90.m_mechFile,
 			g_unk0x1002308c,
 			g_unk0x1001c318[mech].m_code,
-			g_unk0x1001ce18[FUN_1000b02b(g_unk0x1001ca90.m_playerId)]
+			g_unk0x1001ce18[FindPlayerSlot(g_unk0x1001ca90.m_playerId)]
 		);
-		LeaveCriticalSection(&g_unk0x1001ca78);
+		LeaveCriticalSection(&g_playersLock);
 	}
 
 	FUN_10007c5a(name, description, sizeof(description));
 	SendMessage(text, WM_SETTEXT, 0, (LPARAM) description);
 	if (g_unk0x1001ca90.m_isHost) {
-		FUN_1000c08c(4, g_unk0x1001ca90.m_mechFile, 9, 0);
+		SendSettingsChange(4, g_unk0x1001ca90.m_mechFile, 9, 0);
 	}
 	else {
-		FUN_1000c08c(4, g_unk0x1001ca90.m_mechFile, 9, 0);
-		FUN_1000c072();
+		SendSettingsChange(4, g_unk0x1001ca90.m_mechFile, 9, 0);
+		SkipNextSettings();
 	}
 
-	LeaveCriticalSection(&g_unk0x1001ee60);
+	LeaveCriticalSection(&g_settingsLock);
 }
 
 // Fills the list box p_listBox with the mechs of g_unk0x1001c318 and selects g_unk0x10023388.
@@ -399,14 +399,14 @@ void CopyPlayerMech(MechChar* p_mechFile)
 		FindClose(find);
 	}
 
-	EnterCriticalSection(&g_unk0x1001ca78);
-	index = g_unk0x1001ce18[FUN_1000b02b(g_unk0x1001ca90.m_playerId)];
+	EnterCriticalSection(&g_playersLock);
+	index = g_unk0x1001ce18[FindPlayerSlot(g_unk0x1001ca90.m_playerId)];
 
 	if (strcmp(g_lastMechFile, p_mechFile) || index == 0xff) {
 		strcpy(g_lastMechFile, p_mechFile);
-		index = g_unk0x1001ce18[FUN_1000b02b(g_unk0x1001ca90.m_playerId)] = (MechU8) (index + 1) % 100;
+		index = g_unk0x1001ce18[FindPlayerSlot(g_unk0x1001ca90.m_playerId)] = (MechU8) (index + 1) % 100;
 
-		sprintf(path, "MEK\\???%02dPLR.MEK", FUN_1000b02b(g_unk0x1001ca90.m_playerId));
+		sprintf(path, "MEK\\???%02dPLR.MEK", FindPlayerSlot(g_unk0x1001ca90.m_playerId));
 		find = FindFirstFile(path, &findData);
 		more = TRUE;
 		while (more) {
@@ -416,14 +416,14 @@ void CopyPlayerMech(MechChar* p_mechFile)
 		}
 
 		FindClose(find);
-		sprintf(path, "MEK\\%3.3s%02dPLR.MEK", p_mechFile, FUN_1000b02b(g_unk0x1001ca90.m_playerId));
+		sprintf(path, "MEK\\%3.3s%02dPLR.MEK", p_mechFile, FindPlayerSlot(g_unk0x1001ca90.m_playerId));
 		sprintf(source, "MEK\\%s.MEK", p_mechFile);
 		CopyFile(source, path, FALSE);
 		SetFileAttributes(path, FILE_ATTRIBUTE_NORMAL);
 	}
 
-	sprintf(p_mechFile, "%3.3s%02dPLR", p_mechFile, FUN_1000b02b(g_unk0x1001ca90.m_playerId));
-	LeaveCriticalSection(&g_unk0x1001ca78);
+	sprintf(p_mechFile, "%3.3s%02dPLR", p_mechFile, FindPlayerSlot(g_unk0x1001ca90.m_playerId));
+	LeaveCriticalSection(&g_playersLock);
 }
 
 // FUNCTION: NETMECHW 0x1000346c
