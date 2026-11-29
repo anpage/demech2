@@ -15,6 +15,12 @@
 #include "mw2prj.h"
 #include "network.h"
 #include "objective.h"
+#ifdef MW2_PREMERCS
+// The early Mercenaries build declares the objective log's range here, ahead of the globals
+// declared below, which the operand order of LogStarMissionLines' comparisons shows.
+extern MechS32 g_debugLastLine;
+extern MechS32 g_debugFirstLine;
+#endif
 #include "overlay.h"
 #include "players.h"
 #include "random.h"
