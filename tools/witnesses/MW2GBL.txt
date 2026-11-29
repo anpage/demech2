@@ -324,7 +324,7 @@
 0x100458bd DrawAutopilotPanel statuspanels.c rename font=zqaf mech=zqae text=zqad
 0x100459c5 DrawSpeedPanel statuspanels.c rename font=zqag mech=zqae speed=zqad text=zqaf
 0x10045bb8 DrawHeatPanel statuspanels.c rename font=zqae mech=zqad
-0x10045e90 LoadMechConfig mekfile.c rename ammo=zqck ammos=zqdg armorScale=zqad bin=zqaj binCount=zqan binSlot=zqae file=zqbo fromResource=zqah group=zqaf header=zqes heat=zqap i=zqag j=zqas jumpRatio=zqaa level=zqab mekSections=zqak name=zqai piece=zqac section=zqec size=zqd7 slot=zqao text=zqal type=zqa3 weapon=zqam weapons=zqdw
+0x10045e90 LoadMechConfig mekfile.c rename ammo=zqci ammos=zqcy armorScale=zqad bin=zqaj binCount=zqan binSlot=zqae file=zqbm fromResource=zqah group=zqaf header=zqd5 heat=zqap i=zqag j=zqaq jumpRatio=zqa0 level=zqbl mekSections=zqak name=zqai piece=zqaa section=zqdu size=zqde slot=zqao text=zqal type=zqa1 weapon=zqam weapons=zqc9
 0x10046d28 GetMechValue mekfile.c rename armor=zqad count=zqaf i=zqag j=zqai k=zqaj kinds=zqae value=zqah
 0x100471b0 ReleaseWeaponTriggers weapons.c pad 1
 0x10047251 UpdateWeaponFireState weapons.c pad 9 rename def=zqaj dx=zqaf dy=zqad dz=zqag fired=zqal first=zqae i=zqak pan=zqam slot=zqah time=zqai

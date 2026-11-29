@@ -332,7 +332,11 @@ void UpdateWeaponFireState(Mech* p_mech)
 							}
 						}
 
+#ifdef MW2_REPEAT_ON_EMPTY_VOLLEY
+						if (slot->m_volley == 0 && def->m_autoRepeat &&
+#else
 						if (slot->m_volley <= 0 && def->m_autoRepeat &&
+#endif
 							(p_mech->m_player->m_steering->m_weaponFire ||
 							 p_mech->m_player->m_steering->m_weaponFireGroup ||
 							 p_mech->m_player->m_steering->m_weaponFireGroup1 ||

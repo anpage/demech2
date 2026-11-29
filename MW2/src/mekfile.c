@@ -13,6 +13,9 @@
 #include "mw2log.h"
 #include "mw2prj.h"
 #include "players.h"
+#ifdef MW2_MECH_UNK_MEMBERS
+#include "resourcename.h"
+#endif
 #include "simmain.h"
 #include "soundfx.h"
 #include "team.h"
@@ -52,6 +55,18 @@ typedef struct MekAmmo {
 	MechS32 m_type; // 0x04 — the MekWeapon::m_type it feeds
 } MekAmmo;
 
+#ifdef MW2_MECH_UNK_MEMBERS
+#pragma pack(push, 1)
+// The early Mercenaries build's .MEK files go on after the ammunition bins with a variant record,
+// which LoadMechConfig copies into the mech.
+// SIZE 0x32
+typedef struct MekVariant {
+	MechChar m_name[0x1e]; // 0x00
+	MechS32 m_values[5];   // 0x1e
+} MekVariant;
+#pragma pack(pop)
+#endif
+
 // The value each weapon type adds to a mech's (GetMechValue).
 // GLOBAL: MW2 0x100aa730
 // GLOBAL: MW2GBL 0x100afa00
@@ -89,9 +104,9 @@ MechS32 LoadMechConfig(Mech* p_mech, MechChar* p_name, MechS32 p_id, MechChar* p
 	MekWeapon* weapon;
 	MechS32 binCount;
 	WeaponSlot* slot;
-	MechScalar heat;
-	MechScalar jumpRatio;
 	MechS32 level;
+	MechScalar jumpRatio;
+	MechScalar heat;
 	MekHeader* header;
 	MechSection* section;
 	MechS32 size;
@@ -104,6 +119,12 @@ MechS32 LoadMechConfig(Mech* p_mech, MechChar* p_name, MechS32 p_id, MechChar* p
 	MechS32 piece;
 #ifdef MW2_FLOAT_SCALARS
 	MechS32* bits;
+#endif
+#ifdef MW2_MECH_UNK_MEMBERS
+	MekVariant* variant;
+#endif
+#ifdef MW2_SECTION_LEVELS_ONCE
+	MechS32 marked;
 #endif
 
 	fromResource = 0;
@@ -126,6 +147,10 @@ MechS32 LoadMechConfig(Mech* p_mech, MechChar* p_name, MechS32 p_id, MechChar* p
 		break;
 	}
 
+#ifdef MW2_MECH_UNK_MEMBERS
+	p_mech->m_configName[0] = '\0';
+	p_mech->m_unk0x112 = 0;
+#endif
 	strcpy(name, "mek\\");
 	strcat(name, p_config);
 	if (!strchr(name, '.')) {
@@ -134,6 +159,12 @@ MechS32 LoadMechConfig(Mech* p_mech, MechChar* p_name, MechS32 p_id, MechChar* p
 
 	file = LoadFile(BuildGamePath(name), &size, (void**) &header, NULL);
 	if (file == -1) {
+#ifdef MW2_MECH_UNK_MEMBERS
+		if (p_id == -1) {
+			p_id = FindResourceIdByName(6, p_config);
+		}
+
+#endif
 		if (p_id > 0) {
 			header = LoadCachedResource(g_mw2PrjHandle, p_id, g_resTagMek, 0);
 			if (header == NULL) {
@@ -149,6 +180,10 @@ MechS32 LoadMechConfig(Mech* p_mech, MechChar* p_name, MechS32 p_id, MechChar* p
 	}
 	else {
 		_close(file);
+#ifdef MW2_MECH_UNK_MEMBERS
+		strcpy(p_mech->m_configName, p_config);
+		p_mech->m_unk0x112 = 2;
+#endif
 	}
 
 	p_mech->m_flags = 0;
@@ -165,6 +200,21 @@ MechS32 LoadMechConfig(Mech* p_mech, MechChar* p_name, MechS32 p_id, MechChar* p
 	mekSections = (MechSection*) (header + 1);
 	weapons = (MekWeapon*) (mekSections + 8);
 	ammos = (MekAmmo*) (weapons + header->m_weaponCount);
+#ifdef MW2_MECH_UNK_MEMBERS
+	variant = (MekVariant*) (ammos + header->m_ammoCount);
+	strcpy(p_mech->m_variantName, variant->m_name);
+	p_mech->m_variantValues[0] = variant->m_values[0];
+	p_mech->m_variantValues[1] = variant->m_values[1];
+	p_mech->m_variantValues[2] = variant->m_values[2];
+	p_mech->m_variantValues[3] = variant->m_values[3];
+	p_mech->m_variantValues[4] = variant->m_values[4];
+	p_mech->m_mekTons = header->m_tons;
+	p_mech->m_mekSpeed = header->m_speed;
+	p_mech->m_mekJump = header->m_jump;
+	p_mech->m_mekHeatSinks = header->m_heatSinks;
+	p_mech->m_mekWeaponCount = header->m_weaponCount;
+	p_mech->m_mekAmmoCount = header->m_ammoCount;
+#endif
 	p_mech->m_player->m_ai.m_value = GetMechValue(header, mekSections, weapons);
 	memcpy(p_mech->m_sections, mekSections, 8 * sizeof(MechSection));
 
@@ -185,7 +235,11 @@ MechS32 LoadMechConfig(Mech* p_mech, MechChar* p_name, MechS32 p_id, MechChar* p
 		);
 		WriteToMw2Log(text);
 		for (j = 0; j < 12; j++) {
+#ifdef MW2_CLAN_AND_IS_WEAPONS
+			if (section->m_slots[j] >= 7000 && section->m_slots[j] < 7050) {
+#else
 			if (section->m_slots[j] >= 5000 && section->m_slots[j] < 5050) {
+#endif
 				p_mech->m_flags |= 0x10;
 			}
 
@@ -202,6 +256,31 @@ MechS32 LoadMechConfig(Mech* p_mech, MechChar* p_name, MechS32 p_id, MechChar* p
 		bits = (MechS32*) &section->m_internal;
 		section->m_internal = *bits;
 #endif
+#ifdef MW2_SECTION_LEVELS_ONCE
+		marked = section->m_flags & 0x800;
+		if (!marked) {
+			section->m_flags &= 0xff00;
+			section->m_flags |= 0x800;
+			level = (section->m_armor[0] + section->m_internal) / 5;
+			if (level > 15) {
+				level = 15;
+			}
+			else if (level < 1) {
+				level = 0;
+			}
+
+			section->m_flags |= level;
+			level = (section->m_armor[1] + section->m_internal) / 5;
+			if (level > 15) {
+				level = 15;
+			}
+			else if (level < 1) {
+				level = 0;
+			}
+
+			section->m_flags |= level << 4;
+		}
+#else
 		section->m_flags &= 0xff00;
 		level = (section->m_armor[0] + section->m_internal) / 5;
 		if (level > 15) {
@@ -221,6 +300,7 @@ MechS32 LoadMechConfig(Mech* p_mech, MechChar* p_name, MechS32 p_id, MechChar* p
 		}
 
 		section->m_flags |= level << 4;
+#endif
 		if (p_mech->m_player->m_index == g_localPlayerId) {
 			section->m_armor[0] *= g_localArmorPerLevel;
 			section->m_armor[1] *= g_localArmorPerLevel;
@@ -255,9 +335,17 @@ MechS32 LoadMechConfig(Mech* p_mech, MechChar* p_name, MechS32 p_id, MechChar* p
 			slot->m_status = 1;
 			slot->m_type = type;
 			slot->m_state = c_weaponReady;
+#ifdef MW2_MEK_WEAPON_GROUPS
+			slot->m_unk0x70 = weapon->m_type;
+			slot->m_destroyed = 0;
+			slot->m_time = 0;
+			slot->m_unk0x14 = 0;
+			slot->m_group = 0;
+#else
 			slot->m_time = 0;
 			slot->m_unk0x14 = 0;
 			slot->m_group = group;
+#endif
 			slot->m_slotId = weapon->m_type;
 			slot->m_binCount = 0;
 			slot->m_binIndex = 0;
@@ -292,6 +380,31 @@ MechS32 LoadMechConfig(Mech* p_mech, MechChar* p_name, MechS32 p_id, MechChar* p
 			}
 
 			section = mekSections;
+#ifdef MW2_MEK_WEAPON_GROUPS
+			group = (weapon->m_hardpoint & 0xf00) >> 8;
+			if (group < 0 || group > 4) {
+				group = 0;
+			}
+
+			slot->m_group = group;
+			for (piece = 0; piece < 8; piece++) {
+				for (j = 0; j < 12; j++) {
+					if (section->m_slots[j] == weapon->m_type) {
+						if (piece == 6) {
+							slot->m_hardpoint = 1;
+						}
+						else if (piece == 7) {
+							slot->m_hardpoint = 3;
+						}
+						else {
+							slot->m_hardpoint = piece;
+						}
+					}
+				}
+
+				section++;
+			}
+#else
 			if (weapon->m_hardpoint > -1) {
 				slot->m_hardpoint = weapon->m_hardpoint;
 			}
@@ -314,6 +427,7 @@ MechS32 LoadMechConfig(Mech* p_mech, MechChar* p_name, MechS32 p_id, MechChar* p
 					section++;
 				}
 			}
+#endif
 
 			sprintf(text, "\nweapon %d- type %d  ammo: %ld  ", i, slot->m_type, slot->m_ammo);
 			WriteToMw2Log(text);
@@ -347,8 +461,12 @@ MechS32 LoadMechConfig(Mech* p_mech, MechChar* p_name, MechS32 p_id, MechChar* p
 			if (g_temperature <= -100) {
 				heat *= 5;
 			}
+#ifdef MW2_DEEP_COLD_ELSE
+			else if (g_temperature < -30) {
+#else
 
 			if (g_temperature < -30) {
+#endif
 				heat *= 2;
 			}
 			else if (g_temperature > 50) {
@@ -358,8 +476,12 @@ MechS32 LoadMechConfig(Mech* p_mech, MechChar* p_name, MechS32 p_id, MechChar* p
 			if (g_temperature <= -100) {
 				heat *= 5;
 			}
+#ifdef MW2_DEEP_COLD_ELSE
+			else if (g_temperature < -30) {
+#else
 
 			if (g_temperature < -30) {
+#endif
 				heat *= 2;
 			}
 			else if (g_temperature > 50) {
@@ -371,8 +493,12 @@ MechS32 LoadMechConfig(Mech* p_mech, MechChar* p_name, MechS32 p_id, MechChar* p
 			if (g_temperature <= -100) {
 				heat *= 5;
 			}
+#ifdef MW2_DEEP_COLD_ELSE
+			else if (g_temperature < -30) {
+#else
 
 			if (g_temperature < -30) {
+#endif
 				heat *= FIXED_LITERAL(1.5, 1.5f);
 			}
 			else if (g_temperature > 50) {
@@ -385,8 +511,12 @@ MechS32 LoadMechConfig(Mech* p_mech, MechChar* p_name, MechS32 p_id, MechChar* p
 		if (g_temperature <= -100) {
 			heat *= 5;
 		}
+#ifdef MW2_DEEP_COLD_ELSE
+		else if (g_temperature < -30) {
+#else
 
 		if (g_temperature < -30) {
+#endif
 			heat *= 2;
 		}
 		else if (g_temperature > 50) {

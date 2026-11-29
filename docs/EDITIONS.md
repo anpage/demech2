@@ -299,7 +299,7 @@ tests an `MW2_` macro the table doesn't define, and when no target compiles a br
 
 ## Features
 
-From the table in `util/types.h` (284 features) and the 1717 conditional sites of the simulators' sources (`MW2/`, `common/`, `3rdparty/vfx`). A feature's cell is its value where it has one.
+From the table in `util/types.h` (290 features) and the 1743 conditional sites of the simulators' sources (`MW2/`, `common/`, `3rdparty/vfx`). A feature's cell is its value where it has one.
 
 ### The ATI, S3, Matrox, PowerVR and 3Dfx editions (`MW2_ACCEL`)
 
@@ -605,6 +605,7 @@ Every edition that has one of these has them all, so no binary separates one fro
 | `MW2_KILLS_BY_LAST_SHOOTER` |  |  |  |  |  |  | yes |  | 5 | A mech's kill counts for the player whose shot hit it last, the local player's outcome is 4 unless they ejected, and in a network game only the local mech's death is played out (KillMech, which DestroySection and DestroyCriticalSlot call whatever the game) |
 | `MW2_LOCAL_INSPECTION` |  |  |  |  |  |  | yes |  | 1 | Only the local player inspects its target, which counts as inspected once anyone has, and the inspect request stays set (UpdateTarget) |
 | `MW2_REMOTE_PLAYER_AI_MODE` |  |  |  |  |  |  | yes |  | 1 | A player the stream creates for another machine or the AI gets AI mode 1 in a network game and 2 otherwise (BwdExecuteStream) |
+| `MW2_REMOTE_MECHS_STAY` |  |  |  |  |  |  | yes |  | 1 | In a network game, UpdateMech leaves a player with flag 1 (another machine's) where it is unless it is the local one, and holds a truck at its object's height |
 
 ### The Pre-Mercs and GBL editions (`MW2_GBL`, `MW2_PREMERCS`)
 
@@ -647,7 +648,6 @@ Every edition that has one of these has them all, so no binary separates one fro
 | `MW2_SUPANIM_KEEPS_PALETTE` |  |  | yes |  |  |  | yes |  | 1 | StartSupAnim leaves the palette's first 16 entries as the backdrop set them |
 | `MW2_SOUND_INFO_FILL_MINUS_ONE` |  |  | yes |  |  |  | yes |  | 1 | *Artefact.* InitSoundInfo fills the table with -1, not 0xff (which GBL's memset call shows) |
 | `MW2_DDRAW_STOP_KEEPS_MODE` |  |  | yes |  |  |  | yes |  | 1 | DdrawStop releases DirectDraw without returning the window to normal cooperation or restoring the display mode |
-| `MW2_REMOTE_MECHS_STAY` |  |  | yes |  |  |  | yes |  | 1 | In a network game, UpdateMech leaves a player with flag 1 (another machine's) where it is unless it is the local one, and holds a truck at its object's height |
 
 ### The Pre-Mercs edition (`MW2_PREMERCS`)
 
@@ -655,7 +655,7 @@ Every edition that has one of these has them all, so no binary separates one fro
 |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|--:|---|
 | `MW2_SHAPE_GRID` |  |  | yes |  |  |  |  |  | 49 | The scene's shapes are filed in a grid of 12 by 12 cells, 25000 units each, around the origin, each shape keeping its cell (Shape::m_gridX, m_gridZ; shapelists.c) |
 | `MW2_PLAYER_UNK_MEMBERS` |  |  | yes |  |  |  |  |  | 9 | Players have 0x46 bytes more than GBL's, in three places (Player::m_navTargetInfo, m_unk0x184, m_unk0x1a0 and m_unk0x1a4) |
-| `MW2_MECH_UNK_MEMBERS` |  |  | yes |  |  |  |  |  | 10 | Mechs, their weapon slots and their ammunition bins have 0x8f, 0xc and 8 bytes more than GBL's (Mech::m_unk0x114, WeaponSlot::m_unk0x64 and m_unk0x6c, AmmoBin::m_unk0x14 and WeaponBin::m_unk0x14) |
+| `MW2_MECH_UNK_MEMBERS` |  |  | yes |  |  |  |  |  | 17 | Mechs, their weapon slots and their ammunition bins have 0x8f, 0xc and 8 bytes more than GBL's (Mech::m_unk0x114, WeaponSlot::m_unk0x64 and m_unk0x6c, AmmoBin::m_unk0x14 and WeaponBin::m_unk0x14) |
 | `MW2_COCKPIT_PANEL_UNK_MEMBERS` |  |  | yes |  |  |  |  |  | 6 | Cockpit panels are 0xf0 bytes, with a member and a setter of their own first (CockpitPanel::m_unk0x30, m_unk0xc4) |
 | `MW2_THIRTY_FOUR_PANELS` |  |  | yes |  |  |  |  |  | 5 | The cockpit has 34 panels, not 30, laid out anew: four more at the end, and the mech view's transition on five more of them (c_panelCount; g_cockpitPanelPanes) |
 | `MW2_MAP_VIEW_WITHOUT_RADAR` |  |  | yes |  |  |  |  |  | 4 | Outside network games the cockpit's map views run with the radar off too (DifficultyCfg::m_radar: ShutdownCockpitPanels, UpdateCockpit) |
@@ -678,7 +678,7 @@ Every edition that has one of these has them all, so no binary separates one fro
 | `MW2_HEAD_SHUTDOWN` |  |  | yes |  |  |  |  |  | 2 | A hit to the head of an AI player's mech shuts it down its first ten times (Mech::m_headHits), and a leg's first loss cripples an AI mech 95 times in 100 (DestroySection, DestroySectionEx) |
 | `MW2_LANCEMATE_VOICES` |  |  | yes |  |  |  |  |  | 3 | The lancemates acknowledge orders and report kills in voices of their own (g_lancemateVoices, SayLancemateAck, SayLancemateKill) |
 | `MW2_LOCAL_STAR_UNSET` |  |  | yes |  |  |  |  |  | 1 | The local star starts at -1, as 1.1's does (g_localStar), though the stars count from 0 (MW2_LOCAL_STAR_FROM_ZERO) |
-| `MW2_CLAN_AND_IS_WEAPONS` |  |  | yes |  |  |  |  |  | 4 | The weapons are the Clans' (GBL's, renamed and retuned) and 31 of the Inner Sphere (WEAPON_DEF_COUNT 66, g_weaponDefs) |
+| `MW2_CLAN_AND_IS_WEAPONS` |  |  | yes |  |  |  |  |  | 5 | The weapons are the Clans' (GBL's, renamed and retuned) and 31 of the Inner Sphere (WEAPON_DEF_COUNT 66, g_weaponDefs) |
 | `MW2_SHOT_TRACERS` |  |  | yes |  |  |  |  |  | 15 | SpawnShot fires with no ammunition left under the unlimited-ammunition cheat, and starts a tracer ahead of each machine-gun shot (premercs/tracers.c) |
 | `MW2_SHOT_OWNS_EFFECT` |  |  | yes |  |  |  |  |  | 5 | A shot's effect belongs to its shooter, as 1.1's does: DetonateShot takes no owner (UpdateShot) |
 | `MW2_RESET_EFFECT_KEEPS_OWNER` |  |  | yes |  |  |  |  |  | 1 | ResetEffectSlot leaves the effect's owner as it was |
@@ -726,6 +726,12 @@ Every edition that has one of these has them all, so no binary separates one fro
 | `MW2_EFFECT_ANIM_MODES` |  |  | yes |  |  |  |  |  | 1 | An effect's animation plays in its type's mode, not always 2 (SpawnEffectEx) |
 | `MW2_FACE_SIDE_COLORS` |  |  | yes |  |  |  |  |  | 1 | MapFaceId: faces of kinds 0, 2, 4, 6, 10 and 12 take 1 for an owner on a side, kind 0x3f its affiliation (not kinds 0 * and 0x14) |
 | `MW2_CENTERED_PIXEL_REFRESH` |  |  | yes |  |  |  |  |  | 1 | PlotCenteredPixel refreshes its pane (VFX_pane_refresh) instead of flipping |
+| `MW2_SECTION_LEVELS_ONCE` |  |  | yes |  |  |  |  |  | 2 | LoadMechConfig sets a section's armor levels once, marking it with 0x800 |
+| `MW2_MEK_WEAPON_GROUPS` |  |  | yes |  |  |  |  |  | 2 | A .MEK weapon's group is in bits 8 to 11 of its hardpoint word, and its hardpoint always comes from the sections * (LoadMechConfig) |
+| `MW2_DEEP_COLD_ELSE` |  |  | yes |  |  |  |  |  | 4 | Deep cold's cooling replaces the cold's, not multiplies it (LoadMechConfig) |
+| `MW2_REPEAT_ON_EMPTY_VOLLEY` |  |  | yes |  |  |  |  |  | 1 | A weapon repeats once its volley is exactly empty, not once it has none left (UpdateWeaponFireState) |
+| `MW2_TOPPLING_MECHS` |  |  | yes |  |  |  |  |  | 8 | A mech that has lost a leg (Mech::m_unk0x112 bit 2) topples over until it reaches the ground, and aims from its eye's pitch (UpdateMech) |
+| `MW2_NETWORK_HEIGHTS_LOCAL` |  |  | yes |  |  |  |  |  | 1 | Outside a network game, UpdateMech holds a truck at its height and moves a type 8 player's height by its throttle (FUN_10037e3e) |
 
 ## Where each feature is tested
 
@@ -942,7 +948,7 @@ Every edition that has one of these has them all, so no binary separates one fro
 - `MW2_REMOTE_MECHS_STAY`: `MW2/src/mechclass.c`: `UpdateMech`
 - `MW2_SHAPE_GRID`: `MW2/include/object.h`: file scope; `MW2/include/shape.h`: `Shape`; `MW2/include/shapelists.h`: file scope (4); `MW2/src/collision.c`: `FindNearestShape` (2), `GetHighestSurface`, `GetTerrainHeight` (2), `TestSceneryCollision` (3), `TestSegmentCollision` (3); `MW2/src/depthsort.c`: file scope, the definition of `DrawShapeListFrom`; `MW2/src/eyepoint.c`: the definition of `TurnBillboards`; `MW2/src/mapview.c`: `DrawMapViewScene` (2); `MW2/src/mechcollision.c`: the definition of `CollideWithBuildings`; `MW2/src/object.c`: the definition of `UpdateObj`, the definitions of `UpdateObj`, `UpdateObjTree`; `MW2/src/overlay.c`: `ShowSceneInfo` (2); `MW2/src/render.c`: `DrawScene` (2), `SecondRender`; `MW2/src/resource.c`: `CreateObjectNode`; `MW2/src/shapelists.c`: `AddSceneShape` (3), `EnableShapeCollision`, `FreeSceneShapes`, `InitShapeLists` (2), `ShowDensityShapes` (2), `ShowShape` (2), `UnlinkShape`, file scope (3), the definitions of `DisableShapeGrid`, `EnableShapeGrid`, `InitShapeGridNeighbours`, `ListAllShapeGridCells`, `ListShapeGridCellsAhead`, `ListShapeGridCellsAround`, the definitions of `GetShapeGridHead`, `GetShapeGridList`, `MoveObjTreeOffGrid`, `MoveObjTreeToCell`, `UpdateShapeGridCell`; `MW2/src/shots.c`: the definition of `HeatMechsNearFires`
 - `MW2_PLAYER_UNK_MEMBERS`: `MW2/include/players.h`: `Player` (3); `MW2/src/ai.c`: file scope; `MW2/src/cockpit.c`: the definition of `DrawMapTarget`; `MW2/src/hud.c`: the definition of `DrawTargetMarker`; `MW2/src/maneuvers.c`: `RunManeuver`; `MW2/src/players.c`: `InitPlayer`; `MW2/src/poolsizes.c`: `BuildStaticMemoryTable`
-- `MW2_MECH_UNK_MEMBERS`: `MW2/include/ammobin.h`: `AmmoBin`; `MW2/include/mech.h`: `Mech`; `MW2/include/weaponslot.h`: `WeaponBin`, `WeaponSlot` (2); `MW2/src/mechclass.c`: `FirstMech` (2), file scope; `MW2/src/mechdamage.c`: `DestroyCriticalSlot`; `MW2/src/world.c`: `BwdExecuteStream`
+- `MW2_MECH_UNK_MEMBERS`: `MW2/include/ammobin.h`: `AmmoBin`; `MW2/include/mech.h`: `Mech`; `MW2/include/weaponslot.h`: `WeaponBin`, `WeaponSlot` (2); `MW2/src/mechclass.c`: `FirstMech` (2), file scope; `MW2/src/mechdamage.c`: `DestroyCriticalSlot`; `MW2/src/mekfile.c`: `LoadMechConfig` (5), file scope (2); `MW2/src/world.c`: `BwdExecuteStream`
 - `MW2_COCKPIT_PANEL_UNK_MEMBERS`: `MW2/include/cockpitpanel.h`: `CockpitPanel` (2), file scope; `MW2/src/cockpitpanel.c`: `InitCockpitPanel`, file scope, the definition of `SetCockpitPanelMfdMode`
 - `MW2_THIRTY_FOUR_PANELS`: `MW2/include/cockpitpanel.h`: `enum`; `MW2/src/cockpitpanels.c`: file scope (4)
 - `MW2_MAP_VIEW_WITHOUT_RADAR`: `MW2/src/cockpitpanels.c`: `ShutdownCockpitPanels`, `UpdateCockpit` (3)
@@ -965,7 +971,7 @@ Every edition that has one of these has them all, so no binary separates one fro
 - `MW2_HEAD_SHUTDOWN`: `MW2/include/mechdamage.h`: file scope; `MW2/src/mechdamage.c`: the definitions of `DestroySection`, `DestroySectionEx`
 - `MW2_LANCEMATE_VOICES`: `MW2/include/speech.h`: file scope; `MW2/src/speech.c`: file scope, the definitions of `SayLancemateAck`, `SayLancemateKill`, `SayLancemateName`, `SayLancemateReport`
 - `MW2_LOCAL_STAR_UNSET`: `MW2/src/team.c`: file scope
-- `MW2_CLAN_AND_IS_WEAPONS`: `MW2/include/weapondata.h`: file scope; `MW2/src/mechdamage.c`: file scope; `MW2/src/mekfile.c`: `GetMechValue`; `MW2/src/weapondata.c`: file scope
+- `MW2_CLAN_AND_IS_WEAPONS`: `MW2/include/weapondata.h`: file scope; `MW2/src/mechdamage.c`: file scope; `MW2/src/mekfile.c`: `GetMechValue`, `LoadMechConfig`; `MW2/src/weapondata.c`: file scope
 - `MW2_SHOT_TRACERS`: `MW2/src/debris.c`: `UpdateDebrisPiece` (3), file scope; `MW2/src/faceshade.c`: `GetFaceColor` (2); `MW2/src/polydraw.c`: `DrawScenePolygon`, file scope; `MW2/src/shots.c`: `UpdateShot`, file scope; `MW2/src/simmain.c`: `SimMain` (2), file scope; `MW2/src/weapons.c`: file scope, the definition of `SpawnShot`
 - `MW2_SHOT_OWNS_EFFECT`: `MW2/include/shots.h`: file scope; `MW2/src/shots.c`: `DetonateShot` (2), `UpdateShot` (2)
 - `MW2_RESET_EFFECT_KEEPS_OWNER`: `MW2/src/shots.c`: `ResetEffectSlot`
@@ -1013,6 +1019,12 @@ Every edition that has one of these has them all, so no binary separates one fro
 - `MW2_EFFECT_ANIM_MODES`: `MW2/src/shots.c`: `SpawnEffectEx`
 - `MW2_FACE_SIDE_COLORS`: `MW2/src/wtbshapes.c`: `MapFaceId`
 - `MW2_CENTERED_PIXEL_REFRESH`: `MW2/src/screenscale.c`: `PlotCenteredPixel`
+- `MW2_SECTION_LEVELS_ONCE`: `MW2/src/mekfile.c`: `LoadMechConfig` (2)
+- `MW2_MEK_WEAPON_GROUPS`: `MW2/src/mekfile.c`: `LoadMechConfig` (2)
+- `MW2_DEEP_COLD_ELSE`: `MW2/src/mekfile.c`: `LoadMechConfig` (4)
+- `MW2_REPEAT_ON_EMPTY_VOLLEY`: `MW2/src/weapons.c`: `UpdateWeaponFireState`
+- `MW2_TOPPLING_MECHS`: `MW2/src/mechclass.c`: `UpdateMech` (7), file scope
+- `MW2_NETWORK_HEIGHTS_LOCAL`: `MW2/src/mechclass.c`: `UpdateMech`
 
 ## Functions with a definition per edition
 

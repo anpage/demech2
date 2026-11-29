@@ -130,6 +130,7 @@
 0x1002fc65 RemoveSceneShape shapelists.c pad 8
 0x1002ffd0 ShowShape shapelists.c pad 2 rename cellX=zqad cellZ=zqae x=zqag y=zqah z=zqaf
 0x10030136 FreeSceneShapes shapelists.c pad 4
+0x10030530 ReelMotionTask objectanim.c pad 1 early int~g_maxAnimNumber 4 rename amount=zqbj back=zqal elapsed=zqae enabled=zqam found=zqan frame=zqa1 i=zqas id=zqa2 jump=zqai match=zqac motion=zqaj next=zqad number=zqaa rate=zqar shape=zqab slot=zqbn step=zqao target=zqbk thing=zqak token=zqag turnX=zqbz turnY=zqcg turnZ=zqaq value=zqap x=zqcj y=zqaf z=zqah
 0x10031167 LoadAnimFile objectanim.c pad 8
 0x10031273 ColorCycleTask objectanim.c pad 5 rename cycle=zqae i=zqah id=zqaj offset=zqag slot=zqak star=zqai token=zqad vertexCount=zqaf
 0x10031505 SpinTask objectanim.c rename dx=zqan dy=zqap dz=zqad id=zqam period=zqaj slot=zqao spin=zqaf star=zqak t=zqal token=zqae x=zqag y=zqah z=zqai
@@ -246,6 +247,7 @@
 0x100488d2 CycleTarget targeting.c pad 4 early int~g_navCount 2 rename found=zqaf index=zqag kind=zqaj limit=zqah result=zqae target=zqad tries=zqai
 0x10048c41 TargetNavPoint targeting.c rename distance=zqai dx=zqam dy=zqao dz=zqae heading=zqaj nav=zqak pitch=zqag player=zqah range=zqal x=zqan y=zqad z=zqaf
 0x10048e93 TargetGamePiece targeting.c early int~g_playerCount 7 rename breakpoint=zqap distance=zqaj dx=zqam dy=zqao dz=zqae heading=zqak pitch=zqah player=zqai range=zqal target=zqag x=zqan y=zqad z=zqaf
+0x100491b3 TargetGameThing targeting.c early int~g_gameThingCount 6 rename distance=zqaj dx=zqam dy=zqao dz=zqae heading=zqak pitch=zqag player=zqai range=zqal thing=zqah x=zqan y=zqad z=zqaf
 0x10049440 UpdateTarget targeting.c rename claim=zqae index=zqah isLocal=zqad kind=zqag lost=zqaf
 0x10049881 GetLocalTargetGamePiece targeting.c rename index=zqad kind=zqaf player=zqae
 0x100498dc GetLocalTargetGameThing targeting.c rename index=zqad kind=zqaf player=zqae
@@ -493,6 +495,7 @@
 0x10075dd4 GetPrjResourceOffset prjfile.c rename entries=zqad id=zqah offset=zqaf type=zqag types=zqae
 0x10075ee0 InitRandom random.c rename i=zqaf j=zqag range=zqah scale=zqae sum=zqad
 0x10076179 CloseMw2Log mw2log.c rename line=zqae now=zqad
+0x10076275 BwdExecuteStream world.c early int~g_thingCapacity 7 rename a@53=zqaw affiliation=zqaj ai@168=zqaa anim2d@182=zqau anim@68=zqau animation@131=zqaw b@53=zqat booyow@126=zqau buffer@95=zqax buffer@99=zqax cockpit@93=zqau config@168=zqal count@34=zqaw data@154=zqav delay@51=zqau effect@131=zqat effectType@131=zqav enable@52=zqat entry@34=zqat eventList=zqaf eventName=zqah events@115=zqau events@140=zqau events@143=zqaw events@168=zqax eye@107=zqaw found@143=zqay frame@53=zqav gameThing@115=zqaz gamepiece@79=zqay gpSpec@168=zqak group@27=zqav hitPoints@115=zqak hud@103=zqau i@115=zqat i@168=zqay i@27=zqau i@34=zqau i@79=zqax id@107=zqav id@111=zqax id@123=zqav id@126=zqax id@131=zqaz id@14=zqat id@143=zqam id@151=zqav id@160=zqaz id@163=zqaz id@168=zqam id@46=zqau id@50=zqau id@53=zqau id@70=zqaw id@75=zqau id@79=zqal ids@27=zqaw index@107=zqau index@111=zqaw index@115=zqax index@123=zqat index@143=zqav index@151=zqat index@154=zqaw index@168=zqaz index@34=zqav index@51=zqav index@52=zqav index@70=zqat index@75=zqat isLocal@168=zqau key@95=zqau key@99=zqau keyData@95=zqav keyData@99=zqaw kind@154=zqax kind@79=zqau leader@168=zqav lightObj@151=zqau list@50=zqat luma@14=zqau mech@105=zqau mech@111=zqat mech@168=zqat mekId@168=zqan mgd@105=zqav mode@52=zqau name@168=zqaw nav@140=zqax navObject@143=zqat navPoint@140=zqat node=zqae obj@107=zqat obj@111=zqav obj@126=zqav obj@131=zqax obj@143=zqau obj@160=zqat obj@163=zqat obj@70=zqau obj@79=zqaz objLoc@123=zqaw object@115=zqal objectId@154=zqay objectIndex@115=zqay offset@57=zqaw period@154=zqat pit@95=zqaw player@79=zqat playerType@79=zqav pof@111=zqau position@140=zqav position@160=zqau prj@46=zqat ref@103=zqat ref@105=zqat ref@68=zqat ref@93=zqat replacement@115=zqan replacementIndex@115=zqaw result=zqad rotate@163=zqay scrounge@70=zqax section@51=zqat semicolon@154=zqau shape@126=zqaw shape@131=zqay shape@143=zqal shape@160=zqay shape@163=zqax shape@70=zqav shape@79=zqak shotType@126=zqat slot@27=zqat spec@182=zqat spec@183=zqau stream@95=zqat stream@99=zqat target@115=zqam target@140=zqaw target@143=zqan target@168=zqap task@154=zqaz team@168=zqao thing@115=zqav thing@75=zqav type=zqag typeIndex@79=zqaw unk0x18=zqai value@123=zqau vpt@99=zqav weather@183=zqat window@34=zqax x@143=zqax x@160=zqav x@163=zqau x@57=zqat xplode@131=zqau y@143=zqaz y@160=zqaw y@163=zqav y@57=zqau z@143=zqak z@160=zqax z@163=zqaw z@57=zqav
 0x10078c28 LoadWorld world.c rename buffer=zqai i=zqag key=zqae keyData=zqah result=zqaf stream=zqad
 0x10078dbf AfterWorldLoader world.c pad 9 rename i=zqae obj=zqad
 0x10078f60 AddBwdName bwdnames.c rename node=zqae result=zqad
@@ -516,7 +519,8 @@
 0x1007b2d8 LogKeywordName bwd.c rename line=zqae name=zqad
 0x1007b36e ReadStaticMemoryTable poolsizes.c rename buffer=zqah key=zqae keyData=zqag result=zqaf stream=zqad
 0x1007b463 CountMissionStream poolsizes.c pad 6 rename known=zqah node=zqaf result=zqad rev=zqae table=zqag type=zqai
-0x1007c8f1 GetMechValue mekfile.c rename armor=zqad count=zqaf i=zqag j=zqai k=zqaj kinds=zqae value=zqah
+0x1007b890 LoadMechConfig mekfile.c pad 3 early struct~WeaponDef~g_weaponDefs[] 0 rename ammo=zqas ammos=zqa3 armorScale=zqad bin=zqaj binCount=zqan binSlot=zqae file=zqar fromResource=zqah group=zqaf header=zqdw heat=zqap i=zqag j=zqaq jumpRatio=zqa0 level=zqbl marked=zqab mekSections=zqak name=zqai piece=zqaa section=zqdg size=zqck slot=zqao text=zqal type=zqa1 variant=zqac weapon=zqam weapons=zqbo
+0x1007c8f1 GetMechValue mekfile.c pad 9 rename armor=zqad count=zqaf i=zqag j=zqai k=zqaj kinds=zqae value=zqah
 0x1007ce29 LoadShapes wtbshapes.c rename count=zqaf next=zqad shape=zqae
 0x1007cf05 LoadShapeRecord wtbshapes.c pad 13 rename checksum=zqat count=zqak extra=zqah extraSize=zqai face=zqa0 faces=zqbl facesSize=zqag header=zqc8 i=zqcx id=zqal indices=zqae j=zqd4 key=zqaf name=zqao obj=zqaj polygon=zqep record=zqdd size=zqap suffix=zqad u=zqam v=zqan vertex=zqe0 vertexCount=zqbi vertices=zqbg x=zqbj y=zqch z=zqdt
 0x1007d8c0 LoadMapBitmap resource.c rename count=zqae i=zqad record=zqaf
@@ -526,9 +530,11 @@
 0x1007dfd4 LoadStarTable resource.c pad 9
 0x1007e173 RunIncludedStream resource.c rename buffer=zqaj id=zqah key=zqaf keyData=zqai record=zqag result=zqad stream=zqae
 0x1007e3dd GetTriangleNormal resource.c rename a=zqad b=zqae c=zqaf ux=zqag uy=zqah uz=zqai vx=zqaj vy=zqak vz=zqal
+0x1007e471 GetTrianglePlane resource.c pad 5 rename a=zqad b=zqae c=zqaf d=zqag ux=zqah uy=zqai uz=zqaj vx=zqak vy=zqal vz=zqam
 0x1007e528 GetPointNormalPlane resource.c pad 13
 0x1007e5b8 CreateObjectNode resource.c pad 15 rename classShape=zqd7 data=zqaj first=zqas flags=zqak fromResource=zqah handle=zqck id=zqa3 kind=zqal mapped=zqao matrix=zqab name=zqam obj=zqdw offset=zqad parent=zqag parentIndex=zqai parentObj=zqdg record=zqan resource=zqac shape=zqap size=zqbo thing=zqaa unk0x34=zqae xform=zqaf
 0x1007ebb9 NextThingRecordObject resource.c rename id=zqad obj=zqae
+0x1007ed13 UpdateWeaponFireState weapons.c pad 3 rename def=zqaj dx=zqaf dy=zqad dz=zqag fired=zqal first=zqae i=zqak pan=zqam slot=zqah time=zqai
 0x1007f69c SpawnShot weapons.c pad 14 rename dx=zqag dy=zqai dz=zqak found=zqaf i=zqam j=zqap result=zqad shot=zqae speed=zqao spread=zqan x=zqah y=zqaj z=zqal
 0x1007fb6b SelectNextWeaponInGroup weapons.c pad 6 rename def=zqag found=zqah group=zqae i=zqai index=zqad selected=zqaj slot=zqaf
 0x1007fcb2 SelectNextWeapon weapons.c rename def=zqag done=zqae tries=zqad type=zqaf

@@ -48,6 +48,9 @@
 #include "targeting.h"
 #include "team.h"
 #include "timedoverlays.h"
+#ifdef MW2_TOPPLING_MECHS
+#include "transform.h"
+#endif
 #include "types.h"
 #include "weapons.h"
 #include "weaponslot.h"
@@ -143,6 +146,7 @@ MechS32 g_manualWeaponCycle = 0;
 // Set when the local mech lands while g_unk0x100a2c00 is on (UpdateMech).
 // GLOBAL: MW2 0x100a2bfc
 // GLOBAL: MW2GBL 0x100b59f0
+// GLOBAL: MW2PREMERCS 0x100b1fd8
 // GLOBAL: MW2MATROX 0x100a45b8
 // GLOBAL: MW23DFX 0x1024c560
 // GLOBAL: MW2ATI 0x101808e0
@@ -152,6 +156,7 @@ MechS32 g_unk0x100a2bfc = 0;
 
 // GLOBAL: MW2 0x100a2c00
 // GLOBAL: MW2GBL 0x100b59f4
+// GLOBAL: MW2PREMERCS 0x100b1fdc
 // GLOBAL: MW2MATROX 0x100a45bc
 // GLOBAL: MW23DFX 0x1024c564
 // GLOBAL: MW2ATI 0x101808e4
@@ -231,6 +236,7 @@ MechS32 g_ejectStarted = 0;
 // Set once the local mech's collision sound played; cleared when it moves freely (UpdateMech).
 // GLOBAL: MW2 0x100be00c
 // GLOBAL: MW2GBL 0x100bb564
+// GLOBAL: MW2PREMERCS 0x100caf18
 // GLOBAL: MW2MATROX 0x100c1e20
 // GLOBAL: MW23DFX 0x1007c338
 // GLOBAL: MW2ATI 0x10071338
@@ -982,13 +988,25 @@ void UpdateMech(Mech* p_mech)
 	MechS32 sound;
 	MechScalar volume;
 	MechS32 sound2;
+#ifndef MW2_TOPPLING_MECHS
 	MechScalar objZ;
 	MechScalar angle;
 	MechScalar objY;
+#endif
 	MechScalar slope;
+#ifdef MW2_TOPPLING_MECHS
+	MechS32 blocked;
+	MechScalar shapeX;
+	MechScalar shapeY;
+	MechScalar shapeZ;
+	MechScalar bound;
+	MechScalar ground;
+	MechScalar pitchStep;
+#else
 	Ray ray;
 	MechScalar rayLength;
 	MechScalar objX;
+#endif
 
 	height = 0;
 	hitShape = NULL;
@@ -1005,6 +1023,9 @@ void UpdateMech(Mech* p_mech)
 
 	mech->m_deltaHeat = 0;
 	isLocal = mech->m_player->m_index == g_localPlayerId;
+#ifdef MW2_TOPPLING_MECHS
+	blocked = FALSE;
+#endif
 
 	if (!(mech->m_player->m_flags & 1)) {
 		UpdateScalarRamp(&mech->m_torsoTwist);
@@ -1158,6 +1179,11 @@ void UpdateMech(Mech* p_mech)
 			velY = mech->m_velocityY;
 			velZ = mech->m_velocityZ;
 			savedUnk0xa4 = mech->m_collisionTicks;
+#ifdef MW2_TOPPLING_MECHS
+			if (mech->m_unk0x112 & 4) {
+				blocked = TRUE;
+			}
+#endif
 
 			if (MoveMechWithCollisions(mech, &hitShape2, &hitPlayer, dx, dy, dz, &posX2, &posY2, &posZ2)) {
 				if (hitShape2 != hitShape) {
@@ -1329,6 +1355,17 @@ void UpdateMech(Mech* p_mech)
 			);
 		}
 #else
+#ifdef MW2_NETWORK_HEIGHTS_LOCAL
+		if (!g_isNetworkGame) {
+			if (mech->m_player->m_type == c_playerTypeTruck) {
+				posY = mech->m_height;
+			}
+			if (mech->m_player->m_type == 8) {
+				FUN_10037e3e(mech->m_player, &posY);
+			}
+		}
+
+#endif
 		mech->m_player->m_position.m_x = posX;
 		mech->m_player->m_position.m_y = posY;
 		mech->m_player->m_position.m_z = posZ;
@@ -1352,13 +1389,144 @@ void UpdateMech(Mech* p_mech)
 			0
 		);
 #endif
+#ifdef MW2_TOPPLING_MECHS
+		// A mech that has lost a leg (m_unk0x112 bit 2) topples: on the ground it pitches over at
+		// m_unk0x120 degrees a second, accelerating, until its torso or its pitch object reaches the
+		// terrain, lowering its height as it goes; in the air it pitches back upright.
+		if ((mech->m_unk0x112 & 4) && mech->m_player->m_onGround && (!g_isNetworkGame || isLocal)) {
+			if (mech->m_torsoObj) {
+				bound = GetShapeBounds(GetObjShape(mech->m_torsoObj), &shapeX, &shapeY, &shapeZ);
+				GetObjPosition(mech->m_torsoObj, &shapeX, &shapeY, &shapeZ);
+				shapeY -= FIXED_SHR(bound, 1);
+				ground = GetTerrainHeight(shapeX, shapeY, shapeZ);
+				if (ground >= shapeY) {
+					blocked = TRUE;
+				}
+			}
+
+			if (mech->m_pitchObj && !blocked) {
+				bound = GetShapeBounds(GetObjShape(mech->m_pitchObj), &shapeX, &shapeY, &shapeZ);
+				GetObjPosition(mech->m_pitchObj, &shapeX, &shapeY, &shapeZ);
+				shapeY -= FIXED_SHR(bound, 1);
+				ground = GetTerrainHeight(shapeX, shapeY, shapeZ);
+				if (ground >= shapeY) {
+					blocked = TRUE;
+				}
+			}
+
+			if (!blocked) {
+				MechScalar fromX;
+				MechScalar fromY;
+				MechScalar fromZ;
+				MechScalar toX;
+				MechScalar toY;
+				MechScalar toZ;
+				MechScalar fallPitch;
+				MechScalar oldFallPitch;
+				MechScalar fallRate;
+				MechScalar moveX;
+				MechScalar moveY;
+				MechScalar moveZ;
+				Matrix matrix;
+
+				fromX = toX = 0;
+				fromZ = toZ = 0;
+				fromY = toY = mech->m_unk0x138;
+				fallPitch = oldFallPitch = mech->m_unk0x114;
+				fallRate = mech->m_unk0x120;
+				IntegrateMidpoint(&fallPitch, &fallRate, FIXED_CONST(100), g_deltaTime);
+				fallPitch %= 0x1680000;
+				if ((fallRate > 0 && mech->m_unk0x120 > 0) || (fallRate < 0 && mech->m_unk0x120 < 0) ||
+					(mech->m_unk0x114 > -FIXED_CONST(5) && mech->m_unk0x114 < FIXED_CONST(5))) {
+					mech->m_unk0x114 = fallPitch;
+					mech->m_unk0x120 = fallRate;
+					pitchStep = mech->m_unk0x114 - mech->m_player->m_pitch;
+					mech->m_player->m_pitch += pitchStep;
+					RotateObj(mech->m_player->m_obj, pitchStep, 0, 0, 0);
+
+					BuildMatrix(&matrix, oldFallPitch, 0, 0, 0, 0, 0);
+					RotatePoint(&matrix, &fromX, &fromY, &fromZ);
+					BuildMatrix(&matrix, mech->m_unk0x114, 0, 0, 0, 0, 0);
+					RotatePoint(&matrix, &toX, &toY, &toZ);
+					moveX = toX - fromX;
+					moveY = toY - fromY;
+					moveZ = toZ - fromZ;
+					MoveObj(mech->m_player->m_obj, moveX, moveY, moveZ);
+
+					BuildMatrix(&matrix, 0, mech->m_player->m_heading, 0, 0, 0, 0);
+					RotatePoint(&matrix, &moveX, &moveY, &moveZ);
+					mech->m_height = toY;
+					mech->m_player->m_position.m_x += moveX;
+					mech->m_player->m_position.m_y += moveY;
+					mech->m_player->m_position.m_z += moveZ;
+				}
+			}
+		}
+		else if (
+			(mech->m_unk0x112 & 4) && !mech->m_player->m_onGround && mech->m_unk0x114 && (!g_isNetworkGame || isLocal)
+		) {
+			MechScalar eyeX;
+			MechScalar eyeY;
+			MechScalar eyeZ;
+			MechScalar landPitchStep;
+			Matrix landMatrix;
+
+			eyeX = eyeZ = 0;
+			eyeY = mech->m_unk0x138;
+			if (mech->m_unk0x120 >= 0) {
+				mech->m_unk0x120 = -FIXED_CONST(25);
+			}
+
+			if (mech->m_unk0x114 <= 0) {
+				mech->m_player->m_pitch -= mech->m_unk0x114;
+				mech->m_unk0x114 = 0;
+			}
+			else {
+				IntegrateMidpoint(&mech->m_unk0x114, &mech->m_unk0x120, -FIXED_CONST(100), g_deltaTime);
+			}
+
+			landPitchStep = mech->m_unk0x114 - mech->m_player->m_pitch;
+			mech->m_player->m_pitch += landPitchStep;
+			BuildMatrix(&landMatrix, mech->m_unk0x114, 0, 0, 0, 0, 0);
+			RotatePoint(&landMatrix, &eyeX, &eyeY, &eyeZ);
+			mech->m_height = eyeY;
+			RotateObj(mech->m_player->m_obj, landPitchStep, 0, 0, 0);
+		}
+
+#endif
 		if (isLocal) {
 			UpdateAimDistance(mech->m_player);
 		}
 
 		pitch = FIXED_SHR(mech->m_torsoPitch.m_value, 1);
 		if (mech->m_pitchObj) {
+#ifdef MW2_TOPPLING_MECHS
+			MechScalar objZ;
+			MechScalar angle;
+			MechScalar objY;
+			MechScalar eyeAngleX;
+			MechScalar eyeAngleY;
+			MechScalar eyeAngleZ;
+			Ray ray;
+			MechScalar rayLength;
+			MechScalar savedTorsoPitch;
+			MechScalar objX;
+
+			// A toppling mech aims from its eye's pitch, not its torso's alone.
+			if (mech->m_unk0x112 & 4) {
+				GetObjWorldAngles(mech->m_player->m_eyeObj, &eyeAngleX, &eyeAngleY, &eyeAngleZ);
+				savedTorsoPitch = mech->m_torsoPitch.m_value;
+				mech->m_torsoPitch.m_value -= eyeAngleX;
+			}
+
+#endif
 			BuildAimRay(mech->m_player, &ray);
+#ifdef MW2_TOPPLING_MECHS
+			if (mech->m_unk0x112 & 4) {
+				mech->m_torsoPitch.m_value = savedTorsoPitch;
+			}
+
+#endif
 			rayLength = GetAimRange(mech->m_player);
 			SetRayLength(&ray, rayLength);
 			GetObjPosition(mech->m_pitchObj, &objX, &objY, &objZ);

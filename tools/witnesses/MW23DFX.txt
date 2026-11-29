@@ -239,7 +239,7 @@
 0x10040f60 GetKeywordName bwd.c pad 1
 0x10042de0 SetTeamFormations resource.c pad 15
 0x10043090 GetTriangleNormal resource.c pad 4
-0x10043130 GetTrianglePlane resource.c pad 48
+0x10043130 GetTrianglePlane resource.c pad 14
 0x100431f0 GetPointNormalPlane resource.c pad 11
 0x100437a0 UpdateWeaponFireState weapons.c pad 19
 0x10043cc0 SpawnShot weapons.c pad 3
