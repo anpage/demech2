@@ -83,11 +83,11 @@ functions in the original.
 
 | Target | `--total` | The game code is everything |
 | --- | --- | --- |
-| `MW2SHELL` | 770 | below the import thunks at `0x100492a2` |
-| `MW2` | 1537 | before the CRT at `0x10080490` |
-| `MW2GBL` | 1546 | before the CRT at `0x10080fa0` |
-| `MW2PREMERCS` | 1667 | before the import thunks at `0x1008aa62`, which precede the CRT: the annotated functions, every one of them (Ghidra counts 1640, without the assembly routines it does not make functions of) |
-| `MW2MATROX` | 1597 | before the CRT at `0x10092d30` |
+| `MW2SHELL` | 798 | below the import thunks at `0x100492a2`: Ghidra's 770 functions and the 28 VFX routines it makes no functions of (VFXREND's 25 primitives, which only its table calls, `mul_F30`, `VFX_polygon_clip_XY_and_render` and `VFX_pixel_fade`); every `/Od` prologue there starts one |
+| `MW2` | 1560 | before the import thunks at `0x100802f2`, which precede the CRT: Ghidra's 1534 functions and the 26 VFX routines it makes no functions of; every `/Od` prologue there starts one |
+| `MW2GBL` | 1568 | before the import thunks at `0x10080e42`, which precede the CRT: Ghidra's 1541 functions, `GameTickTimerCallback` and the 26 VFX routines it makes no functions of; every `/Od` prologue there starts one |
+| `MW2PREMERCS` | 1667 | before the import thunks at `0x1008aa62`, which precede the CRT: Ghidra's 1640 functions, `GameTickTimerCallback` and the 26 VFX routines it makes no functions of; every `/Od` prologue there starts one |
+| `MW2MATROX` | 1609 | before the import thunks at `0x10092cd8`, which precede the CRT at `0x10092d30`: Ghidra's 1597 functions less the 13 thunks and 10 splits of optimized functions at their labels, and 35 it makes no functions of (the 28 VFX routines, `GameTickTimerCallback` and six of the Matrox code's); every `/Od` prologue there starts one |
 | `MW23DFX` | 1574 | before the import thunks that precede Texus, at `0x100680b2`: every function `tools/edition.py --target MW23DFX functions` finds by tracing the code (Ghidra finds 1313) |
 | `MW2ATI` | 1427 | before the import thunks at `0x10065066`: every function `tools/edition.py --target MW2ATI functions` finds by tracing the code |
 | `MW2S3` | 1396 | before the import thunks at `0x10051068`: every function `tools/edition.py --target MW2S3 functions` finds by tracing the code |

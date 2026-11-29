@@ -23,7 +23,7 @@ found.
 | C runtime | `LIBCMTD` (`/MTd`) | `LIBC` (`/ML`) | `LIBCMTD` (`/MTd`) | `LIBC` (`/ML`) | `LIBCMT` (`/MT`) | `LIBC` (`/ML`) | `LIBCMTD` (`/MTd`) | `LIBC` (`/ML`) |
 | Draws through | DirectDraw and VFX | ATI's 3D CIF (`ati3dcif.dll`), on DirectDraw | DirectDraw and VFX | S3's toolkit (`S3DTKW.DLL`), on DirectDraw; no VFX3D or VFXREND | Matrox's `MSI95.DLL` | VideoLogic's SGL (`sgl.dll`), PowerVR's scene graph library | DirectDraw and VFX | Glide 1.x (`GLIDE.DLL`), with 3dfx's Texus linked in |
 | Identity macros | none | `MW2_ACCEL`, `MW2_ATI` | `MW2_PREMERCS` | `MW2_ACCEL`, `MW2_S3` | `MW2_ACCEL`, `MW2_MATROX` | `MW2_ACCEL`, `MW2_POWERVR` | `MW2_GBL` | `MW2_ACCEL`, `MW2_3DFX` |
-| Game-code functions | 1537 | 1427 | 1667 | 1396 | 1597 | 1423 | 1546 | 1574 |
+| Game-code functions | 1560 | 1427 | 1667 | 1396 | 1609 | 1423 | 1568 | 1574 |
 
 ## How the source tells them apart
 
@@ -220,7 +220,7 @@ added to a shared header can move every unit that includes it.
   `names`, `unpaired`). It is the 3Dfx edition's (its binary, its build folder, the end of its
   code): generalize it rather than copy it.
 - **The total.** The game-code function count is the target's `total` in `targets.toml` (and the
-  `--total` in `verify-retail.yml`, which CI checks against it): Ghidra's count below the C runtime for an `/Od` build; for a `/Gy` build
+  `--total` in `verify-retail.yml`, which CI checks against it): for an `/Od` build, the functions before the C runtime or the import thunks ahead of it: Ghidra's, and the routines it makes no functions of (VFXREND's primitives, which only its table calls), with every `/Od` prologue there checked to start an annotated one; for a `/Gy` build
   `tools/edition.py`'s `functions` command, which traces the code (Ghidra missed 261 of the 3Dfx
   edition's 1574).
 - **The rest by name:** the C runtime in `MW2/library_msvc.h`, the VFX objects' static data in
@@ -299,7 +299,7 @@ tests an `MW2_` macro the table doesn't define, and when no target compiles a br
 
 ## Features
 
-From the table in `util/types.h` (290 features) and the 1772 conditional sites of the simulators' sources (`MW2/`, `common/`, `3rdparty/vfx`). A feature's cell is its value where it has one.
+From the table in `util/types.h` (290 features) and the 1773 conditional sites of the simulators' sources (`MW2/`, `common/`, `3rdparty/vfx`). A feature's cell is its value where it has one.
 
 ### The ATI, S3, Matrox, PowerVR and 3Dfx editions (`MW2_ACCEL`)
 
@@ -1161,9 +1161,9 @@ What tests `MW2_ACCEL`, `MW2_MATROX` or `MW2_3DFX` itself rather than a feature,
 - Includes (16): `MW2/include/bandpoly.h`: file scope; `MW2/src/animation.c`: file scope (2); `MW2/src/bandpoly.c`: file scope; `MW2/src/classtable.c`: file scope; `MW2/src/cockpit.c`: file scope; `MW2/src/directdraw.c`: file scope; `MW2/src/eyepoint.c`: file scope; `MW2/src/mapview.c`: file scope; `MW2/src/mechreload.c`: file scope; `MW2/src/mechviewpanel.c`: file scope; `MW2/src/object.c`: file scope; `MW2/src/shape.c`: file scope; `MW2/src/shapelists.c`: file scope; `MW2/src/simmain.c`: file scope; `MW2/src/targetpanel.c`: file scope
 - Pragmas that reproduce a unit's flags (4): `MW2/src/accel/queueface.c`: file scope (2); `MW2/src/keyboard.c`: file scope (2)
 
-### `MW2_GBL` (8 sites)
+### `MW2_GBL` (9 sites)
 
-- In a function: the edition's back end, what the shared code does for it, or the same computation written another way (3): `MW2/src/mechcollision.c`: `MoveMechWithCollisions`; `MW2/src/quadtree.c`: `BuildQuadtreeChild`; `MW2/src/weapons.c`: `SelectNextWeaponInGroup`
+- In a function: the edition's back end, what the shared code does for it, or the same computation written another way (4): `MW2/src/mechcollision.c`: `MoveMechWithCollisions`; `MW2/src/quadtree.c`: `BuildQuadtreeChild`; `MW2/src/shapebounds.c`: `ComputeShapeBounds`; `MW2/src/weapons.c`: `SelectNextWeaponInGroup`
 - A fragment included at the position of the object that holds it (3): `MW2/src/clock.c`: file scope; `MW2/src/config.c`: file scope; `MW2/src/objectanim.c`: file scope
 - Data and declarations that differ (2): `MW2/src/refreshmode.c`: file scope; `MW2/src/simmain.c`: file scope
 
