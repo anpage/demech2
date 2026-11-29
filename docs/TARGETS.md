@@ -86,7 +86,7 @@ functions in the original.
 | `MW2SHELL` | 770 | below the import thunks at `0x100492a2` |
 | `MW2` | 1537 | before the CRT at `0x10080490` |
 | `MW2GBL` | 1546 | before the CRT at `0x10080fa0` |
-| `MW2PREMERCS` | 1640 | before the import thunks at `0x1008aa62`, which precede the CRT |
+| `MW2PREMERCS` | 1667 | before the import thunks at `0x1008aa62`, which precede the CRT: the annotated functions, every one of them (Ghidra counts 1640, without the assembly routines it does not make functions of) |
 | `MW2MATROX` | 1597 | before the CRT at `0x10092d30` |
 | `MW23DFX` | 1574 | before the import thunks that precede Texus, at `0x100680b2`: every function `tools/edition.py --target MW23DFX functions` finds by tracing the code (Ghidra finds 1313) |
 | `MW2ATI` | 1427 | before the import thunks at `0x10065066`: every function `tools/edition.py --target MW2ATI functions` finds by tracing the code |

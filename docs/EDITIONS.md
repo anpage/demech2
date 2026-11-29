@@ -23,7 +23,7 @@ found.
 | C runtime | `LIBCMTD` (`/MTd`) | `LIBC` (`/ML`) | `LIBCMTD` (`/MTd`) | `LIBC` (`/ML`) | `LIBCMT` (`/MT`) | `LIBC` (`/ML`) | `LIBCMTD` (`/MTd`) | `LIBC` (`/ML`) |
 | Draws through | DirectDraw and VFX | ATI's 3D CIF (`ati3dcif.dll`), on DirectDraw | DirectDraw and VFX | S3's toolkit (`S3DTKW.DLL`), on DirectDraw; no VFX3D or VFXREND | Matrox's `MSI95.DLL` | VideoLogic's SGL (`sgl.dll`), PowerVR's scene graph library | DirectDraw and VFX | Glide 1.x (`GLIDE.DLL`), with 3dfx's Texus linked in |
 | Identity macros | none | `MW2_ACCEL`, `MW2_ATI` | `MW2_PREMERCS` | `MW2_ACCEL`, `MW2_S3` | `MW2_ACCEL`, `MW2_MATROX` | `MW2_ACCEL`, `MW2_POWERVR` | `MW2_GBL` | `MW2_ACCEL`, `MW2_3DFX` |
-| Game-code functions | 1537 | 1427 | 1640 | 1396 | 1597 | 1423 | 1546 | 1574 |
+| Game-code functions | 1537 | 1427 | 1667 | 1396 | 1597 | 1423 | 1546 | 1574 |
 
 ## How the source tells them apart
 

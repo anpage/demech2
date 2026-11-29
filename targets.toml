@@ -148,8 +148,8 @@ crt = '`/MTd` (static debug, predefines `_DEBUG`)'
 link = '`/DLL /DEBUG /INCREMENTAL:no`'
 built-in = ''
 output = 'MW2_PREMERCS.dll'
-total = 1640
-game-code = 'before the import thunks at `0x1008aa62`, which precede the CRT'
+total = 1667
+game-code = 'before the import thunks at `0x1008aa62`, which precede the CRT: the annotated functions, every one of them (Ghidra counts 1640, without the assembly routines it does not make functions of)'
 macros = ["MW2_PREMERCS"]
 
 [targets.MW2MATROX]
