@@ -38,7 +38,7 @@ MechTableEntry g_unk0x1001c318[32];
 
 // Guards the player table.
 // GLOBAL: NETMECHW 0x1001ca78
-CRITICAL_SECTION g_unk0x1001ca78;
+CRITICAL_SECTION g_playersLock;
 
 // GLOBAL: NETMECHW 0x1001ca90
 IronLantern0x160 g_unk0x1001ca90;
@@ -121,11 +121,11 @@ HBITMAP g_unk0x1001ee5c;
 
 // Guards the lobby's settings (g_unk0x1001ca90.m_settings).
 // GLOBAL: NETMECHW 0x1001ee60
-CRITICAL_SECTION g_unk0x1001ee60;
+CRITICAL_SECTION g_settingsLock;
 
 // The application GUID of NetMech's DirectPlay sessions.
 // GLOBAL: NETMECHW 0x100230f8
-GUID g_unk0x100230f8 = {0x528519a0, 0x1001, 0x11cf, {0x80, 0x5c, 0x00, 0xaa, 0x00, 0x44, 0x43, 0x1f}};
+GUID g_sessionGuid = {0x528519a0, 0x1001, 0x11cf, {0x80, 0x5c, 0x00, 0xaa, 0x00, 0x44, 0x43, 0x1f}};
 
 // The index in g_unk0x10023138 of the dialog that gets the lobby's dialog messages.
 // GLOBAL: NETMECHW 0x10023108
@@ -213,8 +213,8 @@ extern "C" MechS32 __stdcall Launcher(NetLaunchInfo* p_info)
 	while (PeekMessage(&msg, NULL, 0, 0, PM_REMOVE)) {
 	}
 
-	InitializeCriticalSection(&g_unk0x1001ee60);
-	InitializeCriticalSection(&g_unk0x1001ca78);
+	InitializeCriticalSection(&g_settingsLock);
+	InitializeCriticalSection(&g_playersLock);
 	g_unk0x1001ce10 = p_info;
 	p_info->m_unk0x14 = 0;
 
@@ -226,8 +226,8 @@ extern "C" MechS32 __stdcall Launcher(NetLaunchInfo* p_info)
 		InitCommonControls();
 		g_unk0x1001ca90.m_directPlay = g_unk0x1001ce10->m_directPlay;
 		if (!FUN_10003e52(g_hInstance)) {
-			DeleteCriticalSection(&g_unk0x1001ee60);
-			DeleteCriticalSection(&g_unk0x1001ca78);
+			DeleteCriticalSection(&g_settingsLock);
+			DeleteCriticalSection(&g_playersLock);
 			return FALSE;
 		}
 
@@ -235,12 +235,12 @@ extern "C" MechS32 __stdcall Launcher(NetLaunchInfo* p_info)
 			error = GetLastError();
 			sprintf(message, LoadResString(1), error);
 			MessageBox(NULL, message, LoadResString(2), MB_OK);
-			DeleteCriticalSection(&g_unk0x1001ee60);
-			DeleteCriticalSection(&g_unk0x1001ca78);
+			DeleteCriticalSection(&g_settingsLock);
+			DeleteCriticalSection(&g_playersLock);
 			return FALSE;
 		}
 	}
-	else if ((g_unk0x1001ce10->m_unk0x0c & 4) && g_unk0x1001ca90.m_unk0x00 != 2) {
+	else if ((g_unk0x1001ce10->m_unk0x0c & 4) && g_unk0x1001ca90.m_providerKind != IronLantern0x160::c_providerModem) {
 		FUN_10005adf();
 		g_unk0x1001ca90.m_settings.m_unk0x01 = 0;
 		g_unk0x1001ca90.m_hostId = 0;
@@ -293,19 +293,19 @@ extern "C" MechS32 __stdcall Launcher(NetLaunchInfo* p_info)
 		DeleteObject(g_unk0x10023168);
 		g_unk0x10023164 = NULL;
 		g_unk0x10023168 = NULL;
-		DeleteCriticalSection(&g_unk0x1001ee60);
-		DeleteCriticalSection(&g_unk0x1001ca78);
+		DeleteCriticalSection(&g_settingsLock);
+		DeleteCriticalSection(&g_playersLock);
 		return FALSE;
 	}
 
-	if ((g_unk0x1001ce10->m_unk0x0c & 4) && g_unk0x1001ca90.m_unk0x00 != 2) {
+	if ((g_unk0x1001ce10->m_unk0x0c & 4) && g_unk0x1001ca90.m_providerKind != IronLantern0x160::c_providerModem) {
 		FUN_100057ba();
 	}
 
 	if (!InitializeMw2Prj()) {
 		MessageBox(NULL, "The resource file MW2.PRJ could not be found.", "File not found", MB_OK);
-		DeleteCriticalSection(&g_unk0x1001ee60);
-		DeleteCriticalSection(&g_unk0x1001ca78);
+		DeleteCriticalSection(&g_settingsLock);
+		DeleteCriticalSection(&g_playersLock);
 		return FALSE;
 	}
 
@@ -362,7 +362,7 @@ extern "C" MechS32 __stdcall Launcher(NetLaunchInfo* p_info)
 		strncpy(mission, g_unk0x1001ca90.m_settings.m_unk0x44, 4);
 		strcat(mission, "SCN1");
 		strncpy(g_unk0x1001ce10->m_missionName, mission, p_info->m_missionNameSize);
-		if (g_unk0x1001ca90.m_unk0x00 == 2 && !g_unk0x1001ca90.m_isHost) {
+		if (g_unk0x1001ca90.m_providerKind == IronLantern0x160::c_providerModem && !g_unk0x1001ca90.m_isHost) {
 			g_unk0x10023188 = TRUE;
 		}
 	}
@@ -372,8 +372,8 @@ extern "C" MechS32 __stdcall Launcher(NetLaunchInfo* p_info)
 
 	g_unk0x1001ce10->m_directPlay = g_unk0x1001ca90.m_directPlay;
 	FUN_10005b5d(g_unk0x1001ce10->m_playerIds);
-	DeleteCriticalSection(&g_unk0x1001ee60);
-	DeleteCriticalSection(&g_unk0x1001ca78);
+	DeleteCriticalSection(&g_settingsLock);
+	DeleteCriticalSection(&g_playersLock);
 	return g_unk0x1001ca90.m_unk0x158;
 }
 
@@ -387,7 +387,7 @@ void FUN_10003cb7()
 		g_unk0x1001ca90.m_unk0x158 = 0;
 		FUN_100042ab();
 	}
-	else if (g_unk0x1001ca90.m_unk0x00 == 2) {
+	else if (g_unk0x1001ca90.m_providerKind == IronLantern0x160::c_providerModem) {
 		if (g_unk0x1001ca90.m_isHost) {
 			FUN_1000ff61();
 			FUN_10005023(2);
@@ -406,7 +406,7 @@ void FUN_10003cb7()
 				FUN_10005023(0);
 			}
 			else {
-				FUN_1000b0c8();
+				ClearPlayers();
 				if (g_unk0x1001ce10->m_unk0x0c & 4) {
 					FUN_10005023(1);
 				}
@@ -421,7 +421,7 @@ void FUN_10003cb7()
 				FUN_10005023(0);
 			}
 			else {
-				FUN_1000b0c8();
+				ClearPlayers();
 				FUN_10005023(1);
 			}
 			break;
@@ -573,7 +573,7 @@ void FUN_100041f5()
 {
 	FUN_10004118();
 	if (g_unk0x1001ca90.m_directPlay) {
-		FUN_1000b54e(g_unk0x1001ca90.m_playerId);
+		PlayerLeft(g_unk0x1001ca90.m_playerId);
 		g_unk0x1001ca90.m_directPlay->DestroyPlayer(g_unk0x1001ca90.m_playerId);
 		g_unk0x1001ca90.m_directPlay->Close();
 		g_unk0x1001ca90.m_directPlay->Release();
@@ -1083,12 +1083,12 @@ MechS32 FUN_10005023(MechS32 p_state)
 		case 1:
 			FUN_10003ec8();
 			if (previous) {
-				FUN_1000b54e(g_unk0x1001ca90.m_playerId);
+				PlayerLeft(g_unk0x1001ca90.m_playerId);
 				g_unk0x1001ca90.m_directPlay->DestroyPlayer(g_unk0x1001ca90.m_playerId);
 				g_unk0x1001ca90.m_directPlay->Close();
 				FUN_10005a9a();
 			}
-			else if (g_unk0x1001ca90.m_unk0x00 == 2) {
+			else if (g_unk0x1001ca90.m_providerKind == IronLantern0x160::c_providerModem) {
 				g_unk0x1001ce10->m_unk0x14 |= 1;
 			}
 
@@ -1135,10 +1135,10 @@ MechS32 FUN_10005023(MechS32 p_state)
 
 			if (result) {
 				SetFocus(GetDlgItem(g_unk0x10023138[g_unk0x10023108], 0x41c));
-				EnterCriticalSection(&g_unk0x1001ee60);
+				EnterCriticalSection(&g_settingsLock);
 				g_unk0x1001ca90.m_settings.m_unk0x00 &= ~1;
 				g_unk0x1001ca90.m_settings.m_unk0x02 = 0;
-				LeaveCriticalSection(&g_unk0x1001ee60);
+				LeaveCriticalSection(&g_settingsLock);
 			}
 
 			break;
@@ -1153,7 +1153,7 @@ MechS32 FUN_10005023(MechS32 p_state)
 
 			if (result) {
 				SetFocus(GetDlgItem(g_unk0x10023138[g_unk0x10023108], 0x3f2));
-				if (previous != 9 || g_unk0x1001ca90.m_unk0x00 != 2) {
+				if (previous != 9 || g_unk0x1001ca90.m_providerKind != IronLantern0x160::c_providerModem) {
 					g_unk0x10023178 = 1;
 				}
 				else {
@@ -1277,7 +1277,7 @@ void FUN_100057ba()
 		g_unk0x1001ce18[i] = 0xff;
 	}
 
-	FUN_1000b0c8();
+	ClearPlayers();
 }
 
 // Makes room in the game options for the player p_player, who took the slot p_index: the team
@@ -1291,7 +1291,7 @@ void FUN_100057fa(NetPlayer p_player, MechS32 p_index)
 	MechS32 i;
 	MechU8 low;
 
-	EnterCriticalSection(&g_unk0x1001ee60);
+	EnterCriticalSection(&g_settingsLock);
 
 	high = g_unk0x1001ca90.m_settings.m_unk0x01 >> p_index;
 	low = g_unk0x1001ca90.m_settings.m_unk0x01 & ((1 << p_index) - 1);
@@ -1303,12 +1303,12 @@ void FUN_100057fa(NetPlayer p_player, MechS32 p_index)
 	high &= 0xfe;
 	g_unk0x1001ca90.m_settings.m_unk0x02 = (high << p_index) | low;
 
-	for (i = FUN_1000b0b3() - 1; i > p_index; i--) {
+	for (i = GetPlayerCount() - 1; i > p_index; i--) {
 		strncpy(g_unk0x1001ca90.m_settings.m_mechs[i], g_unk0x1001ca90.m_settings.m_mechs[i - 1], 8);
 		g_unk0x1001ce18[i] = g_unk0x1001ce18[i - 1];
 	}
 
-	LeaveCriticalSection(&g_unk0x1001ee60);
+	LeaveCriticalSection(&g_settingsLock);
 }
 
 // Removes the slot p_index from the game options: the team and ready bits and the mech files of
@@ -1320,7 +1320,7 @@ void FUN_10005923(MechS32 p_index)
 	MechS32 i;
 	MechU8 low;
 
-	EnterCriticalSection(&g_unk0x1001ee60);
+	EnterCriticalSection(&g_settingsLock);
 
 	high = g_unk0x1001ca90.m_settings.m_unk0x01 >> (p_index + 1);
 	low = g_unk0x1001ca90.m_settings.m_unk0x01 & ((1 << p_index) - 1);
@@ -1330,7 +1330,7 @@ void FUN_10005923(MechS32 p_index)
 	low = g_unk0x1001ca90.m_settings.m_unk0x02 & ((1 << p_index) - 1);
 	g_unk0x1001ca90.m_settings.m_unk0x02 = (high << p_index) | low;
 
-	for (i = p_index; i < FUN_1000b0b3(); i++) {
+	for (i = p_index; i < GetPlayerCount(); i++) {
 		strncpy(g_unk0x1001ca90.m_settings.m_mechs[i], g_unk0x1001ca90.m_settings.m_mechs[i + 1], 8);
 		g_unk0x1001ce18[i] = g_unk0x1001ce18[i + 1];
 	}
@@ -1338,7 +1338,7 @@ void FUN_10005923(MechS32 p_index)
 	strcpy(g_unk0x1001ca90.m_settings.m_mechs[i], "");
 	g_unk0x1001ce18[i] = 0xff;
 
-	LeaveCriticalSection(&g_unk0x1001ee60);
+	LeaveCriticalSection(&g_settingsLock);
 }
 
 // Lets new players join the session; returns whether they couldn't already.

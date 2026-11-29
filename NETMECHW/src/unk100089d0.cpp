@@ -54,7 +54,7 @@ void FUN_100089d0(HWND p_dialog, MechS32 p_force)
 	unused0 = 0;
 	unused1 = 5;
 	if (p_force || g_unk0x1001ca90.FUN_100035c0()) {
-		EnterCriticalSection(&g_unk0x1001ee60);
+		EnterCriticalSection(&g_settingsLock);
 		flags = g_unk0x1001ca90.m_settings.m_options.m_bits;
 
 		if (g_unk0x1001ca90.m_settings.m_unk0x44[0]) {
@@ -68,9 +68,9 @@ void FUN_100089d0(HWND p_dialog, MechS32 p_force)
 		}
 
 		count = i = 0;
-		EnterCriticalSection(&g_unk0x1001ca78);
+		EnterCriticalSection(&g_playersLock);
 		while (i < 8) {
-			if (FUN_1000afa8(i, &player)) {
+			if (GetPlayerInSlot(i, &player)) {
 				id = g_unk0x10023708[count++];
 				SetDlgItemText(p_dialog, id, player.m_name);
 			}
@@ -78,7 +78,7 @@ void FUN_100089d0(HWND p_dialog, MechS32 p_force)
 			i++;
 		}
 
-		LeaveCriticalSection(&g_unk0x1001ca78);
+		LeaveCriticalSection(&g_playersLock);
 		while (count < 8) {
 			id = g_unk0x10023708[count];
 			SetDlgItemText(p_dialog, id, "");
@@ -103,7 +103,7 @@ void FUN_100089d0(HWND p_dialog, MechS32 p_force)
 		SetDlgItemText(p_dialog, 0x3fb, text);
 
 		g_unk0x1001ca90.FUN_10003620();
-		LeaveCriticalSection(&g_unk0x1001ee60);
+		LeaveCriticalSection(&g_settingsLock);
 	}
 }
 

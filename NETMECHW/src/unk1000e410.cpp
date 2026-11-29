@@ -36,12 +36,12 @@ void FUN_1000e410(HWND p_dialog, MechS32 p_force)
 	unused0 = 0;
 	unused1 = 5;
 	if (p_force || g_unk0x1001ca90.FUN_100035c0() || g_unk0x1001ca90.m_isHost) {
-		EnterCriticalSection(&g_unk0x1001ee60);
+		EnterCriticalSection(&g_settingsLock);
 		if (g_unk0x1001ca90.m_settings.m_unk0x44[0]) {
 			count = i = 0;
-			EnterCriticalSection(&g_unk0x1001ca78);
+			EnterCriticalSection(&g_playersLock);
 			while (i < 8) {
-				if (FUN_1000afa8(i, &player)) {
+				if (GetPlayerInSlot(i, &player)) {
 					id = g_unk0x10023708[count];
 					SetDlgItemText(p_dialog, id, player.m_name);
 
@@ -58,7 +58,7 @@ void FUN_1000e410(HWND p_dialog, MechS32 p_force)
 				i++;
 			}
 
-			LeaveCriticalSection(&g_unk0x1001ca78);
+			LeaveCriticalSection(&g_playersLock);
 			while (count < 8) {
 				id = g_unk0x10023708[count];
 				SetDlgItemText(p_dialog, id, "");
@@ -68,7 +68,7 @@ void FUN_1000e410(HWND p_dialog, MechS32 p_force)
 		}
 
 		g_unk0x1001ca90.FUN_10003620();
-		LeaveCriticalSection(&g_unk0x1001ee60);
+		LeaveCriticalSection(&g_settingsLock);
 	}
 }
 
@@ -109,11 +109,11 @@ BOOL CALLBACK FUN_1000e58d(HWND p_dialog, UINT p_message, WPARAM p_wParam, LPARA
 			g_chatLog.Restore();
 			SetDlgItemText(p_dialog, 0x432, g_unk0x1001ca90.m_isHost ? LoadResString(0x77) : LoadResString(0x78));
 			FUN_1000e410(p_dialog, TRUE);
-			EnterCriticalSection(&g_unk0x1001ee60);
+			EnterCriticalSection(&g_settingsLock);
 			EnableWindow(GetDlgItem(p_dialog, 0x434), g_unk0x1001ca90.m_settings.m_unk0x00 & 2);
 			EnableWindow(GetDlgItem(p_dialog, 0x438), g_unk0x1001ca90.m_settings.m_unk0x00 & 2);
 			EnableWindow(GetDlgItem(p_dialog, 0x7d3), g_unk0x1001ca90.m_settings.m_unk0x00 & 2);
-			LeaveCriticalSection(&g_unk0x1001ee60);
+			LeaveCriticalSection(&g_settingsLock);
 			g_unk0x1001ca90.m_unk0x15c = 8;
 		}
 		else {
@@ -136,7 +136,7 @@ BOOL CALLBACK FUN_1000e58d(HWND p_dialog, UINT p_message, WPARAM p_wParam, LPARA
 			return FALSE;
 		}
 
-		FUN_1000afa8(i, &player);
+		GetPlayerInSlot(i, &player);
 		SetTextColor((HDC) p_wParam, player.m_team ? RGB(0, 0x80, 0) : RGB(0x80, 0, 0));
 		SetBkColor((HDC) p_wParam, GetSysColor(COLOR_BTNFACE));
 		return (BOOL) GetSysColorBrush(COLOR_BTNFACE);
@@ -287,18 +287,18 @@ BOOL CALLBACK FUN_1000e58d(HWND p_dialog, UINT p_message, WPARAM p_wParam, LPARA
 			if (g_unk0x1001ca90.m_settings.m_unk0x49 < g_unk0x10023390) {
 				MessageBox(g_unk0x10023138[g_unk0x10023108], LoadResString(0x84), LoadResString(0x79), MB_OK);
 			}
-			else if (FUN_1000b0b3() == 1) {
+			else if (GetPlayerCount() == 1) {
 				MessageBox(g_unk0x10023138[g_unk0x10023108], LoadResString(0x85), LoadResString(0x79), MB_OK);
 			}
 			else if (g_unk0x1001ca90.m_isHost) {
 				g_unk0x1001ca90.FUN_10003620();
 				g_unk0x1001ca90.FUN_1000f050();
-				FUN_1000b6cb(&g_unk0x1001ca90.m_savedSettings);
+				ApplySettings(&g_unk0x1001ca90.m_savedSettings);
 			}
 			else {
 				ready = TRUE;
-				FUN_1000c08c(1, &ready, sizeof(ready), 0);
-				FUN_1000c072();
+				SendSettingsChange(1, &ready, sizeof(ready), 0);
+				SkipNextSettings();
 			}
 
 			break;
@@ -306,12 +306,12 @@ BOOL CALLBACK FUN_1000e58d(HWND p_dialog, UINT p_message, WPARAM p_wParam, LPARA
 			if (g_unk0x1001ca90.m_isHost) {
 				g_unk0x1001ca90.FUN_10003620();
 				g_unk0x1001ca90.FUN_1000f0a0();
-				FUN_1000b6cb(&g_unk0x1001ca90.m_savedSettings);
+				ApplySettings(&g_unk0x1001ca90.m_savedSettings);
 			}
 			else {
 				ready = FALSE;
-				FUN_1000c08c(1, &ready, sizeof(ready), 0);
-				FUN_1000c072();
+				SendSettingsChange(1, &ready, sizeof(ready), 0);
+				SkipNextSettings();
 			}
 
 			break;

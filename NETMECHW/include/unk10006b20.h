@@ -53,6 +53,17 @@ struct CopperField0x4d {
 // SIZE 0x160
 class IronLantern0x160 {
 public:
+	// The kinds of service provider GetProviderKind tells apart, by the first word of the
+	// provider's name (strings 0x7c to 0x80). Hosting and joining handle only the modem and WinSock.
+	enum {
+		c_providerOther = 0,
+		c_providerModem = 2,    // "MODEM"
+		c_providerWinsock = 3,  // "WINSOCK"
+		c_providerDwango = 4,   // "DWANGO"
+		c_providerCatapult = 5, // "CATAPULT"
+		c_providerTens = 6      // "TENS"
+	};
+
 	IronLantern0x160();
 	~IronLantern0x160();
 
@@ -60,25 +71,25 @@ public:
 	// FUNCTION: NETMECHW 0x100035c0
 	MechS32 FUN_100035c0()
 	{
-		return memcmp(&m_savedSettings, &m_settings, sizeof(m_settings)) || FUN_1000b0b3() != m_savedPlayerCount;
+		return memcmp(&m_savedSettings, &m_settings, sizeof(m_settings)) || GetPlayerCount() != m_savedPlayerCount;
 	}
 
 	// FUNCTION: NETMECHW 0x10003620
 	void FUN_10003620()
 	{
 		m_savedSettings = m_settings;
-		m_savedPlayerCount = FUN_1000b0b3();
+		m_savedPlayerCount = GetPlayerCount();
 	}
 
 	// Marks the local player ready in the saved options (FUN_1000e58d).
 	// FUNCTION: NETMECHW 0x1000f050
-	void FUN_1000f050() { m_savedSettings.m_unk0x02 |= 1 << FUN_1000b02b(m_playerId); }
+	void FUN_1000f050() { m_savedSettings.m_unk0x02 |= 1 << FindPlayerSlot(m_playerId); }
 
 	// Marks the local player not ready in the saved options (FUN_1000e58d).
 	// FUNCTION: NETMECHW 0x1000f0a0
-	void FUN_1000f0a0() { m_savedSettings.m_unk0x02 &= ~(MechU8) (1 << FUN_1000b02b(m_playerId)); }
+	void FUN_1000f0a0() { m_savedSettings.m_unk0x02 &= ~(MechU8) (1 << FindPlayerSlot(m_playerId)); }
 
-	undefined4 m_unk0x00;                  // 0x00
+	MechU32 m_providerKind;                // 0x00: the service provider's kind (GetProviderKind)
 	LPGUID m_unk0x04;                      // 0x04: the service provider (DirectPlayCreate)
 	LPDIRECTPLAY m_directPlay;             // 0x08
 	DPSESSIONDESC m_sessionDesc;           // 0x0c

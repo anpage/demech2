@@ -15,45 +15,44 @@
 HBITMAP g_unk0x1001ee78;
 
 // GLOBAL: NETMECHW 0x1001ee80
-MechChar g_unk0x1001ee80[256];
+MechChar g_firstWord[256];
 
 // Returns the first word of p_name, in upper case, in a static buffer.
 // FUNCTION: NETMECHW 0x10006060
-MechChar* FUN_10006060(MechChar* p_name)
+MechChar* UpperFirstWord(MechChar* p_name)
 {
 	MechChar name[256];
 
 	strncpy(name, p_name, sizeof(name) - 2);
 	_strupr(name);
-	strcpy(g_unk0x1001ee80, strtok(name, " "));
-	return g_unk0x1001ee80;
+	strcpy(g_firstWord, strtok(name, " "));
+	return g_firstWord;
 }
 
-// The kind of the DirectPlay service provider p_name: 2 to 6 for the providers named by the
-// strings 0x7c to 0x80, 0 for any other.
+// The kind of the DirectPlay service provider p_name, from the first word of its name.
 // FUNCTION: NETMECHW 0x100060dc
-MechS32 FUN_100060dc(MechChar* p_name)
+MechS32 GetProviderKind(MechChar* p_name)
 {
 	MechChar* name;
 
-	name = FUN_10006060(p_name);
+	name = UpperFirstWord(p_name);
 	if (!strcmp(name, LoadResString(0x7c))) {
-		return 2;
+		return IronLantern0x160::c_providerModem;
 	}
 	else if (!strcmp(name, LoadResString(0x7d))) {
-		return 3;
+		return IronLantern0x160::c_providerWinsock;
 	}
 	else if (!strcmp(name, LoadResString(0x7e))) {
-		return 4;
+		return IronLantern0x160::c_providerDwango;
 	}
 	else if (!strcmp(name, LoadResString(0x7f))) {
-		return 5;
+		return IronLantern0x160::c_providerCatapult;
 	}
 	else if (!strcmp(name, LoadResString(0x80))) {
-		return 6;
+		return IronLantern0x160::c_providerTens;
 	}
 	else {
-		return 0;
+		return IronLantern0x160::c_providerOther;
 	}
 }
 
@@ -111,7 +110,7 @@ MechS32 FUN_1000633a(HWND p_dialog)
 	strcpy(g_unk0x1001ca90.m_playerName, name);
 	g_unk0x1001ca90.m_unk0x04 = (LPGUID) SendMessage(listBox, LB_GETITEMDATA, index, 0);
 	SendMessage(listBox, LB_GETTEXT, index, (LPARAM) provider);
-	g_unk0x1001ca90.m_unk0x00 = FUN_100060dc(provider);
+	g_unk0x1001ca90.m_providerKind = GetProviderKind(provider);
 	return TRUE;
 }
 
@@ -227,7 +226,7 @@ BOOL CALLBACK FUN_1000654c(HWND p_dialog, UINT p_message, WPARAM p_wParam, LPARA
 				FUN_10005d9e(g_unk0x1001ca90.m_playerName, strlen(g_unk0x1001ca90.m_playerName) + 1);
 				created = DirectPlayCreate(g_unk0x1001ca90.m_unk0x04, &g_unk0x1001ca90.m_directPlay, NULL) & 0xfff;
 				g_unk0x1001ca90.m_directPlay->GetCaps(&caps);
-				if (caps.dwHundredBaud < 96 && g_unk0x1001ca90.m_unk0x00 == 2) {
+				if (caps.dwHundredBaud < 96 && g_unk0x1001ca90.m_providerKind == IronLantern0x160::c_providerModem) {
 					MessageBox(p_dialog, LoadResString(0x88), LoadResString(0x79), MB_OK);
 				}
 

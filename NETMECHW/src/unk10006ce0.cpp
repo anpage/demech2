@@ -38,7 +38,7 @@ MechS32 HostSession(HWND p_dialog)
 	g_unk0x1001ca90.m_sessionDesc.dwSize = sizeof(g_unk0x1001ca90.m_sessionDesc);
 	g_unk0x1001ca90.m_sessionDesc.dwMaxPlayers = 8;
 	g_unk0x1001ca90.m_sessionDesc.dwFlags = DPOPEN_CREATESESSION;
-	g_unk0x1001ca90.m_sessionDesc.guidSession = g_unk0x100230f8;
+	g_unk0x1001ca90.m_sessionDesc.guidSession = g_sessionGuid;
 	strcpy(g_unk0x1001ca90.m_sessionDesc.szPassword, "");
 	strcpy(g_unk0x1001ca90.m_sessionDesc.szSessionName, g_unk0x1001ca90.m_playerName);
 
@@ -73,7 +73,7 @@ MechS32 HostSession(HWND p_dialog)
 
 	strcpy(name, g_unk0x1001ca90.m_playerName);
 	name[DPSHORTNAMELEN] = '\0';
-	FUN_1000b400(g_unk0x1001ca90.m_playerId, name);
+	PlayerJoined(g_unk0x1001ca90.m_playerId, name);
 
 	g_unk0x10023128 = CreateThread(NULL, 0, ReceiveThread, HostMessageHandler, 0, &g_unk0x1001ce20);
 	g_unk0x1002312c = CreateThread(NULL, 0, BroadcastSettingsThread, HostMessageHandler, 0, &g_unk0x1001ce14);
@@ -110,7 +110,7 @@ MechS32 JoinSession(HWND p_dialog)
 	desc.dwSize = sizeof(desc);
 	desc.dwMaxPlayers = 8;
 	desc.dwFlags = DPOPEN_OPENSESSION;
-	desc.guidSession = g_unk0x100230f8;
+	desc.guidSession = g_sessionGuid;
 	strcpy(desc.szPassword, "");
 	strcpy(desc.szSessionName, g_unk0x1001ca90.m_playerName);
 
@@ -150,7 +150,7 @@ MechS32 JoinSession(HWND p_dialog)
 
 	strcpy(name, g_unk0x1001ca90.m_playerName);
 	name[DPSHORTNAMELEN] = '\0';
-	FUN_1000b400(g_unk0x1001ca90.m_playerId, name);
+	PlayerJoined(g_unk0x1001ca90.m_playerId, name);
 
 	g_unk0x10023128 = CreateThread(NULL, 0, ReceiveThread, ClientMessageHandler, 0, &g_unk0x1001ce20);
 	g_unk0x10023130 = CreateThread(NULL, 0, WatchPlayersThread, NULL, 0, &g_unk0x1001ee54);
@@ -180,7 +180,12 @@ BOOL CALLBACK FUN_100072a2(HWND p_dialog, UINT p_message, WPARAM p_wParam, LPARA
 				g_sessionList = new SessionList(GetDlgItem(p_dialog, 0x418));
 			}
 
-			SetDlgItemText(p_dialog, IDOK, g_unk0x1001ca90.m_unk0x00 == 2 ? LoadResString(0x8a) : LoadResString(0x89));
+			SetDlgItemText(
+				p_dialog,
+				IDOK,
+				g_unk0x1001ca90.m_providerKind == IronLantern0x160::c_providerModem ? LoadResString(0x8a)
+																					: LoadResString(0x89)
+			);
 			EnableWindow(GetDlgItem(p_dialog, IDOK), FALSE);
 			SendMessage(GetDlgItem(p_dialog, 0x42b), LB_RESETCONTENT, 0, 0);
 			g_sessionList->Restart();
@@ -245,30 +250,30 @@ BOOL CALLBACK FUN_100072a2(HWND p_dialog, UINT p_message, WPARAM p_wParam, LPARA
 		notify = HIWORD(p_wParam);
 		switch (command) {
 		case IDOK:
-			switch (g_unk0x1001ca90.m_unk0x00) {
-			case 3:
+			switch (g_unk0x1001ca90.m_providerKind) {
+			case IronLantern0x160::c_providerWinsock:
 				if (JoinSession(p_dialog)) {
 					FUN_10005023(3);
 				}
 
 				break;
-			case 2:
+			case IronLantern0x160::c_providerModem:
 				if (FUN_1000f8e0(p_dialog)) {
 					FUN_10005023(3);
 				}
 
 				break;
-			case 0:
-			case 4:
-			case 5:
-			case 6:
+			case IronLantern0x160::c_providerOther:
+			case IronLantern0x160::c_providerDwango:
+			case IronLantern0x160::c_providerCatapult:
+			case IronLantern0x160::c_providerTens:
 				MessageBeep((UINT) -1);
 				break;
 			}
 
 			break;
 		case 0x7e0:
-			if (g_unk0x1001ca90.m_unk0x00 == 2) {
+			if (g_unk0x1001ca90.m_providerKind == IronLantern0x160::c_providerModem) {
 				FUN_10005e50(g_unk0x1001cbf0, sizeof(g_unk0x1001cbf0));
 				WinHelp(p_dialog, g_unk0x1001cbf0, HELP_CONTEXT, 2);
 			}
@@ -293,8 +298,8 @@ BOOL CALLBACK FUN_100072a2(HWND p_dialog, UINT p_message, WPARAM p_wParam, LPARA
 			}
 
 			hosted = TRUE;
-			switch (g_unk0x1001ca90.m_unk0x00) {
-			case 3:
+			switch (g_unk0x1001ca90.m_providerKind) {
+			case IronLantern0x160::c_providerWinsock:
 				hosted = HostSession(p_dialog);
 				if (hosted) {
 					if (g_unk0x10023368) {
@@ -306,16 +311,16 @@ BOOL CALLBACK FUN_100072a2(HWND p_dialog, UINT p_message, WPARAM p_wParam, LPARA
 				}
 
 				break;
-			case 2:
+			case IronLantern0x160::c_providerModem:
 				if (FUN_1000fca7(p_dialog)) {
 					FUN_10005023(2);
 				}
 
 				break;
-			case 0:
-			case 4:
-			case 5:
-			case 6:
+			case IronLantern0x160::c_providerOther:
+			case IronLantern0x160::c_providerDwango:
+			case IronLantern0x160::c_providerCatapult:
+			case IronLantern0x160::c_providerTens:
 				MessageBeep((UINT) -1);
 				break;
 			}
@@ -362,7 +367,7 @@ BOOL FAR PASCAL AddSessionPlayer(DPID p_id, LPSTR p_friendlyName, LPSTR, DWORD, 
 
 	strcpy(name, p_friendlyName);
 	name[DPSHORTNAMELEN] = '\0';
-	FUN_1000b400(p_id, name);
+	PlayerJoined(p_id, name);
 	return TRUE;
 }
 
@@ -371,7 +376,7 @@ void FUN_10007b30(HWND p_hWnd)
 {
 	RegisterHotKey(p_hWnd, 200, MOD_ALT, 'G');
 
-	if (g_unk0x1001ca90.m_unk0x00 == 2) {
+	if (g_unk0x1001ca90.m_providerKind == IronLantern0x160::c_providerModem) {
 		RegisterHotKey(p_hWnd, 202, MOD_ALT, 'D');
 	}
 	else {

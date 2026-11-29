@@ -67,7 +67,7 @@ void ChatLog::AddLine(DPID p_from, MechChar* p_text)
 	GetScrollInfo(m_listBox, SB_VERT, &scrollInfo);
 
 	if (p_from) {
-		FUN_1000aeff(p_from, &player);
+		GetPlayer(p_from, &player);
 		strcpy(text, player.m_name);
 		strcat(text, "\t");
 		body = strchr(text, '\t') + 1;
@@ -356,7 +356,7 @@ void ChatLog::SendToTeam(HWND p_dialog)
 	MechChar text[400];
 
 	to = 0;
-	teamMask = 1 << FUN_1000aeff(g_unk0x1001ca90.m_playerId, &self);
+	teamMask = 1 << GetPlayer(g_unk0x1001ca90.m_playerId, &self);
 	myTeam = self.m_team;
 
 	GetDlgItemText(p_dialog, 0x3f2, text, sizeof(text));
@@ -366,10 +366,10 @@ void ChatLog::SendToTeam(HWND p_dialog)
 		}
 		else {
 			i = 0;
-			EnterCriticalSection(&g_unk0x1001ca78);
+			EnterCriticalSection(&g_playersLock);
 
 			while (i < 8) {
-				if (FUN_1000afa8(i, &player)) {
+				if (GetPlayerInSlot(i, &player)) {
 					team = player.m_team;
 					// The original compares the teams with an exclusive or (cmp eax, [myTeam]).
 					if (!(team ^ myTeam) && player.m_id != g_unk0x1001ca90.m_playerId) {
@@ -387,7 +387,7 @@ void ChatLog::SendToTeam(HWND p_dialog)
 				i++;
 			}
 
-			LeaveCriticalSection(&g_unk0x1001ca78);
+			LeaveCriticalSection(&g_playersLock);
 			Send(g_unk0x1001ca90.m_playerId, g_unk0x1001ca90.m_playerId, text);
 		}
 	}
@@ -409,7 +409,7 @@ void ChatLog::Send(DPID p_from, DPID p_to, MechChar* p_text)
 	message = &packet;
 	message->m_tag = NetMessage::c_tagCP;
 	chat = (Message*) message->m_data;
-	FUN_1000aeff(g_unk0x1001ca90.m_playerId, &self);
+	GetPlayer(g_unk0x1001ca90.m_playerId, &self);
 
 	if (p_from) {
 		strcpy(chat->m_name, self.m_name);

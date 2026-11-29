@@ -41,7 +41,7 @@ void FUN_1000d250(HWND p_dialog, MechS32 p_force)
 	i = 0;
 	if (g_unk0x1001ca90.FUN_100035c0() || p_force) {
 		while (i < 8) {
-			if (FUN_1000afa8(i, &player)) {
+			if (GetPlayerInSlot(i, &player)) {
 				id = g_unk0x10023708[count++];
 				SetDlgItemText(p_dialog, id, player.m_name);
 			}
@@ -250,9 +250,9 @@ void FUN_1000d91f(HWND p_dialog, MechS32 p_force)
 	count1 = 0;
 	i = 0;
 	if (g_unk0x1001ca90.FUN_100035c0() || p_force) {
-		EnterCriticalSection(&g_unk0x1001ca78);
+		EnterCriticalSection(&g_playersLock);
 		while (i < 8) {
-			if (FUN_1000afa8(i, &player)) {
+			if (GetPlayerInSlot(i, &player)) {
 				if (player.m_team == 1) {
 					id = g_unk0x10023708[8 + count1++];
 				}
@@ -266,8 +266,8 @@ void FUN_1000d91f(HWND p_dialog, MechS32 p_force)
 			i++;
 		}
 
-		LeaveCriticalSection(&g_unk0x1001ca78);
-		FUN_1000aeff(g_unk0x1001ca90.m_playerId, &player);
+		LeaveCriticalSection(&g_playersLock);
+		GetPlayer(g_unk0x1001ca90.m_playerId, &player);
 
 		if (player.m_team == 0 && count0 == 1) {
 			EnableWindow(GetDlgItem(p_dialog, 0x42c), FALSE);
@@ -459,11 +459,11 @@ BOOL CALLBACK FUN_1000dae1(HWND p_dialog, UINT p_message, WPARAM p_wParam, LPARA
 			break;
 		case 0x42c:
 			if (g_unk0x1001ca90.m_isHost) {
-				FUN_1000c08c(0, NULL, 0, 0);
+				SendSettingsChange(0, NULL, 0, 0);
 			}
 			else {
-				FUN_1000c08c(0, NULL, 0, 0);
-				FUN_1000c072();
+				SendSettingsChange(0, NULL, 0, 0);
+				SkipNextSettings();
 			}
 
 			break;

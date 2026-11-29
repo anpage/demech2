@@ -406,16 +406,19 @@ DWORD WINAPI SessionThread(LPVOID)
 
 				memset(&desc, 0, sizeof(desc));
 				desc.dwSize = sizeof(desc);
-				desc.guidSession = g_unk0x100230f8;
+				desc.guidSession = g_sessionGuid;
 				strcpy(desc.szPassword, "");
-				result = g_unk0x1001ca90.m_directPlay->EnumSessions(
-							 &desc,
-							 1000,
-							 EnumSessionsCallback,
-							 &context,
-							 (g_unk0x1001ca90.m_unk0x00 == 2 ? DPENUMSESSIONS_PREVIOUS : 0) + DPENUMSESSIONS_AVAILABLE
-						 ) &
-						 0xff;
+				result =
+					g_unk0x1001ca90.m_directPlay->EnumSessions(
+						&desc,
+						1000,
+						EnumSessionsCallback,
+						&context,
+						(g_unk0x1001ca90.m_providerKind == IronLantern0x160::c_providerModem ? DPENUMSESSIONS_PREVIOUS
+																							 : 0) +
+							DPENUMSESSIONS_AVAILABLE
+					) &
+					0xff;
 
 				g_sessionList->EnumPlayers();
 			}

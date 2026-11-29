@@ -19,14 +19,14 @@
 0x10002424 ClientMessageHandler unk10002140.cpp rename add=zqam deleted=zqal message=zqaj name=zqai system=zqak
 0x1000268a FUN_1000268a unk100025f0.cpp rename command=zqao dc=zqam info=zqal memoryDC=zqaj notify=zqak paint=zqai rect=zqan
 0x10002e0e FUN_10002e0e unk100025f0.cpp rename index=zqal listBox=zqaj text=zqai unused0=zqak unused1=zqam
-0x10002ec3 FUN_10002ec3 unk100025f0.cpp pad 1 rename description=zqam index=zqao mech=zqan mechList=zqal name=zqak text=zqap variant=zqai variantList=zqaj
-0x10003154 FUN_10003154 unk100025f0.cpp rename i=zqai index=zqaj
+0x10002ec3 FUN_10002ec3 unk100025f0.cpp rename description=zqam index=zqao mech=zqan mechList=zqal name=zqak text=zqap variant=zqai variantList=zqaj
+0x10003154 FUN_10003154 unk100025f0.cpp pad 1 rename i=zqai index=zqaj
 0x100031f8 CopyPlayerMech unk100025f0.cpp rename find=zqam findData=zqal index=zqaj more=zqai path=zqan source=zqak
 0x10003684 Launcher unk10003660.cpp rename done=zqal error=zqao i=zqak message=zqan mission=zqai msg=zqaj options=zqam peeked=zqaa unused=zqap
-0x100042d9 FUN_100042d9 unk10003660.cpp pad 13 rename button=zqal changed=zqam command=zqan dc=zqaj index=zqaa index2=zqab menu=zqao notify=zqak palette=zqai text=zqap
+0x100042d9 FUN_100042d9 unk10003660.cpp pad 6 rename button=zqal changed=zqam command=zqan dc=zqaj index=zqaa index2=zqab menu=zqao notify=zqak palette=zqai text=zqap
 0x10004a40 FUN_10004a40 unk10003660.cpp rename bits=zqap count=zqai data=zqal dc=zqak i=zqan info=zqao memory=zqam palette=zqaa resource=zqaj
 0x10004be3 FUN_10004be3 unk10003660.cpp rename bitmap=zqan dc=zqaj focus=zqal id=zqam info=zqak item=zqai
-0x10005023 FUN_10005023 unk10003660.cpp pad 1 rename options=zqak previous=zqaj result=zqai
+0x10005023 FUN_10005023 unk10003660.cpp pad 12 rename options=zqak previous=zqaj result=zqai
 0x100057fa FUN_100057fa unk10003660.cpp rename high=zqai i=zqaj low=zqak
 0x10005923 FUN_10005923 unk10003660.cpp rename high=zqai i=zqaj low=zqak
 0x10005cdc FUN_10005cdc unk10003660.cpp rename key=zqaj result=zqai type=zqak
@@ -50,17 +50,17 @@
 0x1000a650 FUN_1000a650 unk1000a650.c rename code=zqal index=zqam length=zqao line=zqak missionName=zqan name=zqai text=zqaj
 0x1000a7b3 LoadMissionText unk1000a650.c rename data=zqai i=zqak id=zqaj size=zqam text=zqal
 0x1000a893 FormatMissionText unk1000a650.c rename code=zqal copy=zqak line=zqaj noBreak=zqai
-0x1000aa90 FUN_1000aa90 unk1000aa90.cpp pad 5 rename find=zqam findData=zqal i=zqaj index=zqai newPath=zqan path=zqak
-0x1000acc9 FUN_1000acc9 unk1000aa90.cpp rename find=zqal findData=zqak index=zqai newPath=zqam path=zqaj
-0x1000b1fe FUN_1000b1fe unk1000aa90.cpp rename bit=zqai i=zqaj
-0x1000b6cb FUN_1000b6cb unk1000b400.cpp rename i=zqaj ready=zqai
-0x1000ba4d FUN_1000ba4d unk1000b400.cpp rename buffer=zqak data=zqai file=zqam mech=zqal message=zqaj path=zqan read=zqao
-0x1000bbb0 FUN_1000bbb0 unk1000b400.cpp rename copy=zqab file=zqam find=zqaa findData=zqap index=zqal mech=zqaj more=zqai path=zqan size=zqak written=zqao
-0x1000c08c FUN_1000c08c unk1000b400.cpp rename buffer=zqak change=zqai message=zqaj
-0x1000c142 FUN_1000c142 unk1000b400.cpp rename buffer=zqaj copy=zqam message=zqai name=zqal player=zqak
-0x1000c273 ChatLog::AddLine chatlog.cpp pad 6 rename body=zqam dc=zqan end=zqai first=zqbf i=zqcg index=zqad infoDc=zqac line=zqap metrics=zqas player=zqaz rect=zqaq removed=zqa1 rest=zqao saved=zqbk scrollInfo=zqak tabStop=zqbh text=zqab topIndex=zqaj width=zqaa wrap=zqal
+0x1000aa90 AddPlayer unk1000aa90.cpp pad 7 rename find=zqam findData=zqal i=zqaj index=zqai newPath=zqan path=zqak
+0x1000acc9 RemovePlayer unk1000aa90.cpp rename find=zqal findData=zqak index=zqai newPath=zqam path=zqaj
+0x1000b1fe SetPlayerTeams unk1000aa90.cpp rename bit=zqai i=zqaj
+0x1000b6cb ApplySettings unk1000b400.cpp rename i=zqaj ready=zqai
+0x1000ba4d SendPlayerMech unk1000b400.cpp rename buffer=zqak data=zqai file=zqam mech=zqal message=zqaj path=zqan read=zqao
+0x1000bbb0 ReceivePlayerMech unk1000b400.cpp rename copy=zqab file=zqam find=zqaa findData=zqap index=zqal mech=zqaj more=zqai path=zqan size=zqak written=zqao
+0x1000c08c SendSettingsChange unk1000b400.cpp rename buffer=zqak change=zqai message=zqaj
+0x1000c142 RequestPlayerMech unk1000b400.cpp rename buffer=zqaj copy=zqam message=zqai name=zqal player=zqak
+0x1000c273 ChatLog::AddLine chatlog.cpp rename body=zqam dc=zqan end=zqai first=zqbf i=zqcg index=zqad infoDc=zqac line=zqap metrics=zqas player=zqaz rect=zqaq removed=zqa1 rest=zqao saved=zqbk scrollInfo=zqak tabStop=zqbh text=zqab topIndex=zqaj width=zqaa wrap=zqal
 0x1000cb99 ChatLog::Attach chatlog.cpp rename scrollInfo=zqai tabStop=zqaj
-0x1000cec1 ChatLog::SendToTeam chatlog.cpp pad 9 rename i=zqap myTeam=zqan player=zqam self=zqal send=zqaa team=zqak teamMask=zqaj text=zqai to=zqao
+0x1000cec1 ChatLog::SendToTeam chatlog.cpp pad 5 rename i=zqap myTeam=zqan player=zqam self=zqal send=zqaa team=zqak teamMask=zqaj text=zqai to=zqao
 0x1000d092 ChatLog::Send chatlog.cpp rename chat=zqal message=zqaj packet=zqak self=zqai
 0x1000d250 FUN_1000d250 unk1000d250.cpp rename count=zqal i=zqak id=zqaj player=zqai unused=zqam
 0x1000d31f FUN_1000d31f unk1000d250.cpp rename command=zqao dc=zqal info=zqak memoryDC=zqaj notify=zqam paint=zqai rect=zqan
@@ -74,11 +74,11 @@
 0x1000f8e0 FUN_1000f8e0 unk1000f8e0.cpp rename desc=zqan dialog=zqap event=zqac index=zqaj listBox=zqal name=zqai player=zqam result=zqao session=zqab sessionName=zqak unused=zqaa
 0x1000fca7 FUN_1000fca7 unk1000f8e0.cpp rename event=zqal failed=zqaj name=zqai unused=zqak
 0x1000ffcf FUN_1000ffcf unk1000f8e0.cpp rename buffer=zqam dialog=zqao from=zqaj message=zqak msg=zqaa result=zqai running=zqal size=zqap to=zqan
-0x10010475 FillResultsDialog unk10010460.cpp pad 8 rename i=zqak score=zqai text=zqaj
+0x10010475 FillResultsDialog unk10010460.cpp pad 1 rename i=zqak score=zqai text=zqaj
 0x100105ee ResultsDialogProc unk10010460.cpp rename command=zqap dc=zqal i=zqan info=zqak memoryDC=zqaj notify=zqam paint=zqai rect=zqao
-0x10010920 LoadResults unk10010460.cpp pad 10 rename block=zqak i=zqai j=zqaj
+0x10010920 LoadResults unk10010460.cpp pad 3 rename block=zqak i=zqai j=zqaj
 0x10010b7f ReadNetResults unk10010460.cpp rename file=zqaj handle=zqai read=zqak
-0x10010c06 SortResultLines unk10010460.cpp rename best=zqai i=zqak j=zqal swap=zqaj
+0x10010c06 SortResultLines unk10010460.cpp pad 5 rename best=zqai i=zqak j=zqal swap=zqaj
 0x10010d00 CdCheck unk10010460.cpp rename drive=zqam driveStrings=zqak findData=zqal hFindFile=zqaj path=zqai
 0x10010e50 WatchPlayersThread unk10010e50.cpp rename i=zqao msg=zqak ping=zqal player=zqam result=zqaj running=zqai status=zqan
 0x10010fab AddMissingPlayer unk10010e50.cpp rename index=zqaj name=zqai
