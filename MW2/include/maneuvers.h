@@ -28,8 +28,8 @@ enum {
 	c_maneuverAvoid = 10,  // back away from what it is stuck on
 	c_maneuverSprint = 11, // jump aside, dodging a shot (DodgeShot)
 	c_maneuverCircle = 12, // circle the goal
-#ifdef MW2_MANEUVER_13
-	c_maneuver13 = 13 // the early Mercenaries build's: close on the target (FUN_1004da17)
+#ifdef MW2_PONG_MANEUVER
+	c_maneuverPong = 13 // the early Mercenaries build's: close on the target (ManeuverPong)
 #endif
 };
 
@@ -95,8 +95,8 @@ void GetOffsetPoint(
 	MechS32 ManeuverAdfa(struct Player* p_player, MechS16 p_target);
 	void ManeuverAvoid(struct Player* p_player, MechS16 p_target);
 	MechS32 ManeuverCircle(struct Player* p_player, MechS16 p_target);
-#ifdef MW2_MANEUVER_13
-	MechS32 FUN_1004da17(struct Player* p_player, MechS16 p_target);
+#ifdef MW2_PONG_MANEUVER
+	MechS32 ManeuverPong(struct Player* p_player, MechS16 p_target);
 #endif
 	MechS32 IsBelowHiddenTarget(struct Player* p_player);
 	MechS32 BrakeFall(struct Player* p_player);

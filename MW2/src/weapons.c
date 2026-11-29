@@ -167,7 +167,12 @@ void UpdateWeaponFireState(Mech* p_mech)
 	else if (p_mech->m_selectedWeapon != -1) {
 		slot = &p_mech->m_weapons[p_mech->m_selectedWeapon];
 		def = &g_weaponDefs[slot->m_type];
+#ifdef MW2_GROUP_CYCLE_NOT_FIRING
+		if (!g_singleWeaponFire && p_mech->m_player->m_index == g_localPlayerId &&
+			!p_mech->m_player->m_steering->m_weaponCycleGroup) {
+#else
 		if (!g_singleWeaponFire && p_mech->m_player->m_index == g_localPlayerId) {
+#endif
 			p_mech->m_player->m_steering->m_weaponFireGroup = p_mech->m_player->m_steering->m_weaponFire;
 			p_mech->m_player->m_steering->m_weaponFire = 0;
 		}
@@ -1375,7 +1380,11 @@ void FireRemoteWeapons(Mech* p_mech)
 			g_remoteWeaponsFired[i] = 0;
 			slot = &p_mech->m_weapons[i];
 			def = &g_weaponDefs[slot->m_type];
+#ifdef MW2_NETWORK_FIRES_EMPTY
+			if (slot->m_state != c_weaponEmpty || g_isNetworkGame) {
+#else
 			if (slot->m_state != c_weaponEmpty) {
+#endif
 				slot->m_state = c_weaponFiring;
 				slot->m_volley = def->m_volley;
 				slot->m_time = 0;

@@ -417,7 +417,11 @@ void RunManeuver(Player* p_player, MechU16 p_target)
 				p_player->m_maneuverFlag = 1;
 			}
 			else {
+#ifdef MW2_PLAYER_UNK_MEMBERS
+				p_player->m_nextManeuver = RandomIntBelow(100) > p_player->m_kamaThreshold ? c_maneuverKama : -2;
+#else
 				p_player->m_nextManeuver = RandomIntBelow(2) ? c_maneuverKama : -2;
+#endif
 
 				if (!p_player->m_skillFlag5) {
 					p_player->m_nextManeuver = -2;
@@ -879,8 +883,8 @@ void StartManeuver(Player* p_player)
 		p_player->m_maneuverEnd = g_currentClock + 0x46b4;
 		PlacePatrolNavs(p_player);
 		break;
-#ifdef MW2_MANEUVER_13
-	case c_maneuver13:
+#ifdef MW2_PONG_MANEUVER
+	case c_maneuverPong:
 		p_player->m_maneuverEnd = g_currentClock + 0x46b4;
 		break;
 #endif
@@ -1620,11 +1624,11 @@ MechS32 ManeuverCircle(Player* p_player, MechS16 p_target)
 	return result;
 }
 
-#ifdef MW2_MANEUVER_13
+#ifdef MW2_PONG_MANEUVER
 // The early Mercenaries build's maneuver 13 (player type 7's table): ManeuverCircle's, without giving up
 // the goal.
 // FUNCTION: MW2PREMERCS 0x1004da17
-MechS32 FUN_1004da17(Player* p_player, MechS16 p_target)
+MechS32 ManeuverPong(Player* p_player, MechS16 p_target)
 {
 	MechScalar heading;
 	MechS32 result;
@@ -2104,6 +2108,14 @@ void BuildProbeRay(
 	}
 
 	BuildRayFromSegment(p_ray, x, y, z, dx, y, dz);
+#ifdef MW2_LONG_PROBES_FLOAT
+	if (ApproximateVectorLength(dx - x, 0, dz - z) > 3000) {
+		BuildRayFloat(p_ray);
+	}
+	else {
+		BuildRayFixed(p_ray);
+	}
+#endif
 #endif
 }
 

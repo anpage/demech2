@@ -157,8 +157,9 @@ MechS32 g_skyScrollEnd = 320000;
 // GLOBAL: MW2PREMERCS 0x100b3a1c
 MechS32 g_skyScrollSpeed = 0;
 
+// Set, DrawSkyAndGround draws the tiled ground over the plain one.
 // GLOBAL: MW2PREMERCS 0x100b3a20
-undefined4 g_unk0x100b3a20 = 1;
+undefined4 g_tiledGround = 1;
 
 // GLOBAL: MW2PREMERCS 0x100b3a24
 undefined4 g_unk0x100b3a24 = 0;
@@ -1984,6 +1985,7 @@ MechS32 DrawTiledPolygon(MechS32 p_texture, ProjectedVertex** p_points, MechS32 
 	ProjectedVertex* vertex;
 	MechS16 width;
 	MechU16* luma;
+	MechS32 y;
 
 	pixels = NULL;
 	luma = NULL;
@@ -2009,9 +2011,10 @@ MechS32 DrawTiledPolygon(MechS32 p_texture, ProjectedVertex** p_points, MechS32 
 	while (n--) {
 		vertex = *from++;
 		x = vertex->m_screenX;
-		if (x < -0x3fff || x > 0x3ffe || vertex->m_screenY < -0x3fff || vertex->m_screenY > 0x3ffe) {
+		y = vertex->m_screenY;
+		if (x <= -0x4000 || x >= 0x3fff || y <= -0x4000 || y >= 0x3fff) {
 			p_count = ClipPolygonToScreenEdges(p_points, p_count, points);
-			if (p_count < 3) {
+			if (p_count <= 2) {
 				return 0;
 			}
 
@@ -2019,20 +2022,18 @@ MechS32 DrawTiledPolygon(MechS32 p_texture, ProjectedVertex** p_points, MechS32 
 		}
 
 		point[0] = x;
-		point[1] = vertex->m_screenY;
+		point[1] = y;
 		point[3] = vertex->m_u;
 		point[4] = vertex->m_v;
 		point[5] = vertex->m_z;
 		point += 6;
 	}
 
-	point = points;
-	for (n = 0; n < p_count; n++) {
+	for (n = 0, point = points; n < p_count; n++, point += 6) {
 		point[5] = FixedDivU16(g_eyepoint->m_projectScaleX, point[5]);
 		point[3] = FixedMul30(point[3], point[5]);
 		point[4] = FixedMul30(point[4], point[5]);
 		point[2] = 0;
-		point += 6;
 	}
 
 	DrawTexturedPolygon(&g_currentPane, pixels, width, height, p_count, (MechU32*) points, 0, luma);
@@ -2118,8 +2119,7 @@ MechS32 ClipPolygonDepth(Vertex* p_vertices, MechU32 p_count, MechS32 p_near, Me
 		}
 
 		if (vertex->m_flags == 0) {
-			point = GetViewVertex(vertex);
-			ProjectVertex(point);
+			ProjectVertex(GetViewVertex(vertex));
 		}
 
 		previous = vertex;
@@ -2143,6 +2143,7 @@ void DrawFaceFlat(Face* p_face)
 	MechU32 count;
 	ProjectedVertex** point;
 	MechU32* out;
+	ProjectedVertex* vertex;
 
 	g_polygonPointCount = 0;
 	count = p_face->m_indexCount;
@@ -2159,14 +2160,14 @@ void DrawFaceFlat(Face* p_face)
 	if (count) {
 		point = g_polygonPoints;
 		out = points;
-		for (i = 0; i < count; i++) {
-			out[0] = (*point++)->m_screenX;
-			out[1] = point[-1]->m_screenY;
+		for (i = 0; i < count; i++, out += 6) {
+			vertex = *point++;
+			out[0] = vertex->m_screenX;
+			out[1] = vertex->m_screenY;
 			out[5] = 1;
 			out[3] = 1;
 			out[4] = 1;
 			out[2] = 0;
-			out += 6;
 		}
 
 		VFX_flat_polygon(&g_currentPane, count, points);
@@ -2176,6 +2177,9 @@ void DrawFaceFlat(Face* p_face)
 // FUNCTION: MW2PREMERCS 0x10059503
 void FUN_10059503(void)
 {
+	Vertex vertices[20];
+
+	vertices[0].m_worldX = 0;
 }
 
 // Draws the ground's quad between depths p_near and p_far, with texture p_texture.
@@ -3326,8 +3330,13 @@ void DrawSkyAndGround(Eyepoint* p_eyepoint)
 	MechS32 yRight;
 	MechS32 corners;
 	MechS32 y0;
+#ifdef MW2_PREMERCS
+	MechS32 dx;
+	MechS32 x0;
+#else
 	MechS32 x0;
 	MechS32 dx;
+#endif
 	PANE rect;
 	MechU32 band[4 * 6];
 	MechS32 dz;
@@ -3354,6 +3363,13 @@ void DrawSkyAndGround(Eyepoint* p_eyepoint)
 			  (IsAboveHorizon(x1, y0, p_eyepoint) << 1) + IsAboveHorizon(x0, y0, p_eyepoint);
 	band[2] = band[8] = g_skyColor << 16;
 	band[14] = band[20] = (g_groundColor - 1) << 16;
+#ifdef MW2_TILED_SKY
+	// Without its three clip depths, the ground isn't drawn.
+	if (g_groundClipNear <= 0 || g_groundClipMiddle <= 0 || g_groundClipFar <= 0) {
+		g_renderSettings.m_drawGround = 0;
+	}
+
+#endif
 	switch (corners) {
 	case 0:
 		if (g_renderSettings.m_drawGround) {
@@ -3668,6 +3684,19 @@ void DrawSkyAndGround(Eyepoint* p_eyepoint)
 	if (gradient && g_renderSettings.m_gouraud) {
 		VFX_dithered_Gouraud_polygon(&g_currentPane, 0x8000, 4, band);
 	}
+#ifdef MW2_TILED_SKY
+
+	// The tiled ground, in up to three bands of depth (DrawGroundQuad).
+	if (g_tiledGround) {
+		DrawGroundQuad(g_eyepoint->m_nearPlane, g_groundClipNear, 0xf4);
+		if (g_groundClipNear > 0) {
+			DrawGroundQuad(g_groundClipNear, g_groundClipMiddle, 0xf5);
+			if (g_groundClipMiddle > 0) {
+				DrawGroundQuad(g_groundClipMiddle, g_groundClipFar, 0xf6);
+			}
+		}
+	}
+#endif
 }
 #endif
 

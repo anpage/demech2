@@ -112,6 +112,11 @@ PANE g_outlineRect = {NULL, 0, 0, 0, 0};
 
 // The outline's sixteen parts: rectangles in the outline shape's pixels (LoadHudFile reads them)
 // until InitDamagePanel places them on the screen.
+#ifdef MW2_EIGHT_HUD_LAYOUTS
+// The early Mercenaries build's has eight sets of them, one per HUD layout (LoadHudFile).
+// GLOBAL: MW2PREMERCS 0x101ac320
+PANE g_outlinePartRects[8][16];
+#else
 // GLOBAL: MW2 0x100a5cf8
 // GLOBAL: MW2GBL 0x100b2ed8
 // GLOBAL: MW2MATROX 0x100ac728
@@ -120,6 +125,7 @@ PANE g_outlineRect = {NULL, 0, 0, 0, 0};
 // GLOBAL: MW2S3 0x10074070
 // GLOBAL: MW2POWERVR 0x101ab868
 PANE g_outlinePartRects[16] = {0};
+#endif
 
 // Where each part's shape is drawn from, relative to its rectangle.
 // GLOBAL: MW2 0x100a5e38

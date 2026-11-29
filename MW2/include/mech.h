@@ -84,7 +84,7 @@ typedef struct Mech {
 	MechS32 m_unk0x12c;                  // 0x12c
 	MechS32 m_unk0x130;                  // 0x130
 	MechS32 m_unk0x134;                  // 0x134
-	undefined4 m_unk0x138;               // 0x138
+	MechScalar m_unk0x138;               // 0x138 — m_height, as the MGD file gave it (BwdExecuteStream)
 	MechS32 m_headHits;                  // 0x13c — head hits that shut the mech down instead (DestroySection)
 	undefined m_unk0x140[0x1a3 - 0x140]; // 0x140
 #endif

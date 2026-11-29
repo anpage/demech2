@@ -72,7 +72,8 @@ typedef struct WeaponSlot {
 #endif
 	WeaponBin* m_bin; // 0x64
 #ifdef MW2_MECH_UNK_MEMBERS
-	undefined m_unk0x6c[8]; // 0x6c
+	MechS32 m_destroyed;  // 0x6c — set by a critical hit (DestroyCriticalSlot)
+	undefined4 m_unk0x70; // 0x70
 #endif
 } WeaponSlot;
 

@@ -18,6 +18,9 @@
 #include "shape.h"
 #include "shots.h"
 #include "types.h"
+#ifdef MW2_SHOT_TRACERS
+#include "premercs/tracers.h"
+#endif
 
 DECOMP_SIZE_ASSERT(DebrisPiece, 0x24)
 DECOMP_SIZE_ASSERT(DebrisChunk, 0x14)
@@ -376,6 +379,14 @@ void UpdateDebrisPiece(MechS32 p_index)
 	MechScalar newY;
 	MechScalar dx;
 	MechScalar dy;
+#ifdef MW2_SHOT_TRACERS
+	MechScalar oldX;
+	MechScalar oldY;
+	MechScalar oldZ;
+	MechScalar newX;
+	MechScalar newZ;
+	MechScalar endY;
+#endif
 
 	landed = FALSE;
 	piece = &g_debrisPieces[p_index];
@@ -384,6 +395,11 @@ void UpdateDebrisPiece(MechS32 p_index)
 	}
 
 	radius = GetShapeBounds(GetObjShape(piece->m_obj), &x, &y, &z);
+#ifdef MW2_SHOT_TRACERS
+	oldX = x;
+	oldY = y;
+	oldZ = z;
+#endif
 	y = y - FIXED_SHR(radius, 1);
 	newY = y;
 	velocityY = piece->m_velocityY;
@@ -447,11 +463,23 @@ void UpdateDebrisPiece(MechS32 p_index)
 	MoveObj(piece->m_obj, dx, dy, dz);
 	RotateObj(piece->m_obj, spinX, spinY, spinZ, 0);
 	UpdateObj(piece->m_obj);
+#ifdef MW2_SHOT_TRACERS
+	// The early Mercenaries build's pieces of kind 1 throw sparks along their path (premercs/tracers.c).
+	GetObjPosition(piece->m_obj, &newX, &endY, &newZ);
+	if (landed) {
+		g_debrisCount--;
+		ResetDebrisPiece(p_index);
+	}
+	else if (piece->m_unk0x00 == 1) {
+		StartSparks(oldX, oldY, oldZ, newX - oldX, endY - oldY, newZ - oldZ);
+	}
+#else
 
 	if (landed) {
 		g_debrisCount--;
 		ResetDebrisPiece(p_index);
 	}
+#endif
 }
 
 // Pushes the piece by (p_x, p_y, p_z) on top of a random throw.

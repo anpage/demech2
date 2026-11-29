@@ -559,7 +559,7 @@ void ToggleFullScreen(void)
 		}
 
 		if (i == 6) {
-#ifdef MW2_GHOST_BEAR_TITLES
+#ifdef MW2_GHOST_BEAR_REFRESH_ERRORS
 			// (sic)
 			ShowMessage(
 				TEXT_LINE("Ghost Bear Legacy cannot run in a window in the current resolution on your video hardware")
@@ -578,7 +578,7 @@ void ToggleFullScreen(void)
 	}
 	else {
 		if (!g_fastestRefreshMode) {
-#ifdef MW2_GHOST_BEAR_TITLES
+#ifdef MW2_GHOST_BEAR_REFRESH_ERRORS
 			// (sic)
 			ShowMessage(
 				"Ghost Bear' Legacy cannot support full screen mode in the current resolution on your video hardware"

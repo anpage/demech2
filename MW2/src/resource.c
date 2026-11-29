@@ -22,6 +22,9 @@
 #include "players.h"
 #include "prjfile.h"
 #include "quadtree.h"
+#ifdef MW2_OBJECT_FILE_BY_NAME
+#include "resourcename.h"
+#endif
 #include "scenariotable.h"
 #include "shape.h"
 #include "shapegeom.h"
@@ -775,7 +778,13 @@ void GetTrianglePlane(
 	/* The original takes p_y1, not p_z1, from p_z3. */
 	a = (vz = p_z3 - p_y1) * uy - vy * uz;
 	b = vz * ux - vx * uz;
+#ifdef MW2_PREMERCS
+	// The early Mercenaries build sums the distance in another order.
+	c = vy * ux - vx * uy;
+	d = -(a * p_x1 + c * p_z1 + b * p_y1);
+#else
 	d = -((c = vy * ux - vx * uy) * p_z1 + b * p_y1 + a * p_x1);
+#endif
 	ScalePlane(a, b, c, d, p_x, p_y, p_z, p_w);
 }
 
@@ -893,6 +902,12 @@ void CreateObjectNode(
 	first = TRUE;
 	fromResource = FALSE;
 	resource = record->m_resource;
+#ifdef MW2_OBJECT_FILE_BY_NAME
+	if (resource == -1) {
+		resource = FindResourceIdByName(1, record->m_file);
+	}
+
+#endif
 	id = record->m_id;
 	parent = record->m_parent;
 	kind = record->m_kind;
@@ -1031,7 +1046,11 @@ void CreateObjectNode(
 			SetShapeObject(shape, obj);
 			SetObjRotation(obj, xform.m_angleX, xform.m_angleY, xform.m_angleZ, 0);
 			SetObjPosition(obj, xform.m_x, xform.m_y, xform.m_z);
+#ifdef MW2_SHAPE_GRID
+			UpdateObjTree(obj);
+#else
 			UpdateObj(obj);
+#endif
 			AddSceneShape(shape);
 		}
 	}

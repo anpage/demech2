@@ -593,7 +593,7 @@ def copy(ins, mnemonic=None, ops=None):
                ins.access, ins.raw)
 
 
-def rewrites(ours, k, callees=None):
+def rewrites(ours, k, callees=None, exits=None):
     """Candidate rewrites of our code around position k: (kind, first position, new instructions)."""
     out = []
     n = len(ours)
@@ -602,7 +602,7 @@ def rewrites(ours, k, callees=None):
         if not 0 <= c < n or ours[c].mnemonic != "cmp" or c + 1 >= n:
             continue
         reader = ours[c + 1]
-        if reader.mnemonic not in MIRROR or not dead_after(ours, c + 1, "flags"):
+        if reader.mnemonic not in MIRROR or not dead_after(ours, c + 1, "flags", exits=exits):
             continue
         cmp, mirrored = ours[c], copy(reader, MIRROR[reader.mnemonic])
         a, b = cmp.ops
@@ -611,13 +611,13 @@ def rewrites(ours, k, callees=None):
             if a[0] == "reg" or b[0] == "reg":
                 out.append(("mirror", c, [copy(cmp, ops=[b, a]), mirrored]))
         if c >= 1 and ours[c - 1].mnemonic in ("mov", "movsx", "movzx") and ours[c - 1].ops[0] == a and b[0] in ("mem", "reg", "imm", "addr") \
-                and a[0] == "reg" and dead_after(ours, c + 1, family(a[1])) \
+                and a[0] == "reg" and dead_after(ours, c + 1, family(a[1]), exits=exits) \
                 and family(a[1]) not in operand_registers(b) | operand_registers(ours[c - 1].ops[1]):
             load = ours[c - 1]
             if b[0] == "mem" and load.ops[1][0] == "mem" and b[6] == load.ops[1][6] or b[0] != "mem" and load.mnemonic == "mov":
                 out.append(("mirror", c - 1, [copy(load, ops=[a, b]), copy(cmp, ops=[a, load.ops[1]]), mirrored]))
         if c >= 1 and ours[c - 1].mnemonic == "mov" and b[0] == "reg" and ours[c - 1].ops[0] == b and a[0] == "mem" \
-                and ours[c - 1].ops[1][0] == "mem" and ours[c - 1].ops[1][6] == a[6] and dead_after(ours, c + 1, family(b[1])) \
+                and ours[c - 1].ops[1][0] == "mem" and ours[c - 1].ops[1][6] == a[6] and dead_after(ours, c + 1, family(b[1]), exits=exits) \
                 and family(b[1]) not in operand_registers(a) | operand_registers(ours[c - 1].ops[1]):
             # mov r, x; cmp y, r  becomes  mov r, y; cmp x, r (the condition mirrored)
             load = ours[c - 1]
@@ -639,7 +639,7 @@ def rewrites(ours, k, callees=None):
         if c >= 2 and op.mnemonic in COMMUTATIVE and len(op.ops) == 2 and op.ops[1][0] == "reg":
             first, second = ours[c - 2], ours[c - 1]
             if first.mnemonic == second.mnemonic == "mov" and {first.ops[0], second.ops[0]} == {op.ops[0], op.ops[1]} \
-                    and dead_after(ours, c, family(op.ops[1][1])) \
+                    and dead_after(ours, c, family(op.ops[1][1]), exits=exits) \
                     and not {family(first.ops[0][1]), family(second.ops[0][1])} & (operand_registers(first.ops[1]) | operand_registers(second.ops[1])):
                 out.append(("commutative", c - 2, [copy(first, ops=[first.ops[0], second.ops[1]]), copy(second, ops=[second.ops[0], first.ops[1]]), op]))
     # x87: fld a; fop b  becomes  fld b; fop' a.
@@ -661,7 +661,7 @@ def rewrites(ours, k, callees=None):
         if len(cmp.ops) != 1 or cmp.ops[0][0] != "mem" or load.ops[0][0] != "mem" or load.ops[0][6] != cmp.ops[0][6]:
             continue
         key = (test.ops[1][1] if test.ops[1][0] == "imm" else None, jcc.mnemonic)
-        if key in X87_MIRROR and dead_after(ours, c + 3, "flags") and dead_after(ours, c + 3, "eax"):
+        if key in X87_MIRROR and dead_after(ours, c + 3, "flags", exits=exits) and dead_after(ours, c + 3, "eax", exits=exits):
             mask, condition = X87_MIRROR[key]
             out.append(("mirror", c - 1, [copy(load, ops=[cmp.ops[0]]), copy(cmp, ops=[load.ops[0]]), status,
                                          copy(test, ops=[test.ops[0], ("imm", mask)]), copy(jcc, condition)]))
@@ -1072,11 +1072,13 @@ def operand_swaps(ours, theirs, k, image, callees, loose=False, exits=None):
             continue
         x87 = use.mnemonic in X87_ARITH_POP and all(stack_index(op) in (1, 0) for op in use.ops)
         regs = [family(op[1]) for op in use.ops if op[0] == "reg" and op[1] in PART]
+        address = False  # the two computations are an address's base and index: the use reads the same memory either way
         if x87:
             results = None
         elif use.mnemonic in COMMUTATIVE and len(use.ops) == 2 and len(regs) == 2 and regs[0] != regs[1]:
             results = regs
         else:
+            address = True
             memory = [op for op in use.ops if op[0] == "mem"]
             if len(memory) != 1 or not memory[0][2] or not memory[0][3] or "flags" in use.reads:
                 continue
@@ -1118,7 +1120,7 @@ def operand_swaps(ours, theirs, k, image, callees, loose=False, exits=None):
                     continue  # the one evaluated first would clobber what the other still needs
                 if any(f not in output and not dead_after(ours, u, f, callees, exits) for f in first.writes | second.writes | w1 | w2):
                     continue
-                if not (use.mnemonic in SYMMETRIC_FLAGS and not x87) and not dead_after(ours, u, "flags", callees, exits):
+                if not address and not (use.mnemonic in SYMMETRIC_FLAGS and not x87) and not dead_after(ours, u, "flags", callees, exits):
                     continue
                 if x87:
                     uses = [copy(use, X87_COMMUTATIVE[use.mnemonic])]
@@ -2043,7 +2045,7 @@ def rewrite(lifted, ours, local_list, optimized_unit, steps, scheduled):
         k = bad[0]
 
         def candidates():
-            yield from rewrites(ours, k, lifted.callees)
+            yield from rewrites(ours, k, lifted.callees, exits)
             chain = reassociate(ours, theirs, k, image)
             if chain:
                 yield ("commutative", chain[0], chain[1])

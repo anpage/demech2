@@ -674,11 +674,7 @@ void UpdateShot(MechS32 p_index)
 		case 0xc:
 			StartMissileTrail(x0, y0, z0, x - x0, y - y0, z - z0);
 			break;
-		case 5:
-		case 6:
-		case 7:
-		case 8:
-		case 0xb:
+		default:
 			break;
 		}
 #endif
@@ -1140,8 +1136,14 @@ void SpawnEffectEx(
 		effect->m_position[1] = p_y;
 		effect->m_position[2] = p_z;
 		effect->m_timeLeft = info->m_duration + g_deltaTime;
+#ifdef MW2_PREMERCS
+		// The early Mercenaries build clears the shape first.
+		effect->m_attachedShape = NULL;
+		effect->m_owner = p_owner;
+#else
 		effect->m_owner = p_owner;
 		effect->m_attachedShape = NULL;
+#endif
 		if (effect->m_object) {
 			if (info->m_flags & c_effectAttaches) {
 				if (p_shape && !(p_shape->m_kind & 0x400) && (p_shape->m_kind & 0x100) &&
@@ -1169,7 +1171,11 @@ void SpawnEffectEx(
 			UpdateObj(effect->m_object);
 			if (effect->m_animation != -1) {
 				SetAnimFrame(effect->m_animation, 0);
+#ifdef MW2_EFFECT_ANIM_MODES
+				SetAnimMode(effect->m_animation, info->m_animMode);
+#else
 				SetAnimMode(effect->m_animation, 2);
+#endif
 			}
 		}
 
@@ -1534,8 +1540,8 @@ void SpawnEffectEx(
 
 #ifdef MW2_WEAPON_FUNCTIONS
 // GBL's: an attached effect follows its object, each effect type has its own damage and heat, and
-// the nuke's (0x16) and effect 0x23's radius grows as they burn, damaging mechs whatever the splash
-// damage setting.
+// the nuke's (0x16; MW2_NUKE_EFFECT) and effect 0x23's radius grows as they burn, damaging mechs
+// whatever the splash damage setting.
 // FUNCTION: MW2GBL 0x1007d7bd
 // FUNCTION: MW2PREMERCS 0x10087070
 void UpdateEffects(void)
@@ -1569,11 +1575,16 @@ void UpdateEffects(void)
 				);
 			}
 
+#ifdef MW2_NUKE_EFFECT
 			if (g_effectInfo[effect->m_type].m_damages) {
+#else
+			if (info->m_damages) {
+#endif
 				x = effect->m_position[0];
 				y = effect->m_position[1];
 				z = effect->m_position[2];
 				switch (effect->m_type) {
+#ifdef MW2_NUKE_EFFECT
 				case 0x16:
 					if (effect->m_timeLeft == info->m_duration) {
 						StartPaletteFade(0x12, effect->m_timeLeft, 2);
@@ -1581,6 +1592,7 @@ void UpdateEffects(void)
 
 					radius = (info->m_duration - effect->m_timeLeft) * 0x1c;
 					break;
+#endif
 				case 0x23:
 					radius = (info->m_duration - effect->m_timeLeft) * 0x18;
 					break;

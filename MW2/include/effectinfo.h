@@ -26,10 +26,10 @@ typedef struct EffectInfo {
 	MechS32 m_needsObject; // 0x14 — only a slot with a scene object can play it
 	MechS32 m_damages;     // 0x18 — it deals splash damage while it lasts
 #ifdef MW2_WEAPON_FUNCTIONS
-	undefined4 m_unk0x1c; // 0x1c
-	MechScalar m_damage;  // 0x20 — per tick to what is within its radius (1.1: 0x100 for every type)
-	MechScalar m_heat;    // 0x24 — per tick to the mechs within its radius
-	MechU32 m_flags;      // 0x28 — c_effectAttaches etc.
+	MechS32 m_animMode;  // 0x1c — the mode its animation plays in (SetAnimMode; the early Mercenaries build's)
+	MechScalar m_damage; // 0x20 — per tick to what is within its radius (1.1: 0x100 for every type)
+	MechScalar m_heat;   // 0x24 — per tick to the mechs within its radius
+	MechU32 m_flags;     // 0x28 — c_effectAttaches etc.
 #endif
 } EffectInfo;
 

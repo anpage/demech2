@@ -111,7 +111,7 @@ void BuildShapeQuadtree(Shape* p_shape)
 // FUNCTION: MW2POWERVR 0x1000b970
 QuadtreeNode* BuildQuadtreeChild(QuadtreeNode* p_node, MechS32 p_quadrant, Model* p_model)
 {
-#ifdef MW2_GBL
+#if defined(MW2_GBL) || defined(MW2_PREMERCS)
 	MechScalar faceHigh;
 	MechScalar minX;
 	MechS32 j;

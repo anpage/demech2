@@ -231,7 +231,6 @@ void PunchInAutoHeading(Mech* p_mech)
 // GBL's: blows the critical slot of the mech's first ammunition bin, whatever its ammunition; failing
 // that, the pilot ejects when auto-eject is on or the mech isn't the local player's.
 // FUNCTION: MW2GBL 0x1001ed96
-// FUNCTION: MW2PREMERCS 0x1003d7e6
 void DestroyMech(MechS32 p_killer, Mech* p_mech)
 {
 	MechS32 i;
@@ -269,6 +268,7 @@ void DestroyMech(MechS32 p_killer, Mech* p_mech)
 // section holding an ammunition bin with ammunition left blows up first (DestroyCriticalSlot) instead.
 // Matches but for the registers, which VC++ 2.2 allocates differently.
 // FUNCTION: MW2 0x10007d06
+// FUNCTION: MW2PREMERCS 0x1003d7e6
 // FUNCTION: MW2MATROX 0x1001059a
 // FUNCTION: MW23DFX 0x10015e10
 // FUNCTION: MW2ATI 0x10016220
@@ -1013,21 +1013,21 @@ void DestroySectionEx(MechS32 p_attacker, Mech* p_mech, MechU32 p_section, MechS
 				section->m_internal = FIXED_CONST(1);
 				section->m_flags &= ~0x2000;
 				p_mech->m_mobility = 0x3333;
-				return;
-			}
-
-			if (!p_quiet) {
-				BlowOffPart(p_mech->m_player->m_obj, p_section);
 			}
 			else {
-				DestroyPartTree(p_mech->m_player->m_obj, p_section);
-			}
+				if (!p_quiet) {
+					BlowOffPart(p_mech->m_player->m_obj, p_section);
+				}
+				else {
+					DestroyPartTree(p_mech->m_player->m_obj, p_section);
+				}
 
-			p_mech->m_mobility = 0;
-			p_mech->m_flags |= 0x20;
-			if (p_mech->m_player->m_type == c_playerTypeMech && !g_isNetworkGame) {
-				p_mech->m_unk0x112 |= 4;
-				p_mech->m_unk0x120 = (RandomNormal() << 16) / 1024;
+				p_mech->m_mobility = 0;
+				p_mech->m_flags |= 0x20;
+				if (p_mech->m_player->m_type == c_playerTypeMech && !g_isNetworkGame) {
+					p_mech->m_unk0x112 |= 4;
+					p_mech->m_unk0x120 = (RandomNormal() << 16) / 1024;
+				}
 			}
 			return;
 		}
@@ -1055,13 +1055,14 @@ void DestroySectionEx(MechS32 p_attacker, Mech* p_mech, MechU32 p_section, MechS
 
 	if (!p_quiet) {
 		BlowOffPart(p_mech->m_player->m_obj, p_section);
-		if (p_mech->m_powerState != 4 && p_mech->m_powerState != 5 &&
-			(p_mech->m_player->m_index == g_localPlayerId || !g_isNetworkGame)) {
-			KillMech(p_attacker, p_mech);
-		}
 	}
 	else {
 		DestroyPartTree(p_mech->m_player->m_obj, p_section);
+	}
+
+	if (!p_quiet && p_mech->m_powerState != 4 && p_mech->m_powerState != 5 &&
+		(p_mech->m_player->m_index == g_localPlayerId || !g_isNetworkGame)) {
+		KillMech(p_attacker, p_mech);
 	}
 }
 #else
@@ -1138,6 +1139,17 @@ void DestroySection(MechS32 p_attacker, Mech* p_mech, MechU32 p_section)
 }
 #endif
 
+// A critical slot's weapon kinds (id / 100) and its items (id / 10 * 10): the early Mercenaries build
+// has 66 weapon kinds, and its items' ids from 1.1's 5300 on are higher (MW2_CLAN_AND_IS_WEAPONS).
+#ifdef MW2_CLAN_AND_IS_WEAPONS
+#define CRITICAL_WEAPON_KINDS 66
+#define CRITICAL_ITEM(p_id)                                                                                            \
+	((p_id) >= 9000 ? 9500 : (p_id) >= 8000 ? 9000 : (p_id) >= 7000 ? 8500 : (p_id) >= 6000 ? 8000 : (p_id) + 2000)
+#else
+#define CRITICAL_WEAPON_KINDS 50
+#define CRITICAL_ITEM(p_id) (p_id)
+#endif
+
 // Destroys critical slot p_slot of section p_section of p_mech, on behalf of player p_attacker,
 // and drops it from the section: a weapon (ids below 5000) stops working, an ammunition bin (above
 // 10000) explodes with its shots, damaging the section, and the equipment loses its function (the
@@ -1164,6 +1176,11 @@ void DestroyCriticalSlot(MechS32 p_attacker, Mech* p_mech, MechU32 p_section, Me
 	MechSection* section;
 	AmmoBin* bin;
 	MechScalar damage;
+#ifdef MW2_AMMO_BLAST_SPREADS
+	MechScalar excess;
+	MechU32 next;
+	MechSection* other;
+#endif
 
 	section = p_mech->m_sections + p_section - 1;
 	if (!section) {
@@ -1176,7 +1193,7 @@ void DestroyCriticalSlot(MechS32 p_attacker, Mech* p_mech, MechU32 p_section, Me
 
 	id = section->m_slots[p_slot];
 	kind = id / 100;
-	if (kind < 50) {
+	if (kind < CRITICAL_WEAPON_KINDS) {
 		weapon = p_mech->m_weapons;
 		for (i = 0; i < WEAPON_SLOT_COUNT; i++) {
 			if (weapon->m_type < 0) {
@@ -1263,6 +1280,9 @@ void DestroyCriticalSlot(MechS32 p_attacker, Mech* p_mech, MechU32 p_section, Me
 
 				weapon->m_status = 0;
 				weapon->m_state = c_weaponEmpty;
+#ifdef MW2_MECH_UNK_MEMBERS
+				weapon->m_destroyed = 1;
+#endif
 				break;
 			}
 
@@ -1315,9 +1335,54 @@ void DestroyCriticalSlot(MechS32 p_attacker, Mech* p_mech, MechU32 p_section, Me
 					damage = bin->m_shots * bin->m_damage;
 					section->m_internal -= FIXED_FROM_INT(damage);
 					if (FIXED_IS_NEGATIVE(section->m_internal)) {
+#ifdef MW2_AMMO_BLAST_SPREADS
+						section->m_armor[0] = section->m_armor[1] = 0;
+#endif
 						section->m_internal = 0;
 						section->m_slots[p_slot] = 0;
 						DestroySection(p_attacker, p_mech, p_section);
+#ifdef MW2_AMMO_BLAST_SPREADS
+						// The blast goes on into the section next in (none from the head or the centre torso),
+						// and hits one of its slots.
+						if (!(section->m_flags & 0x100)) {
+							excess = labs(section->m_internal);
+							switch (p_section) {
+							default:
+								next = 0;
+								break;
+							case 2:
+								next = 3;
+								break;
+							case 3:
+								next = 0;
+								break;
+							case 4:
+								next = 3;
+								break;
+							case 5:
+								next = 2;
+								break;
+							case 6:
+								next = 4;
+								break;
+							case 7:
+								next = 2;
+								break;
+							case 8:
+								next = 4;
+								break;
+							}
+
+							if (!next) {
+								other = NULL;
+							}
+							else {
+								other = p_mech->m_sections + next - 1;
+								other->m_internal -= excess;
+								DestroyCriticalSlot(p_attacker, p_mech, next, RandomIntBelow(other->m_slotCount), 0);
+							}
+						}
+#endif
 					}
 
 #ifdef MW2_DESTROY_BLOWS_FIRST_BIN
@@ -1339,7 +1404,7 @@ void DestroyCriticalSlot(MechS32 p_attacker, Mech* p_mech, MechU32 p_section, Me
 	else {
 		kind = id / 10 * 10;
 		switch (kind) {
-		case 9000:
+		case CRITICAL_ITEM(9000):
 			if (!p_recursing) {
 				DestroyCriticalSlot(p_attacker, p_mech, p_section, RandomIntBelow(section->m_slotCount), 1);
 				return;
@@ -1347,7 +1412,7 @@ void DestroyCriticalSlot(MechS32 p_attacker, Mech* p_mech, MechU32 p_section, Me
 			else {
 				break;
 			}
-		case 8000:
+		case CRITICAL_ITEM(8000):
 			if (!p_recursing) {
 				DestroyCriticalSlot(p_attacker, p_mech, p_section, RandomIntBelow(section->m_slotCount), 1);
 				return;
@@ -1355,7 +1420,7 @@ void DestroyCriticalSlot(MechS32 p_attacker, Mech* p_mech, MechU32 p_section, Me
 			else {
 				break;
 			}
-		case 7000:
+		case CRITICAL_ITEM(7000):
 			if (!p_recursing && p_mech->m_player->m_index == g_localPlayerId && p_mech->m_jumpFuel != 2) {
 				if (p_mech->m_powerState == 2) {
 					PlaySoundEffect(0xd0, 100, 0x40, 5, 0x50);
@@ -1379,7 +1444,7 @@ void DestroyCriticalSlot(MechS32 p_attacker, Mech* p_mech, MechU32 p_section, Me
 				p_mech->m_jumpFuel = -2;
 			}
 			break;
-		case 6000:
+		case CRITICAL_ITEM(6000):
 			if (!p_recursing && p_mech->m_player->m_index == g_localPlayerId && p_mech->m_cooling) {
 				if (p_mech->m_powerState == 2) {
 					PlaySoundEffect(0xd0, 100, 0x40, 5, 0x50);
@@ -1395,7 +1460,7 @@ void DestroyCriticalSlot(MechS32 p_attacker, Mech* p_mech, MechU32 p_section, Me
 				p_mech->m_cooling = 0;
 			}
 			break;
-		case 5900:
+		case CRITICAL_ITEM(5900):
 			if (!p_recursing && p_mech->m_player->m_index == g_localPlayerId) {
 				if (p_mech->m_powerState == 2) {
 					PlaySoundEffect(0xd0, 100, 0x40, 5, 0x50);
@@ -1412,7 +1477,7 @@ void DestroyCriticalSlot(MechS32 p_attacker, Mech* p_mech, MechU32 p_section, Me
 				KillMech(p_attacker, p_mech);
 			}
 			break;
-		case 5850:
+		case CRITICAL_ITEM(5850):
 			if (!p_recursing && p_mech->m_player->m_index == g_localPlayerId) {
 				if (p_mech->m_powerState == 2) {
 					PlaySoundEffect(0xd0, 100, 0x40, 5, 0x50);
@@ -1426,7 +1491,7 @@ void DestroyCriticalSlot(MechS32 p_attacker, Mech* p_mech, MechU32 p_section, Me
 				p_mech->m_mobility = 0;
 			}
 			break;
-		case 5800:
+		case CRITICAL_ITEM(5800):
 			if (!p_recursing && p_mech->m_player->m_index == g_localPlayerId) {
 				if (p_mech->m_powerState == 2) {
 					PlaySoundEffect(0xd0, 100, 0x40, 5, 0x50);
@@ -1444,7 +1509,7 @@ void DestroyCriticalSlot(MechS32 p_attacker, Mech* p_mech, MechU32 p_section, Me
 			p_mech->m_jumpThrust = 0;
 			p_mech->m_jumpJets = 0;
 			break;
-		case 5750:
+		case CRITICAL_ITEM(5750):
 #ifdef MW2_KILLS_BY_LAST_SHOOTER
 			KillMech(p_attacker, p_mech);
 #else
@@ -1453,7 +1518,7 @@ void DestroyCriticalSlot(MechS32 p_attacker, Mech* p_mech, MechU32 p_section, Me
 			}
 #endif
 			break;
-		case 5700:
+		case CRITICAL_ITEM(5700):
 			if (!p_recursing && p_mech->m_player->m_index == g_localPlayerId) {
 				if (p_mech->m_powerState == 2) {
 					PlaySoundEffect(0xd0, 100, 0x40, 5, 0x50);
@@ -1464,9 +1529,9 @@ void DestroyCriticalSlot(MechS32 p_attacker, Mech* p_mech, MechU32 p_section, Me
 
 			DamageCockpitPanels(p_mech, 1);
 			break;
-		case 5550:
-		case 5600:
-		case 5650:
+		case CRITICAL_ITEM(5550):
+		case CRITICAL_ITEM(5600):
+		case CRITICAL_ITEM(5650):
 			if (!p_recursing && p_mech->m_player->m_index == g_localPlayerId) {
 				if (p_mech->m_powerState == 2) {
 					PlaySoundEffect(0xd0, 100, 0x40, 5, 0x50);
@@ -1480,7 +1545,7 @@ void DestroyCriticalSlot(MechS32 p_attacker, Mech* p_mech, MechU32 p_section, Me
 				p_mech->m_mobility = 0;
 			}
 			break;
-		case 5500:
+		case CRITICAL_ITEM(5500):
 			if (!p_recursing && p_mech->m_player->m_index == g_localPlayerId) {
 				if (p_mech->m_powerState == 2) {
 					PlaySoundEffect(0xd0, 100, 0x40, 5, 0x50);
@@ -1494,9 +1559,9 @@ void DestroyCriticalSlot(MechS32 p_attacker, Mech* p_mech, MechU32 p_section, Me
 				p_mech->m_mobility = 0;
 			}
 			break;
-		case 5350:
-		case 5400:
-		case 5450:
+		case CRITICAL_ITEM(5350):
+		case CRITICAL_ITEM(5400):
+		case CRITICAL_ITEM(5450):
 			if (!p_recursing && p_mech->m_player->m_index == g_localPlayerId) {
 				if (p_mech->m_powerState == 2) {
 					PlaySoundEffect(0xd0, 100, 0x40, 5, 0x50);
@@ -1507,7 +1572,7 @@ void DestroyCriticalSlot(MechS32 p_attacker, Mech* p_mech, MechU32 p_section, Me
 
 			DamageCockpitPanels(p_mech, 0);
 			break;
-		case 5300:
+		case CRITICAL_ITEM(5300):
 			if (!p_recursing && p_mech->m_player->m_index == g_localPlayerId) {
 				if (p_mech->m_powerState == 2) {
 					PlaySoundEffect(0xd0, 100, 0x40, 5, 0x50);

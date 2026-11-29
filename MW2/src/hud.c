@@ -939,12 +939,65 @@ MechS32 UpdateLockBox(MechS32 p_hidden, MechS32 p_target, MechS32 p_x, MechS32 p
 
 #endif
 #ifndef MW2_HUD_MARKER_LAG
+#ifdef MW2_PLAYER_UNK_MEMBERS
+// The early Mercenaries build's marks the player's target as 1.1 does, then its nav target
+// (DrawNavTargetMarker) unless the target is a nav.
+// FUNCTION: MW2PREMERCS 0x10051bf0
+void DrawTargetMarker(Mech* p_mech)
+{
+	MechS32 index;
+	Player* player;
+	MechScalar x;
+	MechScalar y;
+	MechScalar z;
+	MechS32 onScreen;
+	MechS32 offScreen;
+	MechS32 target;
+	Point point;
+
+	player = p_mech->m_player;
+	target = player->m_targetInfo.m_target;
+	if (target && !(target & 0x1000)) {
+		index = target & 0xff;
+		target &= 0xf00;
+		switch (target) {
+		case 0x200:
+			DrawPlayerBrackets(g_players[index], GetPlayerSide(index));
+			break;
+		case 0x400:
+			DrawObjectBrackets(index, GetLocalTargetObject(), GetThingSide(index));
+			break;
+		case 0x100:
+			onScreen = HUD_MARKER_SHAPE(0xe5);
+			offScreen = HUD_MARKER_SHAPE(0xeb);
+			x = player->m_targetInfo.m_position.m_x;
+			y = player->m_targetInfo.m_position.m_y;
+			z = player->m_targetInfo.m_position.m_z;
+			if (ProjectWorldPoint(&x, &y, &z)) {
+				DrawHudShape(x, y, onScreen);
+			}
+			else {
+				point.m_x = x;
+				point.m_y = y;
+				GetRectNeedleToward(&g_currentPane, &point, &point);
+				DrawHudShape(point.m_x, point.m_y, offScreen);
+			}
+			break;
+		default:
+			break;
+		}
+	}
+
+	if (target != 0x100) {
+		DrawNavTargetMarker(p_mech);
+	}
+}
+#else
 // Marks the player's target on the screen: a player's or a game thing's mech with its side's
 // markers (DrawPlayerBrackets, DrawObjectBrackets), a nav with shape 0xe5, or 0xeb at the edge when it is
 // off the screen.
 // FUNCTION: MW2 0x100414ab
 // FUNCTION: MW2GBL 0x1007f4fc
-// FUNCTION: MW2PREMERCS 0x10051bf0
 // FUNCTION: MW2MATROX 0x1001d3c9
 // FUNCTION: MW23DFX 0x10022830
 // FUNCTION: MW2ATI 0x10022af0
@@ -974,11 +1027,7 @@ void DrawTargetMarker(Mech* p_mech)
 		DrawPlayerBrackets(g_players[index], GetPlayerSide(index));
 		return;
 	case 0x400:
-#ifdef MW2_LOCK_BOXES
-		DrawObjectBrackets(index, GetLocalTargetObject(), GetThingSide(index));
-#else
 		DrawObjectBrackets(GetLocalTargetObject(), GetThingSide(index));
-#endif
 		return;
 	case 0x100:
 		onScreen = HUD_MARKER_SHAPE(0xe5);
@@ -1001,6 +1050,7 @@ void DrawTargetMarker(Mech* p_mech)
 		DrawHudShape(point.m_x, point.m_y, offScreen);
 	}
 }
+#endif
 #else
 // The PowerVR edition's: the marker drawn is the one kept from the frame before (a new kind of
 // target drops it); the nav point's is moved, and drawn only when none was kept.
@@ -1183,16 +1233,29 @@ void DrawCompassMarkers(
 // FUNCTION: MW2POWERVR 0x10021e70
 void DrawCompass(MechS32 p_x, MechS32 p_y, MechScalar p_heading, MechScalar p_twist)
 {
+#ifndef MW2_COMPASS_REVERSED
 	CockpitPanel* gauge;
+#endif
 	MechS32 x2;
 	MechS32 x;
 	MechScalar heading;
 	PANE* target;
 	MechScalar offset;
 
+#if defined(MW2_COMPASS_REVERSED)
+	// The early Mercenaries build's tape runs the other way.
+	target = g_cockpitPanels[c_panelCompass]->m_target;
+	heading = (p_heading + 360) % 360;
+	x = g_compassOrigin.m_x - FixedMul16(g_compassScale, heading);
+	if (x < 0) {
+		x2 = x + FixedMul16(g_compassScale, 360);
+	}
+	else {
+		x2 = x - FixedMul16(g_compassScale, 360);
+	}
+#elif defined(MW2_FLOAT_SCALARS)
 	gauge = g_cockpitPanels[c_panelCompass];
 	target = g_cockpitPanels[c_panelCompass]->m_target;
-#ifdef MW2_FLOAT_SCALARS
 	heading = fmod(fmod(p_heading, 360.0) + 360.0, 360.0);
 	x = g_compassOrigin.m_x + (MechS32) (heading * g_compassScale);
 	if (gauge->m_width > x) {
@@ -1202,6 +1265,8 @@ void DrawCompass(MechS32 p_x, MechS32 p_y, MechScalar p_heading, MechScalar p_tw
 		x2 = x - (MechS32) (g_compassScale * 360);
 	}
 #else
+	gauge = g_cockpitPanels[c_panelCompass];
+	target = g_cockpitPanels[c_panelCompass]->m_target;
 	heading = (p_heading + 360) % 360;
 	x = g_compassOrigin.m_x + FixedMul16(g_compassScale, heading);
 	if (gauge->m_width > x) {

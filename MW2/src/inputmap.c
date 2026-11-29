@@ -791,6 +791,7 @@ InputDriverModule* g_inputDriverClasses[3] = {&g_keyboardDriver, &g_mouseDriver,
 // The sinks INPUT.MAP can bind.
 // GLOBAL: MW2 0x100b7388
 // GLOBAL: MW2GBL 0x100aa688
+// GLOBAL: MW2PREMERCS 0x100bb3c8
 // GLOBAL: MW2MATROX 0x100b6db0
 // GLOBAL: MW23DFX 0x10256540
 // GLOBAL: MW2ATI 0x1018a850

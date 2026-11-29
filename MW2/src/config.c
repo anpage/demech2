@@ -301,6 +301,9 @@ MechS32 LoadHudFile(ResourceRef* p_ref)
 	MechS32 left;
 	MechS32 top;
 	FILE* file;
+#ifdef MW2_EIGHT_HUD_LAYOUTS
+	MechS32 layout;
+#endif
 
 	data = LoadResourceByRef(p_ref, g_resTagHud, g_resExtHdi, 4, &size, NULL);
 	if (!data) {
@@ -340,10 +343,19 @@ MechS32 LoadHudFile(ResourceRef* p_ref)
 			left = top = right = bottom = 0;
 		}
 
+#ifdef MW2_EIGHT_HUD_LAYOUTS
+		for (layout = 0; layout < 8; layout++) {
+			g_outlinePartRects[layout][i].m_x0 = left;
+			g_outlinePartRects[layout][i].m_y0 = top;
+			g_outlinePartRects[layout][i].m_x1 = right;
+			g_outlinePartRects[layout][i].m_y1 = bottom;
+		}
+#else
 		g_outlinePartRects[i].m_x0 = left;
 		g_outlinePartRects[i].m_y0 = top;
 		g_outlinePartRects[i].m_x1 = right;
 		g_outlinePartRects[i].m_y1 = bottom;
+#endif
 	}
 
 	if (p_ref->m_id == -1) {

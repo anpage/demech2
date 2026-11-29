@@ -532,7 +532,12 @@ MechU16 GetMechValue(MekHeader* p_header, MechSection* p_sections, MekWeapon* p_
 		}
 
 		if (kinds[21][2]) {
+#ifdef MW2_PREMERCS
+			// The early Mercenaries build doubles it with a shift.
+			value += count << 1;
+#else
 			value += count * 2;
+#endif
 		}
 		else {
 			value += count;

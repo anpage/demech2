@@ -46,6 +46,7 @@ MechS32 g_shapeLoadError = 0;
 
 // GLOBAL: MW2 0x100ba660
 // GLOBAL: MW2GBL 0x100af61c
+// GLOBAL: MW2PREMERCS 0x100bfa50
 // GLOBAL: MW2MATROX 0x100a55d8
 // GLOBAL: MW23DFX 0x1025a5cc
 // GLOBAL: MW2ATI 0x1018e8c4
@@ -54,6 +55,7 @@ MechS32 g_unk0x100ba660 = 0;
 
 // GLOBAL: MW2 0x100ba664
 // GLOBAL: MW2GBL 0x100af620
+// GLOBAL: MW2PREMERCS 0x100bfa54
 // GLOBAL: MW2MATROX 0x100a55dc
 // GLOBAL: MW23DFX 0x1025a5d0
 // GLOBAL: MW2ATI 0x1018e8c8
@@ -139,6 +141,7 @@ MechU32 g_faceIdCount = 0;
 
 // GLOBAL: MW2 0x100ba688
 // GLOBAL: MW2GBL 0x100af644
+// GLOBAL: MW2PREMERCS 0x100bfa78
 // GLOBAL: MW2MATROX 0x100a5600
 // GLOBAL: MW23DFX 0x1025a5f4
 // GLOBAL: MW2ATI 0x1018e8ec
@@ -150,6 +153,7 @@ MechS32 g_unk0x100ba68c = 0;
 
 // GLOBAL: MW2 0x100bfabc
 // GLOBAL: MW2GBL 0x100ba118
+// GLOBAL: MW2PREMERCS 0x100cc908
 // GLOBAL: MW2MATROX 0x100c1e94
 // GLOBAL: MW23DFX 0x1007dc34
 // GLOBAL: MW2ATI 0x10072c34
@@ -646,7 +650,8 @@ MechS32 LoadShapeRecord(MechU8* p_data, MechS32* p_offset, Shape** p_shape, Scen
 }
 
 // Maps a face id: ids 0 and 0x14 take the team colour of g_shapeOwner while its m_set is
-// set; ids with bit 15 index g_faceIds.
+// set (in the early Mercenaries build ids 0, 2, 4, 6, 0xa and 0xc add 1 for a team on a side,
+// and 0x3f the colour); ids with bit 15 index g_faceIds.
 // FUNCTION: MW2 0x1007fae3
 // FUNCTION: MW2GBL 0x10044090
 // FUNCTION: MW2PREMERCS 0x1007d710
@@ -657,6 +662,37 @@ MechU32 MapFaceId(MechU32 p_id)
 	MechS32 offset;
 
 	offset = 0;
+#ifdef MW2_FACE_SIDE_COLORS
+	if (g_shapeOwner.m_set) {
+		if ((p_id & 0xff) == 0 || (p_id & 0xff) == 2 || (p_id & 0xff) == 4 || (p_id & 0xff) == 6 ||
+			(p_id & 0xff) == 0xa || (p_id & 0xff) == 0xc) {
+			if (g_shapeOwner.m_kind == 0x100) {
+				team = g_players[g_shapeOwner.m_id]->m_team;
+				if (g_teams[team].m_side) {
+					offset = 1;
+				}
+			}
+			else if (g_gameThings[g_shapeOwner.m_id].m_affiliation != -1) {
+				offset = g_gameThings[g_shapeOwner.m_id].m_affiliation;
+			}
+
+			p_id += offset;
+			return p_id;
+		}
+		else if ((p_id & 0xff) == 0x3f) {
+			if (g_shapeOwner.m_kind == 0x100) {
+				team = g_players[g_shapeOwner.m_id]->m_team;
+				offset = g_teams[team].m_affiliation;
+			}
+			else if (g_gameThings[g_shapeOwner.m_id].m_affiliation != -1) {
+				offset = g_gameThings[g_shapeOwner.m_id].m_affiliation;
+			}
+
+			p_id += offset;
+			return p_id;
+		}
+	}
+#else
 	if (g_shapeOwner.m_set && ((p_id & 0xff) == 0 || (p_id & 0xff) == 0x14)) {
 		if (g_shapeOwner.m_kind == 0x100) {
 			team = g_players[g_shapeOwner.m_id]->m_team;
@@ -671,6 +707,7 @@ MechU32 MapFaceId(MechU32 p_id)
 		return p_id;
 #endif
 	}
+#endif
 
 #ifdef MW2_FACE_KIND_BIT15
 	return p_id;

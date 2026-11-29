@@ -11,7 +11,11 @@ extern "C"
 {
 #endif
 
-	extern PANE g_outlinePartRects[16];
+#ifdef MW2_EIGHT_HUD_LAYOUTS
+	extern PANE g_outlinePartRects[8][16];
+#else
+extern PANE g_outlinePartRects[16];
+#endif
 	extern MechS32 g_frameOutlineParts;
 
 	void InitDamagePanel(void);
