@@ -23,7 +23,7 @@ for ML 6.11 (`.model flat, c`) to assemble back to the original's bytes. See CLA
 --check assembles the output with ML and compares its code and data with the original byte for
 byte, including the relocation targets, and lists the differences.
 
-usage: python tools/asm2masm.py --target MW2|MW2SHELL|MW2MATROX START END [--data START END] [--split A,B,...]
+usage: python tools/asm2masm.py --target TARGET START END [--data START END] [--split A,B,...]
                                 [--check --ml PATH/ML.EXE] [-o FILE]
 Needs capstone (installed with reccmp).
 """
@@ -42,6 +42,9 @@ import tempfile
 from capstone import CS_ARCH_X86, CS_MODE_32, Cs
 from capstone.x86 import X86_OP_MEM
 from capstone.x86 import X86_OP_IMM, X86_OP_MEM
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import targets as manifest  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -123,9 +126,10 @@ class Symbol:
         self.declaration = declaration
 
 
-# Source directories and original DLL of the modules whose names aren't their directory's
-SOURCE_DIRS = {"MW2MATROX": ("MW2", "common")}
-ORIGINALS = {"MW2MATROX": "MW2_MATROX.DLL"}
+# Each module's source directories and original, from targets.toml
+MANIFEST = manifest.load()
+SOURCE_DIRS = {name: tuple(target["sources"]) for name, target in MANIFEST.items()}
+ORIGINALS = {name: target["binary"] for name, target in MANIFEST.items()}
 
 
 def module_sources(module):
@@ -887,7 +891,7 @@ def check(image, symbols, obj, bases, limit=40):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--target", required=True, help="MW2, MW2SHELL or MW2MATROX")
+    parser.add_argument("--target", required=True, choices=list(MANIFEST), help="A target of targets.toml")
     parser.add_argument("--dll", help="The original DLL (default: <target>.DLL in the repository root)")
     parser.add_argument("start", help="The object's first code address (hex)")
     parser.add_argument("end", help="The address after its code (hex)")

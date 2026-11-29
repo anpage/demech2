@@ -32,6 +32,9 @@ import tempfile
 import clang.cindex
 from clang.cindex import CursorKind, Index, TypeKind
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import targets as manifest  # noqa: E402
+
 # Block functions: (pointer argument indices, size argument indices). The size
 # is the product of the size arguments (fread and fwrite take size and count).
 BLOCK_FUNCTIONS = {
@@ -52,13 +55,9 @@ ALLOW_MARKER = "check_block_sizes: allow"
 
 SOURCE_EXTENSIONS = (".c", ".cpp")
 
-# Per-target compiler settings, as in CMakeLists.txt: the CRT choice predefines
-# _MT, and MW2's static debug CRT (/MTd) predefines _DEBUG too.
-TARGET_DEFINES = {
-    "MW2": ["_MT", "_DEBUG"],
-    "MW2SHELL": ["_MT"],
-    "MECH2": ["_MT"],
-}
+# Per-target compiler settings, as targets.toml gives them: the CRT choice predefines _MT, and
+# a static debug CRT (/MTd) _DEBUG too. Keyed by the directory, which is its first target's.
+TARGET_DEFINES = {name: manifest.crt_defines(target) for name, target in manifest.load().items()}
 
 COMMON_INCLUDES = [
     "util",
@@ -365,7 +364,7 @@ def main():
     parser.add_argument("--clang-lib", help="Path to libclang (.so/.dll)")
     parser.add_argument("--msvc-include", required=True, help="The VC++ 4.1 include directory")
     parser.add_argument("--root", default=".", help="Repository root")
-    parser.add_argument("targets", nargs="+", help="Source directories to check (MW2SHELL, MW2, MECH2)")
+    parser.add_argument("targets", nargs="+", help="Source directories to check, each named after its target")
     parser.add_argument(
         "--verbose", action="store_true", help="Report parse errors, unresolved pointers and coverage too"
     )

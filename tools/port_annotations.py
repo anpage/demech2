@@ -78,8 +78,10 @@ class Image:
             self.sections[name] = (self.base + vaddr, vsize, rsize, rptr)
         reloc_rva, reloc_size = struct.unpack_from("<II", self.data, optional + 96 + 5 * 8)
         self.relocs = set()
-        offset, end = self.offset(self.base + reloc_rva), self.offset(self.base + reloc_rva) + reloc_size
-        while offset < end:
+        # An executable linked /FIXED has no relocation directory: nothing to mask.
+        offset = self.offset(self.base + reloc_rva) if reloc_rva else None
+        end = offset + reloc_size if offset is not None else 0
+        while offset is not None and offset < end:
             page, size = struct.unpack_from("<II", self.data, offset)
             if size == 0:
                 break

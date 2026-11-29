@@ -1,4 +1,4 @@
-"""The optimized editions' side of tools/edition.py (--target MW23DFX, MW2ATI, MW2S3, MW2POWERVR).
+"""The optimized editions' side of tools/edition.py (--target with an optimized edition of targets.toml).
 
 The 3Dfx edition is the Matrox edition's C built by VC++ 2.2 with optimization, so its functions
 can't be paired with another binary's byte by byte, as the Matrox edition's are with 1.1's.
@@ -37,34 +37,25 @@ from port_annotations import (  # noqa: E402
     read_map,
 )
 
-# Each optimized edition (its original, the rebuild's name and its build directory are
-# targets.toml's): where the function search stops (CODE_END) and where the game code ends (THUNKS), and its name in messages.
-EDITIONS = {
-    # Texus starts at 0x10068270; the import thunks before it end the game code.
-    "MW23DFX": {"code_end": 0x10068270, "thunks": 0x100680B2, "name": "the 3Dfx edition"},
-    # No Texus: the import thunks follow the renderer, then the C runtime.
-    "MW2ATI": {"code_end": 0x10065066, "thunks": 0x10065066, "name": "the ATI edition"},
-    # The import thunks follow the 16-bit VFXA port, then the C runtime (VC++ 4.1's LIBC).
-    "MW2S3": {"code_end": 0x10051068, "thunks": 0x10051068, "name": "the S3 edition"},
-    # SGL's import thunks follow the renderer, then the C runtime.
-    "MW2POWERVR": {"code_end": 0x10062E80, "thunks": 0x10062E80, "name": "the PowerVR edition"},
-}
 MANIFEST = manifest.load()
 MODULES = list(MANIFEST)  # targets.toml's order, the annotations'
-DIRS = ["MW2", "common"]
+# The optimized editions: targets.toml gives each one's original, rebuild and build directory,
+# where the function search stops (code-end; past the import thunks where a library follows them,
+# as Texus does the 3Dfx edition's) and where the game code ends (import-thunks).
+EDITIONS = [name for name in manifest.simulators(MANIFEST) if manifest.optimized(MANIFEST[name]) and "code-end" in MANIFEST[name]]
+DIRS = MANIFEST[EDITIONS[0]]["sources"]
 
 
 def configure(target):
     """Select the edition the commands work on."""
     global TARGET, BINARY, OUTPUT, OUTPUT_DIR, CODE_END, THUNKS, EDITION_NAME
-    edition = EDITIONS[target]
     entry = MANIFEST[target]
     TARGET, BINARY, OUTPUT = target, entry["binary"], os.path.splitext(entry["output"])[0]
     OUTPUT_DIR = entry["built-in"]
-    CODE_END, THUNKS, EDITION_NAME = edition["code_end"], edition["thunks"], edition["name"]
+    CODE_END, THUNKS, EDITION_NAME = entry["code-end"], entry["import-thunks"], "the %s edition" % entry["short"]
 
 
-configure("MW23DFX")
+configure(EDITIONS[0])
 REGISTER = re.compile(r"\b(e?[abcd]x|[abcd][lh]|e?[sd]i|e?[sb]p)\b")
 ADDRESS = re.compile(r"0x[0-9a-f]{5,}")
 WEIGHTS = {"s": 4, "i": 2, "f": 1, "g": 1}  # strings, imports, functions, globals

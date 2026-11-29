@@ -24,8 +24,8 @@ comparisons and of commutative operations. Run it from the repository root.
 Options: --build DIR (default build-wine): the Matrox edition's rebuild is DIR/vc40/MW2_MATROX.dll and
 its map. The cache is DIR/edition-MW2MATROX.json.
 
---target MW23DFX works on the 3Dfx edition instead, --target MW2ATI on the ATI edition, --target
-MW2S3 on the S3 edition, --target MW2POWERVR on the PowerVR edition (tools/edition_3dfx.py): state,
+--target takes any simulator that targets.toml gives a code-end. An optimized one (MW23DFX, MW2ATI,
+MW2S3, MW2POWERVR) is worked on through its rebuild instead (tools/edition_3dfx.py): state,
 report, cmp, auto, annotate, fix-order and audit, against the rebuild in DIR/vc22 (DIR/vc41 for the
 S3 edition), and
 
@@ -44,6 +44,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import targets as manifest  # noqa: E402
 from port_annotations import (  # noqa: E402
     Cs,
     CS_ARCH_X86,
@@ -56,9 +57,26 @@ from port_annotations import (  # noqa: E402
     scan_markers,
 )
 
-SOURCE, TARGET = "MW2", "MW2MATROX"
-SOURCE_BINARY, TARGET_BINARY = "MW2.DLL", "MW2_MATROX.DLL"
-DIRS = ["MW2", "common"]
+# The editions this tool works on are the simulator's targets that targets.toml gives a code-end:
+# the /Od ones here (the Matrox edition), paired with the baseline's original byte for byte, and
+# the optimized ones in tools/edition_3dfx.py, paired through their rebuilds.
+MANIFEST = manifest.load()
+SOURCE = manifest.simulators(MANIFEST, built=True)[0]
+EDITIONS = [name for name in manifest.simulators(MANIFEST) if "code-end" in MANIFEST[name]]
+OD_EDITIONS = [name for name in EDITIONS if not manifest.optimized(MANIFEST[name])]
+SOURCE_BINARY = MANIFEST[SOURCE]["binary"]
+DIRS = MANIFEST[SOURCE]["sources"]
+
+
+def configure(target):
+    """Select the /Od edition the commands work on: its original and its rebuild's path in a build tree."""
+    global TARGET, TARGET_BINARY, REBUILD
+    entry = MANIFEST[target]
+    TARGET, TARGET_BINARY = target, entry["binary"]
+    REBUILD = os.path.join(entry["built-in"], os.path.splitext(entry["output"])[0])
+
+
+configure(OD_EDITIONS[0])
 MIRROR = {"jl": "jg", "jg": "jl", "jle": "jge", "jge": "jle", "jb": "ja", "ja": "jb", "jbe": "jae", "jae": "jbe"}
 SLOT = re.compile(r"ebp - (0x[0-9a-f]+|\d+)")
 ADDRESS = re.compile(r"0x[0-9a-f]{5,}")
@@ -246,7 +264,7 @@ def target_address(state, address):
 
 class Rebuild:
     def __init__(self, build):
-        base = os.path.join(build, "vc40", "MW2_MATROX")
+        base = os.path.join(build, REBUILD)
         if not os.path.exists(base + ".dll"):
             sys.exit("no rebuilt edition at %s.dll" % base)
         self.image = Image(base + ".dll")
@@ -404,7 +422,7 @@ def cmd_crt(args):
     """Annotate the Matrox edition's C runtime from the rebuild's: the rebuild links VC++ 4.0's LIBCMT,
     as the Matrox edition did. Functions match by their bytes (relocations masked) and take the map's
     public symbol; the CRT data they address takes its C name through the relocations they share."""
-    base = os.path.join(args.build, "vc40", "MW2_MATROX")
+    base = os.path.join(args.build, REBUILD)
     rebuilt, original = Image(base + ".dll"), Image(TARGET_BINARY)
     publics = []
     for line in open(base + ".map", errors="replace"):
@@ -628,7 +646,7 @@ def cmd_scalar_locals(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--build", default="build-wine")
-    parser.add_argument("--target", choices=["MW2MATROX", "MW23DFX", "MW2ATI", "MW2S3", "MW2POWERVR"], default="MW2MATROX")
+    parser.add_argument("--target", choices=EDITIONS, default=OD_EDITIONS[0])
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("state").set_defaults(fn=cmd_state)
     p = sub.add_parser("report")
@@ -641,7 +659,7 @@ def main():
     p.set_defaults(fn=cmd_cmp)
     p = sub.add_parser("auto")
     p.add_argument("--unit")
-    p.add_argument("--registers", action="store_true", help="MW23DFX, MW2ATI, MW2S3, MW2POWERVR: also annotate register-only differences")
+    p.add_argument("--registers", action="store_true", help="Optimized editions: also annotate register-only differences")
     p.set_defaults(fn=cmd_auto)
     sub.add_parser("fix-order").set_defaults(fn=cmd_fix_order)
     sub.add_parser("crt").set_defaults(fn=cmd_crt)
@@ -679,7 +697,7 @@ def main():
     p.add_argument("--write", action="store_true")
     p.set_defaults(fn=None)
     args = parser.parse_args()
-    if args.target != "MW2MATROX":
+    if args.target not in OD_EDITIONS:
         import edition_3dfx
 
         global TARGET
@@ -695,8 +713,9 @@ def main():
             sys.exit("%s isn't available for %s" % (args.command, args.target))
         return fn(args)
     if args.fn is None:
-        sys.exit("%s is for --target MW23DFX, MW2ATI, MW2S3 or MW2POWERVR" % args.command)
-    args.code_end = getattr(args, "code_end", None) or 0x10092D30
+        sys.exit("%s is for an optimized edition (--target %s)" % (args.command, ", ".join(t for t in EDITIONS if t not in OD_EDITIONS)))
+    configure(args.target)
+    args.code_end = getattr(args, "code_end", None) or MANIFEST[args.target]["code-end"]
     args.fn(args)
 
 

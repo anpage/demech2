@@ -76,6 +76,29 @@ def simulators(targets=None, built=False):
     return names
 
 
+def optimized(target):
+    """Whether a target's units are optimized (its `cl` starts with /Ox), a few /Od ones aside."""
+    return target["cl"].lstrip("`").startswith("/Ox")
+
+
+def unoptimized(targets=None):
+    """The /Od targets, in the manifest's order."""
+    targets = targets or load()
+    return [name for name, t in targets.items() if not optimized(t)]
+
+
+def crt_defines(target):
+    """The macros a target's C runtime option predefines: /MT gives _MT, /MTd _DEBUG too."""
+    option = target["crt"].lstrip("`")
+    return ["_MT"] * option.startswith("/MT") + ["_DEBUG"] * option.startswith("/MTd")
+
+
+def source_dirs(targets=None):
+    """Every directory a target's annotations are in, in the manifest's order."""
+    targets = targets or load()
+    return list(dict.fromkeys(d for t in targets.values() for d in t["sources"]))
+
+
 def build_dir(target):
     """A target's CMake directory in the build tree, and the environment file of the nested build
     that holds it (another compiler's: vc22, vc40), if any."""
