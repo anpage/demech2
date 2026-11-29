@@ -32,9 +32,9 @@ DWORD WINAPI BroadcastSettingsThread(LPVOID)
 			message->m_tag = NetMessage::c_tagST;
 			settings = (CopperField0x4d*) message->m_data;
 
-			EnterCriticalSection(&g_unk0x1001ee60);
+			EnterCriticalSection(&g_settingsLock);
 			*settings = g_unk0x1001ca90.m_settings;
-			LeaveCriticalSection(&g_unk0x1001ee60);
+			LeaveCriticalSection(&g_settingsLock);
 
 			g_unk0x1001ca90.m_directPlay->Send(
 				g_unk0x1001ca90.m_playerId,

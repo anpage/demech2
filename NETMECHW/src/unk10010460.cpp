@@ -243,9 +243,9 @@ MechS32 LoadResults(DPID* p_ids)
 		return FALSE;
 	}
 
-	g_resultLineCount = FUN_1000b0b3();
+	g_resultLineCount = GetPlayerCount();
 	for (i = 0; i < g_resultLineCount; i++) {
-		FUN_1000aeff(p_ids[i], &g_resultLines[i].m_player);
+		GetPlayer(p_ids[i], &g_resultLines[i].m_player);
 		g_resultLines[i].m_score = 0;
 		for (j = 0; j < g_resultLineCount; j++) {
 			if (j == i) {

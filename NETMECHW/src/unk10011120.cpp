@@ -53,7 +53,7 @@ void FUN_10011120(HWND p_dialog, MechS32 p_force)
 	unused0 = 0;
 	unused1 = 5;
 	if (p_force || g_unk0x1001ca90.FUN_100035c0() || g_unk0x1001ca90.m_isHost) {
-		EnterCriticalSection(&g_unk0x1001ee60);
+		EnterCriticalSection(&g_settingsLock);
 		if (p_force) {
 			strcpy(g_unk0x10023948, "");
 		}
@@ -85,7 +85,7 @@ void FUN_10011120(HWND p_dialog, MechS32 p_force)
 		SetDlgItemText(p_dialog, 0x3fb, text);
 
 		g_unk0x1001ca90.FUN_10003620();
-		LeaveCriticalSection(&g_unk0x1001ee60);
+		LeaveCriticalSection(&g_settingsLock);
 	}
 }
 
@@ -123,11 +123,11 @@ BOOL CALLBACK FUN_100113ec(HWND p_dialog, UINT p_message, WPARAM p_wParam, LPARA
 			g_chatLog.Restore();
 			SetDlgItemText(p_dialog, 0x432, g_unk0x1001ca90.m_isHost ? LoadResString(0x77) : LoadResString(0x78));
 			FUN_10011120(p_dialog, TRUE);
-			EnterCriticalSection(&g_unk0x1001ee60);
+			EnterCriticalSection(&g_settingsLock);
 			EnableWindow(GetDlgItem(p_dialog, 0x434), g_unk0x1001ca90.m_settings.m_unk0x00 & 2);
 			EnableWindow(GetDlgItem(p_dialog, 0x438), g_unk0x1001ca90.m_settings.m_unk0x00 & 2);
 			EnableWindow(GetDlgItem(p_dialog, 0x7d3), g_unk0x1001ca90.m_settings.m_unk0x00 & 2);
-			LeaveCriticalSection(&g_unk0x1001ee60);
+			LeaveCriticalSection(&g_settingsLock);
 			g_unk0x1001ca90.m_unk0x15c = 6;
 		}
 		else {

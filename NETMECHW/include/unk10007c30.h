@@ -91,7 +91,7 @@ typedef struct PackedMechAmmo {
 	MechS16 m_type;    // 0x02
 } PackedMechAmmo;
 
-// A mech file in the fixed-size form the players send each other ("MI", FUN_1000ba4d).
+// A mech file in the fixed-size form the players send each other ("MI", SendPlayerMech).
 // SIZE 0x1c1
 typedef struct PackedMech {
 	MechS8 m_mass;                   // 0x00

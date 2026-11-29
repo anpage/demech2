@@ -83,33 +83,33 @@ void HostMessageHandler(void* p_message, DPID p_from)
 			if (add->dwPlayerType) {
 				strcpy(name, add->szShortName);
 				name[DPSHORTNAMELEN] = '\0';
-				FUN_1000b400(add->dpId, name);
+				PlayerJoined(add->dpId, name);
 			}
 			break;
 		case DPSYS_DELETEPLAYER:
 			deleted = (DPMSG_DELETEPLAYER*) system;
-			FUN_1000b54e(deleted->dpId);
+			PlayerLeft(deleted->dpId);
 			break;
 		default:
 			break;
 		}
 	}
 	else {
-		FUN_1000b3c5(FUN_1000b02b(p_from));
+		ResetSilentPeriods(FindPlayerSlot(p_from));
 		message = (NetMessage*) p_message;
 
 		switch (message->m_tag) {
 		case NetMessage::c_tagCP:
-			FUN_1000b6a6(p_from, message->m_data);
+			ReceiveChat(p_from, message->m_data);
 			break;
 		case NetMessage::c_tagSD:
-			FUN_1000bd99(p_from, (SettingsMessage*) message->m_data);
+			ApplySettingsChange(p_from, (SettingsMessage*) message->m_data);
 			break;
 		case NetMessage::c_tagMQ:
-			FUN_1000ba4d(p_from);
+			SendPlayerMech(p_from);
 			break;
 		case NetMessage::c_tagMI:
-			FUN_1000bbb0(p_from, (MechChar*) message->m_data);
+			ReceivePlayerMech(p_from, (MechChar*) message->m_data);
 			break;
 		default:
 			break;
@@ -134,12 +134,12 @@ void ClientMessageHandler(void* p_message, DPID p_from)
 			if (add->dwPlayerType) {
 				strcpy(name, add->szShortName);
 				name[DPSHORTNAMELEN] = '\0';
-				FUN_1000b400(add->dpId, name);
+				PlayerJoined(add->dpId, name);
 			}
 			break;
 		case DPSYS_DELETEPLAYER:
 			deleted = (DPMSG_DELETEPLAYER*) system;
-			FUN_1000b54e(deleted->dpId);
+			PlayerLeft(deleted->dpId);
 			break;
 		default:
 			break;
@@ -150,23 +150,23 @@ void ClientMessageHandler(void* p_message, DPID p_from)
 
 		switch (message->m_tag) {
 		case NetMessage::c_tagCP:
-			FUN_1000b6a6(p_from, message->m_data);
+			ReceiveChat(p_from, message->m_data);
 			break;
 		case NetMessage::c_tagXX:
 			g_unk0x1001ca90.m_directPlay
 				->Send(g_unk0x1001ca90.m_playerId, p_from, DPSEND_GUARANTEE, message, sizeof(message->m_tag));
 			break;
 		case NetMessage::c_tagST:
-			FUN_1000b6cb(message->m_data);
+			ApplySettings(message->m_data);
 			if (!g_unk0x1001ca90.m_hostId) {
 				g_unk0x1001ca90.m_hostId = p_from;
 			}
 			break;
 		case NetMessage::c_tagMQ:
-			FUN_1000ba4d(p_from);
+			SendPlayerMech(p_from);
 			break;
 		case NetMessage::c_tagMI:
-			FUN_1000bbb0(p_from, (MechChar*) message->m_data);
+			ReceivePlayerMech(p_from, (MechChar*) message->m_data);
 			break;
 		default:
 			break;
