@@ -51,25 +51,25 @@
 0x10023edf ScaleRectToFrame screenscale.c rename height=zqad width=zqae
 0x1002406b ScaleBoundsToFrame screenscale.c rename height=zqad width=zqae
 0x10024101 ScalePointToFrame screenscale.c rename height=zqad width=zqae
-0x10024362 CenterRectOnScreen screenscale.c pad 2
 0x10024405 ScaleRectAboutCenter screenscale.c rename centerX=zqae centerY=zqad
 0x1002450f FitRectToShape screenscale.c rename scale=zqae size=zqad
 0x1002459e FitRectToGif screenscale.c rename scale=zqae size=zqad
 0x10024629 OutlinePane screenscale.c rename height=zqad width=zqae
 0x100246cd DrawRuleUnderRow screenscale.c rename height=zqad width=zqae
 0x1002472a UnderlineText screenscale.c rename height=zqad i=zqaf width=zqae
-0x100247bd BoxText screenscale.c rename bottom=zqaj height=zqad i=zqah left=zqaf right=zqag top=zqai width=zqae
+0x100247bd BoxText screenscale.c pad 2 rename bottom=zqaj height=zqad i=zqah left=zqaf right=zqag top=zqai width=zqae
 0x100248cc DrawWrappedText screenscale.c rename breakAt=zqai buffer=zqag end=zqak height=zqad length=zqaj line=zqam lineHeight=zqah origin=zqal p=zqaf width=zqae x=zqan
 0x10024ad5 FitRectToText screenscale.c rename c=zqaf ch=zqai height=zqad lineHeight=zqag lineWidth=zqah maxWidth=zqae
-0x10024dc5 TilePane screenscale.c rename column=zqak columns=zqah row=zqal rows=zqai size=zqaj tileHeight=zqad tileWidth=zqae x=zqag y=zqaf
+0x10024c05 PlotCenteredPixel screenscale.c rename pos=zqaf result=zqad target=zqae
+0x10024dc5 TilePane screenscale.c pad 2 rename column=zqak columns=zqah row=zqal rows=zqai size=zqaj tileHeight=zqad tileWidth=zqae x=zqag y=zqaf
 0x10024f32 GetRectNeedleToward screenscale.c rename dx=zqag dy=zqah half=zqaf quadrant=zqad slope=zqae
 0x10024ff3 GetRectNeedleAt screenscale.c rename dx=zqag dy=zqah half=zqaf quadrant=zqad slope=zqae
-0x10025122 GetRectEdgeAtSlope screenscale.c rename height=zqad negRatio=zqag ratio=zqaf result=zqah width=zqae
+0x10025122 GetRectEdgeAtSlope screenscale.c pad 5 rename height=zqad negRatio=zqag ratio=zqaf result=zqah width=zqae
 0x10025385 DrawGaugeEllipse screenscale.c rename aspect=zqad centerX=zqah centerY=zqag radius=zqae radiusY=zqaf
 0x1002540b DrawScaledGaugeEllipse screenscale.c rename aspect=zqad centerX=zqai centerY=zqah radius=zqaf radiusY=zqag scale=zqae
 0x100254b8 FillScaledGaugeEllipse screenscale.c rename aspect=zqad centerX=zqai centerY=zqah radius=zqaf radiusY=zqag scale=zqae
-0x10025565 FillGaugeEllipse screenscale.c pad 7 rename aspect=zqad centerX=zqah centerY=zqag clip=zqai radius=zqae radiusY=zqaf
-0x10025647 IsInsideGaugeEllipse screenscale.c pad 3 rename aspect=zqad centerX=zqai centerY=zqah distanceSquared=zqag dx=zqaf dy=zqae radiusSquared=zqaj
+0x10025565 FillGaugeEllipse screenscale.c pad 1 rename aspect=zqad centerX=zqah centerY=zqag clip=zqai radius=zqae radiusY=zqaf
+0x10025647 IsInsideGaugeEllipse screenscale.c pad 15 rename aspect=zqad centerX=zqai centerY=zqah distanceSquared=zqag dx=zqaf dy=zqae radiusSquared=zqaj
 0x100256f3 GetEllipseNeedleToward screenscale.c rename angle=zqad dx=zqag dy=zqah half=zqaf quadrant=zqae
 0x100257f8 GetEllipseNeedleAt screenscale.c rename angle=zqad dx=zqag dy=zqah half=zqaf quadrant=zqae
 0x1002594d GetEllipseEdgeAtAngle screenscale.c rename center=zqag radius=zqad radiusY=zqae result=zqaf
@@ -590,6 +590,7 @@
 0x10087e08 UpdateNuke shots.c pad 14
 0x10087f64 UnlinkTracer tracers.c rename next=zqad prev=zqae
 0x10088049 FreeTracer tracers.c pad 11
+0x10088133 InitTracers tracers.c rename color=zqaf face=zqaj failed=zqad i=zqag indices=zqae j=zqah obj=zqai shape=zqak
 0x1008861d StopTracer tracers.c pad 12
 0x10088680 SetTracersEnabled tracers.c pad 4 rename i=zqad tracer=zqae
 0x100887a8 UpdateTracers tracers.c rename i=zqae stopped=zqad tracer=zqaf

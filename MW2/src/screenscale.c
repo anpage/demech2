@@ -1,4 +1,10 @@
 #define FIXEDTRIG_FLOAT_SINE /* the accelerated editions' float sine, where they have it (fixedtrig.h) */
+#ifdef MW2_PREMERCS
+// (sic) The early Mercenaries build's unit declared VFX_pane_refresh, VFX's driver entry (a pointer
+// variable), as a function (below): vfxa.h's declaration is kept out of its way. (The identity
+// macro, not MW2_CENTERED_PIXEL_REFRESH: util/types.h isn't in yet.)
+#define VFX_pane_refresh VFX_pane_refresh_entry
+#endif
 #include "screenscale.h"
 
 #include "clock.h"
@@ -26,6 +32,11 @@
 
 #ifdef MW2_VFX16
 #include "accel/vfx16.h"
+#endif
+
+#ifdef MW2_PREMERCS
+#undef VFX_pane_refresh
+void VFX_pane_refresh(PANE* p_target, MechS32 p_x0, MechS32 p_y0, MechS32 p_x1, MechS32 p_y1);
 #endif
 
 DECOMP_SIZE_ASSERT(GaugeQuadrant, 0x04)
@@ -643,7 +654,7 @@ MechS32 PlotCenteredPixel(CenteredDraw* p_draw, MechS32 p_width, MechS32 p_heigh
 	VFX_pixel_write(target, pos.m_x, pos.m_y, p_draw->m_color);
 #ifdef MW2_CENTERED_PIXEL_REFRESH
 	// (sic) The early Mercenaries build calls the driver entry's variable itself (a direct call to
-	// its address), not the function it holds: this unit declared VFX_pane_refresh as a function.
+	// its address), not the function it holds: see VFX_pane_refresh's declaration above.
 	VFX_pane_refresh(target, target->m_x0, target->m_y0, target->m_x1, target->m_y1);
 #else
 	if (g_windowActive) {
