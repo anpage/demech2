@@ -157,10 +157,17 @@ MechU32 FindEventList(MechChar* p_name)
 // FUNCTION: MW2POWERVR 0x10038b20
 void PostEventToList(MechChar* p_name, MechS32 p_types, MechU16 p_target)
 {
+#ifdef MW2_PREMERCS
+	MechS32 i;
+	MechS32 j;
+	MechU8 state;
+	MechS32 count;
+#else
 	MechS32 i;
 	MechS32 count;
 	MechS32 j;
 	MechU8 state;
+#endif
 
 	for (i = 0; i < g_objectiveCount; i++) {
 		if (g_missionTables[i]) {

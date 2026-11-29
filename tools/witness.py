@@ -76,7 +76,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from certify import EARLY, TOKEN, block_tokens, pads_text, read_recipe, read_records, recipe, rename, unit_annotations  # noqa: E402
+from certify import EARLY, TOKEN, block_tokens, compiled_lines, pads_text, read_recipe, read_records, recipe, rename, unit_annotations  # noqa: E402
 from funccmp import Annotations, Comparison, read_yaml_paths, source_roots, symbol_name  # noqa: E402
 from unitbuild import ROOT, TARGETS, Compiler, Image, Object, Request, Target, Unit  # noqa: E402
 
@@ -350,14 +350,15 @@ def declaration_order(text, first, last, names):
 NESTED = re.compile(r"^(\w+)\$(\d+)$")  # a nested scope's local in a listing
 
 
-def scope_groups(body, tail, outer):
+def scope_groups(body, tail, outer, active=None):
     """A nested scope's locals, `tail` in their allocation order, as each scope's (brace blocks
     around it, innermost last; names in that order), or None when they don't come scope by scope.
     The listing numbers a name's copies in their order of declaration, which matches each copy to
-    its scope in the text. Blocks are numbered as certify's renaming numbers them."""
+    its scope in the text. Blocks are numbered as certify's renaming numbers them (`active`: the
+    target's compiled lines of the body, certify's compiled_lines)."""
     stacks = {}  # line -> the blocks around its first token
     text = "\n".join(body)
-    for m, stack in block_tokens(text):
+    for m, stack in block_tokens(text, active):
         stacks.setdefault(text.count("\n", 0, m.start()), stack)
     blocks = defaultdict(list)
     for k, line in enumerate(body):
@@ -616,7 +617,8 @@ class Search:
                 continue
             # Scalars the body declares that the listing leaves out (never referenced).
             listed = {name for name, _, _ in local_list}
-            body = Path(annotation.filename).read_text(encoding="utf-8").split("\n")[annotation.line_number - 1 : annotation.end_line]
+            source = Path(annotation.filename).read_text(encoding="utf-8")
+            body = source.split("\n")[annotation.line_number - 1 : annotation.end_line]
             unlisted = []
             for line in body:
                 m = re.match(r"^\t(?:const )?\w+\s*\**\s*(\w+);$", line)
@@ -643,7 +645,7 @@ class Search:
             while tail and NESTED.match(order[tail - 1]):
                 tail -= 1
             if tail < len(order) and not any(NESTED.match(name) for name in order[:tail]):
-                scopes = scope_groups(body, order[tail:], set(order[:tail]))
+                scopes = scope_groups(body, order[tail:], set(order[:tail]), compiled_lines(source, annotation.line_number, annotation.end_line, self.target_name))
                 if scopes is not None:
                     fixed -= set(order[tail:])
                     order = order[:tail]
@@ -695,7 +697,7 @@ class Search:
                 entry.note("slots", reason, pads, self.ahead)
                 continue
             plans[symbol] = names
-            texts[path.name] = rename(text, annotation.line_number, annotation.end_line, names)
+            texts[path.name] = rename(text, annotation.line_number, annotation.end_line, names, self.target_name)
         return texts, plans
 
     def run(self):
@@ -799,7 +801,7 @@ class Search:
                     entry.note("slots", "renamed, still differs" + (": " + comparison.difference if comparison is not None and comparison.difference else ""), pads, self.ahead)
                     if getattr(entry, "alternatives", None):
                         for path, annotation, names in entry.alternatives:
-                            text = rename(path.read_text(encoding="utf-8"), annotation.line_number, annotation.end_line, names)
+                            text = rename(path.read_text(encoding="utf-8"), annotation.line_number, annotation.end_line, names, self.target_name)
                             alternative = Request(unit, ROOT, "share", {path.name: text}, prefix=pads_text(pads, early), listing=True)
                             alternative.entry, alternative.symbol, alternative.names, alternative.job = entry, symbol, names, request.job
                             alternatives.append(alternative)

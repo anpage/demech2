@@ -754,8 +754,12 @@ double __cdecl fabs(double);
 #define MW2_CHAT_KEY
 /* The TOGGLE_AMS game key, action 169 */
 #define MW2_AMS_KEY
-/* The message boxes and the refresh mode errors name Ghost Bear's Legacy */
+/* The message boxes name Ghost Bear's Legacy */
 #define MW2_GHOST_BEAR_TITLES
+/* So do the refresh mode errors (ToggleFullScreen) */
+#define MW2_GHOST_BEAR_REFRESH_ERRORS
+/* The nuke's effect (0x16) flashes the palette and grows its radius as it burns (UpdateEffects) */
+#define MW2_NUKE_EFFECT
 /* The game's CD is the drive with GBL_HERC.DRV */
 #define MW2_GBL_CD_DRIVER
 /* Representation: GetEngagementAIFlags returns an int, not a short */
@@ -912,7 +916,8 @@ double __cdecl fabs(double);
 /* A network game keeps the difficulty file's heat tracking, ammunition and damage settings (LoadDifficultyCfg
    doesn't force them) */
 #define MW2_NETWORK_KEEPS_DAMAGE_RULES
-/* SatelliteDrawPolygon takes a polygon's kind from bits 12-15 of its flags, not 12-14, as the 3D editions do */
+/* SatelliteDrawPolygon and SatelliteFaceColor take a polygon's kind from bits 12-15 of its flags, not 12-14, as the
+   3D editions do */
 #define MW2_SATELLITE_KIND_FOUR_BITS
 /* ReloadPlayerMech presses the torso's reset buttons and clears the mech's NARC mark (Mech::m_unk0x112), and copies
    its fourth argument over its third */
@@ -987,12 +992,23 @@ double __cdecl fabs(double);
    its maneuver table, range, group fire, heat limit, lock chance and aim (InitializePilot); there are 17
    maneuver tables, the pilot table's from 9 on */
 #define MW2_PILOT_SKILLS
-/* Maneuver 13 (FUN_1004da17, in player type 7's table) closes on the target as ManeuverCircle does */
-#define MW2_MANEUVER_13
+/* Maneuver 13, "pong" (ManeuverPong, in player type 7's table), closes on the target as ManeuverCircle does */
+#define MW2_PONG_MANEUVER
+/* The AI log marks a player firing its group as well as its weapon (LogPlayerStatusLines) */
+#define MW2_LOG_GROUP_FIRE
 /* FUN_1006ba63 pauses with 1.1's pause sound and the banner until a key is pressed */
 #define MW2_PAUSE_UNTIL_KEY
-/* The local mech cycles its weapon group only while the group isn't firing (UpdateLocalMech) */
+/* The local mech cycles its weapon group in UpdateLocalMech only while the group isn't firing, and in
+   LateUpdateMech, after the shots, while it is; UpdateWeaponFireState doesn't turn the fire into group fire while
+   the cycle key is held */
 #define MW2_GROUP_CYCLE_NOT_FIRING
+/* Artefact: LateUpdateMech's torso recentring records the heading without testing isLocal again (it
+   holds there) */
+#define MW2_RECENTER_NO_RETEST
+/* FirstMech starts each part's damage level from its armor, divided by the enemy skill and the player's side */
+#define MW2_SKILL_DAMAGE_LEVELS
+/* CalculateHeat is 1.1's but for GBL's 1810 ticks to kill an overheated mech: it doesn't add Mech::m_externalHeat */
+#define MW2_HEAT_WITHOUT_EXTERNAL
 /* The pause sound is another sound of the PRJ's (PlayPauseSound) */
 #define MW2_PAUSE_SOUND 0x149
 /* FindIniSection and GetIniValue open MW2.INI by that name in capitals */
@@ -1062,7 +1078,7 @@ double __cdecl fabs(double);
 #define MW2_CHAT_KEY
 /* The TOGGLE_AMS game key, action 169 */
 #define MW2_AMS_KEY
-/* The message boxes and the refresh mode errors name Ghost Bear's Legacy */
+/* The message boxes name Ghost Bear's Legacy */
 #define MW2_GHOST_BEAR_TITLES
 /* The game's CD is the drive with GBL_HERC.DRV */
 #define MW2_GBL_CD_DRIVER
@@ -1094,10 +1110,35 @@ double __cdecl fabs(double);
 #define MW2_BEARING_LABS
 /* EjectPlayer tells the local player with cockpit message 4 when the mech goes without ejecting */
 #define MW2_SELF_DESTRUCT_MESSAGE
-/* A mech's kill counts for the player whose shot hit it last, the local player's outcome is 4 unless
-   they ejected, and in a network game only the local mech's death is played out (KillMech, which
-   DestroySection and DestroyCriticalSlot call whatever the game) */
-#define MW2_KILLS_BY_LAST_SHOOTER
+/* KillMech counts a kill for p_killer, as 1.1 does, but gives the local player outcome 4 unless they ejected, and
+   an ejection outside a hostile atmosphere power state 4, as GBL does */
+#define MW2_KILL_OUTCOME
+/* An ammunition blast that destroys its section also wipes the armor and goes on into the section next in
+   (DestroyCriticalSlot) */
+#define MW2_AMMO_BLAST_SPREADS
+/* There are eight sets of the damage outline's part rectangles, one per HUD layout, which LoadHudFile fills alike */
+#define MW2_EIGHT_HUD_LAYOUTS
+/* The torso pan's range is -90 to 90 */
+#define MW2_NARROW_TORSO_PAN
+/* The throttle's range is 0 to 1024 */
+#define MW2_NO_REVERSE_THROTTLE
+/* The compass tape runs the other way (DrawCompass) */
+#define MW2_COMPASS_REVERSED
+/* A probe ray longer than 3000 is built in floating point, a shorter one in fixed point (BuildProbeRay) */
+#define MW2_LONG_PROBES_FLOAT
+/* Only a network game takes the rules' gravity and temperature over the planet's (BwdExecuteStream) */
+#define MW2_NETWORK_PLANET_RULES
+/* In a network game, a remote mech fires its empty weapons too (FireRemoteWeapons) */
+#define MW2_NETWORK_FIRES_EMPTY
+/* An object record's shape file is looked up among the resources by name first (CreateObjectNode) */
+#define MW2_OBJECT_FILE_BY_NAME
+/* An effect's animation plays in its type's mode, not always 2 (SpawnEffectEx) */
+#define MW2_EFFECT_ANIM_MODES
+/* MapFaceId: faces of kinds 0, 2, 4, 6, 10 and 12 take 1 for an owner on a side, kind 0x3f its affiliation (not kinds 0
+ * and 0x14) */
+#define MW2_FACE_SIDE_COLORS
+/* PlotCenteredPixel refreshes its pane (VFX_pane_refresh) instead of flipping */
+#define MW2_CENTERED_PIXEL_REFRESH
 /* A critical hit on a flamer and on the AMS has a message of its own (DestroyCriticalSlot) */
 #define MW2_MORE_CRITICAL_HITS
 /* The AI's attack and target states stop the group fire as well as the fire (AiStateAttack,
@@ -1109,9 +1150,6 @@ double __cdecl fabs(double);
    LogPlayerStatusLines, the object matrices, LayoutWeaponPanels, the mech view panel, StartSample,
    FindSession) */
 #define MW2_STRUCT_COPY_MEMCPY
-/* Only the local player inspects its target, which counts as inspected once anyone has, and the
-   inspect request stays set (UpdateTarget) */
-#define MW2_LOCAL_INSPECTION
 /* DdrawCreateSurfaces sets no DDSD_CAPS in its surface descriptions */
 #define MW2_DDRAW_NO_CAPS_FLAG
 /* The cheat codes are a table with the messages each shows, all stored XORed with 0xa, the messages

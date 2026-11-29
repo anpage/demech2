@@ -396,7 +396,11 @@ MechS32 BwdExecuteStream(BwdStream* p_stream)
 		if (type.m_code == g_bwdTypeCodes[c_bwdPlanet].m_code) {
 			BwdPlanetRecord* planet = (BwdPlanetRecord*) node;
 
+#ifdef MW2_NETWORK_PLANET_RULES
+			if (g_difficulty->m_gravity && g_isNetworkGame) {
+#else
 			if (g_difficulty->m_gravity) {
+#endif
 #ifdef MW2_FLOAT_SCALARS
 				g_gravity = FIXED_TO_SCALAR((MechS32) g_difficulty->m_gravity) * FIXED_LITERAL(0x794, 0.0296f);
 #else
@@ -413,7 +417,11 @@ MechS32 BwdExecuteStream(BwdStream* p_stream)
 
 			g_daysPerYear = planet->m_daysPerYear;
 			g_secondsPerDay = planet->m_secondsPerDay;
+#ifdef MW2_NETWORK_PLANET_RULES
+			if (g_difficulty->m_temperature && g_isNetworkGame) {
+#else
 			if (g_difficulty->m_temperature) {
+#endif
 				g_temperature = g_difficulty->m_temperature;
 			}
 			else {
@@ -946,6 +954,9 @@ MechS32 BwdExecuteStream(BwdStream* p_stream)
 					&mech->m_maxTorsoTwist,
 					&mech->m_radius
 				);
+#ifdef MW2_MECH_UNK_MEMBERS
+				mech->m_unk0x138 = mech->m_height;
+#endif
 			}
 		}
 		else if (type.m_code == g_bwdTypeCodes[c_bwdEyeObj].m_code) {

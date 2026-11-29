@@ -269,7 +269,11 @@ MechU32 GetFaceColor(Face* p_face, Vertex* p_vertices, MechU32 p_color, MechS32 
 
 	low = 0;
 	shade = -1;
+#ifdef MW2_SHOT_TRACERS
+	mode = p_color & 0xf000;
+#else
 	mode = p_color & 0x7000;
+#endif
 	kind = p_face->m_shape->m_kind;
 	if (g_renderSettings.m_wireframe) {
 		if (g_renderSettings.m_wireframeColors == 1) {
@@ -396,6 +400,12 @@ MechU32 GetFaceColor(Face* p_face, Vertex* p_vertices, MechU32 p_color, MechS32 
 			low = p_color & 0xff;
 		}
 		break;
+#ifdef MW2_SHOT_TRACERS
+	case 0x8000:
+		// An effect's face (premercs/tracers.c), which DrawScenePolygon hands to the effect.
+		return p_color;
+		break;
+#endif
 	default:
 		value = p_color & 0xff;
 		break;

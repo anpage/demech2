@@ -674,11 +674,7 @@ void UpdateShot(MechS32 p_index)
 		case 0xc:
 			StartMissileTrail(x0, y0, z0, x - x0, y - y0, z - z0);
 			break;
-		case 5:
-		case 6:
-		case 7:
-		case 8:
-		case 0xb:
+		default:
 			break;
 		}
 #endif
@@ -1140,8 +1136,14 @@ void SpawnEffectEx(
 		effect->m_position[1] = p_y;
 		effect->m_position[2] = p_z;
 		effect->m_timeLeft = info->m_duration + g_deltaTime;
+#ifdef MW2_PREMERCS
+		// The early Mercenaries build clears the shape first.
+		effect->m_attachedShape = NULL;
+		effect->m_owner = p_owner;
+#else
 		effect->m_owner = p_owner;
 		effect->m_attachedShape = NULL;
+#endif
 		if (effect->m_object) {
 			if (info->m_flags & c_effectAttaches) {
 				if (p_shape && !(p_shape->m_kind & 0x400) && (p_shape->m_kind & 0x100) &&
@@ -1169,7 +1171,11 @@ void SpawnEffectEx(
 			UpdateObj(effect->m_object);
 			if (effect->m_animation != -1) {
 				SetAnimFrame(effect->m_animation, 0);
+#ifdef MW2_EFFECT_ANIM_MODES
+				SetAnimMode(effect->m_animation, info->m_animMode);
+#else
 				SetAnimMode(effect->m_animation, 2);
+#endif
 			}
 		}
 
@@ -1534,8 +1540,8 @@ void SpawnEffectEx(
 
 #ifdef MW2_WEAPON_FUNCTIONS
 // GBL's: an attached effect follows its object, each effect type has its own damage and heat, and
-// the nuke's (0x16) and effect 0x23's radius grows as they burn, damaging mechs whatever the splash
-// damage setting.
+// the nuke's (0x16; MW2_NUKE_EFFECT) and effect 0x23's radius grows as they burn, damaging mechs
+// whatever the splash damage setting.
 // FUNCTION: MW2GBL 0x1007d7bd
 // FUNCTION: MW2PREMERCS 0x10087070
 void UpdateEffects(void)
@@ -1569,11 +1575,16 @@ void UpdateEffects(void)
 				);
 			}
 
+#ifdef MW2_NUKE_EFFECT
 			if (g_effectInfo[effect->m_type].m_damages) {
+#else
+			if (info->m_damages) {
+#endif
 				x = effect->m_position[0];
 				y = effect->m_position[1];
 				z = effect->m_position[2];
 				switch (effect->m_type) {
+#ifdef MW2_NUKE_EFFECT
 				case 0x16:
 					if (effect->m_timeLeft == info->m_duration) {
 						StartPaletteFade(0x12, effect->m_timeLeft, 2);
@@ -1581,6 +1592,7 @@ void UpdateEffects(void)
 
 					radius = (info->m_duration - effect->m_timeLeft) * 0x1c;
 					break;
+#endif
 				case 0x23:
 					radius = (info->m_duration - effect->m_timeLeft) * 0x18;
 					break;
@@ -2145,9 +2157,72 @@ void SaveCareerRecord(void)
 // Heats up the mechs near burning game things (shapes of type 0x10), the more the closer.
 // MW2MATROX: in floats, with the heat scaled by FIXED_TO_SCALAR and a quarter where 1.1 shifts
 // by 3.
+#ifdef MW2_SHAPE_GRID
+// FUNCTION: MW2PREMERCS 0x10087b4b
+void HeatMechsNearFires(void)
+{
+	Shape* root;
+	Player* player;
+	MechScalar radius;
+	MechScalar distance;
+	MechScalar x;
+	MechScalar y;
+	MechScalar z;
+	Mech* mech;
+	MechScalar dx;
+	MechScalar dy;
+	Shape* shape;
+	MechScalar dz;
+	MechScalar heat;
+	MechS32 i;
+	MechScalar reach;
+	MechS32 cell;
+
+	cell = 0;
+	root = g_sceneShapes;
+	if (!root) {
+		return;
+	}
+
+	// The early Mercenaries build's walks every cell of the shape grid.
+	ListAllShapeGridCells();
+	for (root = g_shapeGridLists[cell]; root; root = g_shapeGridLists[cell]) {
+		cell++;
+		for (shape = root->m_next; shape; shape = shape->m_next) {
+			if ((shape->m_kind & 0xf0) != 0x10) {
+				continue;
+			}
+
+			radius = GetShapeBounds(shape, &x, &y, &z) * 2;
+			i = g_playerCount;
+			while (i--) {
+				if (g_netRole && i != g_localPlayerId) {
+					continue;
+				}
+
+				player = g_players[i];
+				if ((player->m_flags & 2) || (player->m_flags & 4)) {
+					continue;
+				}
+
+				mech = player->m_mech;
+				dx = player->m_position.m_x - x;
+				dy = player->m_position.m_y - y;
+				dz = player->m_position.m_z - z;
+				reach = mech->m_radius + radius;
+				distance = ApproximateVectorLength(dx, dy, dz);
+				if (distance < reach) {
+					heat = radius;
+					heat = heat - heat * distance / reach >> 3;
+					mech->m_deltaHeat += heat * g_deltaTime;
+				}
+			}
+		}
+	}
+}
+#else
 // FUNCTION: MW2 0x1006c362
 // FUNCTION: MW2GBL 0x1007e303
-// FUNCTION: MW2PREMERCS 0x10087b4b
 // FUNCTION: MW2MATROX 0x1006cf8d
 // FUNCTION: MW23DFX 0x10046e70
 // FUNCTION: MW2ATI 0x100445a0
@@ -2212,6 +2287,7 @@ void HeatMechsNearFires(void)
 		}
 	}
 }
+#endif
 
 // Sets off a nuke at the player's position: the palette flash, the effect, and the blast that
 // grows over the next ticks (UpdateNuke).

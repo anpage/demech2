@@ -680,13 +680,28 @@ void HideFrameRate(void)
 void ShowSceneInfo(void)
 {
 	MechChar text[80];
+#ifdef MW2_SHAPE_GRID
+	MechS32 i;
+	Shape* list;
+
+	i = 0;
+#endif
 
 	if (!g_monoEnabled && !g_showSceneInfoMain) {
 		return;
 	}
 
 	g_sceneShapeCount = g_sceneVertexCount = g_sceneFaceCount = g_sceneMemory = 0;
+#ifdef MW2_SHAPE_GRID
+	// The early Mercenaries build's counts every cell of the shape grid.
+	ListAllShapeGridCells();
+	for (list = g_shapeGridLists[i]; list; list = g_shapeGridLists[i]) {
+		ForEachShape(list, CountSceneShape);
+		i++;
+	}
+#else
 	ForEachShape(g_sceneShapes, CountSceneShape);
+#endif
 	ForEachShape(g_hiddenShapes, CountSceneShape);
 
 	if (g_monoEnabled) {

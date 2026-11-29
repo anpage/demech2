@@ -1187,10 +1187,122 @@ void DrawMapUnits(CockpitLayout* p_layout)
 #include "navreached.c"
 #endif
 
+#ifdef MW2_PLAYER_UNK_MEMBERS
+// The early Mercenaries build's draws the local player's target and then its nav target
+// (m_navTargetInfo) the same way.
+// FUNCTION: MW2PREMERCS 0x1001f588
+void DrawMapTarget(CockpitLayout* p_layout)
+{
+	MechS32 index;
+	Player* player;
+	MechS32 visible;
+	MechS32 icon;
+	MechS32 side;
+	MechS32 kind;
+	PANE* viewport;
+	MapPoint pos;
+	MechS32 count;
+	MechS32 row;
+	MechU32 target;
+	void* shape;
+
+	viewport = p_layout->m_viewport;
+	icon = -1;
+	count = 2;
+	player = g_players[g_localPlayerId];
+	pos.m_xy.m_x = player->m_targetInfo.m_position.m_x;
+	pos.m_xy.m_y = player->m_targetInfo.m_position.m_y;
+	pos.m_z = player->m_targetInfo.m_position.m_z;
+	visible = ProjectMapPoint(&pos);
+	if (visible && p_layout->m_gauges[1]) {
+		visible = p_layout->m_gauges[1](viewport, pos.m_xy);
+	}
+
+	target = player->m_targetInfo.m_target;
+	while (count) {
+		if (!target || (target & 0x1000)) {
+		}
+		else {
+			kind = target & 0xf00;
+			index = target & 0xff;
+			switch (kind) {
+			case 0x200:
+				side = GetPlayerSide(index);
+				if ((g_players[index]->m_flags & 0x1400) && !(g_players[index]->m_flags & 0x800)) {
+					row = 2;
+				}
+				else {
+					row = 3;
+				}
+				break;
+			case 0x400:
+				side = GetThingSide(index);
+				if (g_gameThings[index].m_flags & 0x1400) {
+					row = 2;
+				}
+				else {
+					row = 3;
+				}
+				break;
+			case 0x100:
+				if (visible) {
+					if (IsNavReached(&g_navTable[index], g_localStar)) {
+						side = 1;
+					}
+					else {
+						side = 0;
+					}
+				}
+				else {
+					side = 0;
+				}
+
+				row = 5;
+				break;
+			default:
+				return;
+				break;
+			}
+
+			if (!visible) {
+				row = 6;
+			}
+
+			icon = p_layout->m_icons[row][side];
+			if (!icon) {
+				return;
+			}
+
+			shape = LoadCachedResource(g_mw2PrjHandle, HUD_ART_RESOLUTION + icon, g_resTagShp, 0);
+			if (shape) {
+				if (visible) {
+					VFX_shape_draw(viewport, shape, 0, pos.m_xy.m_x, pos.m_xy.m_y);
+				}
+				else if (p_layout->m_gauges[2]) {
+					p_layout->m_gauges[2](viewport, &pos, &pos);
+					VFX_shape_draw(viewport, shape, 0, pos.m_xy.m_x, pos.m_xy.m_y);
+				}
+
+				UnlockCachedResource(HUD_ART_RESOLUTION + icon, g_resTagShp);
+			}
+		}
+
+		pos.m_xy.m_x = player->m_navTargetInfo.m_position.m_x;
+		pos.m_xy.m_y = player->m_navTargetInfo.m_position.m_y;
+		pos.m_z = player->m_navTargetInfo.m_position.m_z;
+		visible = ProjectMapPoint(&pos);
+		if (visible && p_layout->m_gauges[1]) {
+			visible = p_layout->m_gauges[1](viewport, pos.m_xy);
+		}
+
+		target = player->m_navTargetInfo.m_target;
+		count--;
+	}
+}
+#else
 // Draws the local player's target: in the view, or clamped to its edge when outside it.
 // FUNCTION: MW2 0x1003e689
 // FUNCTION: MW2GBL 0x1004d9d7
-// FUNCTION: MW2PREMERCS 0x1001f588
 // FUNCTION: MW2MATROX 0x1007432d
 // FUNCTION: MW23DFX 0x10003a60
 // FUNCTION: MW2ATI 0x100036f0
@@ -1314,6 +1426,8 @@ void DrawMapTarget(CockpitLayout* p_layout)
 		UnlockCachedResource(HUD_ART_RESOLUTION + icon, g_resTagShp);
 	}
 }
+
+#endif
 
 #ifdef MW2_ACCEL
 #include "navreached.c"
@@ -1762,7 +1876,7 @@ MechS32 MapShapeFilter(Shape* p_shape)
 	return skip;
 }
 
-#ifdef MW2_FACE_KIND_BIT15
+#if defined(MW2_FACE_KIND_BIT15) || defined(MW2_SATELLITE_KIND_FOUR_BITS)
 #define FACE_KIND_MASK 0xf000
 #else
 #define FACE_KIND_MASK 0x7000

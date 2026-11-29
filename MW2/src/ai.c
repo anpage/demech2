@@ -29,6 +29,9 @@
 #include "premercs/tracers.h"
 #include "transform.h"
 #endif
+#ifdef MW2_PILOT_SKILLS
+#include "weapons.h"
+#endif
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -329,6 +332,13 @@ AiName g_objectiveTypeNames[15] = {
 	{"lev", 0x2000},
 };
 
+// The maneuvers' names in the AI log, the first for none.
+#ifdef MW2_PONG_MANEUVER
+#define AI_BEHAVIOR_NAME_COUNT 15
+#else
+#define AI_BEHAVIOR_NAME_COUNT 14
+#endif
+
 // GLOBAL: MW2 0x100a8bd8
 // GLOBAL: MW2GBL 0x100b6020
 // GLOBAL: MW2PREMERCS 0x100b10a8
@@ -337,7 +347,7 @@ AiName g_objectiveTypeNames[15] = {
 // GLOBAL: MW2ATI 0x1017fdb0
 // GLOBAL: MW2S3 0x10064498
 // GLOBAL: MW2POWERVR 0x101aab80
-AiName g_aiBehaviorNames[14] = {
+AiName g_aiBehaviorNames[AI_BEHAVIOR_NAME_COUNT] = {
 	{"      ", -1},
 	{"stupid", 0},
 	{"behind", 1},
@@ -352,6 +362,9 @@ AiName g_aiBehaviorNames[14] = {
 	{"avoid ", 10},
 	{"sprint", 11},
 	{"circle", 12},
+#ifdef MW2_PONG_MANEUVER
+	{"pong  ", 13},
+#endif
 };
 
 // GLOBAL: MW2 0x100a8c48
@@ -985,7 +998,7 @@ void InitializePilot(Player* p_player)
 		p_player->m_heatLimit = 65;
 		p_player->m_lockChance = 25;
 		p_player->m_unk0x1b0Mercs = 0;
-		p_player->m_unk0x1a4 = 0x21;
+		p_player->m_kamaThreshold = 0x21;
 		p_player->m_unk0x1b4 = 0;
 		p_player->m_leadsTarget = 0;
 		p_player->m_unk0x1a0 = 1;
@@ -995,17 +1008,17 @@ void InitializePilot(Player* p_player)
 		case 0:
 			p_player->m_unk0x1a0 = 1;
 			p_player->m_unk0x1b0Mercs = 0;
-			p_player->m_unk0x1a4 = 0x21;
+			p_player->m_kamaThreshold = 0x21;
 			break;
 		case 1:
 			p_player->m_unk0x1a0 = 1;
 			p_player->m_unk0x1b0Mercs = 2;
-			p_player->m_unk0x1a4 = 0x21;
+			p_player->m_kamaThreshold = 0x21;
 			break;
 		case 2:
 			p_player->m_unk0x1a0 = 0;
 			p_player->m_unk0x1b0Mercs = 2;
-			p_player->m_unk0x1a4 = 100;
+			p_player->m_kamaThreshold = 100;
 			break;
 		}
 
@@ -1189,6 +1202,9 @@ void LogPlayerStatusLines(void)
 	Player* player;
 	Player saved;
 	MechS16 target;
+#ifdef MW2_LOG_GROUP_FIRE
+	MechS32 fireMark;
+#endif
 
 	if (g_monoEnabled) {
 	}
@@ -1256,8 +1272,17 @@ void LogPlayerStatusLines(void)
 			sensor = " ";
 		}
 
+#ifdef MW2_LOG_GROUP_FIRE
+		if (player->m_steering->m_weaponFire || player->m_steering->m_weaponFireGroup) {
+			fireMark = '*';
+		}
+		else {
+			fireMark = ' ';
+		}
+
+#endif
 		if (player->m_ai.m_state == c_aiStateAttack) {
-			behavior = FindAIName(player->m_maneuver, g_aiBehaviorNames, 14);
+			behavior = FindAIName(player->m_maneuver, g_aiBehaviorNames, AI_BEHAVIOR_NAME_COUNT);
 		}
 		else {
 			behavior = "    ";
@@ -1286,7 +1311,11 @@ void LogPlayerStatusLines(void)
 			FIXED_TO_INT(player->m_steering->m_turn),
 			player->m_name,
 			input,
+#ifdef MW2_LOG_GROUP_FIRE
+			fireMark,
+#else
 			player->m_steering->m_weaponFire ? '*' : ' ',
+#endif
 			sensor
 		);
 
@@ -3945,8 +3974,14 @@ void LeadStar(MechS32 p_team)
 	}
 
 	for (i = 0, player = NULL; i < count; i++) {
+#ifdef MW2_PREMERCS
+		// The early Mercenaries build passes the member itself, not its mech.
+		if ((members[i]->m_ai.m_state == c_aiStateIdle ||
+			 (members[i]->m_ai.m_state == c_aiStateFollow && !IsOutOfAmmo((Mech*) members[i]))) &&
+#else
 		if ((members[i]->m_ai.m_state == c_aiStateIdle ||
 			 (members[i]->m_ai.m_state == c_aiStateFollow && !IsOutOfAmmo(members[i]->m_mech))) &&
+#endif
 			g_players[leader] != members[i]) {
 			player = members[i];
 			break;

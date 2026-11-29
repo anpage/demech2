@@ -641,9 +641,15 @@ MechS32 PlotCenteredPixel(CenteredDraw* p_draw, MechS32 p_width, MechS32 p_heigh
 	pos.m_y = -(pos.m_y / 2) + 0x8000;
 	ScalePointToFrame(target, &pos, &pos);
 	VFX_pixel_write(target, pos.m_x, pos.m_y, p_draw->m_color);
+#ifdef MW2_CENTERED_PIXEL_REFRESH
+	// (sic) The early Mercenaries build calls the driver entry's variable itself (a direct call to
+	// its address), not the function it holds: this unit declared VFX_pane_refresh as a function.
+	VFX_pane_refresh(target, target->m_x0, target->m_y0, target->m_x1, target->m_y1);
+#else
 	if (g_windowActive) {
 		g_currentRefreshMode->m_flip();
 	}
+#endif
 
 	if (KeyboardPollKeyCode() == 0x1b) {
 		result = FALSE;

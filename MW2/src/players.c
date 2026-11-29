@@ -370,5 +370,17 @@ void InitPlayer(Player* p_player)
 	p_player->m_targetInfo.m_target = -1;
 	p_player->m_targetInfo.m_unk0x20 = 0;
 	p_player->m_targetInfo.m_unk0x24 = 0;
+#ifdef MW2_PLAYER_UNK_MEMBERS
+	p_player->m_navTargetInfo.m_distance = 0;
+	p_player->m_navTargetInfo.m_range = 0;
+	// The original clears the first target's y and z here, not the nav target's.
+	p_player->m_navTargetInfo.m_position.m_x = p_player->m_targetInfo.m_position.m_y =
+		p_player->m_targetInfo.m_position.m_z = 0;
+	p_player->m_navTargetInfo.m_heading = 0;
+	p_player->m_navTargetInfo.m_pitch = 0;
+	p_player->m_navTargetInfo.m_target = -1;
+	p_player->m_navTargetInfo.m_unk0x20 = 0;
+	p_player->m_navTargetInfo.m_unk0x24 = 0;
+#endif
 	memset(p_player->m_name, 0, 0x16);
 }

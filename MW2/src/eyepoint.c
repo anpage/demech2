@@ -1327,9 +1327,49 @@ void UpdateFreeEyeView(
 
 // Turns the world's shapes of types 0x10 and 0x60 to face the eyepoint, or to a fixed angle when
 // IsSatelliteView is set.
+#ifdef MW2_SHAPE_GRID
+// FUNCTION: MW2PREMERCS 0x100624e9
+void TurnBillboards(void)
+{
+	MechScalar pitch;
+	Shape* shape;
+	SceneObject* obj;
+	MechScalar z;
+	MechScalar y;
+	MechScalar x;
+	MechScalar heading;
+	MechS32 cell;
+	Shape* root;
+
+	// The early Mercenaries build's walks every cell of the shape grid.
+	cell = 0;
+	ListAllShapeGridCells();
+	for (root = g_shapeGridLists[cell]; root; root = g_shapeGridLists[cell]) {
+		cell++;
+		for (shape = root->m_next; shape; shape = shape->m_next) {
+			if ((shape->m_kind & 0xf0) == 0x10 || (shape->m_kind & 0xf0) == 0x60) {
+				obj = shape->m_object;
+				if (obj) {
+					GetObjPosition(obj, &x, &y, &z);
+					if (IsSatelliteView()) {
+						heading = FIXED_CONST(180);
+						pitch = FIXED_CONST(-45);
+					}
+					else {
+						heading = FixedAtan2(g_eyepoint->m_x - x, g_eyepoint->m_z - z);
+						pitch = 0;
+					}
+
+					SetObjRotation(obj, pitch, heading, 0, 0);
+					UpdateObj(obj);
+				}
+			}
+		}
+	}
+}
+#else
 // FUNCTION: MW2 0x1001220a
 // FUNCTION: MW2GBL 0x10055c6a
-// FUNCTION: MW2PREMERCS 0x100624e9
 // FUNCTION: MW2MATROX 0x1000a065
 // FUNCTION: MW23DFX 0x1002ea80
 // FUNCTION: MW2ATI 0x1002dbd0
@@ -1365,6 +1405,7 @@ void TurnBillboards(void)
 		}
 	}
 }
+#endif
 
 #ifdef MW2_POWERVR
 // Turns the world's shapes of type 0x20 to the eyepoint's heading, or to a fixed angle when

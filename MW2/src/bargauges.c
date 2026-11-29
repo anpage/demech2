@@ -297,9 +297,9 @@ void DrawHeatBar(CockpitPanel* p_panel)
 			color = 10;
 		}
 
-		tick = (angle + 0x10e) % 0x168;
-		tick <<= 16;
-		DrawDialTick(pane, tick, color, g_cockpitPanels[30]->m_target);
+		angle = (angle + 0x10e) % 0x168;
+		angle <<= 16;
+		DrawDialTick(pane, angle, color, g_cockpitPanels[30]->m_target);
 	}
 }
 

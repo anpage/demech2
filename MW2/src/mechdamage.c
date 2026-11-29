@@ -50,6 +50,7 @@ MechS32 g_autoEject = 0;
 // The armor per damage level of other players' sections (the local player's: g_localArmorPerLevel).
 // GLOBAL: MW2 0x100a1594
 // GLOBAL: MW2GBL 0x100a04b8
+// GLOBAL: MW2PREMERCS 0x100b1a28
 // GLOBAL: MW2MATROX 0x100a461c
 // GLOBAL: MW23DFX 0x1024bfc0
 // GLOBAL: MW2ATI 0x10180340
@@ -230,7 +231,6 @@ void PunchInAutoHeading(Mech* p_mech)
 // GBL's: blows the critical slot of the mech's first ammunition bin, whatever its ammunition; failing
 // that, the pilot ejects when auto-eject is on or the mech isn't the local player's.
 // FUNCTION: MW2GBL 0x1001ed96
-// FUNCTION: MW2PREMERCS 0x1003d7e6
 void DestroyMech(MechS32 p_killer, Mech* p_mech)
 {
 	MechS32 i;
@@ -268,6 +268,7 @@ void DestroyMech(MechS32 p_killer, Mech* p_mech)
 // section holding an ammunition bin with ammunition left blows up first (DestroyCriticalSlot) instead.
 // Matches but for the registers, which VC++ 2.2 allocates differently.
 // FUNCTION: MW2 0x10007d06
+// FUNCTION: MW2PREMERCS 0x1003d7e6
 // FUNCTION: MW2MATROX 0x1001059a
 // FUNCTION: MW23DFX 0x10015e10
 // FUNCTION: MW2ATI 0x10016220
@@ -323,12 +324,11 @@ void DestroyMech(MechS32 p_killer, Mech* p_mech)
 }
 #endif
 
-#ifdef MW2_EXTERNAL_HEAT
+#if defined(MW2_EXTERNAL_HEAT) && !defined(MW2_HEAT_WITHOUT_EXTERNAL)
 // GBL's: the heat from outside joins the frame's, and an overheated mech dies after 1810 ticks (1.1:
 // 4525). Its test for a mech shut down past 100 degrees, which would blow it up, comes after the
 // test for 100 degrees and never holds.
 // FUNCTION: MW2GBL 0x1001eeb7
-// FUNCTION: MW2PREMERCS 0x1003d968
 void CalculateHeat(Mech* p_mech)
 {
 	MechS32 delta;
@@ -435,6 +435,7 @@ void CalculateHeat(Mech* p_mech)
 // (state 3), and above 100 the ammunition may explode (with bit 8) or the mech is destroyed after
 // 25 seconds; the local player hears the warnings. Cooling below 65 ends the shutdown.
 // FUNCTION: MW2 0x10007e86
+// FUNCTION: MW2PREMERCS 0x1003d968
 // FUNCTION: MW2MATROX 0x10010727
 // FUNCTION: MW23DFX 0x10015f50
 // FUNCTION: MW2ATI 0x10016360
@@ -518,7 +519,11 @@ void CalculateHeat(Mech* p_mech)
 				DestroyMech(p_mech->m_player->m_index, p_mech);
 			}
 		}
+#ifdef MW2_HEAT_WITHOUT_EXTERNAL
+		else if (g_currentClock - p_mech->m_stateTime > 1810) {
+#else
 		else if (g_currentClock - p_mech->m_stateTime > 4525) {
+#endif
 			KillMech(p_mech->m_player->m_index, p_mech);
 		}
 	}
@@ -567,7 +572,6 @@ void CalculateHeat(Mech* p_mech)
 // outcome is 4 unless they ejected, and in a network game only the local mech's death is played
 // out here.
 // FUNCTION: MW2GBL 0x1001f3bd
-// FUNCTION: MW2PREMERCS 0x1003de0d
 void KillMech(MechS32 p_killer, Mech* p_mech)
 {
 	MechS32 leader;
@@ -734,6 +738,7 @@ void KillMech(MechS32 p_killer, Mech* p_mech)
 #else
 // Destroys p_mech, on behalf of player p_killer (-2: its player left the game).
 // FUNCTION: MW2 0x1000832b
+// FUNCTION: MW2PREMERCS 0x1003de0d
 // FUNCTION: MW2MATROX 0x10010bd8
 // FUNCTION: MW23DFX 0x10016280
 // FUNCTION: MW2ATI 0x10016690
@@ -742,7 +747,9 @@ void KillMech(MechS32 p_killer, Mech* p_mech)
 void KillMech(MechS32 p_killer, Mech* p_mech)
 {
 	MechS32 leader;
+#ifndef MW2_KILL_OUTCOME
 	MechS32 next;
+#endif
 	MechChar text[80];
 
 	if (p_mech->m_player->m_index == g_localPlayerId && g_difficulty->m_invulnerable) {
@@ -758,9 +765,15 @@ void KillMech(MechS32 p_killer, Mech* p_mech)
 	}
 
 	p_mech->m_player->m_killer = p_killer;
+#ifdef MW2_KILL_OUTCOME
+	if (p_killer >= 0 && p_killer < 8 && p_mech->m_player->m_index < 8) {
+		g_careerRecord.m_kills[p_killer][p_mech->m_player->m_index]++;
+	}
+#else
 	if (p_mech->m_player->m_killer >= 0 && p_mech->m_player->m_killer < 8 && p_mech->m_player->m_index < 8) {
 		g_careerRecord.m_kills[p_mech->m_player->m_killer][p_mech->m_player->m_index]++;
 	}
+#endif
 
 	ChooseNetworkWinner();
 	if (p_mech->m_powerState == 5) {
@@ -774,8 +787,16 @@ void KillMech(MechS32 p_killer, Mech* p_mech)
 		else if (p_mech->m_player->m_index == g_localPlayerId) {
 			g_careerRecord.m_outcome = 2;
 			PlayCockpitSound(0xc, -1);
+#ifdef MW2_KILL_OUTCOME
+			p_mech->m_powerState = 4;
+#endif
 		}
 	}
+#ifdef MW2_KILL_OUTCOME
+	else if (p_mech->m_player->m_index == g_localPlayerId) {
+		g_careerRecord.m_outcome = 4;
+	}
+#endif
 
 	if (p_killer == g_localPlayerId) {
 		if (p_mech->m_player->m_type == c_playerTypeMech) {
@@ -812,10 +833,12 @@ void KillMech(MechS32 p_killer, Mech* p_mech)
 			}
 		}
 	}
+#ifndef MW2_KILL_OUTCOME
 	else {
 		next = p_mech->m_player->m_index;
 		next++;
 	}
+#endif
 
 	if (p_mech->m_player->m_flags & 0x1400) {
 		if (p_mech->m_player->m_type == c_playerTypeMech) {
@@ -990,21 +1013,21 @@ void DestroySectionEx(MechS32 p_attacker, Mech* p_mech, MechU32 p_section, MechS
 				section->m_internal = FIXED_CONST(1);
 				section->m_flags &= ~0x2000;
 				p_mech->m_mobility = 0x3333;
-				return;
-			}
-
-			if (!p_quiet) {
-				BlowOffPart(p_mech->m_player->m_obj, p_section);
 			}
 			else {
-				DestroyPartTree(p_mech->m_player->m_obj, p_section);
-			}
+				if (!p_quiet) {
+					BlowOffPart(p_mech->m_player->m_obj, p_section);
+				}
+				else {
+					DestroyPartTree(p_mech->m_player->m_obj, p_section);
+				}
 
-			p_mech->m_mobility = 0;
-			p_mech->m_flags |= 0x20;
-			if (p_mech->m_player->m_type == c_playerTypeMech && !g_isNetworkGame) {
-				p_mech->m_unk0x112 |= 4;
-				p_mech->m_unk0x120 = (RandomNormal() << 16) / 1024;
+				p_mech->m_mobility = 0;
+				p_mech->m_flags |= 0x20;
+				if (p_mech->m_player->m_type == c_playerTypeMech && !g_isNetworkGame) {
+					p_mech->m_unk0x112 |= 4;
+					p_mech->m_unk0x120 = (RandomNormal() << 16) / 1024;
+				}
 			}
 			return;
 		}
@@ -1032,13 +1055,14 @@ void DestroySectionEx(MechS32 p_attacker, Mech* p_mech, MechU32 p_section, MechS
 
 	if (!p_quiet) {
 		BlowOffPart(p_mech->m_player->m_obj, p_section);
-		if (p_mech->m_powerState != 4 && p_mech->m_powerState != 5 &&
-			(p_mech->m_player->m_index == g_localPlayerId || !g_isNetworkGame)) {
-			KillMech(p_attacker, p_mech);
-		}
 	}
 	else {
 		DestroyPartTree(p_mech->m_player->m_obj, p_section);
+	}
+
+	if (!p_quiet && p_mech->m_powerState != 4 && p_mech->m_powerState != 5 &&
+		(p_mech->m_player->m_index == g_localPlayerId || !g_isNetworkGame)) {
+		KillMech(p_attacker, p_mech);
 	}
 }
 #else
@@ -1115,6 +1139,17 @@ void DestroySection(MechS32 p_attacker, Mech* p_mech, MechU32 p_section)
 }
 #endif
 
+// A critical slot's weapon kinds (id / 100) and its items (id / 10 * 10): the early Mercenaries build
+// has 66 weapon kinds, and its items' ids from 1.1's 5300 on are higher (MW2_CLAN_AND_IS_WEAPONS).
+#ifdef MW2_CLAN_AND_IS_WEAPONS
+#define CRITICAL_WEAPON_KINDS 66
+#define CRITICAL_ITEM(p_id)                                                                                            \
+	((p_id) >= 9000 ? 9500 : (p_id) >= 8000 ? 9000 : (p_id) >= 7000 ? 8500 : (p_id) >= 6000 ? 8000 : (p_id) + 2000)
+#else
+#define CRITICAL_WEAPON_KINDS 50
+#define CRITICAL_ITEM(p_id) (p_id)
+#endif
+
 // Destroys critical slot p_slot of section p_section of p_mech, on behalf of player p_attacker,
 // and drops it from the section: a weapon (ids below 5000) stops working, an ammunition bin (above
 // 10000) explodes with its shots, damaging the section, and the equipment loses its function (the
@@ -1141,6 +1176,11 @@ void DestroyCriticalSlot(MechS32 p_attacker, Mech* p_mech, MechU32 p_section, Me
 	MechSection* section;
 	AmmoBin* bin;
 	MechScalar damage;
+#ifdef MW2_AMMO_BLAST_SPREADS
+	MechScalar excess;
+	MechU32 next;
+	MechSection* other;
+#endif
 
 	section = p_mech->m_sections + p_section - 1;
 	if (!section) {
@@ -1153,7 +1193,7 @@ void DestroyCriticalSlot(MechS32 p_attacker, Mech* p_mech, MechU32 p_section, Me
 
 	id = section->m_slots[p_slot];
 	kind = id / 100;
-	if (kind < 50) {
+	if (kind < CRITICAL_WEAPON_KINDS) {
 		weapon = p_mech->m_weapons;
 		for (i = 0; i < WEAPON_SLOT_COUNT; i++) {
 			if (weapon->m_type < 0) {
@@ -1240,6 +1280,9 @@ void DestroyCriticalSlot(MechS32 p_attacker, Mech* p_mech, MechU32 p_section, Me
 
 				weapon->m_status = 0;
 				weapon->m_state = c_weaponEmpty;
+#ifdef MW2_MECH_UNK_MEMBERS
+				weapon->m_destroyed = 1;
+#endif
 				break;
 			}
 
@@ -1292,9 +1335,54 @@ void DestroyCriticalSlot(MechS32 p_attacker, Mech* p_mech, MechU32 p_section, Me
 					damage = bin->m_shots * bin->m_damage;
 					section->m_internal -= FIXED_FROM_INT(damage);
 					if (FIXED_IS_NEGATIVE(section->m_internal)) {
+#ifdef MW2_AMMO_BLAST_SPREADS
+						section->m_armor[0] = section->m_armor[1] = 0;
+#endif
 						section->m_internal = 0;
 						section->m_slots[p_slot] = 0;
 						DestroySection(p_attacker, p_mech, p_section);
+#ifdef MW2_AMMO_BLAST_SPREADS
+						// The blast goes on into the section next in (none from the head or the centre torso),
+						// and hits one of its slots.
+						if (!(section->m_flags & 0x100)) {
+							excess = labs(section->m_internal);
+							switch (p_section) {
+							default:
+								next = 0;
+								break;
+							case 2:
+								next = 3;
+								break;
+							case 3:
+								next = 0;
+								break;
+							case 4:
+								next = 3;
+								break;
+							case 5:
+								next = 2;
+								break;
+							case 6:
+								next = 4;
+								break;
+							case 7:
+								next = 2;
+								break;
+							case 8:
+								next = 4;
+								break;
+							}
+
+							if (!next) {
+								other = NULL;
+							}
+							else {
+								other = p_mech->m_sections + next - 1;
+								other->m_internal -= excess;
+								DestroyCriticalSlot(p_attacker, p_mech, next, RandomIntBelow(other->m_slotCount), 0);
+							}
+						}
+#endif
 					}
 
 #ifdef MW2_DESTROY_BLOWS_FIRST_BIN
@@ -1316,7 +1404,7 @@ void DestroyCriticalSlot(MechS32 p_attacker, Mech* p_mech, MechU32 p_section, Me
 	else {
 		kind = id / 10 * 10;
 		switch (kind) {
-		case 9000:
+		case CRITICAL_ITEM(9000):
 			if (!p_recursing) {
 				DestroyCriticalSlot(p_attacker, p_mech, p_section, RandomIntBelow(section->m_slotCount), 1);
 				return;
@@ -1324,7 +1412,7 @@ void DestroyCriticalSlot(MechS32 p_attacker, Mech* p_mech, MechU32 p_section, Me
 			else {
 				break;
 			}
-		case 8000:
+		case CRITICAL_ITEM(8000):
 			if (!p_recursing) {
 				DestroyCriticalSlot(p_attacker, p_mech, p_section, RandomIntBelow(section->m_slotCount), 1);
 				return;
@@ -1332,7 +1420,7 @@ void DestroyCriticalSlot(MechS32 p_attacker, Mech* p_mech, MechU32 p_section, Me
 			else {
 				break;
 			}
-		case 7000:
+		case CRITICAL_ITEM(7000):
 			if (!p_recursing && p_mech->m_player->m_index == g_localPlayerId && p_mech->m_jumpFuel != 2) {
 				if (p_mech->m_powerState == 2) {
 					PlaySoundEffect(0xd0, 100, 0x40, 5, 0x50);
@@ -1356,7 +1444,7 @@ void DestroyCriticalSlot(MechS32 p_attacker, Mech* p_mech, MechU32 p_section, Me
 				p_mech->m_jumpFuel = -2;
 			}
 			break;
-		case 6000:
+		case CRITICAL_ITEM(6000):
 			if (!p_recursing && p_mech->m_player->m_index == g_localPlayerId && p_mech->m_cooling) {
 				if (p_mech->m_powerState == 2) {
 					PlaySoundEffect(0xd0, 100, 0x40, 5, 0x50);
@@ -1372,7 +1460,7 @@ void DestroyCriticalSlot(MechS32 p_attacker, Mech* p_mech, MechU32 p_section, Me
 				p_mech->m_cooling = 0;
 			}
 			break;
-		case 5900:
+		case CRITICAL_ITEM(5900):
 			if (!p_recursing && p_mech->m_player->m_index == g_localPlayerId) {
 				if (p_mech->m_powerState == 2) {
 					PlaySoundEffect(0xd0, 100, 0x40, 5, 0x50);
@@ -1389,7 +1477,7 @@ void DestroyCriticalSlot(MechS32 p_attacker, Mech* p_mech, MechU32 p_section, Me
 				KillMech(p_attacker, p_mech);
 			}
 			break;
-		case 5850:
+		case CRITICAL_ITEM(5850):
 			if (!p_recursing && p_mech->m_player->m_index == g_localPlayerId) {
 				if (p_mech->m_powerState == 2) {
 					PlaySoundEffect(0xd0, 100, 0x40, 5, 0x50);
@@ -1403,7 +1491,7 @@ void DestroyCriticalSlot(MechS32 p_attacker, Mech* p_mech, MechU32 p_section, Me
 				p_mech->m_mobility = 0;
 			}
 			break;
-		case 5800:
+		case CRITICAL_ITEM(5800):
 			if (!p_recursing && p_mech->m_player->m_index == g_localPlayerId) {
 				if (p_mech->m_powerState == 2) {
 					PlaySoundEffect(0xd0, 100, 0x40, 5, 0x50);
@@ -1421,7 +1509,7 @@ void DestroyCriticalSlot(MechS32 p_attacker, Mech* p_mech, MechU32 p_section, Me
 			p_mech->m_jumpThrust = 0;
 			p_mech->m_jumpJets = 0;
 			break;
-		case 5750:
+		case CRITICAL_ITEM(5750):
 #ifdef MW2_KILLS_BY_LAST_SHOOTER
 			KillMech(p_attacker, p_mech);
 #else
@@ -1430,7 +1518,7 @@ void DestroyCriticalSlot(MechS32 p_attacker, Mech* p_mech, MechU32 p_section, Me
 			}
 #endif
 			break;
-		case 5700:
+		case CRITICAL_ITEM(5700):
 			if (!p_recursing && p_mech->m_player->m_index == g_localPlayerId) {
 				if (p_mech->m_powerState == 2) {
 					PlaySoundEffect(0xd0, 100, 0x40, 5, 0x50);
@@ -1441,9 +1529,9 @@ void DestroyCriticalSlot(MechS32 p_attacker, Mech* p_mech, MechU32 p_section, Me
 
 			DamageCockpitPanels(p_mech, 1);
 			break;
-		case 5550:
-		case 5600:
-		case 5650:
+		case CRITICAL_ITEM(5550):
+		case CRITICAL_ITEM(5600):
+		case CRITICAL_ITEM(5650):
 			if (!p_recursing && p_mech->m_player->m_index == g_localPlayerId) {
 				if (p_mech->m_powerState == 2) {
 					PlaySoundEffect(0xd0, 100, 0x40, 5, 0x50);
@@ -1457,7 +1545,7 @@ void DestroyCriticalSlot(MechS32 p_attacker, Mech* p_mech, MechU32 p_section, Me
 				p_mech->m_mobility = 0;
 			}
 			break;
-		case 5500:
+		case CRITICAL_ITEM(5500):
 			if (!p_recursing && p_mech->m_player->m_index == g_localPlayerId) {
 				if (p_mech->m_powerState == 2) {
 					PlaySoundEffect(0xd0, 100, 0x40, 5, 0x50);
@@ -1471,9 +1559,9 @@ void DestroyCriticalSlot(MechS32 p_attacker, Mech* p_mech, MechU32 p_section, Me
 				p_mech->m_mobility = 0;
 			}
 			break;
-		case 5350:
-		case 5400:
-		case 5450:
+		case CRITICAL_ITEM(5350):
+		case CRITICAL_ITEM(5400):
+		case CRITICAL_ITEM(5450):
 			if (!p_recursing && p_mech->m_player->m_index == g_localPlayerId) {
 				if (p_mech->m_powerState == 2) {
 					PlaySoundEffect(0xd0, 100, 0x40, 5, 0x50);
@@ -1484,7 +1572,7 @@ void DestroyCriticalSlot(MechS32 p_attacker, Mech* p_mech, MechU32 p_section, Me
 
 			DamageCockpitPanels(p_mech, 0);
 			break;
-		case 5300:
+		case CRITICAL_ITEM(5300):
 			if (!p_recursing && p_mech->m_player->m_index == g_localPlayerId) {
 				if (p_mech->m_powerState == 2) {
 					PlaySoundEffect(0xd0, 100, 0x40, 5, 0x50);
@@ -1520,7 +1608,6 @@ void DestroyCriticalSlot(MechS32 p_attacker, Mech* p_mech, MechU32 p_section, Me
 // GBL's: counts the hit for the player whose shot hit last (g_lastHitShooter), then forgets them,
 // and in a network game damages only the local mech.
 // FUNCTION: MW2GBL 0x10020941
-// FUNCTION: MW2PREMERCS 0x1003f712
 void ApplyDamageToMech(MechS32 p_attacker, Mech* p_mech, MechScalar p_damage, MechS32 p_section)
 {
 	MechS32 side;
@@ -1679,6 +1766,7 @@ void ApplyDamageToMech(MechS32 p_attacker, Mech* p_mech, MechScalar p_damage, Me
 // only damages its own mech.
 // The original ends in an explicit return (the jmp to the epilogue).
 // FUNCTION: MW2 0x1000991b
+// FUNCTION: MW2PREMERCS 0x1003f712
 // FUNCTION: MW2MATROX 0x10012243
 // FUNCTION: MW23DFX 0x100171d0
 // FUNCTION: MW2ATI 0x100175d0

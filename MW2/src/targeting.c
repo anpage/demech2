@@ -637,7 +637,6 @@ MechS32 TargetGameThing(MechS32 p_player, MechS32 p_index, MechU32 p_flags)
 // GBL's: only the local player inspects its target, which counts as inspected once anyone has, and
 // the request stays set.
 // FUNCTION: MW2GBL 0x100712ff
-// FUNCTION: MW2PREMERCS 0x10049440
 MechS32 UpdateTarget(Player* p_player)
 {
 	MechS32 isLocal;
@@ -746,6 +745,7 @@ MechS32 UpdateTarget(Player* p_player)
 // of its radius is inspected for the team. Returns 0, flagging the target lost (0x1000), when it no longer
 // qualifies.
 // FUNCTION: MW2 0x1005fa22
+// FUNCTION: MW2PREMERCS 0x10049440
 // FUNCTION: MW2MATROX 0x100072a6
 // FUNCTION: MW23DFX 0x1001d510
 // FUNCTION: MW2ATI 0x1001d840
