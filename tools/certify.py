@@ -41,7 +41,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from funccmp import Annotations, Comparison, read_yaml_paths, source_roots, symbol_name  # noqa: E402
+from funccmp import Annotations, Comparison, active_lines, read_yaml_paths, source_roots, symbol_name, tree_defines  # noqa: E402
 from unitbuild import ROOT, TARGETS, Compiler, Image, Object, Request, Target  # noqa: E402
 
 PAD = "typedef int ZqWitnessPad%d;\n"
@@ -101,34 +101,48 @@ def read_records(path):
 TOKEN = re.compile(r"""//[^\n]*|/\*.*?\*/|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|[A-Za-z_$][\w$]*|\d[\w.]*|->|::|\S""", re.S)
 
 
-def block_tokens(body):
+def compiled_lines(text, first, last, target, tree=ROOT):
+    """Per line of `text` from `first` to `last` (1-based, inclusive), whether `target` compiles it
+    (funccmp's active_lines, by the target's edition macros and features), for block_tokens."""
+    defines, decided = tree_defines(tree)
+    return active_lines(text, defines.get(target, set()), decided)[first - 1 : last]
+
+
+def block_tokens(body, active=None):
     """The tokens of `body`, each with the stack of the brace blocks it is in: [(match, (K, ...))],
     blocks numbered from 1 in the order they open. A `{` belongs to the block it opens, a `}` to
-    the one it closes."""
-    out, stack, count = [], [], 0
+    the one it closes. With `active` (per line of the body, whether the target compiles it:
+    compiled_lines), only the braces of the compiled lines count, so that a block numbers the same
+    whatever the branches another edition compiles hold (`MW2_NETWORK_PLANET_RULES`' two `if`s in
+    `BwdExecuteStream` moved every 1.1 block after them); a token on another line is in the blocks
+    around it."""
+    out, stack, count, line, at = [], [], 0, 0, 0
     for m in TOKEN.finditer(body):
         token = m.group(0)
-        if token == "{":
+        line += body.count("\n", at, m.start())
+        at = m.start()
+        counted = active is None or active[line]
+        if token == "{" and counted:
             count += 1
             stack.append(count)
         out.append((m, tuple(stack)))
-        if token == "}" and stack:
+        if token == "}" and counted and stack:
             stack.pop()
     return out
 
 
-def rename_tokens(body, names, directives=False):
+def rename_tokens(body, names, directives=False, active=None):
     """`body` with the identifiers in `names` renamed, members (after `.`, `->` or `::`) left alone,
     and preprocessor lines too unless `directives`. A key `name@K` renames the identifier inside
-    the K-th brace block of the body only (block_tokens' numbering; the innermost such block of a
-    token decides), for a name that several scopes declare."""
+    the K-th brace block of the body only (block_tokens' numbering, with `active`; the innermost
+    such block of a token decides), for a name that several scopes declare."""
     scoped = defaultdict(dict)
     for key, new in names.items():
         if "@" in key:
             old, block = key.split("@")
             scoped[old][int(block)] = new
     out, at, previous = [], 0, ""
-    for m, stack in block_tokens(body):
+    for m, stack in block_tokens(body, active):
         token = m.group(0)
         line_start = body.rfind("\n", 0, m.start()) + 1
         directive = body[line_start : m.start()].lstrip().startswith("#")
@@ -165,10 +179,11 @@ def local_macros(lines, first, last):
     return spans
 
 
-def rename(text, first, last, names):
+def rename(text, first, last, names, target, tree=ROOT):
     """The text with the identifiers in `names` renamed between two lines (1-based, inclusive),
     members (after `.`, `->` or `::`) and preprocessor lines left alone, and in the bodies of the
-    macros only that range uses. Line count unchanged."""
+    macros only that range uses. A scoped name (`id@12`) counts the blocks `target` compiles
+    (compiled_lines). Line count unchanged."""
     lines = text.split("\n")
     for start, end in local_macros(lines, first, last):
         # The macro's name and parameters stay, and so do the locals its parameters shadow.
@@ -181,7 +196,8 @@ def rename(text, first, last, names):
         macro_names = {k: v for k, v in names.items() if k not in shadowed and "@" not in k}
         lines[start : end + 1] = (original[:head] + rename_tokens(original[head:], macro_names, directives=True)).split("\n")
     body = "\n".join(lines[first - 1 : last])
-    return "\n".join(lines[: first - 1] + rename_tokens(body, names).split("\n") + lines[last:])
+    active = compiled_lines(text, first, last, target, tree) if any("@" in k for k in names) else None
+    return "\n".join(lines[: first - 1] + rename_tokens(body, names, active=active).split("\n") + lines[last:])
 
 
 def unit_annotations(annotations, unit, obj, tree=ROOT):
@@ -235,7 +251,7 @@ class Certify:
                 if record["renames"]:
                     path = Path(found[0].filename)
                     text = texts.get(path.name) or path.read_text(encoding="utf-8")
-                    texts[path.name] = rename(text, found[0].line_number, found[0].end_line, record["renames"])
+                    texts[path.name] = rename(text, found[0].line_number, found[0].end_line, record["renames"], self.target_name, self.tree)
             request = Request(unit, self.tree, "pad%d" % pads, texts, prefix=pads_text(pads, early))
             requests.append(request)
             variants.append((unit_name, pads, early, request))

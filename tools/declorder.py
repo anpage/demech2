@@ -459,7 +459,7 @@ def search_buckets(target, lines, block, function, pads, args):
     candidates = candidates[: args.bucket_candidates]
     jobs = []
     for k, (rest, _, _, names, new_order) in enumerate(candidates):
-        text = rename(block.text(lines, new_order), annotation.line_number, annotation.end_line, names)
+        text = rename(block.text(lines, new_order), annotation.line_number, annotation.end_line, names, args.target)
         jobs += [(k, q, text) for q in ([pads] if rest else [pads] + [q for q in range(args.pads + 1) if q != pads])]
     requests = target.compile([(text, q) for _, q, text in jobs], "r")
     found, seen = [], set()
