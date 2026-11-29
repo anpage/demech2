@@ -114,6 +114,9 @@ python tools/edition_sites.py [--states MW2=STATES.json ...] [--json FILE] [--ma
 python tools/edition_sites.py --doc              # rewrite the generated part of docs/EDITIONS.md (needs a configured build tree, no states)
 python tools/edition_sites.py --check            # the table, the sources and docs/EDITIONS.md agree, as CI checks
 
+# The tools' own tests (from the repository root): where they find an annotated function's definition
+python -m unittest discover tools/tests
+
 # Assembly (from the repository root): every function and macro with __asm, _emit or naked is in
 # tools/asm_allowlist.txt, with the original's fingerprint (--verify: checked against the originals)
 python tools/check_asm.py [--verify]
