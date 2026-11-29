@@ -299,7 +299,7 @@ tests an `MW2_` macro the table doesn't define, and when no target compiles a br
 
 ## Features
 
-From the table in `util/types.h` (290 features) and the 1745 conditional sites of the simulators' sources (`MW2/`, `common/`, `3rdparty/vfx`). A feature's cell is its value where it has one.
+From the table in `util/types.h` (290 features) and the 1753 conditional sites of the simulators' sources (`MW2/`, `common/`, `3rdparty/vfx`). A feature's cell is its value where it has one.
 
 ### The ATI, S3, Matrox, PowerVR and 3Dfx editions (`MW2_ACCEL`)
 
@@ -730,7 +730,7 @@ Every edition that has one of these has them all, so no binary separates one fro
 | `MW2_MEK_WEAPON_GROUPS` |  |  | yes |  |  |  |  |  | 2 | A .MEK weapon's group is in bits 8 to 11 of its hardpoint word, and its hardpoint always comes from the sections * (LoadMechConfig) |
 | `MW2_DEEP_COLD_ELSE` |  |  | yes |  |  |  |  |  | 4 | Deep cold's cooling replaces the cold's, not multiplies it (LoadMechConfig) |
 | `MW2_REPEAT_ON_EMPTY_VOLLEY` |  |  | yes |  |  |  |  |  | 1 | A weapon repeats once its volley is exactly empty, not once it has none left (UpdateWeaponFireState) |
-| `MW2_TOPPLING_MECHS` |  |  | yes |  |  |  |  |  | 8 | A mech that has lost a leg (Mech::m_unk0x112 bit 2) topples over until it reaches the ground, and aims from its eye's pitch (UpdateMech) |
+| `MW2_TOPPLING_MECHS` |  |  | yes |  |  |  |  |  | 12 | A mech that has lost a leg (Mech::m_unk0x112 bit 2) topples over until it reaches the ground, and aims from its eye's pitch (UpdateMech) |
 | `MW2_NETWORK_HEIGHTS_LOCAL` |  |  | yes |  |  |  |  |  | 1 | Outside a network game, UpdateMech holds a truck at its height and moves a type 8 player's height by its throttle (FUN_10037e3e) |
 
 ## Where each feature is tested
@@ -1023,7 +1023,7 @@ Every edition that has one of these has them all, so no binary separates one fro
 - `MW2_MEK_WEAPON_GROUPS`: `MW2/src/mekfile.c`: `LoadMechConfig` (2)
 - `MW2_DEEP_COLD_ELSE`: `MW2/src/mekfile.c`: `LoadMechConfig` (4)
 - `MW2_REPEAT_ON_EMPTY_VOLLEY`: `MW2/src/weapons.c`: `UpdateWeaponFireState`
-- `MW2_TOPPLING_MECHS`: `MW2/src/mechclass.c`: `UpdateMech` (7), file scope
+- `MW2_TOPPLING_MECHS`: `MW2/src/mechclass.c`: `UpdateMech` (11), file scope
 - `MW2_NETWORK_HEIGHTS_LOCAL`: `MW2/src/mechclass.c`: `UpdateMech`
 
 ## Functions with a definition per edition
@@ -1131,11 +1131,11 @@ What tests `MW2_ACCEL`, `MW2_MATROX` or `MW2_3DFX` itself rather than a feature,
 - Includes (4): `MW2/include/bandpoly.h`: file scope; `MW2/include/directdraw.h`: file scope; `MW2/src/animation.c`: file scope; `MW2/src/bandpoly.c`: file scope
 - Pragmas that reproduce a unit's flags (4): `MW2/src/accel/queueface.c`: file scope (2); `MW2/src/keyboard.c`: file scope (2)
 
-### `MW2_PREMERCS` (27 sites)
+### `MW2_PREMERCS` (31 sites)
 
-- In a function: the edition's back end, what the shared code does for it, or the same computation written another way (18): `MW2/src/ai.c`: `LeadStar`; `MW2/src/audio.c`: `StartMissionMusic`; `MW2/src/bandpoly.c`: `DrawBand`; `MW2/src/cockpitpanels.c`: `UpdateCockpit`; `MW2/src/gbl/ams.c`: `AmsFrame` (2); `MW2/src/mekfile.c`: `GetMechValue`; `MW2/src/menu.c`: `RunMenuItems`; `MW2/src/missionsetup.c`: `PostEventToList`; `MW2/src/overlay.c`: `ShowEyePosition`; `MW2/src/palette.c`: `ApplyPendingPalette`; `MW2/src/polydraw.c`: `DrawSkyAndGround`; `MW2/src/quadtree.c`: `BuildQuadtreeChild`; `MW2/src/render.c`: `InitDisplayGeometry`; `MW2/src/resource.c`: `GetPointNormalPlane`, `GetTrianglePlane`; `MW2/src/shots.c`: `SpawnEffectEx`; `MW2/src/weapons.c`: `SelectNextWeaponInGroup`
+- In a function: the edition's back end, what the shared code does for it, or the same computation written another way (19): `MW2/src/ai.c`: `LeadStar`; `MW2/src/audio.c`: `StartMissionMusic`; `MW2/src/bandpoly.c`: `DrawBand`; `MW2/src/cockpitpanels.c`: `UpdateCockpit`; `MW2/src/eyepoint.c`: `UpdateTrackView`; `MW2/src/gbl/ams.c`: `AmsFrame` (2); `MW2/src/mekfile.c`: `GetMechValue`; `MW2/src/menu.c`: `RunMenuItems`; `MW2/src/missionsetup.c`: `PostEventToList`; `MW2/src/overlay.c`: `ShowEyePosition`; `MW2/src/palette.c`: `ApplyPendingPalette`; `MW2/src/polydraw.c`: `DrawSkyAndGround`; `MW2/src/quadtree.c`: `BuildQuadtreeChild`; `MW2/src/render.c`: `InitDisplayGeometry`; `MW2/src/resource.c`: `GetPointNormalPlane`, `GetTrianglePlane`; `MW2/src/shots.c`: `SpawnEffectEx`; `MW2/src/weapons.c`: `SelectNextWeaponInGroup`
 - A fragment included at the position of the object that holds it (3): `MW2/src/clock.c`: file scope; `MW2/src/config.c`: file scope; `MW2/src/objectanim.c`: file scope
-- Data and declarations that differ (6): `MW2/src/refreshmode.c`: file scope; `MW2/src/screenscale.c`: file scope (2); `MW2/src/simmain.c`: file scope; `MW2/src/statuspanels.c`: file scope; `MW2/src/weapondata.c`: `g_effectInfo`
+- Data and declarations that differ (9): `MW2/src/eyepoint.c`: file scope (3); `MW2/src/refreshmode.c`: file scope; `MW2/src/screenscale.c`: file scope (2); `MW2/src/simmain.c`: file scope; `MW2/src/statuspanels.c`: file scope; `MW2/src/weapondata.c`: `g_effectInfo`
 
 ### `MW2_S3` (64 sites)
 

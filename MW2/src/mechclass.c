@@ -962,10 +962,25 @@ void UpdateMech(Mech* p_mech)
 	MechScalar dragZ;
 	struct Shape* hitShape;
 	Mech* mech;
+#ifdef MW2_TOPPLING_MECHS
+	MechScalar shapeX;
+#endif
 	MechScalar drag;
 	MechScalar topSpeed;
+#ifdef MW2_TOPPLING_MECHS
+	MechScalar pitchStep;
+	MechScalar ground;
+	MechS32 blocked;
+#endif
 	MechScalar pitch;
+#ifdef MW2_TOPPLING_MECHS
+	MechScalar bound;
+#endif
 	MechScalar targetZ;
+#ifdef MW2_TOPPLING_MECHS
+	MechScalar shapeZ;
+	MechScalar shapeY;
+#endif
 	MechScalar heading;
 	MechScalar posX;
 	MechScalar velX;
@@ -994,15 +1009,7 @@ void UpdateMech(Mech* p_mech)
 	MechScalar objY;
 #endif
 	MechScalar slope;
-#ifdef MW2_TOPPLING_MECHS
-	MechS32 blocked;
-	MechScalar shapeX;
-	MechScalar shapeY;
-	MechScalar shapeZ;
-	MechScalar bound;
-	MechScalar ground;
-	MechScalar pitchStep;
-#else
+#ifndef MW2_TOPPLING_MECHS
 	Ray ray;
 	MechScalar rayLength;
 	MechScalar objX;

@@ -153,6 +153,8 @@
 0x1002f710 PlayMechLanding fadepal.c pad 5
 0x1002feb0 FUN_10005950 directdraw.c pad 6
 0x10030f50 FindInputDevice inputmap.c pad 4
+0x10030fe0 FindInputAxis inputmap.c pad 10
+0x100310d0 FindInputButton inputmap.c pad 9
 0x100312b0 GetOrCreateInputAxis inputmap.c pad 8
 0x100315b0 AddAnalogBinding inputmap.c pad 3
 0x10031850 CheckInputConditions inputmap.c pad 4

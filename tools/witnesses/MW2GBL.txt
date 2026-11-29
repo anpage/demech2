@@ -212,7 +212,7 @@
 0x10032a79 LoadInputMap inputmap.c rename file=zqaf i=zqae name=zqad
 0x10032c6a LoadGamekeyMap inputmap.c rename action=zqai code=zqak file=zqaj i=zqag keyCode=zqaf keys=zqah line=zqad token=zqae
 0x10032f8d UpdateAxisFromKeys inputmap.c rename axis=zqad channel=zqag device=zqaf driven=zqae position=zqah
-0x1003325c UpdateInputs inputmap.c pad 9 early int~g_inputDeviceCount 5 rename axis=zqag binding=zqaf channel=zqai device=zqah i=zqae keyCode=zqad position=zqaj pressed=zqak value=zqal
+0x1003325c UpdateInputs inputmap.c pad 15 rename axis=zqag binding=zqaf channel=zqai device=zqah i=zqae keyCode=zqad position=zqaj pressed=zqak value=zqal
 0x10033a10 InitPaletteCycle palfade.c rename dst=zqaf i=zqae working=zqad
 0x10033bc5 InitPaletteFade palfade.c pad 2 rename accum=zqae block=zqah delta=zqag i=zqaf palette=zqad
 0x10033cd9 StepPaletteFade palfade.c rename accum=zqae delta=zqag i=zqaf palette=zqad

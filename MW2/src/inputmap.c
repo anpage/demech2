@@ -2047,7 +2047,6 @@ void FirstInputs(void)
 // FUNCTION: MW2POWERVR 0x10033960
 void UpdateInputs(void)
 {
-	MechS32 i;
 	MechS16 keyCode;
 	AnalogBinding* binding;
 	InputAxis* axis;
@@ -2056,6 +2055,7 @@ void UpdateInputs(void)
 	MechDouble position;
 	MechS32 pressed;
 	MechS32 value;
+	MechS32 i;
 
 	for (i = 0; i < g_analogBindingCount; i++) {
 		binding = &g_analogBindings[i];
