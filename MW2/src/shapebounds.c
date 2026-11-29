@@ -11,6 +11,7 @@
 // Sets p_shape's center to the middle of its first model's bounding box, and its radius to the
 // distance from there to the farthest vertex.
 // FUNCTION: MW2 0x1003ae96
+// FUNCTION: MW2GBL 0x10041102
 // FUNCTION: MW2PREMERCS 0x1005c048
 // FUNCTION: MW2MATROX 0x10027a60
 // FUNCTION: MW23DFX 0x10029060
@@ -25,9 +26,16 @@ void ComputeShapeBounds(Shape* p_shape)
 	MechScalar maxX;
 	MechS32 i;
 	MechScalar minY;
+#ifdef MW2_GBL
+	// GBL declares minZ after the distances, which the order of its vertex addresses' terms shows.
+	MechDouble d;
+	MechDouble max;
+	MechScalar minZ;
+#else
 	MechScalar minZ;
 	MechDouble d;
 	MechDouble max;
+#endif
 	MechScalar maxY;
 	MechDouble dx;
 	MechScalar maxZ;

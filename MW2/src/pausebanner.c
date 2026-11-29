@@ -224,16 +224,16 @@ void HandleDebugKey(MechU16 p_key)
 	MechChar text[40];
 
 	switch (p_key) {
-	case 0xa:
+	case GAME_KEY_ACTION(0xa):
 		SetViewMode(c_viewFreeEye);
 		break;
-	case 0xc:
+	case GAME_KEY_ACTION(0xc):
 		CycleTrackedPlayer(1, 0);
 		break;
-	case 0xd:
+	case GAME_KEY_ACTION(0xd):
 		CycleTrackedPlayer(0, 0);
 		break;
-	case 0xf:
+	case GAME_KEY_ACTION(0xf):
 		DebugBreakpoint();
 		break;
 	case GAME_KEY_ACTION(0x5c):

@@ -5,7 +5,8 @@
    (accel/queueface.c), and builds this file as a unit.
 
    Hand-written assembly: GetViewVertex, ClipEdgeToNearPlane, ProjectVertex and GetFaceShade are C
-   functions with __asm bodies, and QueueFace has __asm blocks. Their portable C (PORTABLE_C)
+   functions with __asm bodies, and QueueFace has __asm blocks; the early Mercenaries build adds
+   ClipEdgeToFarPlane, a copy of ClipEdgeToNearPlane at the far plane. Their portable C (PORTABLE_C)
    is tested against the assembly by tests/asmequiv: it replaces each whole function, whose C
    wraps where standard C overflows. */
 #include "ambientsound.h"
@@ -447,12 +448,219 @@ jmp_10048e8f:
 }
 
 #ifdef MW2_TILED_SKY
-// ClipEdgeToNearPlane at the far plane (g_viewFar): ClipPolygonDepth's.
-// STUB: MW2PREMERCS 0x1005fa6e
+// ClipEdgeToNearPlane at the far plane (g_viewFar), for ClipPolygonDepth: the early Mercenaries
+// build's copy of its assembly.
+// FUNCTION: MW2PREMERCS 0x1005fa6e
 ProjectedVertex* ClipEdgeToFarPlane(Vertex* p_a, Vertex* p_b)
 {
-	STUB(0x1005fa6e);
-	return NULL;
+#ifdef PORTABLE_C
+	ProjectedVertex* a;
+	ProjectedVertex* b;
+	ProjectedVertex* result;
+	MechS32 x0;
+	MechS32 y0;
+	MechS32 z0;
+	MechS32 u0;
+	MechS32 v0;
+	MechS32 x1;
+	MechS32 y1;
+	MechS32 z1;
+	MechS32 u1;
+	MechS32 v1;
+	MechS32 toPlane;
+	MechS32 span;
+
+	a = p_a->m_projection;
+	if (!a) {
+		a = GetViewVertex(p_a);
+	}
+
+	b = p_b->m_projection;
+	if (!b) {
+		b = GetViewVertex(p_b);
+	}
+
+	result = AllocProjectedVertex();
+	x0 = a->m_x;
+	y0 = a->m_y;
+	u0 = a->m_u;
+	v0 = a->m_v;
+	z0 = a->m_z;
+	x1 = b->m_x;
+	y1 = b->m_y;
+	u1 = b->m_u;
+	v1 = b->m_v;
+	z1 = b->m_z;
+
+	/* From the nearer end; the depths' difference wraps. */
+	if (z1 <= z0) {
+		span = Difference(z0, z1);
+		if (span) {
+			toPlane = Difference(g_viewFar, z1);
+			x0 = Interpolate(x0, x1, toPlane, span);
+			y0 = Interpolate(y0, y1, toPlane, span);
+			u0 = Interpolate(u0, u1, toPlane, span);
+			v0 = Interpolate(v0, v1, toPlane, span);
+		}
+	}
+	else {
+		span = Difference(z1, z0);
+		if (span) {
+			toPlane = Difference(g_viewFar, z0);
+			x0 = Interpolate(x1, x0, toPlane, span);
+			y0 = Interpolate(y1, y0, toPlane, span);
+			u0 = Interpolate(u1, u0, toPlane, span);
+			v0 = Interpolate(v1, v0, toPlane, span);
+		}
+	}
+
+	result->m_x = x0;
+	result->m_y = y0;
+	result->m_z = g_viewFar;
+	result->m_u = u0;
+	result->m_v = v0;
+	return result;
+#else
+	MechS32 z0;
+	MechS32 z1;
+	MechS32 u0;
+	MechS32 u1;
+	ProjectedVertex* a;
+	ProjectedVertex* b;
+	MechS32 v0;
+	ProjectedVertex* result;
+	MechS32 v1;
+	MechS32 x0;
+	MechS32 x1;
+	MechS32 y0;
+	MechS32 y1;
+
+	__asm {
+		mov ebx, p_a
+		mov eax, dword ptr [ebx + 0x24]
+		mov a, eax
+		or eax, eax
+		jne jmp_10048d6f
+		mov eax, p_a
+		push eax
+		call GetViewVertex
+		add esp, 4
+		mov a, eax
+jmp_10048d6f:
+		mov ebx, p_b
+		mov eax, dword ptr [ebx + 0x24]
+		mov b, eax
+		or eax, eax
+		jne jmp_10048d8f
+		mov eax, p_b
+		push eax
+		call GetViewVertex
+		add esp, 4
+		mov b, eax
+jmp_10048d8f:
+		call AllocProjectedVertex
+		mov result, eax
+		mov ebx, a
+		mov eax, dword ptr [ebx]
+		mov x0, eax
+		mov eax, dword ptr [ebx + 4]
+		mov y0, eax
+		mov eax, dword ptr [ebx + 0x14]
+		mov u0, eax
+		mov eax, dword ptr [ebx + 0x18]
+		mov v0, eax
+		mov eax, dword ptr [ebx + 8]
+		mov z0, eax
+		mov ebx, b
+		mov eax, dword ptr [ebx]
+		mov x1, eax
+		mov eax, dword ptr [ebx + 4]
+		mov y1, eax
+		mov eax, dword ptr [ebx + 0x14]
+		mov u1, eax
+		mov eax, dword ptr [ebx + 0x18]
+		mov v1, eax
+		mov eax, dword ptr [ebx + 8]
+		mov z1, eax
+		cmp eax, z0
+		jg jmp_10048e3a
+		mov ecx, z0
+		sub ecx, z1
+		je jmp_10048e35
+		mov edi, dword ptr [g_viewFar]
+		sub edi, z1
+		mov eax, x0
+		sub eax, x1
+		imul edi
+		idiv ecx
+		add eax, x1
+		mov x0, eax
+		mov eax, y0
+		sub eax, y1
+		imul edi
+		idiv ecx
+		add eax, y1
+		mov y0, eax
+		mov eax, u0
+		sub eax, u1
+		imul edi
+		idiv ecx
+		add eax, u1
+		mov u0, eax
+		mov eax, v0
+		sub eax, v1
+		imul edi
+		idiv ecx
+		add eax, v1
+		mov v0, eax
+jmp_10048e35:
+		jmp jmp_10048e8f
+jmp_10048e3a:
+		mov ecx, z1
+		sub ecx, z0
+		je jmp_10048e8f
+		mov edi, dword ptr [g_viewFar]
+		sub edi, z0
+		mov eax, x1
+		sub eax, x0
+		imul edi
+		idiv ecx
+		add eax, x0
+		mov x0, eax
+		mov eax, y1
+		sub eax, y0
+		imul edi
+		idiv ecx
+		add eax, y0
+		mov y0, eax
+		mov eax, u1
+		sub eax, u0
+		imul edi
+		idiv ecx
+		add eax, u0
+		mov u0, eax
+		mov eax, v1
+		sub eax, v0
+		imul edi
+		idiv ecx
+		add eax, v0
+		mov v0, eax
+jmp_10048e8f:
+		mov ebx, result
+		mov eax, x0
+		mov dword ptr [ebx], eax
+		mov eax, y0
+		mov dword ptr [ebx + 4], eax
+		mov eax, dword ptr [g_viewFar]
+		mov dword ptr [ebx + 8], eax
+		mov eax, u0
+		mov dword ptr [ebx + 0x14], eax
+		mov eax, v0
+		mov dword ptr [ebx + 0x18], eax
+	}
+
+	return result;
+#endif
 }
 
 #endif

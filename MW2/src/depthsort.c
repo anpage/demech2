@@ -723,19 +723,20 @@ MechS32 ClipPolygonToScreen(QueuedPolygon* p_poly, MechU32* p_points)
 	return ClipPolygonToScreenEdges(points, count, (MechS32*) p_points);
 }
 
-// 1.1's ClipPolygonToScreen, on p_count points.
-// STUB: MW2PREMERCS 0x1005d6f0
-MechS32 ClipPolygonToScreenEdges(ProjectedVertex** p_points, MechS32 p_count, MechS32* p_out)
-{
-	STUB(0x1005d6f0);
-	return 0;
-}
-#else
+#endif
+
 // Clips a queued polygon to the screen (right, left, top and bottom in turn) and stores the
-// result in p_points, six dwords per vertex. Returns the number of vertices.
+// result in p_points, six dwords per vertex. Returns the number of vertices. The early Mercenaries
+// build's is ClipPolygonToScreenEdges, on p_count points and into p_out; reccmp reads its
+// annotation by name in depthsort.h.
 // FUNCTION: MW2 0x10033e92
 // FUNCTION: MW2GBL 0x10039b5c
-MechS32 ClipPolygonToScreen(QueuedPolygon* p_poly, MechU32* p_points)
+MechS32
+#ifndef MW2_TILED_SKY
+ClipPolygonToScreen(QueuedPolygon* p_poly, MechU32* p_points)
+#else
+ClipPolygonToScreenEdges(ProjectedVertex** p_points, MechS32 p_count, MechS32* p_out)
+#endif
 {
 	ProjectedVertex* cur;
 	MechS32 bottom;
@@ -745,24 +746,40 @@ MechS32 ClipPolygonToScreen(QueuedPolygon* p_poly, MechU32* p_points)
 	MechS32 top;
 	ProjectedVertex* src;
 	MechS32 n;
+#ifndef MW2_TILED_SKY
 	ProjectedVertex** vertices;
+#endif
 	ProjectedVertex* in;
 	ProjectedVertex bufferA[20];
 	ProjectedVertex clip;
 	ProjectedVertex bufferB[20];
 	MechS32 i;
 	MechS32 left;
+#ifndef MW2_TILED_SKY
 	MechS32 count;
+#endif
+
+	// The polygon's vertex pointers and their number: the early Mercenaries build's are
+	// ClipPolygonToScreenEdges' parameters themselves.
+#ifdef MW2_TILED_SKY
+#define CLIP_VERTICES p_points
+#define CLIP_COUNT p_count
+#else
+#define CLIP_VERTICES vertices
+#define CLIP_COUNT count
+#endif
 
 	right = bottom = 0x3fff;
 	left = top = -0x4000;
 	out = bufferA;
+#ifndef MW2_TILED_SKY
 	count = p_poly->m_count;
 	vertices = (ProjectedVertex**) (p_poly + 1);
-	i = count;
+#endif
+	i = CLIP_COUNT;
 	while (i--) {
-		src = *vertices;
-		vertices++;
+		src = *CLIP_VERTICES;
+		CLIP_VERTICES++;
 #ifdef MW2_STRUCT_COPY_MEMCPY
 		memcpy(out++, src, sizeof(ProjectedVertex));
 #else
@@ -774,8 +791,8 @@ MechS32 ClipPolygonToScreen(QueuedPolygon* p_poly, MechU32* p_points)
 	n = 0;
 	in = bufferA;
 	out = bufferB;
-	prev = &in[count - 1];
-	for (i = 0; i < count; i++) {
+	prev = &in[CLIP_COUNT - 1];
+	for (i = 0; i < CLIP_COUNT; i++) {
 		cur = &in[i];
 		if (cur->m_screenX <= right) {
 			if (prev->m_screenX <= right) {
@@ -821,12 +838,12 @@ MechS32 ClipPolygonToScreen(QueuedPolygon* p_poly, MechU32* p_points)
 		prev = cur;
 	}
 
-	count = n;
+	CLIP_COUNT = n;
 	n = 0;
 	in = bufferB;
 	out = bufferA;
-	prev = &in[count - 1];
-	for (i = 0; i < count; i++) {
+	prev = &in[CLIP_COUNT - 1];
+	for (i = 0; i < CLIP_COUNT; i++) {
 		cur = &in[i];
 		if (cur->m_screenX >= left) {
 			if (prev->m_screenX >= left) {
@@ -872,12 +889,12 @@ MechS32 ClipPolygonToScreen(QueuedPolygon* p_poly, MechU32* p_points)
 		prev = cur;
 	}
 
-	count = n;
+	CLIP_COUNT = n;
 	n = 0;
 	in = bufferA;
 	out = bufferB;
-	prev = &in[count - 1];
-	for (i = 0; i < count; i++) {
+	prev = &in[CLIP_COUNT - 1];
+	for (i = 0; i < CLIP_COUNT; i++) {
 		cur = &in[i];
 		if (cur->m_screenY >= top) {
 			if (prev->m_screenY >= top) {
@@ -923,12 +940,12 @@ MechS32 ClipPolygonToScreen(QueuedPolygon* p_poly, MechU32* p_points)
 		prev = cur;
 	}
 
-	count = n;
+	CLIP_COUNT = n;
 	n = 0;
 	in = bufferB;
 	out = bufferA;
-	prev = &in[count - 1];
-	for (i = 0; i < count; i++) {
+	prev = &in[CLIP_COUNT - 1];
+	for (i = 0; i < CLIP_COUNT; i++) {
 		cur = &in[i];
 		if (cur->m_screenY <= bottom) {
 			if (prev->m_screenY <= bottom) {
@@ -974,6 +991,16 @@ MechS32 ClipPolygonToScreen(QueuedPolygon* p_poly, MechU32* p_points)
 		prev = cur;
 	}
 
+#ifdef MW2_TILED_SKY
+	for (cur = bufferA, i = n; i--; cur++, p_out += 6) {
+		p_out[0] = cur->m_screenX;
+		p_out[1] = cur->m_screenY;
+		p_out[3] = cur->m_u;
+		p_out[4] = cur->m_v;
+		p_out[2] = 0;
+		p_out[5] = cur->m_z;
+	}
+#else
 	for (cur = bufferA, i = n; i--; cur++, p_points += 6) {
 		p_points[0] = cur->m_screenX;
 		p_points[1] = cur->m_screenY;
@@ -982,10 +1009,10 @@ MechS32 ClipPolygonToScreen(QueuedPolygon* p_poly, MechU32* p_points)
 		p_points[2] = 0;
 		p_points[5] = cur->m_z;
 	}
+#endif
 
 	return n;
 }
-#endif
 
 // Returns the depth where the edge from (p_a0, p_z0) to (p_a1, p_z1), in view space, crosses
 // the screen column (p_isX) or row p_edge.

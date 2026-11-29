@@ -1139,6 +1139,18 @@ double __cdecl fabs(double);
 #define MW2_FACE_SIDE_COLORS
 /* PlotCenteredPixel refreshes its pane (VFX_pane_refresh) instead of flipping */
 #define MW2_CENTERED_PIXEL_REFRESH
+/* LoadMechConfig sets a section's armor levels once, marking it with 0x800 */
+#define MW2_SECTION_LEVELS_ONCE
+/* A .MEK weapon's group is in bits 8 to 11 of its hardpoint word, and its hardpoint always comes from the sections
+ * (LoadMechConfig) */
+#define MW2_MEK_WEAPON_GROUPS
+/* Deep cold's cooling replaces the cold's, not multiplies it (LoadMechConfig) */
+#define MW2_DEEP_COLD_ELSE
+/* A weapon repeats once its volley is exactly empty, not once it has none left (UpdateWeaponFireState) */
+#define MW2_REPEAT_ON_EMPTY_VOLLEY
+/* A mech that has lost a leg (Mech::m_unk0x112 bit 2) topples over until it reaches the ground, and aims
+   from its eye's pitch (UpdateMech) */
+#define MW2_TOPPLING_MECHS
 /* A critical hit on a flamer and on the AMS has a message of its own (DestroyCriticalSlot) */
 #define MW2_MORE_CRITICAL_HITS
 /* The AI's attack and target states stop the group fire as well as the fire (AiStateAttack,
@@ -1207,9 +1219,9 @@ double __cdecl fabs(double);
 #define MW2_DDRAW_STOP_KEEPS_MODE
 /* Artefact: DdrawInit's DDCAPS is DirectX 1's, 0xac bytes (the edition was built with DirectX 1's headers) */
 #define MW2_DDRAW_CAPS_DX1
-/* In a network game, UpdateMech leaves a player with flag 1 (another machine's) where it is unless it
-   is the local one, and holds a truck at its object's height */
-#define MW2_REMOTE_MECHS_STAY
+/* Outside a network game, UpdateMech holds a truck at its height and moves a type 8 player's
+   height by its throttle (FUN_10037e3e) */
+#define MW2_NETWORK_HEIGHTS_LOCAL
 #endif
 
 /* A game key action's number from 1.1's: with MW2_CHAT_KEY, the actions from 0x42 on are one higher, and with

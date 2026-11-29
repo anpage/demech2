@@ -187,7 +187,9 @@ void InitTracers(void)
 			AddShapeVertex(shape, 0, 0, 0, 0, 0);
 			AddShapeVertex(shape, 0, 100, 0, 100, 0);
 			AddShapeVertex(shape, 100, 0, 0, 0, 100);
-			face = AddShapeFace(shape, color, (MechU8*) indices);
+			// The original's tracer unit didn't see AddShapeFace's prototype: it passes the colour
+			// promoted to an int, as for a call without one.
+			face = ((struct Face * (*) ()) AddShapeFace)(shape, color, (MechU8*) indices);
 			AddShapeFaceIndex(shape, face, 0);
 			AddShapeFaceIndex(shape, face, 1);
 			AddShapeFaceIndex(shape, face, 2);

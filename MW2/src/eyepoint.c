@@ -76,6 +76,16 @@ MechScalar g_trackMaxDistance = 0;
 // GLOBAL: MW2POWERVR 0x101ad9c8
 MechScalar g_trackHeight = 0;
 
+#ifdef MW2_PREMERCS
+// The early Mercenaries build's unit defines the track view's height limits here, which the
+// operand order of UpdateTrackView's comparisons with g_trackHeight shows.
+// GLOBAL: MW2PREMERCS 0x10159b7c
+MechScalar g_trackMaxHeight;
+
+// GLOBAL: MW2PREMERCS 0x10159bc4
+MechScalar g_trackMinHeight;
+#endif
+
 // GLOBAL: MW2 0x100a23fc
 // GLOBAL: MW2GBL 0x100b395c
 // GLOBAL: MW2PREMERCS 0x100b3e3c
@@ -301,15 +311,16 @@ MechS8 g_glanceReleased = 0;
 // GLOBAL: MW2POWERVR 0x10089570
 MechScalar g_ordinanceSavedView[7];
 
+#ifndef MW2_PREMERCS
 // The track view's height limits (UpdateTrackView).
 // GLOBAL: MW2 0x10176f2c
 // GLOBAL: MW2GBL 0x100bf06c
-// GLOBAL: MW2PREMERCS 0x10159b7c
 // GLOBAL: MW2MATROX 0x102182e0
 // GLOBAL: MW23DFX 0x1015efd0
 // GLOBAL: MW2S3 0x1008439c
 // GLOBAL: MW2POWERVR 0x10089500
 MechScalar g_trackMaxHeight;
+#endif
 
 // The track view's eased offsets from the mech and its eased heading and pitch.
 // GLOBAL: MW2 0x10176f30
@@ -342,14 +353,15 @@ WrappedRamp g_trackPitch;
 // GLOBAL: MW2POWERVR 0x10089510
 WrappedRamp g_trackHeading;
 
+#ifndef MW2_PREMERCS
 // GLOBAL: MW2 0x10176f74
 // GLOBAL: MW2GBL 0x100bf0b4
-// GLOBAL: MW2PREMERCS 0x10159bc4
 // GLOBAL: MW2MATROX 0x10218344
 // GLOBAL: MW23DFX 0x1015f034
 // GLOBAL: MW2S3 0x100843e4
 // GLOBAL: MW2POWERVR 0x10089564
 MechScalar g_trackMinHeight;
+#endif
 
 // The cockpit view's tilt, eased toward g_sinkPilotTilt.
 // GLOBAL: MW2 0x10176f80
@@ -884,6 +896,23 @@ void UpdateOrdinanceView(void)
 // FUNCTION: MW2POWERVR 0x100281f0
 void UpdateTrackView(MechScalar p_distance, MechScalar p_height, MechScalar p_tilt, MechScalar p_turn)
 {
+#ifdef MW2_PREMERCS
+	MechScalar dx;
+	MechScalar z;
+	MechScalar dy;
+	MechScalar angle;
+	MechScalar dz;
+	MechScalar turn;
+	MechScalar tilt;
+	MechScalar floor;
+	MechScalar offsetX;
+	MechScalar y;
+	MechScalar pitch;
+	MechScalar offsetY;
+	MechScalar heading;
+	MechScalar sine;
+	MechScalar cosine;
+#else
 	MechScalar y;
 	MechScalar dx;
 	MechScalar z;
@@ -899,6 +928,7 @@ void UpdateTrackView(MechScalar p_distance, MechScalar p_height, MechScalar p_ti
 	MechScalar sine;
 	MechScalar heading;
 	MechScalar cosine;
+#endif
 	MechScalar height;
 	BearingDistance distance;
 	MechScalar roll;

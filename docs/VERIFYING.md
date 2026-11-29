@@ -33,8 +33,8 @@ targets:
 Then, from the build folder, with a target's name and its game-code total from [TARGETS.md](TARGETS.md#game-code):
 
 ```
-reccmp-reccmp --target MW2SHELL --nolib --total 770
-reccmp-reccmp --target MW2 --nolib --total 1537 -S MW2PROGRESS.SVG
+reccmp-reccmp --target MW2SHELL --nolib --total 798
+reccmp-reccmp --target MW2 --nolib --total 1560 -S MW2PROGRESS.SVG
 ```
 
 To certify the build (from the repository root, after building; it compiles each unit again with the build's own commands, applies the witness records, and compares every function with the original):

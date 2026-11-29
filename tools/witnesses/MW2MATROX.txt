@@ -431,6 +431,7 @@
 0x1007d0ba LoadInputMap inputmap.c pad 15
 0x1007d2c1 LoadGamekeyMap inputmap.c early struct~GameKeyName~g_gameKeyNames[] 12 rename action=zqam code=zqap file=zqak i=zqal keyCode=zqai keys=zqan line=zqao token=zqaj
 0x1007d57b UpdateAxisFromKeys inputmap.c rename axis=zqai channel=zqal device=zqak driven=zqaj position=zqam
+0x1007d86f UpdateInputs inputmap.c rename axis=zqak binding=zqal channel=zqan device=zqam i=zqaj keyCode=zqai position=zqao pressed=zqap value=zqaa
 0x1007e020 RunMenuSlider menucontrols.c pad 4 rename apply=zqam bar=zqao font=zqaq height=zqai knob=zqaj knobX=zqal left=zqaa pressed=zqbk right=zqab selected=zqby shapes=zqbj size=zqa1 state=zqbi step=zqap target=zqar value=zqak width=zqbg x=zqan
 0x1007e58b RunMenuStatus menucontrols.c rename apply=zqak pressed=zqap room=zqai selected=zqam state=zqal step=zqab suffix=zqaj target=zqaa text=zqao value=zqan
 0x1007e92e RunMenuChoice menucontrols.c rename apply=zqai pressed=zqam selected=zqak state=zqaj step=zqao target=zqan value=zqal

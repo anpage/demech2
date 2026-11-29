@@ -760,8 +760,8 @@ void GetTrianglePlane(
 )
 {
 	MechFloat a;
-	MechFloat b;
 	MechFloat c;
+	MechFloat b;
 	MechFloat d;
 	MechFloat ux;
 	MechFloat uy;

@@ -55,8 +55,8 @@ crt = '`/MT` (static)'
 link = '`/DLL` (comparison build adds `/DEBUG /OPT:REF /INCREMENTAL:no`)'
 built-in = ''
 output = 'MW2SHELL.dll'
-total = 770
-game-code = 'below the import thunks at `0x100492a2`'
+total = 798
+game-code = "below the import thunks at `0x100492a2`: Ghidra's 770 functions and the 28 VFX routines it makes no functions of (VFXREND's 25 primitives, which only its table calls, `mul_F30`, `VFX_polygon_clip_XY_and_render` and `VFX_pixel_fade`); every `/Od` prologue there starts one"
 macros = []
 
 [targets.MW2]
@@ -84,8 +84,8 @@ crt = '`/MTd` (static debug, predefines `_DEBUG`)'
 link = '`/DLL /DEBUG /INCREMENTAL:no`'
 built-in = ''
 output = 'MW2.dll'
-total = 1537
-game-code = 'before the CRT at `0x10080490`'
+total = 1560
+game-code = "before the import thunks at `0x100802f2`, which precede the CRT: Ghidra's 1534 functions and the 26 VFX routines it makes no functions of; every `/Od` prologue there starts one"
 macros = []
 
 [targets.MW2GBL]
@@ -113,8 +113,8 @@ crt = '`/MTd` (static debug, predefines `_DEBUG`)'
 link = '`/DLL /DEBUG /OPT:REF /INCREMENTAL:no` (the original: no `/DEBUG`)'
 built-in = ''
 output = 'MW2_GBL.dll'
-total = 1546
-game-code = 'before the CRT at `0x10080fa0`'
+total = 1568
+game-code = "before the import thunks at `0x10080e42`, which precede the CRT: Ghidra's 1541 functions, `GameTickTimerCallback` and the 26 VFX routines it makes no functions of; every `/Od` prologue there starts one"
 macros = ["MW2_GBL"]
 
 [targets.MW2PREMERCS]
@@ -148,8 +148,8 @@ crt = '`/MTd` (static debug, predefines `_DEBUG`)'
 link = '`/DLL /DEBUG /INCREMENTAL:no`'
 built-in = ''
 output = 'MW2_PREMERCS.dll'
-total = 1640
-game-code = 'before the import thunks at `0x1008aa62`, which precede the CRT'
+total = 1667
+game-code = "before the import thunks at `0x1008aa62`, which precede the CRT: Ghidra's 1640 functions, `GameTickTimerCallback` and the 26 VFX routines it makes no functions of; every `/Od` prologue there starts one"
 macros = ["MW2_PREMERCS"]
 
 [targets.MW2MATROX]
@@ -179,8 +179,8 @@ crt = '`/MT` (static `LIBCMT`)'
 link = '`/DLL` (comparison build adds `/DEBUG /OPT:REF /INCREMENTAL:no`)'
 built-in = 'vc40'
 output = 'MW2_MATROX.dll'
-total = 1597
-game-code = 'before the CRT at `0x10092d30`'
+total = 1609
+game-code = "before the import thunks at `0x10092cd8`, which precede the CRT at `0x10092d30`: Ghidra's 1597 functions less the 13 thunks and 10 splits of optimized functions at their labels, and 35 it makes no functions of (the 28 VFX routines, `GameTickTimerCallback` and six of the Matrox code's); every `/Od` prologue there starts one"
 macros = ["MW2_ACCEL", "MW2_MATROX"]
 covered-by = ["MW2"]
 
