@@ -43,6 +43,7 @@ MW2/src/muldiv14.c ProjectRadius div64 eax-result
 MW2/src/mulnorm16.c MulNormalize16 insn:bsr
 MW2/src/mulratio.c MulRatio div64 eax-result
 MW2/src/namehash.c HashName reviewed: the hash kept in eax and the pointer in edx across the loop, rotated with rol ax, 1
+MW2/src/faceprojection.c ClipEdgeToFarPlane div64
 MW2/src/faceprojection.c ClipEdgeToNearPlane div64
 MW2/src/faceprojection.c GetFaceShade div64 insn:bsr
 MW2/src/faceprojection.c GetViewVertex round

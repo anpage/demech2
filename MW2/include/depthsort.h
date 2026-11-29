@@ -92,4 +92,10 @@ extern "C"
 // FUNCTION: MW2S3 0x10021cf0
 // DrawQueuedPolygon
 
+// The early Mercenaries build's ClipPolygonToScreenEdges is 1.1's ClipPolygonToScreen under another
+// name and parameters, defined with it: the definition has the other targets' annotations, and this
+// one is here.
+// FUNCTION: MW2PREMERCS 0x1005d6f0
+// ClipPolygonToScreenEdges
+
 #endif // DEPTHSORT_H

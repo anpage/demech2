@@ -38,6 +38,7 @@
 // The section each of the outline's sixteen parts shows, plus one (0: none).
 // GLOBAL: MW2 0x100a5c78
 // GLOBAL: MW2GBL 0x100b2e58
+// GLOBAL: MW2PREMERCS 0x100b2038
 // GLOBAL: MW2MATROX 0x100ac6a8
 // GLOBAL: MW23DFX 0x1024c5c0
 // GLOBAL: MW2ATI 0x10180940
@@ -58,6 +59,7 @@ typedef struct ArmorPoint {
 
 // GLOBAL: MW2 0x100a5cb8
 // GLOBAL: MW2GBL 0x100b2e98
+// GLOBAL: MW2PREMERCS 0x100b2078
 // GLOBAL: MW2MATROX 0x100ac6e8
 // GLOBAL: MW23DFX 0x1024c600
 // GLOBAL: MW2ATI 0x10180980
@@ -66,6 +68,7 @@ Point g_htalLabelHPosition = {0x1e1e, 0x199a};
 
 // GLOBAL: MW2 0x100a5cc0
 // GLOBAL: MW2GBL 0x100b2ea0
+// GLOBAL: MW2PREMERCS 0x100b2080
 // GLOBAL: MW2MATROX 0x100ac6f0
 // GLOBAL: MW23DFX 0x1024c608
 // GLOBAL: MW2ATI 0x10180988
@@ -74,6 +77,7 @@ Point g_htalLabelTPosition = {0x5050, 0x199a};
 
 // GLOBAL: MW2 0x100a5cc8
 // GLOBAL: MW2GBL 0x100b2ea8
+// GLOBAL: MW2PREMERCS 0x100b2088
 // GLOBAL: MW2MATROX 0x100ac6f8
 // GLOBAL: MW23DFX 0x1024c610
 // GLOBAL: MW2ATI 0x10180990
@@ -83,6 +87,7 @@ Point g_htalLabelAPosition = {0x9697, 0x199a};
 
 // GLOBAL: MW2 0x100a5cd0
 // GLOBAL: MW2GBL 0x100b2eb0
+// GLOBAL: MW2PREMERCS 0x100b2090
 // GLOBAL: MW2MATROX 0x100ac700
 // GLOBAL: MW23DFX 0x1024c618
 // GLOBAL: MW2ATI 0x10180998
@@ -90,17 +95,31 @@ Point g_htalLabelAPosition = {0x9697, 0x199a};
 // GLOBAL: MW2POWERVR 0x101ab840
 Point g_htalLabelLPosition = {0xd2d3, 0x199a};
 
+// What the largest armor value starts at: 1 in the early Mercenaries build.
+#ifdef MW2_MFD_PANELS
+#define MAX_SECTION_ARMOR_START 1
+#else
+#define MAX_SECTION_ARMOR_START 0
+#endif
+
 // The largest armor value of the local mech's sections.
 // GLOBAL: MW2 0x100a5cd8
 // GLOBAL: MW2GBL 0x100b2eb8
+// GLOBAL: MW2PREMERCS 0x100b2098
 // GLOBAL: MW2MATROX 0x100ac708
 // GLOBAL: MW23DFX 0x1024c620
 // GLOBAL: MW2ATI 0x101809a0
 // GLOBAL: MW2S3 0x10074050
 // GLOBAL: MW2POWERVR 0x101ab848
-MechScalar g_maxSectionArmor = 0;
+MechScalar g_maxSectionArmor = MAX_SECTION_ARMOR_START;
 
 // The outline's rectangle, centered in the panel.
+#ifdef MW2_MFD_PANELS
+// The early Mercenaries build has one for each pane that can show the outline (DrawDamageOutline's
+// p_slot): the mech view's and six of the MFDs' panels.
+// GLOBAL: MW2PREMERCS 0x101ac280
+PANE g_outlineRects[8];
+#else
 // GLOBAL: MW2 0x100a5ce0
 // GLOBAL: MW2GBL 0x100b2ec0
 // GLOBAL: MW2MATROX 0x100ac710
@@ -109,11 +128,12 @@ MechScalar g_maxSectionArmor = 0;
 // GLOBAL: MW2S3 0x10074058
 // GLOBAL: MW2POWERVR 0x101ab850
 PANE g_outlineRect = {NULL, 0, 0, 0, 0};
+#endif
 
 // The outline's sixteen parts: rectangles in the outline shape's pixels (LoadHudFile reads them)
 // until InitDamagePanel places them on the screen.
 #ifdef MW2_EIGHT_HUD_LAYOUTS
-// The early Mercenaries build's has eight sets of them, one per HUD layout (LoadHudFile).
+// The early Mercenaries build has eight sets of them, one per outline (LoadHudFile reads them all).
 // GLOBAL: MW2PREMERCS 0x101ac320
 PANE g_outlinePartRects[8][16];
 #else
@@ -127,13 +147,27 @@ PANE g_outlinePartRects[8][16];
 PANE g_outlinePartRects[16] = {0};
 #endif
 
+#ifdef MW2_MFD_PANELS
+// The corners of the part InitDamagePanel is placing: globals in the early Mercenaries build.
+// GLOBAL: MW2PREMERCS 0x101acd20
+Point g_outlinePartMin;
+
+// GLOBAL: MW2PREMERCS 0x101acd28
+Point g_outlinePartMax;
+#endif
+
 // Where each part's shape is drawn from, relative to its rectangle.
+#ifdef MW2_MFD_PANELS
+// GLOBAL: MW2PREMERCS 0x101acd30
+Point g_outlinePartOffsets[8][16];
+#else
 // GLOBAL: MW2 0x100a5e38
 // GLOBAL: MW2GBL 0x100b3018
 // GLOBAL: MW2MATROX 0x100ac868
 // GLOBAL: MW23DFX 0x1024c780
 // GLOBAL: MW2ATI 0x10180b00
 Point g_outlinePartOffsets[16] = {0};
+#endif
 
 // Frames the outline's parts (OutlinePane) when set.
 // GLOBAL: MW2 0x100a5eb8
@@ -150,6 +184,7 @@ MechS32 g_frameOutlineParts = 0;
 
 // GLOBAL: MW2 0x100a5ebc
 // GLOBAL: MW2GBL 0x100b309c
+// GLOBAL: MW2PREMERCS 0x100b20a0
 // GLOBAL: MW2MATROX 0x100ac8ec
 // GLOBAL: MW23DFX 0x1024c808
 // GLOBAL: MW2ATI 0x10180b88
@@ -158,6 +193,7 @@ MechChar g_htalLabelH[4] = "H";
 
 // GLOBAL: MW2 0x100a5ec0
 // GLOBAL: MW2GBL 0x100b30a0
+// GLOBAL: MW2PREMERCS 0x100b20a4
 // GLOBAL: MW2MATROX 0x100ac8f0
 // GLOBAL: MW23DFX 0x1024c80c
 // GLOBAL: MW2ATI 0x10180b8c
@@ -166,6 +202,7 @@ MechChar g_htalLabelT[4] = "T";
 
 // GLOBAL: MW2 0x100a5ec4
 // GLOBAL: MW2GBL 0x100b30a4
+// GLOBAL: MW2PREMERCS 0x100b20a8
 // GLOBAL: MW2MATROX 0x100ac8f4
 // GLOBAL: MW23DFX 0x1024c810
 // GLOBAL: MW2ATI 0x10180b90
@@ -174,6 +211,7 @@ MechChar g_htalLabelA[4] = "A";
 
 // GLOBAL: MW2 0x100a5ec8
 // GLOBAL: MW2GBL 0x100b30a8
+// GLOBAL: MW2PREMERCS 0x100b20ac
 // GLOBAL: MW2MATROX 0x100ac8f8
 // GLOBAL: MW23DFX 0x1024c814
 // GLOBAL: MW2ATI 0x10180b94
@@ -183,6 +221,7 @@ MechChar g_htalLabelL[4] = "L";
 // The armor bars' places, one per section (m_x the bar's left, m_y its bottom).
 // GLOBAL: MW2 0x100be418
 // GLOBAL: MW2GBL 0x100bb3c0
+// GLOBAL: MW2PREMERCS 0x100caf20
 // GLOBAL: MW2MATROX 0x100c25f8
 // GLOBAL: MW23DFX 0x1007c340
 // GLOBAL: MW2ATI 0x10071340
@@ -192,6 +231,7 @@ Point g_armorBarPositions[8];
 // Each section's full front and rear armor.
 // GLOBAL: MW2 0x100be458
 // GLOBAL: MW2GBL 0x100bb400
+// GLOBAL: MW2PREMERCS 0x100caf60
 // GLOBAL: MW2MATROX 0x100c2640
 // GLOBAL: MW23DFX 0x1007c388
 // GLOBAL: MW2ATI 0x10071388
@@ -201,11 +241,13 @@ ArmorPoint g_fullSectionArmor[8];
 // The remap table that colors an outline part (entry 6) by its damage.
 // GLOBAL: MW2 0x100be498
 // GLOBAL: MW2GBL 0x100bb440
+// GLOBAL: MW2PREMERCS 0x100cafa0
 MechU8 g_outlineRemap[0x100];
 
 // The armor bars' width and full height.
 // GLOBAL: MW2 0x100be598
 // GLOBAL: MW2GBL 0x100bb540
+// GLOBAL: MW2PREMERCS 0x100cb0a0
 // GLOBAL: MW2MATROX 0x100c2638
 // GLOBAL: MW23DFX 0x1007c380
 // GLOBAL: MW2ATI 0x10071380
@@ -213,31 +255,11 @@ MechU8 g_outlineRemap[0x100];
 // GLOBAL: MW2POWERVR 0x1006f380
 Point g_armorBarSize;
 
-#ifdef MW2_MFD_PANELS
-// The early Mercenaries build lays out and draws the damage outline for each of the MFDs' panes
-// (DrawDamageOutline's p_slot: tables of eight outlines and of eight times sixteen parts).
-// STUB: MW2PREMERCS 0x10046040
-void InitDamagePanel(void)
-{
-	STUB(0x10046040);
-}
-
-// STUB: MW2PREMERCS 0x10046712
-void DrawDamageOutline(Mech* p_mech, PANE* p_target, MechS32 p_slot)
-{
-	STUB(0x10046712);
-}
-
-// STUB: MW2PREMERCS 0x10046a01
-void DrawArmorBars(Mech* p_mech, PANE* p_target)
-{
-	STUB(0x10046a01);
-}
-#else
 // Sets up the damage panel: the identity remap table, the outline's rectangle and parts, the
 // labels and armor bars' places, and the local mech's full armor.
 // FUNCTION: MW2 0x10040020
 // FUNCTION: MW2GBL 0x10053e30
+// FUNCTION: MW2PREMERCS 0x10046040
 // FUNCTION: MW2MATROX 0x10059940
 // FUNCTION: MW23DFX 0x1001b230
 // FUNCTION: MW2ATI 0x1001b5c0
@@ -248,12 +270,18 @@ void InitDamagePanel(void)
 	MechS32 color;
 	Point size2;
 	Point size1;
+#ifndef MW2_MFD_PANELS
 	Point min;
+#endif
 	void* shape;
 	Mech* mech;
 	MechS32 i;
 	CockpitPanel* panel;
+#ifndef MW2_MFD_PANELS
 	Point max;
+#else
+	MechS32 j;
+#endif
 	MechSection* section;
 
 	panel = g_cockpitPanels[c_panelMechView];
@@ -278,6 +306,61 @@ void InitDamagePanel(void)
 		UnlockCachedResource(g_hudLayoutValues[0] + g_artResolution, g_resTagShp);
 		size2.m_x = size2.m_y >> 16;
 		size2.m_y &= 0xffff;
+#ifdef MW2_MFD_PANELS
+		// The early Mercenaries build places an outline in each of its panes: the mech view's and
+		// six other panels'.
+		for (j = 0; j < 8; j++) {
+			g_outlineRects[j].m_window = &g_mainPixelBuffer;
+			switch (j) {
+			case 7:
+				panel = g_cockpitPanels[c_panelTarget];
+				break;
+			case 1:
+				panel = g_cockpitPanels[33];
+				break;
+			case 2:
+				panel = g_cockpitPanels[32];
+				break;
+			case 3:
+				panel = g_cockpitPanels[31];
+				break;
+			case 4:
+				panel = g_cockpitPanels[c_panelJets];
+				break;
+			case 6:
+				panel = g_cockpitPanels[c_panelSpeed];
+				break;
+			default:
+				panel = g_cockpitPanels[c_panelMechView];
+				break;
+			}
+
+			g_outlineRects[j].m_x0 = (panel->m_width - size2.m_x) / 2 + panel->m_x;
+			g_outlineRects[j].m_y0 = (panel->m_height - size2.m_y) / 2 + panel->m_y;
+			g_outlineRects[j].m_x1 = g_outlineRects[j].m_x0 + size2.m_x - 1;
+			g_outlineRects[j].m_y1 = g_outlineRects[j].m_y0 + size2.m_y - 1;
+			i = 16;
+			while (i--) {
+				g_outlinePartRects[j][i].m_window = &g_mainPixelBuffer;
+				g_outlinePartMin.m_x = (MechDouble) g_outlinePartRects[j][i].m_x0 / size1.m_x * 65536.0 + 0.5;
+				g_outlinePartMin.m_y = (MechDouble) g_outlinePartRects[j][i].m_y0 / size1.m_y * 65536.0 + 0.5;
+				g_outlinePartMax.m_x = (MechDouble) g_outlinePartRects[j][i].m_x1 / size1.m_x * 65536.0 + 0.5;
+				g_outlinePartMax.m_y = (MechDouble) g_outlinePartRects[j][i].m_y1 / size1.m_y * 65536.0 + 0.5;
+				g_outlinePartMax.m_x += g_outlinePartMin.m_x - 1;
+				g_outlinePartMax.m_y += g_outlinePartMin.m_y - 1;
+				ScalePointToFrame(&g_outlineRects[j], &g_outlinePartMin, &g_outlinePartMin);
+				ScalePointToFrame(&g_outlineRects[j], &g_outlinePartMax, &g_outlinePartMax);
+				g_outlinePartRects[j][i].m_x0 = g_outlineRects[j].m_x0 + g_outlinePartMin.m_x;
+				g_outlinePartRects[j][i].m_y0 = g_outlineRects[j].m_y0 + g_outlinePartMin.m_y;
+				g_outlinePartRects[j][i].m_x1 = g_outlineRects[j].m_x0 + g_outlinePartMax.m_x;
+				g_outlinePartRects[j][i].m_y1 = g_outlineRects[j].m_y0 + g_outlinePartMax.m_y;
+				g_outlinePartOffsets[j][i].m_x = -g_outlinePartMin.m_x;
+				g_outlinePartOffsets[j][i].m_y = -g_outlinePartMin.m_y;
+			}
+		}
+	}
+
+#else
 		g_outlineRect.m_window = &g_mainPixelBuffer;
 		g_outlineRect.m_x0 = (panel->m_width - size2.m_x) / 2 + panel->m_x;
 		g_outlineRect.m_y0 = (panel->m_height - size2.m_y) / 2 + panel->m_y;
@@ -302,6 +385,7 @@ void InitDamagePanel(void)
 			g_outlinePartOffsets[i].m_y = -min.m_y;
 		}
 	}
+#endif
 
 	g_armorBarPositions[0].m_x = 0x2323;
 	g_armorBarPositions[1].m_x = 0x7373;
@@ -352,13 +436,33 @@ void InitDamagePanel(void)
 // as its armor goes, black once the section is destroyed.
 // FUNCTION: MW2 0x10040511
 // FUNCTION: MW2GBL 0x10054321
+// FUNCTION: MW2PREMERCS 0x10046712
 // FUNCTION: MW2MATROX 0x10059e60
 // FUNCTION: MW23DFX 0x1001b620
 // FUNCTION: MW2ATI 0x1001b9b0
 // FUNCTION: MW2S3 0x10039a80
 // FUNCTION: MW2POWERVR 0x1001a8d0
+#ifdef MW2_MFD_PANELS
+void DrawDamageOutline(Mech* p_mech, PANE* p_target, MechS32 p_slot)
+#else
 void DrawDamageOutline(Mech* p_mech, PANE* p_target)
+#endif
 {
+#ifdef MW2_MFD_PANELS
+	MechS32 rear;
+	MechS32 color;
+	MechS32 front;
+	MechS32 remap;
+	void* shape;
+	PANE* parts;
+	MechS32 scale;
+	Point* offsets;
+	MechS32 level;
+	MechS32 index;
+	MechS32 i;
+	PANE* rect;
+	MechSection* section;
+#else
 	MechS32 rear;
 	MechS32 color;
 	MechS32 front;
@@ -369,23 +473,53 @@ void DrawDamageOutline(Mech* p_mech, PANE* p_target)
 	MechS32 index;
 	MechS32 i;
 	MechSection* section;
+#endif
+
+	// The outline, its parts and their offsets: the early Mercenaries build takes those of the
+	// pane's slot.
+#ifdef MW2_MFD_PANELS
+#define OUTLINE_RECT rect
+#define OUTLINE_PARTS parts
+#define OUTLINE_OFFSETS offsets
+#else
+#define OUTLINE_RECT &g_outlineRect
+#define OUTLINE_PARTS g_outlinePartRects
+#define OUTLINE_OFFSETS g_outlinePartOffsets
+#endif
 
 	rear = 0;
 	front = 0;
+#ifdef MW2_MFD_PANELS
+	if (p_slot < 0 || p_slot > 7) {
+		return;
+	}
+#endif
+
 	shape = LoadCachedResource(g_mw2PrjHandle, g_hudLayoutValues[0] + g_artResolution, g_resTagShp, 0);
 	if (!shape) {
 		return;
 	}
 
-	VFX_shape_draw(&g_outlineRect, shape, 0, 0, 0);
+#ifdef MW2_MFD_PANELS
+	rect = &g_outlineRects[p_slot];
+	parts = g_outlinePartRects[p_slot];
+	offsets = g_outlinePartOffsets[p_slot];
+#endif
+	VFX_shape_draw(OUTLINE_RECT, shape, 0, 0, 0);
 	for (i = 0; i < 16; i++) {
+#ifdef MW2_MFD_PANELS
+		// The early Mercenaries build clears them one by one.
+		rear = 0;
+		front = 0;
+#else
 		rear = front = 0;
-		if (g_outlinePartRects[i].m_x1 - g_outlinePartRects[i].m_x0 + 1 <= 0) {
+#endif
+		if (OUTLINE_PARTS[i].m_x1 - OUTLINE_PARTS[i].m_x0 + 1 <= 0) {
 			continue;
 		}
 
 		if (g_frameOutlineParts) {
-			OutlinePane(&g_outlinePartRects[i], 0xe);
+			OutlinePane(&OUTLINE_PARTS[i], 0xe);
 		}
 
 		color = 6;
@@ -439,26 +573,20 @@ void DrawDamageOutline(Mech* p_mech, PANE* p_target)
 			// The Matrox edition recolors the lookaside table's entry 6 for the part, then restores it.
 			remap = VFX_lookaside_read16(6);
 			VFX_lookaside_write16(6, VFX_lookaside_read16(color));
-			VFX_shape_draw(&g_outlinePartRects[i], shape, 0, g_outlinePartOffsets[i].m_x, g_outlinePartOffsets[i].m_y);
+			VFX_shape_draw(&OUTLINE_PARTS[i], shape, 0, OUTLINE_OFFSETS[i].m_x, OUTLINE_OFFSETS[i].m_y);
 			VFX_lookaside_write16(6, remap);
 #else
 			remap = color;
 			g_outlineRemap[6] = remap;
 			VFX_shape_lookaside(g_outlineRemap);
-			VFX_shape_translate_draw(
-				&g_outlinePartRects[i],
-				shape,
-				0,
-				g_outlinePartOffsets[i].m_x,
-				g_outlinePartOffsets[i].m_y
-			);
+			VFX_shape_translate_draw(&OUTLINE_PARTS[i], shape, 0, OUTLINE_OFFSETS[i].m_x, OUTLINE_OFFSETS[i].m_y);
 #endif
 		}
 	}
 
 	UnlockCachedResource(g_hudLayoutValues[0] + g_artResolution, g_resTagShp);
 #ifdef MW2_KEY_COLOR
-	FUN_10088280(&g_outlineRect);
+	FUN_10088280(OUTLINE_RECT);
 #endif
 }
 
@@ -466,6 +594,7 @@ void DrawDamageOutline(Mech* p_mech, PANE* p_target)
 // torso sections (1 to 3) beside it, full height for the section's full armor.
 // FUNCTION: MW2 0x100407b6
 // FUNCTION: MW2GBL 0x100545c6
+// FUNCTION: MW2PREMERCS 0x10046a01
 // FUNCTION: MW2MATROX 0x1005a18b
 // FUNCTION: MW23DFX 0x1001b890
 // FUNCTION: MW2ATI 0x1001bc20
@@ -596,4 +725,3 @@ void DrawArmorBars(Mech* p_mech, PANE* p_target)
 		}
 	}
 }
-#endif
