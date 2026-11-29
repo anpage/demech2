@@ -294,6 +294,7 @@
 0x10040863 AddModel shape.c pad 4 rename cursor=zqaf faceBytes=zqai memory=zqag model=zqad size=zqah vertexBytes=zqae
 0x10040d21 AddShapeFace shape.c rename face=zqad model=zqae
 0x10040e11 RemoveSelectedModel shape.c rename cursor=zqad model=zqae
+0x10041102 ComputeShapeBounds shape.c pad 11 rename d=zqak dx=zqan dy=zqaa dz=zqad i=zqah max=zqaf maxX=zqal maxY=zqam maxZ=zqao minX=zqag minY=zqai minZ=zqaj model=zqae v=zqap
 0x10041358 ComputeFaceNormal shape.c pad 5 rename a=zqaj area=zqam b=zqan best=zqak bestArea=zqao i=zqal length=zqad nx=zqae ny=zqag nz=zqah prev=zqai v0=zqap v1=zqaa v2=zqab vertex=zqaf
 0x100417ce GetVertexPosition shape.c pad 8
 0x1004184a GetShapeFace shape.c pad 12
