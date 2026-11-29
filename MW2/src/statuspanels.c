@@ -903,15 +903,8 @@ void DrawHeatPanel(CockpitPanel* p_panel)
 #endif
 
 // Labels the heat rate panel and draws its bar.
-// FUNCTION: MW2 0x100065c3
-// FUNCTION: MW2GBL 0x10045cf7
-// FUNCTION: MW2PREMERCS 0x100413c7
-// FUNCTION: MW2MATROX 0x10023131
-// FUNCTION: MW23DFX 0x100186c0
-// FUNCTION: MW2ATI 0x10018a80
-// FUNCTION: MW2S3 0x1003b0f0
-// FUNCTION: MW2POWERVR 0x100179c0
 #ifdef MW2_MFD_PANELS
+// FUNCTION: MW2PREMERCS 0x100413c7
 void DrawHeatRatePanel(CockpitPanel* p_panel)
 {
 	void* font;
@@ -938,6 +931,13 @@ void DrawHeatRatePanel(CockpitPanel* p_panel)
 	DrawHeatRateBar(p_panel);
 }
 #else
+// FUNCTION: MW2 0x100065c3
+// FUNCTION: MW2GBL 0x10045cf7
+// FUNCTION: MW2MATROX 0x10023131
+// FUNCTION: MW23DFX 0x100186c0
+// FUNCTION: MW2ATI 0x10018a80
+// FUNCTION: MW2S3 0x1003b0f0
+// FUNCTION: MW2POWERVR 0x100179c0
 void DrawHeatRatePanel(CockpitPanel* p_panel)
 {
 	void* font;
@@ -969,15 +969,8 @@ void DrawHeatRatePanel(CockpitPanel* p_panel)
 #endif
 
 // Labels the jump jet panel of a mech with jump jets and draws the fuel bar.
-// FUNCTION: MW2 0x1000667c
-// FUNCTION: MW2GBL 0x10045db0
-// FUNCTION: MW2PREMERCS 0x1004148d
-// FUNCTION: MW2MATROX 0x100231f9
-// FUNCTION: MW23DFX 0x10018730
-// FUNCTION: MW2ATI 0x10018af0
-// FUNCTION: MW2S3 0x1003b160
-// FUNCTION: MW2POWERVR 0x10017a30
 #ifdef MW2_MFD_PANELS
+// FUNCTION: MW2PREMERCS 0x1004148d
 void DrawJetsPanel(CockpitPanel* p_panel)
 {
 	Mech* mech;
@@ -1033,6 +1026,13 @@ void DrawJetsPanel(CockpitPanel* p_panel)
 	DrawJumpFuelBar(p_panel);
 }
 #else
+// FUNCTION: MW2 0x1000667c
+// FUNCTION: MW2GBL 0x10045db0
+// FUNCTION: MW2MATROX 0x100231f9
+// FUNCTION: MW23DFX 0x10018730
+// FUNCTION: MW2ATI 0x10018af0
+// FUNCTION: MW2S3 0x1003b160
+// FUNCTION: MW2POWERVR 0x10017a30
 void DrawJetsPanel(CockpitPanel* p_panel)
 {
 	void* font;
