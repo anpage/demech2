@@ -202,11 +202,11 @@ def compiled_code(text, defines=(), decided=None):
     return "\n".join(line if on else " " * len(line) for line, on in zip(code_only(text).split("\n"), active))
 
 
-def definition_lines(text, name, defines=(), code=None):
+def definition_lines(text, name, defines=(), code=None, marked=True):
     """The (first, last) line numbers (1-based) of each definition of a function in a C source that
-    other targets annotate (FUNCTION or STUB markers right above it) and the edition macros leave
-    in: a line outside any brace with the declarator `name(`, a body after its parameters. `code`:
-    the text's compiled_code, if already computed."""
+    other targets annotate (FUNCTION or STUB markers right above it; any, without `marked`) and the
+    edition macros leave in: a line outside any brace with the declarator `name(`, a body after its
+    parameters. `code`: the text's compiled_code, if already computed."""
     out = []
     if code is None:
         code = compiled_code(text, defines)
@@ -238,7 +238,7 @@ def definition_lines(text, name, defines=(), code=None):
         markers = []
         while above and above[-1].lstrip().startswith("//"):
             markers.append(above.pop())
-        if any(re.match(r"\s*// (FUNCTION|STUB): ", line) for line in markers):
+        if not marked or any(re.match(r"\s*// (FUNCTION|STUB): ", line) for line in markers):
             out.append((first, code.count("\n", 0, j) + 1))
     return out
 
@@ -287,6 +287,10 @@ class Annotations:
                 if path not in codes:
                     codes[path] = compiled_code(texts[path], defines, decided)
                 definitions += [(path, lines) for lines in definition_lines(texts[path], name, defines, codes[path])]
+            if not definitions:
+                # An edition's own body that no other target annotates (the S3 edition's
+                # DrawSkyAndGround, under #ifdef MW2_S3): the one definition the target compiles.
+                definitions = [(path, lines) for path in sources if name in texts.get(path, "") for lines in definition_lines(texts[path], name, defines, codes[path], marked=False)]
             if len(definitions) == 1:
                 path, (first, last) = definitions[0]
                 self.functions[name].append(LineFunction(markers[0], str(path), first, last))

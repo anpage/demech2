@@ -203,14 +203,23 @@ def rename(text, first, last, names, target, tree=ROOT):
 def unit_annotations(annotations, unit, obj, tree=ROOT):
     """The unit's annotated functions: {COFF symbol: annotation}. A function annotated in one of
     the unit's own files (a C function annotated by name in a header counts as annotated at its
-    definition: funccmp's Annotations), or for an assembled unit, by name in a header."""
-    files = {str(path.resolve()) for path in unit.files(tree).values()}
+    definition: funccmp's Annotations), or for an assembled unit, by name in a header. So does a
+    function defined in no source of the target (an SDK header's __inline helper, which the
+    compiler emits out of line: the DisplayDib header's) that is annotated by name in a header the
+    unit includes."""
+    paths = unit.files(tree).values()
+    files = {str(path.resolve()) for path in paths}
+    included = None
     found = {}
     for symbol in obj.functions:
         name = symbol_name(symbol)
         own = [a for a in annotations.functions.get(name, []) if str(Path(a.filename).resolve()) in files]
         if not own and unit.language == "ASM_MASM":
             own = annotations.by_name.get(name, [])
+        elif not own and name not in annotations.functions and name in annotations.by_name:
+            if included is None:
+                included = {n for path in paths for n in re.findall(r'^\s*#\s*include\s+"([^"]+)"', path.read_text(encoding="utf-8", errors="replace"), re.M)}
+            own = [a for a in annotations.by_name[name] if Path(a.filename).name in {Path(n).name for n in included}]
         if len(own) == 1:
             found[symbol] = own[0]
     return found
