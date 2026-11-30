@@ -61,6 +61,7 @@ MechS32 g_clockMode = 0;
 // GLOBAL: MW23DFX 0x1024ab54
 // GLOBAL: MW2ATI 0x1017efa4
 // GLOBAL: MW2S3 0x100640ac
+// GLOBAL: MW2POWERVR 0x101a9cf4
 MechS32 g_clockPaused = 0;
 
 // GLOBAL: MW2 0x100ba55c
@@ -131,6 +132,7 @@ MechS32 g_syncTicksHandle = -1;
 // GLOBAL: MW2MATROX 0x100a4e7c
 // GLOBAL: MW2ATI 0x1017efc0
 // GLOBAL: MW2S3 0x100640c8
+// GLOBAL: MW2POWERVR 0x101a9d10
 MechS32 g_unk0x100ba574 = -1;
 
 // GLOBAL: MW2 0x100ba578
@@ -160,6 +162,7 @@ MechS32 g_previousClock = 0;
 // GLOBAL: MW23DFX 0x1024ab7c
 // GLOBAL: MW2ATI 0x1017efcc
 // GLOBAL: MW2S3 0x100640d4
+// GLOBAL: MW2POWERVR 0x101a9d1c
 MechS32 g_clockModeBeforePause = 0;
 
 // GLOBAL: MW2 0x100ba584

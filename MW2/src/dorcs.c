@@ -1058,6 +1058,7 @@ MechS32 g_fledToWindows = 0;
 // GLOBAL: MW2MATROX 0x100b103c
 // GLOBAL: MW2ATI 0x10195ae4
 // GLOBAL: MW2S3 0x10069634
+// GLOBAL: MW2POWERVR 0x101c0e58
 void (*g_dorcsPreviousDrawCallback)(void) = DrawScene;
 
 // GLOBAL: MW2 0x100c2d00
@@ -1079,6 +1080,7 @@ MenuPage* g_dorcsMenuPageStack[8];
 // GLOBAL: MW2MATROX 0x100b1040
 // GLOBAL: MW2ATI 0x10195ae8
 // GLOBAL: MW2S3 0x10069638
+// GLOBAL: MW2POWERVR 0x101c0e60
 PANE g_dorcsPoint = {NULL, 0x8000, 0x8000, 0x8000, 0x8000};
 
 // GLOBAL: MW2 0x100b1370
@@ -1087,6 +1089,7 @@ PANE g_dorcsPoint = {NULL, 0x8000, 0x8000, 0x8000, 0x8000};
 // GLOBAL: MW2MATROX 0x100b1058
 // GLOBAL: MW2ATI 0x10195b00
 // GLOBAL: MW2S3 0x10069650
+// GLOBAL: MW2POWERVR 0x101c0e78
 PANE g_dorcsRectFrom = {NULL, 0x7d71, 0x7d71, 0x828f, 0x828f};
 
 // GLOBAL: MW2 0x100b1388
@@ -1095,6 +1098,7 @@ PANE g_dorcsRectFrom = {NULL, 0x7d71, 0x7d71, 0x828f, 0x828f};
 // GLOBAL: MW2MATROX 0x100b1070
 // GLOBAL: MW2ATI 0x10195b18
 // GLOBAL: MW2S3 0x10069668
+// GLOBAL: MW2POWERVR 0x101c0e90
 PANE g_dorcsRectTo = {NULL, 0, 0, 0x10000, 0x10000};
 
 // GLOBAL: MW2 0x100b13a0
@@ -1103,6 +1107,7 @@ PANE g_dorcsRectTo = {NULL, 0, 0, 0x10000, 0x10000};
 // GLOBAL: MW2MATROX 0x100b1088
 // GLOBAL: MW2ATI 0x10195b30
 // GLOBAL: MW2S3 0x10069680
+// GLOBAL: MW2POWERVR 0x101c0ea8
 PANE g_dorcsRect = {NULL, 0, 0, 0, 0};
 
 // GLOBAL: MW2 0x100b13b8
@@ -1111,6 +1116,7 @@ PANE g_dorcsRect = {NULL, 0, 0, 0, 0};
 // GLOBAL: MW2MATROX 0x100b10a0
 // GLOBAL: MW2ATI 0x10195b48
 // GLOBAL: MW2S3 0x10069698
+// GLOBAL: MW2POWERVR 0x101c0ec0
 RectTransitionState g_dorcsTransitionState = {0, 0, 0};
 
 // GLOBAL: MW2 0x100b13c8
@@ -1119,6 +1125,7 @@ RectTransitionState g_dorcsTransitionState = {0, 0, 0};
 // GLOBAL: MW2MATROX 0x100b10b0
 // GLOBAL: MW2ATI 0x10195b58
 // GLOBAL: MW2S3 0x100696a8
+// GLOBAL: MW2POWERVR 0x101c0ed0
 RectTransitionDef g_dorcsTransitionDef = {0xb5, &g_dorcsRectFrom, &g_dorcsRectTo, &g_dorcsRect};
 
 // GLOBAL: MW2 0x100b13d8
@@ -1127,6 +1134,7 @@ RectTransitionDef g_dorcsTransitionDef = {0xb5, &g_dorcsRectFrom, &g_dorcsRectTo
 // GLOBAL: MW2MATROX 0x100b10c0
 // GLOBAL: MW2ATI 0x10195b68
 // GLOBAL: MW2S3 0x100696b8
+// GLOBAL: MW2POWERVR 0x101c0ee0
 RectTransition g_dorcsTransition = {&g_dorcsTransitionState, &g_dorcsTransitionDef};
 
 // GLOBAL: MW2 0x100b13e0

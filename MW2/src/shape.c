@@ -28,6 +28,7 @@
 // GLOBAL: MW23DFX 0x1024e400
 // GLOBAL: MW2ATI 0x10182710
 // GLOBAL: MW2S3 0x10065cd8
+// GLOBAL: MW2POWERVR 0x101ad6f4
 MechU32 g_newShapeFlags = 0;
 
 // The Matrox edition starts this object with ComputeShapeBounds and AddModel, which 1.1 has

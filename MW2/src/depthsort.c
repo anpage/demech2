@@ -64,6 +64,7 @@ DECOMP_SIZE_ASSERT(QueuedPolygon, 0xc)
 // GLOBAL: MW23DFX 0x1024e404
 // GLOBAL: MW2ATI 0x10182714
 // GLOBAL: MW2S3 0x10065768
+// GLOBAL: MW2POWERVR 0x101ad6f8
 MechS32 g_depthEntryCount = 0;
 
 // GLOBAL: MW2 0x100a54b4
@@ -73,6 +74,7 @@ MechS32 g_depthEntryCount = 0;
 // GLOBAL: MW23DFX 0x1024e408
 // GLOBAL: MW2ATI 0x10182718
 // GLOBAL: MW2S3 0x1006576c
+// GLOBAL: MW2POWERVR 0x101ad6fc
 MechS32 g_polygonCount = 0;
 
 // GLOBAL: MW2 0x100a54b8
@@ -82,6 +84,7 @@ MechS32 g_polygonCount = 0;
 // GLOBAL: MW23DFX 0x1024e40c
 // GLOBAL: MW2ATI 0x1018271c
 // GLOBAL: MW2S3 0x10065770
+// GLOBAL: MW2POWERVR 0x101ad700
 MechS32 g_maxPolygons = 0;
 
 // GLOBAL: MW2 0x1010b5a0
@@ -101,6 +104,7 @@ MechS32 g_shapesDrawn;
 // GLOBAL: MW23DFX 0x101b0ec4
 // GLOBAL: MW2ATI 0x100e4ea4
 // GLOBAL: MW2S3 0x100b1d64
+// GLOBAL: MW2POWERVR 0x1010c3c4
 MechScalar g_queueDepth;
 
 // The list being built: g_depthQueue or g_drawList.

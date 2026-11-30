@@ -269,6 +269,7 @@ MechS32 g_drawModeReady = 0;
 // GLOBAL: MW23DFX 0x1024acc4
 // GLOBAL: MW2ATI 0x1017f0fc
 // GLOBAL: MW2S3 0x10065d44
+// GLOBAL: MW2POWERVR 0x101a9e74
 undefined4 g_shouldToggleFullscreen = 0;
 
 // GLOBAL: MW2 0x100acb80

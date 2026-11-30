@@ -80,6 +80,7 @@ MechS32 g_altimeterMarkWidth = 0xf0f;
 // GLOBAL: MW23DFX 0x1024d0dc
 // GLOBAL: MW2ATI 0x1018145c
 // GLOBAL: MW2S3 0x1006055c
+// GLOBAL: MW2POWERVR 0x101ac48c
 MechS32 g_altimeterMarkHeight = 0xd79;
 
 // The altimeter's place, in 16.16 fractions of its gauge until InitHudGauges scales it.
@@ -90,6 +91,7 @@ MechS32 g_altimeterMarkHeight = 0xd79;
 // GLOBAL: MW23DFX 0x1024d0e0
 // GLOBAL: MW2ATI 0x10181460
 // GLOBAL: MW2S3 0x10060560
+// GLOBAL: MW2POWERVR 0x101ac490
 Point g_altimeterOrigin = {0xb333, 0x8000};
 
 // The compass's place, likewise.

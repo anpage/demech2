@@ -110,6 +110,7 @@ MechChar g_monitorBrightnessTitle[] = "MONITOR BRIGHTNESS";
 // GLOBAL: MW2MATROX 0x100a24c0
 // GLOBAL: MW2ATI 0x101987f8
 // GLOBAL: MW2S3 0x10075e98
+// GLOBAL: MW2POWERVR 0x101c3b70
 MechChar g_areYouSureText[] = "Are you sure?";
 
 // GLOBAL: MW2 0x100a1b48
@@ -188,6 +189,7 @@ MechChar g_lowText[] = "Low";
 // GLOBAL: MW2MATROX 0x100a2518
 // GLOBAL: MW2ATI 0x10198850
 // GLOBAL: MW2S3 0x10075ef0
+// GLOBAL: MW2POWERVR 0x101c3bc8
 MechChar g_mediumText[] = "Medium";
 
 // GLOBAL: MW2 0x100a1b98
@@ -236,6 +238,7 @@ MenuChoices g_lowHighChoices = {NULL, 2, {g_lowText, g_highText}};
 // GLOBAL: MW2MATROX 0x100a2600
 // GLOBAL: MW2ATI 0x10198938
 // GLOBAL: MW2S3 0x10075fd8
+// GLOBAL: MW2POWERVR 0x101c3cb0
 MenuChoices g_offLowMediumHighChoices = {NULL, 4, {g_offText, g_lowText, g_mediumText, g_highText}};
 
 // GLOBAL: MW2 0x100a1cc0

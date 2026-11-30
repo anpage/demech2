@@ -170,175 +170,42 @@ MW2S3 g_gifIndex  # uninitialized, and only gifsave.c's functions use it, which 
 MW2S3 g_imageLeft  # uninitialized, and only gifsave.c's functions use it, which the original doesn't have; probably in the 0x13c bytes at 0x1007f018 that nothing refers to, where its place is unknown
 MW2S3 g_relPixY  # uninitialized, and only gifsave.c's functions use it, which the original doesn't have; probably in the 0x13c bytes at 0x1007f018 that nothing refers to, where its place is unknown
 MW2S3 g_relPixX  # uninitialized, and only gifsave.c's functions use it, which the original doesn't have; probably in the 0x13c bytes at 0x1007f018 that nothing refers to, where its place is unknown
-MW2POWERVR g_artResolutionSuffixes  # not yet checked
-MW2POWERVR g_fastestRefreshMode  # not yet checked
-MW2POWERVR g_lastProfiledRefreshMode  # not yet checked
-MW2POWERVR g_unk0x100adef4  # not yet checked
-MW2POWERVR g_unk0x100adf0c  # not yet checked
-MW2POWERVR g_cockpitGauges  # not yet checked
-MW2POWERVR g_bannerName  # not yet checked
-MW2POWERVR g_framePane  # not yet checked
-MW2POWERVR g_gdiColorTable  # not yet checked
-MW2POWERVR g_smallMapBearingLabel  # not yet checked
-MW2POWERVR g_largeMapBearingLabel  # not yet checked
-MW2POWERVR g_pulseInset  # not yet checked
-MW2POWERVR g_pulseColor  # not yet checked
-MW2POWERVR g_pulseTime  # not yet checked
-MW2POWERVR g_pulseStep  # not yet checked
-MW2POWERVR g_unk0x100ba608  # not yet checked
-MW2POWERVR g_clockPaused  # not yet checked
-MW2POWERVR g_unk0x100ba574  # not yet checked
-MW2POWERVR g_clockModeBeforePause  # not yet checked
-MW2POWERVR g_shouldToggleFullscreen  # not yet checked
-MW2POWERVR g_rayBoxEntryBehind  # not yet checked
-MW2POWERVR g_reelMotionError  # not yet checked
-MW2POWERVR g_aiMessageNames  # not yet checked
-MW2POWERVR g_aiTransitionNames  # not yet checked
-MW2POWERVR g_aiTargetTypeNames  # not yet checked
-MW2POWERVR g_playerTypeNames  # not yet checked
-MW2POWERVR g_invalidTargetLogCount  # not yet checked
-MW2POWERVR g_localMechHidden  # not yet checked
-MW2POWERVR g_playerTypes  # not yet checked
-MW2POWERVR g_unk0x100a2bf4  # not yet checked
-MW2POWERVR g_outlinePartSections  # not yet checked
-MW2POWERVR g_outlinePartOffsets  # not yet checked
-MW2POWERVR g_unk0x100a82fc  # not yet checked
-MW2POWERVR g_unk0x100a830c  # not yet checked
-MW2POWERVR g_unk0x100a831c  # not yet checked
-MW2POWERVR g_unk0x100a832c  # not yet checked
-MW2POWERVR g_cockpitPanelLightUpTimes  # not yet checked
-MW2POWERVR g_lastWarningPowerState  # not yet checked
-MW2POWERVR g_lockedTonePlayed  # not yet checked
-MW2POWERVR g_lockingTonePlayed  # not yet checked
-MW2POWERVR g_hitFadeCount  # not yet checked
-MW2POWERVR g_altimeterMarkHeight  # not yet checked
-MW2POWERVR g_altimeterOrigin  # not yet checked
-MW2POWERVR g_unk0x100ba694  # not yet checked
-MW2POWERVR g_unk0x100adeec  # not yet checked
-MW2POWERVR g_skyCorners  # not yet checked
-MW2POWERVR g_skyColorsRead  # not yet checked
-MW2POWERVR g_newShapeFlags  # not yet checked
-MW2POWERVR g_depthEntryCount  # not yet checked
-MW2POWERVR g_polygonCount  # not yet checked
-MW2POWERVR g_maxPolygons  # not yet checked
-MW2POWERVR g_backgroundColor  # not yet checked
-MW2POWERVR g_unk0x100a5558  # not yet checked
-MW2POWERVR g_bandTexCoords  # not yet checked
-MW2POWERVR g_paletteCycleResource  # not yet checked
-MW2POWERVR g_lumaResourceId  # not yet checked
-MW2POWERVR g_preloadCels  # not yet checked
-MW2POWERVR g_eyeTwist  # not yet checked
-MW2POWERVR g_soundTable  # not yet checked
-MW2POWERVR g_unk0x100a96ec  # not yet checked
-MW2POWERVR g_unk0x100a9774  # not yet checked
-MW2POWERVR g_unk0x100a97cc  # not yet checked
-MW2POWERVR g_unk0x100a97f4  # not yet checked
-MW2POWERVR g_sampleTag  # not yet checked
-MW2POWERVR g_messagesReceived  # not yet checked
-MW2POWERVR g_unrecognizedMessages  # not yet checked
-MW2POWERVR g_screenshotState  # not yet checked
-MW2POWERVR g_strChr  # not yet checked
-MW2POWERVR g_strNxt  # not yet checked
-MW2POWERVR g_strHsh  # not yet checked
-MW2POWERVR g_colorTable  # not yet checked
-MW2POWERVR g_unk0x100a94a0  # not yet checked
-MW2POWERVR g_unk0x100a94bc  # not yet checked
-MW2POWERVR g_eyePositionShown  # not yet checked
-MW2POWERVR g_spinnerArrows  # not yet checked
-MW2POWERVR g_spinnerDelay  # not yet checked
-MW2POWERVR g_spinnerArrow  # not yet checked
-MW2POWERVR g_resTagXyc  # not yet checked
-MW2POWERVR g_resTagMenu  # not yet checked
-MW2POWERVR g_resTagDisp  # not yet checked
-MW2POWERVR g_resTagXmid  # not yet checked
-MW2POWERVR g_resTagText  # not yet checked
-MW2POWERVR g_resTagAnim  # not yet checked
-MW2POWERVR g_resTagVpt  # not yet checked
-MW2POWERVR g_resTagMpit  # not yet checked
-MW2POWERVR g_resTagVer  # not yet checked
-MW2POWERVR g_resTagLuma  # not yet checked
-MW2POWERVR g_resTagGif  # not yet checked
-MW2POWERVR g_resTagNtxt  # not yet checked
-MW2POWERVR g_resExtSfl  # not yet checked
-MW2POWERVR g_resExtXel  # not yet checked
-MW2POWERVR g_resExtXyc  # not yet checked
-MW2POWERVR g_resExtShp  # not yet checked
-MW2POWERVR g_resExtFnt  # not yet checked
-MW2POWERVR g_resExtMenuDll  # not yet checked
-MW2POWERVR g_resExtDispDll  # not yet checked
-MW2POWERVR g_resExtXmi  # not yet checked
-MW2POWERVR g_resExtCol  # not yet checked
-MW2POWERVR g_resExtTbl  # not yet checked
-MW2POWERVR g_resExtWtb  # not yet checked
-MW2POWERVR g_resExtXxt  # not yet checked
-MW2POWERVR g_resExt3di  # not yet checked
-MW2POWERVR g_resExtVpi  # not yet checked
-MW2POWERVR g_resExtPit  # not yet checked
-MW2POWERVR g_resExtBwd  # not yet checked
-MW2POWERVR g_resExtAit  # not yet checked
-MW2POWERVR g_resExtLum  # not yet checked
-MW2POWERVR g_resExtMus  # not yet checked
-MW2POWERVR g_resExtGif  # not yet checked
-MW2POWERVR g_resExtTxt  # not yet checked
-MW2POWERVR g_prjAlloc  # not yet checked
-MW2POWERVR g_randomIndex  # not yet checked
-MW2POWERVR g_normalRandomIndex  # not yet checked
-MW2POWERVR g_randomIndex2  # not yet checked
-MW2POWERVR g_normalRandomIndex2  # not yet checked
-MW2POWERVR g_unk0x100a9474  # not yet checked
-MW2POWERVR g_unk0x100ba660  # not yet checked
-MW2POWERVR g_unk0x100ba664  # not yet checked
-MW2POWERVR g_faceIdCount  # not yet checked
-MW2POWERVR g_subShapeCollisionType  # not yet checked
-MW2POWERVR g_unk0x100ba68c  # not yet checked
-MW2POWERVR g_disengageItem  # not yet checked
-MW2POWERVR g_disengageControl  # not yet checked
-MW2POWERVR g_dorcsPreviousDrawCallback  # not yet checked
-MW2POWERVR g_dorcsPoint  # not yet checked
-MW2POWERVR g_dorcsRectFrom  # not yet checked
-MW2POWERVR g_dorcsRectTo  # not yet checked
-MW2POWERVR g_dorcsRect  # not yet checked
-MW2POWERVR g_dorcsTransitionState  # not yet checked
-MW2POWERVR g_dorcsTransitionDef  # not yet checked
-MW2POWERVR g_dorcsTransition  # not yet checked
-MW2POWERVR g_dorcsGif  # not yet checked
-MW2POWERVR g_dorcsPalette  # not yet checked
-MW2POWERVR g_dorcsGifState  # not yet checked
-MW2POWERVR g_dorcsGifLoaded  # not yet checked
-MW2POWERVR g_dorcsTime  # not yet checked
-MW2POWERVR g_dorcsReverse  # not yet checked
-MW2POWERVR g_areYouSureText  # not yet checked
-MW2POWERVR g_mediumText  # not yet checked
-MW2POWERVR g_offLowMediumHighChoices  # not yet checked
-MW2POWERVR g_gameCtrlItem  # not yet checked
-MW2POWERVR g_bettyMessageItem  # not yet checked
-MW2POWERVR g_profileStart  # not yet checked
-MW2POWERVR g_soundFileEntries  # not yet checked
-MW2POWERVR g_imageWidth  # not yet checked
-MW2POWERVR g_getPixel  # not yet checked
-MW2POWERVR g_imageLeft  # not yet checked
-MW2POWERVR g_bitsLeft  # not yet checked
-MW2POWERVR g_gifScreenWidth  # not yet checked
-MW2POWERVR g_gifIndex  # not yet checked
-MW2POWERVR g_imageHeight  # not yet checked
-MW2POWERVR g_numColors  # not yet checked
-MW2POWERVR g_relPixX  # not yet checked
-MW2POWERVR g_relPixY  # not yet checked
-MW2POWERVR g_bitsPrPrimColor  # not yet checked
-MW2POWERVR g_gifScreenHeight  # not yet checked
-MW2POWERVR g_imageTop  # not yet checked
-MW2POWERVR g_gifBuffer  # not yet checked
-MW2POWERVR g_outFile  # not yet checked
-MW2POWERVR g_numStrings  # not yet checked
-MW2POWERVR g_shapeHasObject  # not yet checked
-MW2POWERVR g_shapeHasKey  # not yet checked
-MW2POWERVR g_cameraShakePitch  # not yet checked
-MW2POWERVR g_cameraShakeRoll  # not yet checked
-MW2POWERVR g_cameraShakeX  # not yet checked
-MW2POWERVR g_cameraShakeY  # not yet checked
-MW2POWERVR g_cameraShakeZ  # not yet checked
-MW2POWERVR g_cameraShakeHeading  # not yet checked
-MW2POWERVR g_queueDepth  # not yet checked
-MW2POWERVR g_cockpitPanelEnabled  # not yet checked
-MW2POWERVR g_ddrawBufferDesc  # not yet checked
-MW2POWERVR g_cockpitGaugePanes  # not yet checked
+MW2POWERVR g_cockpitGauges  # nothing uses it (MW2_UNRESOLVED_GAUGE_INDICES); no room between g_mapShadeRange and g_unk0x100ae424
+MW2POWERVR g_pulseInset  # only DrawPulsingFrame uses it, which the original doesn't have; no room between g_textMargins and g_displayBrightness
+MW2POWERVR g_pulseColor  # only DrawPulsingFrame uses it, which the original doesn't have; no room between g_textMargins and g_displayBrightness
+MW2POWERVR g_pulseTime  # only DrawPulsingFrame uses it, which the original doesn't have; no room between g_textMargins and g_displayBrightness
+MW2POWERVR g_pulseStep  # only DrawPulsingFrame uses it, which the original doesn't have; no room between g_textMargins and g_displayBrightness
+MW2POWERVR g_rayBoxEntryBehind  # nothing uses it (MW2_NO_RAY_BOX_ENTRY_BEHIND); no room before g_sceneShapes, which follows a string and the 0x2c-byte block that starts many units' data (1.0 at 0, 0x14 and 0x28)
+MW2POWERVR g_unk0x100ba694  # nothing uses it; no room between g_reloadingPlayer and g_rememberedMechs
+MW2POWERVR g_unk0x100adeec  # nothing uses it; the zero word at 0x101ad674, the only room, may be it, g_skyColorsRead or padding
+MW2POWERVR g_skyCorners  # nothing uses it; no room between g_horizonBandHeight and the string "r"
+MW2POWERVR g_skyColorsRead  # nothing uses it; the zero word at 0x101ad674, the only room, may be it, g_unk0x100adeec or padding
+MW2POWERVR g_unk0x100a96ec  # nothing uses it; no room between g_slotSpeech and the string "cannot do this"
+MW2POWERVR g_unk0x100a9774  # nothing uses it; no room between g_lancemateSpeech and the string "Formation change to"
+MW2POWERVR g_unk0x100a97cc  # nothing uses it; no room between g_formationSpeech and the string "disengaged"
+MW2POWERVR g_unk0x100a97f4  # nothing uses it; no room between g_engageSpeech and the string "Heat level critical"
+MW2POWERVR g_unk0x100a9474  # nothing uses it; no room between g_bwdNames and the 0x2c-byte block that starts many units' data (1.0 at 0, 0x14 and 0x28)
+MW2POWERVR g_unk0x100ba68c  # nothing uses it; no room between g_subShapeCollisionType and the 0x2c-byte block that starts many units' data (1.0 at 0, 0x14 and 0x28)
+MW2POWERVR g_dorcsGif  # only UpdateDorcs uses it, which the original doesn't have; no room between g_dorcsTransition and g_dorcsPageTitle
+MW2POWERVR g_dorcsPalette  # only UpdateDorcs uses it, which the original doesn't have; no room between g_dorcsTransition and g_dorcsPageTitle
+MW2POWERVR g_dorcsGifState  # only UpdateDorcs uses it, which the original doesn't have; no room between g_dorcsTransition and g_dorcsPageTitle
+MW2POWERVR g_dorcsGifLoaded  # only UpdateDorcs uses it, which the original doesn't have; no room between g_dorcsTransition and g_dorcsPageTitle
+MW2POWERVR g_dorcsTime  # only UpdateDorcs uses it, which the original doesn't have; no room between g_dorcsTransition and g_dorcsPageTitle
+MW2POWERVR g_dorcsReverse  # only UpdateDorcs uses it, which the original doesn't have; no room between g_dorcsTransition and g_dorcsPageTitle
+MW2POWERVR g_profileStart  # uninitialized, and nothing uses it; its place is unknown
+MW2POWERVR g_imageWidth  # uninitialized, and only gifsave.c's functions use it, which the original doesn't have; probably in the 0x140 bytes at 0x10070628 that nothing refers to, where its place is unknown
+MW2POWERVR g_getPixel  # uninitialized, and only gifsave.c's functions use it, which the original doesn't have; probably in the 0x140 bytes at 0x10070628 that nothing refers to, where its place is unknown
+MW2POWERVR g_imageLeft  # uninitialized, and only gifsave.c's functions use it, which the original doesn't have; probably in the 0x140 bytes at 0x10070628 that nothing refers to, where its place is unknown
+MW2POWERVR g_bitsLeft  # uninitialized, and only gifsave.c's functions use it, which the original doesn't have; probably in the 0x140 bytes at 0x10070628 that nothing refers to, where its place is unknown
+MW2POWERVR g_gifScreenWidth  # uninitialized, and only gifsave.c's functions use it, which the original doesn't have; probably in the 0x140 bytes at 0x10070628 that nothing refers to, where its place is unknown
+MW2POWERVR g_gifIndex  # uninitialized, and only gifsave.c's functions use it, which the original doesn't have; probably in the 0x140 bytes at 0x10070628 that nothing refers to, where its place is unknown
+MW2POWERVR g_imageHeight  # uninitialized, and only gifsave.c's functions use it, which the original doesn't have; probably in the 0x140 bytes at 0x10070628 that nothing refers to, where its place is unknown
+MW2POWERVR g_numColors  # uninitialized, and only gifsave.c's functions use it, which the original doesn't have; probably in the 0x140 bytes at 0x10070628 that nothing refers to, where its place is unknown
+MW2POWERVR g_relPixX  # uninitialized, and only gifsave.c's functions use it, which the original doesn't have; probably in the 0x140 bytes at 0x10070628 that nothing refers to, where its place is unknown
+MW2POWERVR g_relPixY  # uninitialized, and only gifsave.c's functions use it, which the original doesn't have; probably in the 0x140 bytes at 0x10070628 that nothing refers to, where its place is unknown
+MW2POWERVR g_bitsPrPrimColor  # uninitialized, and only gifsave.c's functions use it, which the original doesn't have; probably in the 0x140 bytes at 0x10070628 that nothing refers to, where its place is unknown
+MW2POWERVR g_gifScreenHeight  # uninitialized, and only gifsave.c's functions use it, which the original doesn't have; probably in the 0x140 bytes at 0x10070628 that nothing refers to, where its place is unknown
+MW2POWERVR g_imageTop  # uninitialized, and only gifsave.c's functions use it, which the original doesn't have; probably in the 0x140 bytes at 0x10070628 that nothing refers to, where its place is unknown
+MW2POWERVR g_gifBuffer  # uninitialized, and only gifsave.c's functions use it, which the original doesn't have; probably in the 0x140 bytes at 0x10070628 that nothing refers to, where its place is unknown
+MW2POWERVR g_outFile  # uninitialized, and only gifsave.c's functions use it, which the original doesn't have; probably in the 0x140 bytes at 0x10070628 that nothing refers to, where its place is unknown
+MW2POWERVR g_numStrings  # uninitialized, and only gifsave.c's functions use it, which the original doesn't have; probably in the 0x140 bytes at 0x10070628 that nothing refers to, where its place is unknown

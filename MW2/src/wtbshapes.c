@@ -51,6 +51,7 @@ MechS32 g_shapeLoadError = 0;
 // GLOBAL: MW23DFX 0x1025a5cc
 // GLOBAL: MW2ATI 0x1018e8c4
 // GLOBAL: MW2S3 0x100771cc
+// GLOBAL: MW2POWERVR 0x101b9bac
 MechS32 g_unk0x100ba660 = 0;
 
 // GLOBAL: MW2 0x100ba664
@@ -60,6 +61,7 @@ MechS32 g_unk0x100ba660 = 0;
 // GLOBAL: MW23DFX 0x1025a5d0
 // GLOBAL: MW2ATI 0x1018e8c8
 // GLOBAL: MW2S3 0x100771d0
+// GLOBAL: MW2POWERVR 0x101b9bb0
 MechS32 g_unk0x100ba664 = 0;
 
 // GLOBAL: MW2 0x100ba668
@@ -139,6 +141,7 @@ MechU32 g_shapeFlags = 0;
 // GLOBAL: MW23DFX 0x1025a5f0
 // GLOBAL: MW2ATI 0x1018e8e8
 // GLOBAL: MW2S3 0x100771f0
+// GLOBAL: MW2POWERVR 0x101b9bd0
 MechU32 g_faceIdCount = 0;
 
 // GLOBAL: MW2 0x100ba688
@@ -148,6 +151,7 @@ MechU32 g_faceIdCount = 0;
 // GLOBAL: MW23DFX 0x1025a5f4
 // GLOBAL: MW2ATI 0x1018e8ec
 // GLOBAL: MW2S3 0x100771f4
+// GLOBAL: MW2POWERVR 0x101b9bd4
 MechS32 g_subShapeCollisionType = 4;
 
 // GLOBAL: MW2 0x100ba68c
@@ -161,6 +165,7 @@ MechS32 g_unk0x100ba68c = 0;
 // GLOBAL: MW23DFX 0x1007dc34
 // GLOBAL: MW2ATI 0x10072c34
 // GLOBAL: MW2S3 0x1007f154
+// GLOBAL: MW2POWERVR 0x10070c7c
 MechS32 g_shapeHasObject;
 
 // GLOBAL: MW2 0x100bfac0
@@ -177,6 +182,7 @@ MechU32* g_faceIds;
 // GLOBAL: MW23DFX 0x1007dc30
 // GLOBAL: MW2ATI 0x10072c30
 // GLOBAL: MW2S3 0x1007f15c
+// GLOBAL: MW2POWERVR 0x10070c78
 MechS32 g_shapeHasKey;
 
 // The owner whose team colour LoadShapes gives a shape's faces (MapFaceId), while m_set is set: a

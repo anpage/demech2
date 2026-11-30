@@ -112,6 +112,7 @@ RefreshMode* g_currentRefreshMode = NULL;
 // GLOBAL: MW23DFX 0x102492e8
 // GLOBAL: MW2ATI 0x1017d2e8
 // GLOBAL: MW2S3 0x1006a4e8
+// GLOBAL: MW2POWERVR 0x101a8340
 RefreshMode* g_fastestRefreshMode = NULL;
 
 // GLOBAL: MW2 0x100b177c
@@ -132,6 +133,7 @@ MechS32 g_refreshModeFallback = FALSE;
 // GLOBAL: MW23DFX 0x102492f0
 // GLOBAL: MW2ATI 0x1017d2f0
 // GLOBAL: MW2S3 0x1006a4f0
+// GLOBAL: MW2POWERVR 0x101a8348
 MechS32 g_lastProfiledRefreshMode = 4;
 
 // The buffer the active refresh mode renders into.

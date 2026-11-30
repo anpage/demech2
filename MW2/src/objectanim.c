@@ -138,6 +138,7 @@ DECOMP_SIZE_ASSERT(ReelEvent, 0x8)
 // GLOBAL: MW23DFX 0x1024b328
 // GLOBAL: MW2ATI 0x1017f6a8
 // GLOBAL: MW2S3 0x10060f34
+// GLOBAL: MW2POWERVR 0x101aa41c
 MechS32 g_reelMotionError = 0;
 
 // The number of entries in g_paths.

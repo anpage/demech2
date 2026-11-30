@@ -38,6 +38,7 @@ MechS32 g_soundFileCount = 0;
 // GLOBAL: MW2MATROX 0x100c0af8
 // GLOBAL: MW2ATI 0x10070178
 // GLOBAL: MW2S3 0x1007dd98
+// GLOBAL: MW2POWERVR 0x1006e178
 static ProjectFileEntry g_soundFileEntries[200];
 
 // GLOBAL: MW2 0x100bdd58
