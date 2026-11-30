@@ -78,6 +78,10 @@ python tools/check_block_sizes.py --msvc-include <path-to-msvc410>/include MW2SH
 # The source split against the original's object layout (from build/; see "Decompilation Principles")
 python ../tools/check_units.py --target MW2SHELL
 
+# The globals' values (from build/), without their types: every annotated global's bytes, and what its
+# pointers point to (-v lists the pointers that can't be checked)
+python ../tools/check_data.py --target MW2SHELL
+
 # The globals' addresses (from build/): every global the build defines has one in the original, or is
 # listed in tools/check_addresses_expected.txt (--write rewrites the target's lines); and the ratchet
 # (no build): no target has more "not yet checked" than in the base branch's list
@@ -127,7 +131,7 @@ python tools/edition_sites.py --doc              # rewrite the generated part of
 python tools/edition_sites.py --check            # the table, the sources and docs/EDITIONS.md agree, as CI checks
 
 # The tools' own tests (from the repository root): where they find an annotated function's definition, and
-# the rules of check_addresses, check_counts and report_uncovered
+# the rules of check_addresses, check_data, check_counts and report_uncovered
 python -m unittest discover tools/tests
 
 # Assembly (from the repository root): every function and macro with __asm, _emit or naked is in
@@ -170,6 +174,8 @@ Functions in a compilation unit must be ordered by address (ascending). Object b
 A `// GLOBAL:` marks the address of the pointer variable itself. If the variable points at data (e.g. a `char*` string literal), the data address belongs in a `reccmp/` data-source CSV (added as needed, following the reccmp convention).
 
 Run `reccmp-datacmp` after adding/modifying globals with non-zero initial values to verify they match.
+
+**datacmp doesn't fail on a global whose type reccmp can't read.** It compares the raw bytes then, and a difference is a warning (`WARN`), not an issue. The Matrox edition had 64, most of them pointers, whose bytes always differ; five were real (its map layouts held indices where the original has functions, which the code calls). `tools/check_data.py` (CI) needs no types: a relocated field is a pointer, which must be one in both builds and point to the same thing, and every other byte must be the same. It counts the pointers it can't check (to data without an address that isn't text) and doesn't fail on them. Functions are matched by their line numbers, so rebuild after adding markers: a stale build shows pointers to functions as differences.
 
 **A global without an address is never compared.** datacmp reads only the globals annotated for the target and says nothing of the others, and certify compares code: three of the early Mercenaries build's menu settings had GBL's key numbers while every function was proven. CI fails on a global the build defines that has no address in the original (`tools/check_addresses.py`), unless `tools/check_addresses_expected.txt` lists it with the reason, and on a listed one that has an address now or is gone. Globals are told by their `g_` names, not their objects: the linker map lacks statics, puts C's tentative definitions under `<common>`, and doesn't exist for MECH2. The entries "not yet checked" (nearly all in the 3D editions) are a backlog, not explanations, and CI fails a PR that gives a target more of them: annotate the global, or say what the original has instead. So port a new edition's or feature's data along with its code. An address doesn't prove a global's size: datacmp compares only the size declared.
 

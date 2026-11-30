@@ -203,6 +203,20 @@ jobs:
             reccmp-datacmp --target "$target"
           done
 
+      - name: Check Data
+        if: ${{ steps.detection.conclusion == 'success' && always() }}
+        shell: bash
+        working-directory: pr
+        run: |
+          # Check Variables only warns about a global whose type reccmp can't
+          # read: every annotated global must have the original's bytes, and
+          # its pointers must point to the same things (tools/check_data.py).
+          status=0
+          for entry in $RETAIL_ENTRIES; do
+            python ../tools/check_data.py --target "${entry%%:*}" || status=1
+          done
+          exit $status
+
       - name: Check Addresses
         if: ${{ steps.detection.conclusion == 'success' && always() }}
         shell: bash
