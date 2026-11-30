@@ -18,6 +18,7 @@
 
 // GLOBAL: MW2 0x100aa870
 // GLOBAL: MW2GBL 0x1009e368
+// GLOBAL: MW2PREMERCS 0x100c64d0
 // GLOBAL: MW2MATROX 0x100a8168
 MechChar g_gameCtrlItem[] = "Game Ctrl";
 
@@ -63,6 +64,7 @@ MechChar g_hudItem[] = "HUD";
 
 // GLOBAL: MW2 0x100aa8c0
 // GLOBAL: MW2GBL 0x1009e3b8
+// GLOBAL: MW2PREMERCS 0x100c6520
 // GLOBAL: MW2MATROX 0x100a81b8
 // GLOBAL: MW2POWERVR 0x101c4238
 MechChar g_autoThermOverrideItem[] = "Auto Therm Override";
@@ -101,28 +103,33 @@ MenuControl g_enhancedVisionControl =
 
 // GLOBAL: MW2 0x100aa938
 // GLOBAL: MW2GBL 0x1009e430
+// GLOBAL: MW2PREMERCS 0x100c6598
 // GLOBAL: MW2MATROX 0x100a8230
 // GLOBAL: MW23DFX 0x10264c40
 // GLOBAL: MW2ATI 0x10198f38
 // GLOBAL: MW2S3 0x10062cd8
 // GLOBAL: MW2POWERVR 0x101c42b0
-MenuControl g_hudControl = {3, 0, &g_offOnChoices, 19, NULL, GetSystemSetting, NULL, SetSystemSetting, NULL};
+MenuControl g_hudControl =
+	{3, 0, &g_offOnChoices, GAME_KEY_ACTION(19), NULL, GetSystemSetting, NULL, SetSystemSetting, NULL};
 
 // GLOBAL: MW2 0x100aa960
 // GLOBAL: MW2GBL 0x1009e458
+// GLOBAL: MW2PREMERCS 0x100c65c0
 // GLOBAL: MW2MATROX 0x100a8258
 // GLOBAL: MW2POWERVR 0x101c42d8
 MenuControl g_overrideShutdownControl =
-	{3, 0, &g_offOnChoices, 64, NULL, GetSystemSetting, NULL, SetSystemSetting, NULL};
+	{3, 0, &g_offOnChoices, GAME_KEY_ACTION(64), NULL, GetSystemSetting, NULL, SetSystemSetting, NULL};
 
 // GLOBAL: MW2 0x100aa988
 // GLOBAL: MW2GBL 0x1009e480
+// GLOBAL: MW2PREMERCS 0x100c65e8
 // GLOBAL: MW2MATROX 0x100a8280
 // GLOBAL: MW23DFX 0x10264c90
 // GLOBAL: MW2ATI 0x10198f88
 // GLOBAL: MW2S3 0x10062d28
 // GLOBAL: MW2POWERVR 0x101c4300
-MenuControl g_autoEjectControl = {3, 0, &g_offOnChoices, 60, NULL, GetSystemSetting, NULL, SetSystemSetting, NULL};
+MenuControl g_autoEjectControl =
+	{3, 0, &g_offOnChoices, GAME_KEY_ACTION(60), NULL, GetSystemSetting, NULL, SetSystemSetting, NULL};
 
 // The PowerVR edition's page doesn't list image enhancement, though it keeps the item's text.
 #ifdef MW2_POWERVR
@@ -142,6 +149,7 @@ MenuPage g_systemsStatusPage = {
 #else
 // GLOBAL: MW2 0x100aa9b0
 // GLOBAL: MW2GBL 0x1009e4a8
+// GLOBAL: MW2PREMERCS 0x100c6610
 // GLOBAL: MW2MATROX 0x100a82a8
 // GLOBAL: MW23DFX 0x10264cb8
 // GLOBAL: MW2ATI 0x10198fb0
@@ -183,6 +191,7 @@ PANE g_systemsMenuBackgroundTarget = {NULL, 0x8ccd, 0x547b, 0x10000, 0x9eb8};
 
 // GLOBAL: MW2 0x100aab38
 // GLOBAL: MW2GBL 0x1009e630
+// GLOBAL: MW2PREMERCS 0x100c6798
 // GLOBAL: MW2MATROX 0x100a8430
 // GLOBAL: MW23DFX 0x10264e40
 // GLOBAL: MW2ATI 0x10199138

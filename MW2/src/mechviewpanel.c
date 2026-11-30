@@ -87,7 +87,7 @@ MechS32 g_mfdModes[7];
 MechS32 g_savedMfdModes[7];
 
 // GLOBAL: MW2PREMERCS 0x101b7658
-undefined4 g_savedUnk0x100b20f8;
+undefined4 g_savedShowWeapons;
 
 // GLOBAL: MW2PREMERCS 0x101b767c
 MechS32 g_savedShowCompass;
@@ -109,13 +109,13 @@ void SaveMfdModes(void)
 		g_savedMfdModes[i] = g_mfdModes[i];
 	}
 
-	g_savedUnk0x100b20f8 = g_unk0x100b20f8;
+	g_savedShowWeapons = g_showWeapons;
 	g_savedShowCompass = g_showCompass;
 	g_savedCockpitLayout = g_cockpitLayoutIndex;
 	file = fopen("mercs.hud", "wb");
 	if (file) {
 		fwrite(g_savedMfdModes, 4, 7, file);
-		fwrite(&g_savedUnk0x100b20f8, 4, 1, file);
+		fwrite(&g_savedShowWeapons, 4, 1, file);
 		fwrite(&g_savedShowCompass, 4, 1, file);
 		fwrite(&g_savedCockpitLayout, 4, 1, file);
 		fclose(file);
@@ -132,7 +132,7 @@ void LoadMfdModes(void)
 	if (file) {
 		g_mfdModesLoaded = 1;
 		fread(g_savedMfdModes, 4, 7, file);
-		fread(&g_savedUnk0x100b20f8, 4, 1, file);
+		fread(&g_savedShowWeapons, 4, 1, file);
 		fread(&g_savedShowCompass, 4, 1, file);
 		fread(&g_savedCockpitLayout, 4, 1, file);
 		fclose(file);
@@ -154,7 +154,7 @@ MechS32 ApplyMfdModes(void)
 		g_cockpitPanels[31]->m_setMfdMode(g_cockpitPanels[31], g_savedMfdModes[4]);
 		g_cockpitPanels[32]->m_setMfdMode(g_cockpitPanels[32], g_savedMfdModes[5]);
 		g_cockpitPanels[33]->m_setMfdMode(g_cockpitPanels[33], g_savedMfdModes[6]);
-		g_unk0x100b20f8 = g_savedUnk0x100b20f8;
+		g_showWeapons = g_savedShowWeapons;
 		g_showCompass = g_savedShowCompass;
 		g_requestedCockpitView = g_savedCockpitLayout;
 		RequestCockpitLayout(g_savedCockpitLayout);
@@ -184,7 +184,7 @@ void ResetMfdModes(void)
 	g_cockpitPanels[31]->m_setMfdMode(g_cockpitPanels[31], 0);
 	g_cockpitPanels[32]->m_setMfdMode(g_cockpitPanels[32], 11);
 	g_cockpitPanels[33]->m_setMfdMode(g_cockpitPanels[33], 12);
-	g_unk0x100b20f8 = 1;
+	g_showWeapons = 1;
 	g_showCompass = 1;
 	g_requestedCockpitView = 1;
 	RequestCockpitLayout(1);

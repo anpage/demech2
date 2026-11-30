@@ -131,6 +131,7 @@ MechS32 g_mascEngaged = 0;
 
 // GLOBAL: MW2 0x100a2bf4
 // GLOBAL: MW2GBL 0x100b59e8
+// GLOBAL: MW2PREMERCS 0x100b1fd0
 // GLOBAL: MW2MATROX 0x100a45b0
 MechS32 g_unk0x100a2bf4 = 0;
 
@@ -314,10 +315,10 @@ void FirstMech(struct Player* p_player)
 	mech->m_unk0xf0 = 0;
 	mech->m_mobility = FIXED_RAW(0x10000);
 #ifdef MW2_MECH_UNK_MEMBERS
-	mech->m_unk0x114 = 0;
+	mech->m_fallPitch = 0;
 	mech->m_unk0x118 = 0;
 	mech->m_unk0x11c = 0;
-	mech->m_unk0x120 = 0;
+	mech->m_fallRate = 0;
 	mech->m_unk0x124 = 0;
 	mech->m_unk0x128 = 0;
 	mech->m_unk0x12c = 0;
@@ -1398,7 +1399,7 @@ void UpdateMech(Mech* p_mech)
 #endif
 #ifdef MW2_TOPPLING_MECHS
 		// A mech that has lost a leg (m_unk0x112 bit 2) topples: on the ground it pitches over at
-		// m_unk0x120 degrees a second, accelerating, until its torso or its pitch object reaches the
+		// m_fallRate degrees a second, accelerating, until its torso or its pitch object reaches the
 		// terrain, lowering its height as it goes; in the air it pitches back upright.
 		if ((mech->m_unk0x112 & 4) && mech->m_player->m_onGround && (!g_isNetworkGame || isLocal)) {
 			if (mech->m_torsoObj) {
@@ -1438,22 +1439,22 @@ void UpdateMech(Mech* p_mech)
 
 				fromX = toX = 0;
 				fromZ = toZ = 0;
-				fromY = toY = mech->m_unk0x138;
-				fallPitch = oldFallPitch = mech->m_unk0x114;
-				fallRate = mech->m_unk0x120;
+				fromY = toY = mech->m_standingHeight;
+				fallPitch = oldFallPitch = mech->m_fallPitch;
+				fallRate = mech->m_fallRate;
 				IntegrateMidpoint(&fallPitch, &fallRate, FIXED_CONST(100), g_deltaTime);
 				fallPitch %= 0x1680000;
-				if ((fallRate > 0 && mech->m_unk0x120 > 0) || (fallRate < 0 && mech->m_unk0x120 < 0) ||
-					(mech->m_unk0x114 > -FIXED_CONST(5) && mech->m_unk0x114 < FIXED_CONST(5))) {
-					mech->m_unk0x114 = fallPitch;
-					mech->m_unk0x120 = fallRate;
-					pitchStep = mech->m_unk0x114 - mech->m_player->m_pitch;
+				if ((fallRate > 0 && mech->m_fallRate > 0) || (fallRate < 0 && mech->m_fallRate < 0) ||
+					(mech->m_fallPitch > -FIXED_CONST(5) && mech->m_fallPitch < FIXED_CONST(5))) {
+					mech->m_fallPitch = fallPitch;
+					mech->m_fallRate = fallRate;
+					pitchStep = mech->m_fallPitch - mech->m_player->m_pitch;
 					mech->m_player->m_pitch += pitchStep;
 					RotateObj(mech->m_player->m_obj, pitchStep, 0, 0, 0);
 
 					BuildMatrix(&matrix, oldFallPitch, 0, 0, 0, 0, 0);
 					RotatePoint(&matrix, &fromX, &fromY, &fromZ);
-					BuildMatrix(&matrix, mech->m_unk0x114, 0, 0, 0, 0, 0);
+					BuildMatrix(&matrix, mech->m_fallPitch, 0, 0, 0, 0, 0);
 					RotatePoint(&matrix, &toX, &toY, &toZ);
 					moveX = toX - fromX;
 					moveY = toY - fromY;
@@ -1470,7 +1471,7 @@ void UpdateMech(Mech* p_mech)
 			}
 		}
 		else if (
-			(mech->m_unk0x112 & 4) && !mech->m_player->m_onGround && mech->m_unk0x114 && (!g_isNetworkGame || isLocal)
+			(mech->m_unk0x112 & 4) && !mech->m_player->m_onGround && mech->m_fallPitch && (!g_isNetworkGame || isLocal)
 		) {
 			MechScalar eyeX;
 			MechScalar eyeY;
@@ -1479,22 +1480,22 @@ void UpdateMech(Mech* p_mech)
 			Matrix landMatrix;
 
 			eyeX = eyeZ = 0;
-			eyeY = mech->m_unk0x138;
-			if (mech->m_unk0x120 >= 0) {
-				mech->m_unk0x120 = -FIXED_CONST(25);
+			eyeY = mech->m_standingHeight;
+			if (mech->m_fallRate >= 0) {
+				mech->m_fallRate = -FIXED_CONST(25);
 			}
 
-			if (mech->m_unk0x114 <= 0) {
-				mech->m_player->m_pitch -= mech->m_unk0x114;
-				mech->m_unk0x114 = 0;
+			if (mech->m_fallPitch <= 0) {
+				mech->m_player->m_pitch -= mech->m_fallPitch;
+				mech->m_fallPitch = 0;
 			}
 			else {
-				IntegrateMidpoint(&mech->m_unk0x114, &mech->m_unk0x120, -FIXED_CONST(100), g_deltaTime);
+				IntegrateMidpoint(&mech->m_fallPitch, &mech->m_fallRate, -FIXED_CONST(100), g_deltaTime);
 			}
 
-			landPitchStep = mech->m_unk0x114 - mech->m_player->m_pitch;
+			landPitchStep = mech->m_fallPitch - mech->m_player->m_pitch;
 			mech->m_player->m_pitch += landPitchStep;
-			BuildMatrix(&landMatrix, mech->m_unk0x114, 0, 0, 0, 0, 0);
+			BuildMatrix(&landMatrix, mech->m_fallPitch, 0, 0, 0, 0, 0);
 			RotatePoint(&landMatrix, &eyeX, &eyeY, &eyeZ);
 			mech->m_height = eyeY;
 			RotateObj(mech->m_player->m_obj, landPitchStep, 0, 0, 0);

@@ -104,6 +104,7 @@ LPDIRECTDRAWSURFACE g_ddrawStretch = NULL;
 // Never accessed: there is nothing to name it after.
 // GLOBAL: MW2 0x100b1cc4
 // GLOBAL: MW2GBL 0x100a4fc4
+// GLOBAL: MW2PREMERCS 0x100af88c
 // GLOBAL: MW2POWERVR 0x101a9668
 undefined4 g_unk0x100b1cc4 = 0;
 

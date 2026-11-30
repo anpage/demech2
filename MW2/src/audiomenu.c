@@ -34,6 +34,7 @@ MechChar g_audioTitle[] = "SET AUDIO VOLUME";
 
 // GLOBAL: MW2 0x100a52b0
 // GLOBAL: MW2GBL 0x100ad8f0
+// GLOBAL: MW2PREMERCS 0x100c6b40
 // GLOBAL: MW2MATROX 0x100a5340
 MechChar g_bettyMessageItem[] = "Betty Message";
 

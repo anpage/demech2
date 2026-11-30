@@ -74,7 +74,7 @@ MechS32 RunAIWeaponsLeading(Player* p_player, MechScalar p_heading)
 		if (delta < FIXED_CONST(1) && delta > FIXED_CONST(-1) && tilt < FIXED_CONST(10) && tilt > FIXED_CONST(-10)) {
 			if ((p_player->m_ai.m_goal & 0xff) == g_localPlayerId || !RandomIntBelow(3)) {
 				if (!roll) {
-					if (p_player->m_unk0x160) {
+					if (p_player->m_groupFire) {
 						decided = DecideAIGroupFire(p_player, &guided);
 					}
 					else {
@@ -83,7 +83,7 @@ MechS32 RunAIWeaponsLeading(Player* p_player, MechScalar p_heading)
 
 					if (decided) {
 						if (!(p_player->m_skillFlag4) || CanSeeTarget(p_player, 1)) {
-							if (p_player->m_unk0x160) {
+							if (p_player->m_groupFire) {
 								p_player->m_steering->m_weaponFireGroup = 1;
 							}
 							else {
@@ -134,7 +134,7 @@ MechS32 RunAIWeaponsDirect(Player* p_player, MechScalar p_heading)
 			if ((p_player->m_ai.m_goal & 0xff) == g_localPlayerId || !RandomIntBelow(3)) {
 				SetTarget(p_player, p_player->m_ai.m_goal);
 				if (!roll) {
-					if (p_player->m_unk0x160) {
+					if (p_player->m_groupFire) {
 						decided = DecideAIGroupFire(p_player, &guided);
 					}
 					else {
@@ -143,7 +143,7 @@ MechS32 RunAIWeaponsDirect(Player* p_player, MechScalar p_heading)
 
 					if (decided) {
 						if (!(p_player->m_skillFlag4) || CanSeeTarget(p_player, 1)) {
-							if (p_player->m_unk0x160) {
+							if (p_player->m_groupFire) {
 								p_player->m_steering->m_weaponFireGroup = 1;
 							}
 							else {
@@ -441,7 +441,7 @@ MechS32 RunAIWeapons(Player* p_player, MechScalar p_heading)
 					if (DecideAIFire(p_player)) {
 						if (!(p_player->m_skillFlag4) || CanSeeTarget(p_player, 1)) {
 #ifdef MW2_PILOT_TABLE
-							if (p_player->m_unk0x160) {
+							if (p_player->m_groupFire) {
 								p_player->m_steering->m_weaponFireGroup = 1;
 							}
 							else {
@@ -506,7 +506,7 @@ MechS32 DecideAIFire(Player* p_player)
 
 		if (fire) {
 			fire = FALSE;
-			if (p_player->m_unk0x160) {
+			if (p_player->m_groupFire) {
 				heat = 0;
 				ammo = 0;
 				for (j = 0; j < mech->m_weaponCount; j++) {

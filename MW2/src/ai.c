@@ -52,7 +52,7 @@ extern MechS32 g_debugFirstLine;
 #ifdef MW2_BANKING_PLAYER_TYPE
 // The early Mercenaries build's, which only this unit calls.
 void FUN_10037d84(Player* p_player);
-void FUN_10037da7(Player* p_player);
+void BankIntoTurn(Player* p_player);
 #endif
 #ifdef MW2_PILOT_SKILLS
 void InitializePilot(Player* p_player);
@@ -150,6 +150,7 @@ MechS32 g_debugListedStar = -1;
 
 // GLOBAL: MW2 0x100a8908
 // GLOBAL: MW2GBL 0x100b5d50
+// GLOBAL: MW2PREMERCS 0x100b0dd8
 // GLOBAL: MW2MATROX 0x100bb020
 AiName g_aiMessageNames[8] = {
 	{"NO_MESSAGE", c_aiMessageNone},
@@ -164,6 +165,7 @@ AiName g_aiMessageNames[8] = {
 
 // GLOBAL: MW2 0x100a8948
 // GLOBAL: MW2GBL 0x100b5d90
+// GLOBAL: MW2PREMERCS 0x100b0e18
 // GLOBAL: MW2MATROX 0x100bb060
 AiName g_aiTransitionNames[7] = {
 	{"T_NULL", c_aiTransitionNull},
@@ -244,6 +246,7 @@ AiName g_aiSymbolicTargetNames[7] = {
 
 // GLOBAL: MW2 0x100a8a90
 // GLOBAL: MW2GBL 0x100b5ed8
+// GLOBAL: MW2PREMERCS 0x100b0f60
 // GLOBAL: MW2MATROX 0x100bb1a8
 AiName g_aiTargetTypeNames[3] = {
 	{"nv", c_aiTargetNav},
@@ -267,6 +270,7 @@ AiName g_aiTargetTypeLetters[3] = {
 
 // GLOBAL: MW2 0x100a8ac0
 // GLOBAL: MW2GBL 0x100b5f08
+// GLOBAL: MW2PREMERCS 0x100b0f90
 // GLOBAL: MW2MATROX 0x100bb1d8
 // GLOBAL: MW23DFX 0x1024b7d8
 // GLOBAL: MW2ATI 0x1017fb58
@@ -280,6 +284,7 @@ AiName g_shapeKindNames[3] = {
 
 // GLOBAL: MW2 0x100a8ad8
 // GLOBAL: MW2GBL 0x100b5f20
+// GLOBAL: MW2PREMERCS 0x100b0fa8
 // GLOBAL: MW2MATROX 0x100bb1f0
 AiName g_playerTypeNames[9] = {
 	{"GP_NULL", 0},
@@ -546,7 +551,7 @@ MechS16 g_helicopterScripts[15][2] = {
 // aims at a mech's feet and whether it leads its target from the entry its m_pilotIndex names.
 typedef struct PilotEntry {
 	ManeuverTable* m_maneuverTable; // 0x00
-	MechS32 m_range;                // 0x04 — Player::m_unk0x1b0
+	MechS32 m_range;                // 0x04 — Player::m_range
 	MechS32 m_groupFire;            // 0x08
 	MechS32 m_heat;                 // 0x0c — percent of 65
 	MechS32 m_lockChance;           // 0x10
@@ -582,7 +587,7 @@ typedef struct PilotEntry {
 	ManeuverTable* m_maneuverTable; // 0x00
 	MechS32 m_gunnery;              // 0x04
 	MechS32 m_piloting;             // 0x08
-	MechS32 m_range;                // 0x0c — Player::m_unk0x1b0
+	MechS32 m_range;                // 0x0c — Player::m_range
 	MechS32 m_unk0x10;              // 0x10 — -1 in every entry; InitializeAI tests it and does nothing
 	MechS32 m_groupFire;            // 0x14
 } PilotEntry;
@@ -615,6 +620,11 @@ PilotGroup g_pilotGroups[1] = {{4, g_pilotEntries}};
 // GLOBAL: MW2POWERVR 0x101aad74
 MechS32 g_lairdoCheat = 0;
 
+#ifdef MW2_RESOLVE_NEAREST_FLAG
+// Nothing refers to it in the early Mercenaries build (Player::m_spreadTargets replaced it).
+// GLOBAL: MW2PREMERCS 0x100b1418
+MechS32 g_aiSpreadTargets = 0;
+#else
 // GLOBAL: MW2 0x100a90b8
 // GLOBAL: MW2GBL 0x100b63ec
 // GLOBAL: MW2MATROX 0x100bb7d0
@@ -623,6 +633,7 @@ MechS32 g_lairdoCheat = 0;
 // GLOBAL: MW2S3 0x10064978
 // GLOBAL: MW2POWERVR 0x101aad78
 MechS32 g_aiSpreadTargets = 1;
+#endif
 
 // GLOBAL: MW2 0x100a90c0
 // GLOBAL: MW2GBL 0x100b63f4
@@ -936,7 +947,7 @@ void InitializeAI(Player* p_player)
 	p_player->m_rules = g_aiRules[p_player->m_index];
 	p_player->m_ai.m_state = c_aiStateIdle;
 	p_player->m_nav = 0x1000;
-	p_player->m_unk0x160 = 0;
+	p_player->m_groupFire = 0;
 	ResetAI(p_player);
 
 	p_player->m_engageAtWill = p_player->m_team != g_players[g_localPlayerId]->m_team;
@@ -999,44 +1010,44 @@ void InitializePilot(Player* p_player)
 	entry = NULL;
 	if (p_player->m_type != c_playerTypeMech) {
 		p_player->m_maneuverTable = NULL;
-		p_player->m_unk0x1b0 = 0;
-		p_player->m_unk0x160 = 0;
+		p_player->m_range = 0;
+		p_player->m_groupFire = 0;
 		p_player->m_heatLimit = 65;
 		p_player->m_lockChance = 25;
-		p_player->m_unk0x1b0Mercs = 0;
+		p_player->m_unk0x1b0 = 0;
 		p_player->m_kamaThreshold = 0x21;
-		p_player->m_unk0x1b4 = 0;
+		p_player->m_aimAtFeet = 0;
 		p_player->m_leadsTarget = 0;
-		p_player->m_unk0x1a0 = 1;
+		p_player->m_spreadTargets = 1;
 	}
 	else {
 		switch (p_player->m_unk0x184) {
 		case 0:
-			p_player->m_unk0x1a0 = 1;
-			p_player->m_unk0x1b0Mercs = 0;
+			p_player->m_spreadTargets = 1;
+			p_player->m_unk0x1b0 = 0;
 			p_player->m_kamaThreshold = 0x21;
 			break;
 		case 1:
-			p_player->m_unk0x1a0 = 1;
-			p_player->m_unk0x1b0Mercs = 2;
+			p_player->m_spreadTargets = 1;
+			p_player->m_unk0x1b0 = 2;
 			p_player->m_kamaThreshold = 0x21;
 			break;
 		case 2:
-			p_player->m_unk0x1a0 = 0;
-			p_player->m_unk0x1b0Mercs = 2;
+			p_player->m_spreadTargets = 0;
+			p_player->m_unk0x1b0 = 2;
 			p_player->m_kamaThreshold = 100;
 			break;
 		}
 
 		entry = &g_pilotGroup.m_entries[p_player->m_pilotIndex];
 		p_player->m_maneuverTable = entry->m_maneuverTable;
-		p_player->m_unk0x1b0 = entry->m_range;
-		p_player->m_unk0x160 = entry->m_groupFire;
+		p_player->m_range = entry->m_range;
+		p_player->m_groupFire = entry->m_groupFire;
 		p_player->m_heatLimit = (MechS32) (entry->m_heat / 100.0 * 65.0);
 		p_player->m_lockChance = entry->m_lockChance;
-		p_player->m_unk0x1b4 = entry->m_aimAtFeet;
+		p_player->m_aimAtFeet = entry->m_aimAtFeet;
 		p_player->m_leadsTarget = entry->m_leadsTarget;
-		if (p_player->m_unk0x160) {
+		if (p_player->m_groupFire) {
 			SelectWeaponGroup(p_player->m_mech, 0);
 		}
 	}
@@ -1060,7 +1071,7 @@ void InitializeAI(Player* p_player)
 	p_player->m_ai.m_state = c_aiStateIdle;
 	p_player->m_nav = 0x1000;
 #ifdef MW2_PILOT_TABLE
-	p_player->m_unk0x160 = 0;
+	p_player->m_groupFire = 0;
 #endif
 	ResetAI(p_player);
 
@@ -1111,13 +1122,13 @@ void InitializeAI(Player* p_player)
 
 			p_player->m_gunnery = entry->m_gunnery;
 			p_player->m_piloting = entry->m_piloting;
-			p_player->m_unk0x1b0 = entry->m_range;
+			p_player->m_range = entry->m_range;
 			p_player->m_maneuverTable = entry->m_maneuverTable;
 			if (entry->m_unk0x10) {
 			}
 
 			if (entry->m_groupFire) {
-				p_player->m_unk0x160 = 1;
+				p_player->m_groupFire = 1;
 				GroupAIWeapons(p_player, 0, -1);
 				SelectWeaponGroup(p_player->m_mech, 0);
 			}
@@ -1364,14 +1375,14 @@ void LogPlayerStatusLines(void)
 void FUN_10037d84(Player* p_player)
 {
 	if (p_player->m_type == 8) {
-		FUN_10037da7(p_player);
+		BankIntoTurn(p_player);
 	}
 }
 
 // Rolls the player towards 90 degrees per unit of its steering's turn, 5 degrees a step while it
 // is more than 10 degrees off.
 // FUNCTION: MW2PREMERCS 0x10037da7
-void FUN_10037da7(Player* p_player)
+void BankIntoTurn(Player* p_player)
 {
 	MechS32 scale;
 	MechScalar roll;
@@ -1533,7 +1544,7 @@ MechS16 ResolveTarget(Player* p_player, MechS16 p_target)
 
 	FindNearestTarget(p_player, p_target, -3, &nearest, &best);
 #ifdef MW2_RESOLVE_NEAREST_FLAG
-	return p_player->m_ai.m_state == c_aiStateTarget && p_player->m_unk0x1a0 ? nearest : best;
+	return p_player->m_ai.m_state == c_aiStateTarget && p_player->m_spreadTargets ? nearest : best;
 #else
 	if (p_player->m_ai.m_state == c_aiStateTarget) {
 		if (nearest) {
@@ -1974,7 +1985,7 @@ void LogAIStatus(void)
 }
 
 // M_TGTABLE: the nearest of p_target's targets within p_arg hundreds (-2: p_player's alert range,
-// -1: its resting one): with g_aiSpreadTargets (in the early Mercenaries build, m_unk0x1a0) the
+// -1: its resting one): with g_aiSpreadTargets (in the early Mercenaries build, m_spreadTargets) the
 // first FindNearestTarget gives.
 // FUNCTION: MW2 0x100530f7
 // FUNCTION: MW2GBL 0x100783e1
@@ -2005,7 +2016,7 @@ MechS16 AiMessageTargetable(Player* p_player, MechS16 p_target, MechS16 p_arg)
 
 	FindNearestTarget(p_player, p_target, p_arg, &nearest, &best);
 #ifdef MW2_RESOLVE_NEAREST_FLAG
-	if (p_player->m_unk0x1a0) {
+	if (p_player->m_spreadTargets) {
 #else
 	if (g_aiSpreadTargets) {
 #endif

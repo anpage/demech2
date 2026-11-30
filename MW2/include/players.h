@@ -36,7 +36,7 @@ typedef MechS32 (*PlayerCreatedFn)(MechS32 p_index, Player* p_player);
 
 #pragma pack(push, 1)
 
-// GBL's m_ai is 2 bytes longer (its PlayerAi::m_flags is an int) and it has m_unk0x160 after
+// GBL's m_ai is 2 bytes longer (its PlayerAi::m_flags is an int) and it has m_groupFire after
 // m_nextFireTime, so its members from m_engageAtWill on are 2 bytes further and from m_restAlertRange on 6 bytes
 // further than the offsets below say, and the pilot table's two values at the end: 0x1b8 bytes. SIZE 0x1aa
 struct Player {
@@ -111,7 +111,7 @@ struct Player {
 #endif
 	MechS32 m_nextFireTime; // 0x15a — the clock when it next rolls to fire
 #ifdef MW2_PILOT_TABLE
-	MechS32 m_unk0x160; // 0x160 — the pilot table entry's flag, which the fire decisions test
+	MechS32 m_groupFire; // 0x160 — from the pilot table entry: its AI fires its weapons as one group
 #endif
 	MechS32 m_restAlertRange;  // 0x15e — the rules' range -1: enemies within it wake a resting player
 	MechS32 m_alertRange;      // 0x162 — the rules' range -2: enemies within it are reported or engaged
@@ -119,19 +119,20 @@ struct Player {
 	MechS32 m_nav;             // 0x16a — a nav target id the AI placed, or 0x1000
 	MechS16 m_nextDetectCheck; // 0x16e — the clock (truncated) when IsTargetDetectable next looks
 #ifdef MW2_PLAYER_UNK_MEMBERS
-	MechS32 m_unk0x1a0; // 0x1a0 in the early Mercenaries build — set, a player in the target state takes the nearest
-						// target (ResolveTarget)
+	MechS32 m_spreadTargets; // 0x1a0 in the early Mercenaries build — set, a player in the target state takes the
+							 // nearest target (ResolveTarget)
 	MechS32 m_kamaThreshold; // 0x1a4 in the early Mercenaries build — out of ammo, it runs at its target and self-
 							 // destructs (kama) when a roll of 100 is over it
 	MechS32 m_heatLimit;     // 0x1a8 in the early Mercenaries build — its AI fires only while the weapon's heat
 							 // leaves the mech's below it (DecideAIFire)
 	MechS32 m_lockChance;    // 0x1ac in the early Mercenaries build — the percent chance a guided volley locks
 							 // on (RollAILock)
-	MechS32 m_unk0x1b0Mercs; // 0x1b0 in the early Mercenaries build (1.1 has an m_unk0x1b0 of its own)
-	MechS32 m_unk0x1b4;      // 0x1b4 in the early Mercenaries build — 1: it aims at a mech's feet
-							 // (TargetGamePiece)
-	MechS32 m_leadsTarget;   // 0x1b8 in the early Mercenaries build — its AI aims where the target will be
-							 // (RunAIWeapons)
+	MechS32
+		m_unk0x1b0; // 0x1b0 in the early Mercenaries build — 0 or 2, by m_unk0x184 (InitializePilot); nothing reads it
+	MechS32 m_aimAtFeet;   // 0x1b4 in the early Mercenaries build — 1: it aims at a mech's feet
+						   // (TargetGamePiece)
+	MechS32 m_leadsTarget; // 0x1b8 in the early Mercenaries build — its AI aims where the target will be
+						   // (RunAIWeapons)
 #endif
 	MechS16 m_maneuver;              // 0x170 — c_maneuver…, or -1
 	MechS16 m_lastManeuver;          // 0x172 — the previous maneuver, or -1
@@ -156,7 +157,7 @@ struct Player {
 	MechU32 m_skillFlagsUnused : 25; // 0x19e
 	MechS8 m_placesTaken[8];         // 0x1a2 — the places around it (ChooseFlankPlace) that are taken
 #ifdef MW2_PILOT_TABLE
-	MechS32 m_unk0x1b0;                    // 0x1b0 — from the pilot table entry
+	MechS32 m_range; // 0x1b0 — from the pilot table entry, or 15000: the range ManeuverStupid keeps
 	struct ManeuverTable* m_maneuverTable; // 0x1b4 — the pilot table entry's, or the type's (InitializeManeuvers)
 #endif
 };

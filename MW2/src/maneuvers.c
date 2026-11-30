@@ -72,7 +72,13 @@ ProbeDirection g_probeDirections[16] = {
 	{-2, 1}
 };
 
-// The maneuver tables: the maneuvers a mech chooses among and those that may follow each.
+// The maneuver tables: the maneuvers a mech chooses among and those that may follow each. The early
+// Mercenaries build's have one entry more, left clear.
+#ifdef MW2_PONG_MANEUVER
+#define MANEUVER_ENTRY_COUNT 14
+#else
+#define MANEUVER_ENTRY_COUNT 13
+#endif
 
 // GLOBAL: MW2 0x100a2980
 // GLOBAL: MW2GBL 0x100a3b88
@@ -81,7 +87,7 @@ ProbeDirection g_probeDirections[16] = {
 // GLOBAL: MW23DFX 0x1024cdf0
 // GLOBAL: MW2ATI 0x10181170
 // GLOBAL: MW2POWERVR 0x101ac0d0
-ManeuverEntry g_mechManeuvers[13] = {
+ManeuverEntry g_mechManeuvers[MANEUVER_ENTRY_COUNT] = {
 	{{0, 6, 0, 1, 2, 3, 4, 4, 0}},
 	{{1, 5, 0, 1, 2, 3, 4, 0, 0}},
 	{{2, 3, 7, 8, 4, 0, 0, 0, 0}},
@@ -116,6 +122,7 @@ ManeuverEntry g_stupidManeuvers = {{0, 1, 0, 0, 0, 0, 0, 0, 0}};
 // GLOBAL: MW2POWERVR 0x101ac1d8
 ManeuverEntry g_circleManeuvers = {{12, 1, 12, 0, 0, 0, 0, 0, 0}};
 
+#ifndef MW2_PILOT_SKILLS
 // GLOBAL: MW2 0x100a2aa0
 // GLOBAL: MW2GBL 0x100a3ca8
 // GLOBAL: MW2MATROX 0x100a4ca8
@@ -123,11 +130,12 @@ ManeuverEntry g_circleManeuvers = {{12, 1, 12, 0, 0, 0, 0, 0, 0}};
 // GLOBAL: MW2ATI 0x10181290
 // GLOBAL: MW2POWERVR 0x101ac1f0
 ManeuverEntry g_behindManeuvers = {{1, 1, 1, 0, 0, 0, 0, 0, 0}};
+#endif
 
 #ifdef MW2_PILOT_SKILLS
-// The early Mercenaries build's table of player type 7.
+// The early Mercenaries build's table of player type 8, the one that banks (BankIntoTurn).
 // GLOBAL: MW2PREMERCS 0x100b2888
-ManeuverEntry g_unk0x100b2888[4] = {
+ManeuverEntry g_type8Maneuvers[4] = {
 	{{2, 2, 7, 13, 0, 0, 0, 0, 0}},
 	{{3, 2, 7, 13, 0, 0, 0, 0, 0}},
 	{{7, 3, 13, 2, 3, 0, 0, 0, 0}},
@@ -143,7 +151,7 @@ ManeuverEntry g_unk0x100b2888[4] = {
 // GLOBAL: MW23DFX 0x1024cf28
 // GLOBAL: MW2ATI 0x101812a8
 // GLOBAL: MW2POWERVR 0x101ac208
-ManeuverEntry g_altMechManeuvers[13] = {
+ManeuverEntry g_altMechManeuvers[MANEUVER_ENTRY_COUNT] = {
 	{{0, 7, 0, 1, 2, 3, 4, 4, 4}},
 	{{1, 6, 0, 1, 2, 3, 4, 4, 0}},
 	{{2, 4, 7, 8, 4, 4, 0, 0, 0}},
@@ -160,9 +168,11 @@ ManeuverEntry g_altMechManeuvers[13] = {
 };
 
 #ifdef MW2_STATIC_MANEUVER_TABLES
-// GBL's tables of the pilot table's entries (g_maneuverTables[9] to [12]).
+// GBL's tables of the pilot table's entries (g_maneuverTables[9] to [12]). The early Mercenaries build
+// has them too, but nothing refers to them there.
 // GLOBAL: MW2GBL 0x100a3db0
-ManeuverEntry g_unk0x100a3db0[13] = {
+// GLOBAL: MW2PREMERCS 0x100b29d0
+ManeuverEntry g_unk0x100a3db0[MANEUVER_ENTRY_COUNT] = {
 	{{0, 7, 0, 1, 2, 3, 4, 4, 4}},
 	{{1, 6, 0, 1, 2, 3, 4, 4, 0}},
 	{{2, 4, 7, 8, 4, 4, 0, 0, 0}},
@@ -179,7 +189,8 @@ ManeuverEntry g_unk0x100a3db0[13] = {
 };
 
 // GLOBAL: MW2GBL 0x100a3ea0
-ManeuverEntry g_unk0x100a3ea0[13] = {
+// GLOBAL: MW2PREMERCS 0x100b2ad0
+ManeuverEntry g_unk0x100a3ea0[MANEUVER_ENTRY_COUNT] = {
 	{{0, 7, 0, 0, 0, 0, 0, 8, 8}},
 	{{1, 6, 0, 0, 0, 0, 0, 1, 0}},
 	{{2, 7, 0, 0, 0, 0, 0, 7, 1}},
@@ -196,7 +207,8 @@ ManeuverEntry g_unk0x100a3ea0[13] = {
 };
 
 // GLOBAL: MW2GBL 0x100a3f90
-ManeuverEntry g_unk0x100a3f90[13] = {
+// GLOBAL: MW2PREMERCS 0x100b2bd0
+ManeuverEntry g_unk0x100a3f90[MANEUVER_ENTRY_COUNT] = {
 	{{0, 6, 0, 1, 2, 3, 4, 4, 0}},
 	{{1, 5, 0, 1, 2, 3, 4, 0, 0}},
 	{{2, 2, 7, 4, 0, 0, 0, 0, 0}},
@@ -213,7 +225,8 @@ ManeuverEntry g_unk0x100a3f90[13] = {
 };
 
 // GLOBAL: MW2GBL 0x100a4080
-ManeuverEntry g_unk0x100a4080[13] = {
+// GLOBAL: MW2PREMERCS 0x100b2cd0
+ManeuverEntry g_unk0x100a4080[MANEUVER_ENTRY_COUNT] = {
 	{{0, 7, 0, 0, 0, 0, 0, 2, 8}},
 	{{1, 6, 0, 0, 0, 0, 0, 1, 0}},
 	{{2, 7, 0, 0, 0, 0, 0, 7, 1}},
@@ -254,7 +267,7 @@ ManeuverTable g_maneuverTables[MANEUVER_TABLE_COUNT] = {
 	{1, 0, &g_stupidManeuvers},
 	{1, 0, &g_stupidManeuvers},
 	{1, 0, &g_stupidManeuvers},
-	{4, 2, g_unk0x100b2888},
+	{4, 2, g_type8Maneuvers},
 	{14, 7, g_altMechManeuvers},
 	{14, 7, g_mechManeuvers},
 	{14, 7, g_mechManeuvers},
@@ -532,8 +545,8 @@ void InitializeManeuvers(Player* p_player)
 		}
 	}
 
-	if (!p_player->m_unk0x1b0) {
-		p_player->m_unk0x1b0 = 15000;
+	if (!p_player->m_range) {
+		p_player->m_range = 15000;
 	}
 }
 #else
@@ -1138,7 +1151,7 @@ void ManeuverStupid(Player* p_player, MechS16 p_target)
 		p_player->m_steering->m_throttle = GetApproachThrottle(p_player, 15000);
 #else
 #ifdef MW2_PILOT_SKILLS
-		range = p_player->m_unk0x1b0;
+		range = p_player->m_range;
 #else
 		range = 15000;
 #endif
@@ -1153,16 +1166,16 @@ void ManeuverStupid(Player* p_player, MechS16 p_target)
 
 #if defined(MW2_PILOT_SKILLS)
 	// The early Mercenaries build's avoids within the pilot's range, 4500 at most.
-	if ((p_player->m_unk0x1b0 < 4500 ? p_player->m_unk0x1b0 : 4500) > p_player->m_targetInfo.m_distance) {
+	if ((p_player->m_range < 4500 ? p_player->m_range : 4500) > p_player->m_targetInfo.m_distance) {
 		p_player->m_nextManeuver = c_maneuverAvoid;
 	}
 #elif defined(MW2_STATIC_MANEUVER_TABLES)
-	if (p_player->m_unk0x1b0 <= 15000) {
+	if (p_player->m_range <= 15000) {
 		if (p_player->m_targetInfo.m_distance < 4500) {
 			p_player->m_nextManeuver = c_maneuverAvoid;
 		}
 	}
-	else if (p_player->m_targetInfo.m_distance < p_player->m_unk0x1b0) {
+	else if (p_player->m_targetInfo.m_distance < p_player->m_range) {
 		p_player->m_nextManeuver = c_maneuverAvoid;
 	}
 #else
@@ -1625,7 +1638,7 @@ MechS32 ManeuverCircle(Player* p_player, MechS16 p_target)
 }
 
 #ifdef MW2_PONG_MANEUVER
-// The early Mercenaries build's maneuver 13 (player type 7's table): ManeuverCircle's, without giving up
+// The early Mercenaries build's maneuver 13 (player type 8's table): ManeuverCircle's, without giving up
 // the goal.
 // FUNCTION: MW2PREMERCS 0x1004da17
 MechS32 ManeuverPong(Player* p_player, MechS16 p_target)

@@ -254,6 +254,12 @@ NetLaunchInfo* g_netLaunch = NULL;
 // GLOBAL: MW2POWERVR 0x101af374
 NetStateMsg* g_stateMsg = NULL;
 
+#ifdef MW2_PREMERCS
+// The early Mercenaries build initializes it, among the send buffers.
+// GLOBAL: MW2PREMERCS 0x100b5328
+MechU32 g_stateMsgSize = 0;
+#endif
+
 // GLOBAL: MW2 0x100a1790
 // GLOBAL: MW2GBL 0x100b29e0
 // GLOBAL: MW2PREMERCS 0x100b532c
@@ -388,6 +394,7 @@ MechChar* g_netRecvBuffer;
 // GLOBAL: MW2POWERVR 0x100844e8
 void* g_unk0x101770cc;
 
+#ifndef MW2_PREMERCS
 // GLOBAL: MW2 0x101770d0
 // GLOBAL: MW2GBL 0x100bf4b4
 // GLOBAL: MW2MATROX 0x102184b4
@@ -396,6 +403,7 @@ void* g_unk0x101770cc;
 // GLOBAL: MW2S3 0x10084828
 // GLOBAL: MW2POWERVR 0x10084534
 MechU32 g_stateMsgSize;
+#endif
 
 // When each player was last heard from.
 // GLOBAL: MW2 0x101770e0

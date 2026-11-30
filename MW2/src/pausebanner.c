@@ -132,7 +132,7 @@ void PlayPauseSound(void)
 #ifdef MW2_PAUSE_UNTIL_KEY
 // Outside menus and network games, pauses with the pause sound and banner until a key is pressed.
 // FUNCTION: MW2PREMERCS 0x1006ba63
-void FUN_1006ba63(void)
+void PauseUntilKey(void)
 {
 	void* shape;
 

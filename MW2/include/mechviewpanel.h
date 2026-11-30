@@ -24,7 +24,7 @@ extern "C"
 	extern MechS32 g_mfdModesLoaded;
 	extern MechS32 g_mfdModes[7];
 	extern MechS32 g_savedMfdModes[7];
-	extern undefined4 g_savedUnk0x100b20f8;
+	extern undefined4 g_savedShowWeapons;
 	extern MechS32 g_savedShowCompass;
 	extern MechS32 g_savedCockpitLayout;
 

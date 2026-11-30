@@ -978,15 +978,15 @@ void InitCockpitPanels(void)
 #endif
 
 #ifdef MW2_MFD_PANELS
-// Toggles g_unk0x100b20f8 and enables or disables panels 3 to 16 with it.
+// Shows or hides the 14 weapon panels, 3 to 16. Nothing calls it.
 // FUNCTION: MW2PREMERCS 0x1004ad0f
-void FUN_1004ad0f(void)
+void ToggleWeaponPanels(void)
 {
 	MechS32 i;
 
-	g_unk0x100b20f8 = !g_unk0x100b20f8;
+	g_showWeapons = !g_showWeapons;
 	for (i = 3; i <= 16; i++) {
-		g_cockpitPanels[i]->m_enabled = g_unk0x100b20f8;
+		g_cockpitPanels[i]->m_enabled = g_showWeapons;
 	}
 }
 #endif
