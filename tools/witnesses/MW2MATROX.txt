@@ -26,10 +26,10 @@
 0x10005f38 StartExternalIO network.c rename desc=zqal guid=zqai result=zqak unk0x04=zqaj
 0x100064f0 AddNavPoint targeting.c rename index=zqaj nav=zqai
 0x100065bf RemoveNavPoint targeting.c pad 6 rename i=zqai index=zqaj player=zqak
-0x100067cc CycleTarget targeting.c rename found=zqam index=zqal kind=zqao limit=zqan result=zqai target=zqak tries=zqaj
+0x100067cc CycleTarget targeting.c pad 1 rename found=zqam index=zqal kind=zqao limit=zqan result=zqai target=zqak tries=zqaj
 0x10006b1c TargetNavPoint targeting.c rename distance=zqai dx=zqal dy=zqan dz=zqaa heading=zqaj nav=zqab pitch=zqao player=zqac range=zqad x=zqak y=zqam z=zqap
-0x10006d1a TargetGamePiece targeting.c pad 10 early int~g_playerCount 1 rename breakpoint=zqae distance=zqai dx=zqam dy=zqao dz=zqab heading=zqaj pitch=zqap player=zqac range=zqad target=zqak x=zqal y=zqan z=zqaa
-0x10007012 TargetGameThing targeting.c pad 10 early int~g_gameThingCount 4 rename distance=zqai dx=zqal dy=zqan dz=zqaa heading=zqaj pitch=zqao player=zqac range=zqad thing=zqab x=zqak y=zqam z=zqap
+0x10006d1a TargetGamePiece targeting.c early int~g_playerCount 1 rename breakpoint=zqae distance=zqai dx=zqam dy=zqao dz=zqab heading=zqaj pitch=zqap player=zqac range=zqad target=zqak x=zqal y=zqan z=zqaa
+0x10007012 TargetGameThing targeting.c pad 10 early int~g_gameThingCount 5 rename distance=zqai dx=zqal dy=zqan dz=zqaa heading=zqaj pitch=zqao player=zqac range=zqad thing=zqab x=zqak y=zqam z=zqap
 0x100072a6 UpdateTarget targeting.c rename claim=zqai index=zqaj isLocal=zqam kind=zqal lost=zqak
 0x100076fe GetLocalTargetGamePiece targeting.c rename index=zqaj kind=zqai player=zqak
 0x10007759 GetLocalTargetGameThing targeting.c rename index=zqaj kind=zqai player=zqak

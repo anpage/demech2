@@ -130,6 +130,7 @@ SpeechLine g_slotSpeech[3] = {
 // GLOBAL: MW2 0x100a96ec
 // GLOBAL: MW2GBL 0x100ae884
 // GLOBAL: MW2PREMERCS 0x100b452c
+// GLOBAL: MW2MATROX 0x100bbebc
 MechS32 g_unk0x100a96ec = 0;
 
 // What a lancemate reports.
@@ -158,6 +159,7 @@ SpeechLine g_lancemateSpeech[11] = {
 // GLOBAL: MW2 0x100a9774
 // GLOBAL: MW2GBL 0x100ae90c
 // GLOBAL: MW2PREMERCS 0x100b45b4
+// GLOBAL: MW2MATROX 0x100bbf44
 MechS32 g_unk0x100a9774 = 0;
 
 // GLOBAL: MW2 0x100a9778
@@ -181,6 +183,7 @@ SpeechLine g_formationSpeech[7] = {
 // GLOBAL: MW2 0x100a97cc
 // GLOBAL: MW2GBL 0x100ae964
 // GLOBAL: MW2PREMERCS 0x100b460c
+// GLOBAL: MW2MATROX 0x100bbf9c
 MechS32 g_unk0x100a97cc = 0;
 
 // GLOBAL: MW2 0x100a97d0
@@ -200,6 +203,7 @@ SpeechLine g_engageSpeech[3] = {
 // GLOBAL: MW2 0x100a97f4
 // GLOBAL: MW2GBL 0x100ae98c
 // GLOBAL: MW2PREMERCS 0x100b4634
+// GLOBAL: MW2MATROX 0x100bbfc4
 MechS32 g_unk0x100a97f4 = 0;
 
 // GLOBAL: MW2 0x100a97f8

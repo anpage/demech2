@@ -135,6 +135,14 @@ double __cdecl fabs(double);
 #define MW2_COCKPIT_POINT_ONLY
 /* LoadCockpitLayout doesn't map the gauge indices to functions */
 #define MW2_UNRESOLVED_GAUGE_INDICES
+/* The map layouts hold their gauge functions from the start, not indices in g_cockpitGauges */
+#define MW2_LAYOUT_GAUGE_FUNCTIONS
+/* Message boxes' backgrounds are shape 0x4f, not 0x4c */
+#define MW2_MESSAGE_BACKGROUND_SHAPES
+/* The torso pan's range is -90 to 90 */
+#define MW2_NARROW_TORSO_PAN
+/* The throttle's range is 0 to 1024 */
+#define MW2_NO_REVERSE_THROTTLE
 /* The debug overlays' text is colour 0x52, not 0x4f */
 #define MW2_DEBUG_OVERLAY_COLOR
 /* No eye position overlay */
@@ -271,14 +279,8 @@ double __cdecl fabs(double);
 #define MW2_SKY_GROUND_COLORS
 /* DrawSkyAndGround goes through the horizon's cases when it draws neither the sky nor the ground */
 #define MW2_SKY_GROUND_ALL_CASES
-/* Message boxes' backgrounds are shape 0x4f, not 0x4c */
-#define MW2_MESSAGE_BACKGROUND_SHAPES
 /* The wireframe outline clears flag bits 12, 14 and 15 */
 #define MW2_OUTLINE_CLEARS_FLAGS
-/* The torso pan's range is -90 to 90 */
-#define MW2_NARROW_TORSO_PAN
-/* The throttle's range is 0 to 1024 */
-#define MW2_NO_REVERSE_THROTTLE
 /* No hit feedback for the local player while its flag 2 is set */
 #define MW2_HIT_FEEDBACK_FLAG_CHECK
 /* FindSession and StopExternalIO return 0 where the others fall off the end */
@@ -287,8 +289,6 @@ double __cdecl fabs(double);
 #define MW2_NO_NET_DEBUG_PRINTS
 /* Key 0x3e asks for power down in power state 7 too, where 1.1 ignores it */
 #define MW2_NO_STATE_7_POWER_TEST
-/* The map layouts hold their gauge functions from the start, not indices in g_cockpitGauges */
-#define MW2_LAYOUT_GAUGE_FUNCTIONS
 /* Artefact: the edition's headers define FixedMul16, FixedDiv16, MulDiv64, HashName and DebugBreakpoint
    __inline (its /Ox expands them in every caller), and MemCopy and MemSet are C */
 #define MW2_INLINE_HELPERS
@@ -372,14 +372,6 @@ double __cdecl fabs(double);
 #define MW2_TEXTURE_FILTER
 /* The graphics page lists the texture filter, third */
 #define MW2_TEXTURE_FILTER_ITEM
-/* Message boxes' backgrounds are shape 0x4f, not 0x4c */
-#define MW2_MESSAGE_BACKGROUND_SHAPES
-/* The torso pan's range is -90 to 90 */
-#define MW2_NARROW_TORSO_PAN
-/* The throttle's range is 0 to 1024 */
-#define MW2_NO_REVERSE_THROTTLE
-/* The map layouts hold their gauge functions from the start, not indices in g_cockpitGauges */
-#define MW2_LAYOUT_GAUGE_FUNCTIONS
 /* Artefact: the edition's headers define FixedMul16, FixedDiv16, MulDiv64, HashName and DebugBreakpoint
    __inline (its /Ox expands them in every caller), and MemCopy and MemSet are C */
 #define MW2_INLINE_HELPERS
@@ -490,14 +482,6 @@ double __cdecl fabs(double);
 /* The sky and ground drawers clip the polygon to the pane themselves: their callers draw it even
    when ProjectPolygon leaves no points */
 #define MW2_SKY_GROUND_CLIPPED_HELPERS
-/* Message boxes' backgrounds are shape 0x4f, not 0x4c */
-#define MW2_MESSAGE_BACKGROUND_SHAPES
-/* The torso pan's range is -90 to 90 */
-#define MW2_NARROW_TORSO_PAN
-/* The throttle's range is 0 to 1024 */
-#define MW2_NO_REVERSE_THROTTLE
-/* The map layouts hold their gauge functions from the start, not indices in g_cockpitGauges */
-#define MW2_LAYOUT_GAUGE_FUNCTIONS
 /* Artefact: the edition's headers define FixedMul16, FixedDiv16, MulDiv64, HashName and DebugBreakpoint
    __inline (its /Ox expands them in every caller), and MemCopy and MemSet are C */
 #define MW2_INLINE_HELPERS
@@ -623,14 +607,6 @@ double __cdecl fabs(double);
 /* VFX3D's VFX_flat_polygon fills its spans with the destination aligned, as 1.1's modified VFX does,
    where its other routines are VFX as released (the assembly gets it from cmake/editions.cmake) */
 #define MW2_VFX3D_ALIGNED_FILL
-/* Message boxes' backgrounds are shape 0x4f, not 0x4c */
-#define MW2_MESSAGE_BACKGROUND_SHAPES
-/* The torso pan's range is -90 to 90 */
-#define MW2_NARROW_TORSO_PAN
-/* The throttle's range is 0 to 1024 */
-#define MW2_NO_REVERSE_THROTTLE
-/* The map layouts hold their gauge functions from the start, not indices in g_cockpitGauges */
-#define MW2_LAYOUT_GAUGE_FUNCTIONS
 /* Artefact: the edition's headers define FixedMul16, FixedDiv16, MulDiv64, HashName and DebugBreakpoint
    __inline (its /Ox expands them in every caller), and MemCopy and MemSet are C */
 #define MW2_INLINE_HELPERS

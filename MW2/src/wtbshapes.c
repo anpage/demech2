@@ -149,6 +149,7 @@ MechU32 g_faceIdCount = 0;
 MechS32 g_subShapeCollisionType = 4;
 
 // GLOBAL: MW2 0x100ba68c
+// GLOBAL: MW2MATROX 0x100a5604
 MechS32 g_unk0x100ba68c = 0;
 
 // GLOBAL: MW2 0x100bfabc
