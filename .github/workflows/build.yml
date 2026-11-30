@@ -694,6 +694,23 @@ jobs:
           pip install ruamel.yaml
           python tools/targets.py --check
 
+  tool-tests:
+    name: Tool tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Test the proof tools' rules
+        run: |
+          # Where the tools find an annotated function's definition (tools/tests): the sources and
+          # the annotations only, no compiler and no originals.
+          pip install -r tools/requirements.txt
+          python -m unittest discover tools/tests
+
   clang-format:
     name: clang-format
     runs-on: ubuntu-latest

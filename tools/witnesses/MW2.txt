@@ -24,7 +24,7 @@
 0x10004356 BlowOffChunk debris.c rename chunk=zqaf destroy=zqae i=zqag piece=zqad
 0x100044f3 BlowOffObjTree debris.c rename child=zqad sibling=zqae
 0x100047c2 UpdateDebrisPiece debris.c pad 5 rename dx=zqae dy=zqad dz=zqag ground=zqao landed=zqaa newY=zqaf piece=zqap radius=zqan rising=zqab spinX=zqah spinY=zqaj spinZ=zqal velocityY=zqac x=zqai y=zqak z=zqam
-0x10004a45 PushDebrisPiece debris.c pad 1 rename length=zqad piece=zqaf speed=zqae
+0x10004a45 PushDebrisPiece debris.c rename length=zqad piece=zqaf speed=zqae
 0x10004c86 FindDebrisPiece debris.c rename i=zqae index=zqad
 0x10004ce5 DamageChunksInRadius debris.c pad 2 rename chunk=zqam dx=zqai dy=zqak dz=zqal i=zqaf radius=zqae reach=zqad x=zqag y=zqah z=zqaj
 0x1000507d GetTextWidth statuspanels.c rename c=zqad width=zqae
@@ -197,16 +197,16 @@
 0x1003bad1 FormatErrorMessage error.c rename args=zqae code=zqad
 0x1003bc55 SetTeamFormationByName team.c pad 14
 0x1003be18 SetTeamLeader team.c rename dx=zqah dz=zqaf i=zqae player=zqag result=zqad
-0x1003bf40 PlaceTeam team.c pad 3 rename heading=zqah i=zqaj leader=zqaf player=zqag result=zqad x=zqai z=zqae
+0x1003bf40 PlaceTeam team.c rename heading=zqah i=zqaj leader=zqaf player=zqag result=zqad x=zqai z=zqae
 0x1003c07e GetTeamSlotPosition team.c rename leader=zqae matrix=zqaf obj=zqag slot=zqad team=zqai y=zqah
 0x1003c1ef AssignTeamSlots team.c rename i=zqaf leader=zqah player=zqae slot=zqag team=zqad
 0x1003c53c FreeMenus menu.c rename freed=zqad slot=zqae
 0x1003c5a2 LayoutMenu menu.c rename background=zqaj dx=zqaf origin=zqai scale=zqad shape=zqae size=zqag target=zqah
 0x1003cadc FirstMenu menu.c rename count=zqah i=zqag j=zqai menu=zqae ok=zqad page=zqaj subpage=zqaf
 0x1003cc20 UpdateMenuKey menu.c rename flags=zqae menu=zqad
-0x1003ce91 UpdateMenus menu.c pad 7 rename done=zqag requested=zqad slot=zqaf state=zqae
+0x1003ce91 UpdateMenus menu.c rename done=zqag requested=zqad slot=zqaf state=zqae
 0x1003cf96 DrawAndRunMenu menu.c rename backgroundTarget=zqaf result=zqad target=zqae
-0x1003d1a7 RunMenuItems menu.c rename back=zqid controlPos=zqad cursor=zqhx font=zqd8 hasHeading=zqcl heading=zqa4 height=zqb0 i=zqet item=zqbp key=zqdh move=zqdx n=zqat number=zqh8 numberWidth=zqhh offset=zqe4 page=zqgl selected=zqf0 target=zqed textPos=zqfp
+0x1003d1a7 RunMenuItems menu.c rename back=zqee controlPos=zqad cursor=zqdy font=zqae hasHeading=zqcl heading=zqa4 height=zqb0 i=zqa5 item=zqbp key=zqdh move=zqdx n=zqat number=zqd9 numberWidth=zqdi offset=zqba page=zqcm selected=zqb1 target=zqau textPos=zqbq
 0x1003da65 GetMenuSlotState menu.c rename result=zqae slot=zqad
 0x1003dab0 LoadCockpitLayout cockpit.c rename index=zqad rect=zqae transition=zqaf viewport=zqag
 0x1003ddd7 SwitchCockpitView cockpit.c pad 6 rename changed=zqad layout=zqae sound=zqaf
@@ -251,7 +251,7 @@
 0x1004506c SpawnShot weapons.c pad 16 rename def=zqaf dx=zqah dy=zqai dz=zqaj found=zqag i=zqak result=zqad shot=zqae speed=zqam spread=zqal
 0x10045449 SelectNextWeaponInGroup weapons.c rename found=zqag group=zqae i=zqah index=zqad selected=zqai slot=zqaf
 0x10045567 SelectNextWeapon weapons.c rename done=zqae tries=zqad
-0x1004567b SelectNextWeaponGroup weapons.c pad 5 rename current=zqad found=zqaf group=zqah i=zqag selected=zqae
+0x1004567b SelectNextWeaponGroup weapons.c rename current=zqad found=zqaf group=zqah i=zqag selected=zqae
 0x100457d3 SelectWeaponGroup weapons.c rename current=zqad found=zqaf i=zqag selected=zqae
 0x10045a5b LoadWeaponSounds weapons.c rename def=zqae i=zqad
 0x10045bc8 FireRemoteWeapons weapons.c rename def=zqae i=zqaf slot=zqad
@@ -297,7 +297,6 @@
 0x1004d48a DrawThrottleGauge bargauges.c rename color=zqad height=zqag mech=zqae value=zqaj width=zqaf x=zqah y=zqai
 0x1004d732 DrawVerticalBar bargauges.c rename dark=zqag darker=zqah end=zqaf half=zqae i=zqai top=zqad
 0x1004d8ae DrawHorizontalBar bargauges.c rename dark=zqae darker=zqag end=zqaf half=zqad i=zqai right=zqah
-0x1004da30 SetUpStarMission missionsetup.c pad 13
 0x1004e35b FindEventList missionsetup.c pad 4 rename i=zqag j=zqae lists=zqah state=zqaf unk0x04=zqad
 0x1004e4e6 PostEventToList missionsetup.c pad 8 rename count=zqad i=zqag j=zqae state=zqaf
 0x1004e69c FlushEventLists missionsetup.c rename i=zqae j=zqad

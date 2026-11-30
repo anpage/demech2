@@ -24,6 +24,7 @@
 0x100081e0 GetEllipseEdgeAtAngle screenscale.c pad 1
 0x100089d0 SetTeamFormationByName team.c pad 3
 0x10008a90 SetTeamFormation team.c pad 4
+0x10008bf0 PlaceTeam team.c pad 13
 0x10009090 SwitchCockpitView cockpit.c pad 24
 0x100094a0 DrawMapContents cockpit.c pad 19
 0x10009530 DrawMapIcon cockpit.c pad 4
@@ -128,7 +129,6 @@
 0x10028210 RotatePoint transform.c pad 7
 0x10028b40 UpdateWeaponFireState weapons.c pad 3
 0x10029070 SpawnShot weapons.c pad 3
-0x10029470 SelectNextWeaponGroup weapons.c pad 11
 0x100295a0 IsSelectedWeaponReady weapons.c pad 2
 0x10029740 FireRemoteWeapons weapons.c pad 1
 0x100297e0 FireWeaponGroup weapons.c pad 5

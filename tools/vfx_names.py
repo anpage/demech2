@@ -24,49 +24,12 @@ from reccmp.compare import Compare
 from reccmp.project.detect import argparse_add_project_target_args, argparse_parse_project_target
 from reccmp.types import ImageId
 
-# Each object's first data label, its data's original address and its data's size.
-OBJECTS = {
-    "MW2SHELL": [
-        ("VFX_describe_driver", 0x100687CC, 0x19F0),  # VFXA
-        ("VP_R", 0x100666A0, 0x1D0),  # VFX3D
-        ("dfactor_1", 0x10064CD8, 0x1920),  # VFXREND
-    ],
-    "MW2": [
-        ("VFX_describe_driver", 0x100AB100, 0x19F0),
-        ("VP_R", 0x100A5560, 0x1D0),
-        ("dfactor_1", 0x100A3958, 0x1920),
-    ],
-    "MW2GBL": [
-        ("VFX_describe_driver", 0x1009BD50, 0x19F0),
-        ("VP_R", 0x100B39AC, 0x1D0),
-        ("dfactor_1", 0x100B3B7C, 0x1920),
-    ],
-    "MW2PREMERCS": [
-        ("VFX_describe_driver", 0x100AC570, 0x19F0),
-        ("VP_R", 0x100AAA80, 0x1D0),
-        ("dfactor_1", 0x100AAC50, 0x1920),
-    ],
-    "MW2MATROX": [
-        ("VFX_describe_driver", 0x100A8758, 0x19F0),
-        ("VP_R", 0x100A4664, 0x1D0),
-        ("dfactor_1", 0x100A6394, 0x1920),
-    ],
-    "MW23DFX": [
-        ("VFX_describe_driver", 0x1025D0A4, 0x19F0),
-        ("VP_R", 0x1025B5B4, 0x1D0),
-        ("dfactor_1", 0x1025B784, 0x1920),
-    ],
-    "MW2ATI": [
-        ("VFX_describe_driver", 0x1019139C, 0x19F0),
-        ("VP_R", 0x1018F8AC, 0x1D0),
-        ("dfactor_1", 0x1018FA7C, 0x1920),
-    ],
-    "MW2POWERVR": [
-        ("VFX_describe_driver", 0x101BC6E4, 0x19F0),
-        ("VP_R", 0x101BABF4, 0x1D0),
-        ("dfactor_1", 0x101BADC4, 0x1920),
-    ],
-}
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import targets as manifest  # noqa: E402
+
+# Each object's first data label and its data's size; its data's original address is the
+# target's vfx-data in targets.toml.
+OBJECTS = [("VFXA", "VFX_describe_driver", 0x19F0), ("VFX3D", "VP_R", 0x1D0), ("VFXREND", "dfactor_1", 0x1920)]
 
 HEADERS = ["vfxa.h", "vfx3d.h", "vfxrend.h"]
 
@@ -94,7 +57,10 @@ def main():
     db = compare._db
 
     rows = []
-    for first, orig, size in OBJECTS[target.target_id]:
+    addresses = manifest.load()[target.target_id].get("vfx-data")
+    if addresses is None:
+        sys.exit("targets.toml gives %s no vfx-data" % target.target_id)
+    for first, orig, size in ((first, addresses[name], size) for name, first, size in OBJECTS):
         starts = [e for e in db.all(ImageId.RECOMP) if e.name == first]
         if len(starts) != 1:
             sys.exit(f"{first}: expected one recompiled symbol, found {len(starts)}")

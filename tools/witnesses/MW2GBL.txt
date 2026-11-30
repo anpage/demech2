@@ -149,7 +149,7 @@
 0x10026f16 BlowOffChunk debris.c rename chunk=zqaf destroy=zqae i=zqag piece=zqad
 0x100270b3 BlowOffObjTree debris.c rename child=zqad sibling=zqae
 0x10027382 UpdateDebrisPiece debris.c pad 8 rename dx=zqae dy=zqad dz=zqag ground=zqao landed=zqaa newY=zqaf piece=zqap radius=zqan rising=zqab spinX=zqah spinY=zqaj spinZ=zqal velocityY=zqac x=zqai y=zqak z=zqam
-0x10027605 PushDebrisPiece debris.c rename length=zqad piece=zqaf speed=zqae
+0x10027605 PushDebrisPiece debris.c pad 1 rename length=zqad piece=zqaf speed=zqae
 0x10027846 FindDebrisPiece debris.c rename i=zqae index=zqad
 0x100278a5 DamageChunksInRadius debris.c pad 5 rename chunk=zqam dx=zqai dy=zqak dz=zqal i=zqaf radius=zqae reach=zqad x=zqag y=zqah z=zqaj
 0x10027a80 MoveMechWithCollisions mechcollision.c pad 1 rename bounce=zqad dot=zqar hit=zqak length=zqao lift=zqab nx=zqae ny=zqaf nz=zqag over=zqai ray=zqaa shape=zqbh x0=zqah x1=zqam y0=zqaj y1=zqan z0=zqal z1=zqap
@@ -247,6 +247,7 @@
 0x10037b9c MultiplyRotations transform.c rename m00=zqad m01=zqae m02=zqaf m10=zqag m11=zqah m12=zqai m20=zqaj m21=zqak m22=zqal
 0x10037fcb BuildMatrixEx transform.c rename ca=zqah cb=zqai cc=zqaj sa=zqae sb=zqaf sc=zqag t=zqad
 0x1003847a GetMatrixAngles transform.c rename length=zqaf pitch=zqad roll=zqae yaw=zqag
+0x100385a0 SetUpStarMission missionsetup.c pad 16
 0x10038e76 FindEventList missionsetup.c rename i=zqag j=zqae lists=zqah state=zqaf unk0x04=zqad
 0x10039002 PostEventToList missionsetup.c pad 8 rename count=zqad i=zqag j=zqae state=zqaf
 0x100391b8 FlushEventLists missionsetup.c rename i=zqae j=zqad
@@ -332,7 +333,7 @@
 0x10047bc0 SpawnShot weapons.c pad 1 rename dx=zqag dy=zqah dz=zqai found=zqaf i=zqaj j=zqam result=zqad shot=zqae speed=zqal spread=zqak
 0x10048016 SelectNextWeaponInGroup weapons.c pad 12 rename def=zqag found=zqah group=zqae i=zqai index=zqad selected=zqaj slot=zqaf
 0x10048159 SelectNextWeapon weapons.c rename def=zqag done=zqae tries=zqad type=zqaf
-0x1004826f SelectNextWeaponGroup weapons.c pad 11 rename current=zqad def=zqag found=zqah group=zqaj i=zqai selected=zqae type=zqaf
+0x1004826f SelectNextWeaponGroup weapons.c pad 4 rename current=zqad def=zqag found=zqah group=zqaj i=zqai selected=zqae type=zqaf
 0x100483ef SelectWeaponGroup weapons.c pad 2 rename current=zqad def=zqag found=zqah i=zqai selected=zqae type=zqaf
 0x100486a6 LoadWeaponSounds weapons.c rename def=zqae i=zqad
 0x10048817 FireRemoteWeapons weapons.c rename def=zqae i=zqaf slot=zqad
@@ -364,8 +365,8 @@
 0x1004b895 SetTeamFormationByName team.c pad 1
 0x1004b98b SetTeamFormation team.c pad 2
 0x1004ba56 SetTeamLeader team.c rename dx=zqah dz=zqaf i=zqae player=zqag result=zqad
-0x1004bb7e PlaceTeam team.c pad 7 rename heading=zqah i=zqaj leader=zqaf player=zqag result=zqad x=zqai z=zqae
-0x1004bcbc GetTeamSlotPosition team.c pad 3 rename leader=zqae matrix=zqaf obj=zqag slot=zqad team=zqai y=zqah
+0x1004bb7e PlaceTeam team.c pad 6 rename heading=zqah i=zqaj leader=zqaf player=zqag result=zqad x=zqai z=zqae
+0x1004bcbc GetTeamSlotPosition team.c pad 2 rename leader=zqae matrix=zqaf obj=zqag slot=zqad team=zqai y=zqah
 0x1004be2d AssignTeamSlots team.c rename i=zqaf leader=zqah player=zqae slot=zqag team=zqad
 0x1004c020 DrawWeaponPanel weaponpanel.c rename color=zqag font=zqah mech=zqaf text=zqae weapon=zqad
 0x1004c287 DrawWeaponPanelStartup weaponpanel.c rename clock=zqaf font=zqag mech=zqae weapon=zqad
@@ -495,9 +496,9 @@
 0x10074266 LayoutMenu menu.c rename background=zqaj dx=zqaf origin=zqai scale=zqad shape=zqae size=zqag target=zqah
 0x100747a0 FirstMenu menu.c rename count=zqah i=zqag j=zqai menu=zqae ok=zqad page=zqaj subpage=zqaf
 0x100748e4 UpdateMenuKey menu.c rename flags=zqae menu=zqad
-0x10074b55 UpdateMenus menu.c pad 7 rename done=zqag requested=zqad slot=zqaf state=zqae
+0x10074b55 UpdateMenus menu.c rename done=zqag requested=zqad slot=zqaf state=zqae
 0x10074c5a DrawAndRunMenu menu.c rename backgroundTarget=zqaf result=zqad target=zqae
-0x10074e6b RunMenuItems menu.c rename back=zqid controlPos=zqad cursor=zqhx font=zqd8 hasHeading=zqcl heading=zqa4 height=zqb0 i=zqet item=zqbp key=zqdh move=zqdx n=zqat number=zqh8 numberWidth=zqhh offset=zqe4 page=zqgl selected=zqf0 target=zqed textPos=zqfp
+0x10074e6b RunMenuItems menu.c rename back=zqee controlPos=zqad cursor=zqdy font=zqae hasHeading=zqcl heading=zqa4 height=zqb0 i=zqa5 item=zqbp key=zqdh move=zqdx n=zqat number=zqd9 numberWidth=zqdi offset=zqba page=zqcm selected=zqb1 target=zqau textPos=zqbq
 0x10075729 GetMenuSlotState menu.c rename result=zqae slot=zqad
 0x10075780 UpdateCameraShake camerashake.c rename base0c=zqag base10=zqaf base14=zqah x=zqai y=zqad z=zqae
 0x10075928 StartCameraShakeKey camerashake.c rename key=zqae off0c=zqah off10=zqag off14=zqai seconds=zqaj x=zqak y=zqad z=zqaf

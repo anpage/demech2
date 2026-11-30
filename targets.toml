@@ -32,6 +32,11 @@
 #   macros       the identity macros the build defines for it
 #   covered-by   (optimized editions) the /Od targets whose proof of the same source covers a
 #                function (tools/coverage.py)
+#   code-end     (the editions tools/edition.py works on) where its search for functions stops: the
+#                end of the game code, or of what follows the import thunks ahead of a linked library
+#   import-thunks (optimized editions) where the game code ends, for tools/edition.py
+#   vfx-data     (targets that link the VFX objects) the original addresses of VFXA's, VFX3D's and
+#                VFXREND's data, for tools/vfx_names.py
 
 [targets.MW2SHELL]
 binary = 'MW2SHELL.DLL'
@@ -58,6 +63,7 @@ output = 'MW2SHELL.dll'
 total = 798
 game-code = "below the import thunks at `0x100492a2`: Ghidra's 770 functions and the 28 VFX routines it makes no functions of (VFXREND's 25 primitives, which only its table calls, `mul_F30`, `VFX_polygon_clip_XY_and_render` and `VFX_pixel_fade`); every `/Od` prologue there starts one"
 macros = []
+vfx-data = { VFXA = 0x100687cc, VFX3D = 0x100666a0, VFXREND = 0x10064cd8 }
 
 [targets.MW2]
 binary = 'MW2.DLL'
@@ -87,6 +93,7 @@ output = 'MW2.dll'
 total = 1560
 game-code = "before the import thunks at `0x100802f2`, which precede the CRT: Ghidra's 1534 functions and the 26 VFX routines it makes no functions of; every `/Od` prologue there starts one"
 macros = []
+vfx-data = { VFXA = 0x100ab100, VFX3D = 0x100a5560, VFXREND = 0x100a3958 }
 
 [targets.MW2GBL]
 binary = 'MW2_GBL.DLL'
@@ -116,6 +123,7 @@ output = 'MW2_GBL.dll'
 total = 1568
 game-code = "before the import thunks at `0x10080e42`, which precede the CRT: Ghidra's 1541 functions, `GameTickTimerCallback` and the 26 VFX routines it makes no functions of; every `/Od` prologue there starts one"
 macros = ["MW2_GBL"]
+vfx-data = { VFXA = 0x1009bd50, VFX3D = 0x100b39ac, VFXREND = 0x100b3b7c }
 
 [targets.MW2PREMERCS]
 binary = 'MW2_PREMERCS.DLL'
@@ -151,6 +159,7 @@ output = 'MW2_PREMERCS.dll'
 total = 1667
 game-code = "before the import thunks at `0x1008aa62`, which precede the CRT: Ghidra's 1640 functions, `GameTickTimerCallback` and the 26 VFX routines it makes no functions of; every `/Od` prologue there starts one"
 macros = ["MW2_PREMERCS"]
+vfx-data = { VFXA = 0x100ac570, VFX3D = 0x100aaa80, VFXREND = 0x100aac50 }
 
 [targets.MW2MATROX]
 binary = 'MW2_MATROX.DLL'
@@ -182,6 +191,8 @@ output = 'MW2_MATROX.dll'
 total = 1609
 game-code = "before the import thunks at `0x10092cd8`, which precede the CRT at `0x10092d30`: Ghidra's 1597 functions less the 13 thunks and 10 splits of optimized functions at their labels, and 35 it makes no functions of (the 28 VFX routines, `GameTickTimerCallback` and six of the Matrox code's); every `/Od` prologue there starts one"
 macros = ["MW2_ACCEL", "MW2_MATROX"]
+code-end = 0x10092d30
+vfx-data = { VFXA = 0x100a8758, VFX3D = 0x100a4664, VFXREND = 0x100a6394 }
 covered-by = ["MW2"]
 
 [targets.MW23DFX]
@@ -213,6 +224,9 @@ game-code = '''
 before the import thunks that precede Texus, at `0x100680b2`: every function `tools/edition.py
 --target MW23DFX functions` finds by tracing the code (Ghidra finds 1313)'''
 macros = ["MW2_ACCEL", "MW2_3DFX"]
+code-end = 0x10068270
+import-thunks = 0x100680b2
+vfx-data = { VFXA = 0x1025d0a4, VFX3D = 0x1025b5b4, VFXREND = 0x1025b784 }
 covered-by = ["MW2MATROX"]
 
 [targets.MW2ATI]
@@ -244,6 +258,9 @@ game-code = '''
 before the import thunks at `0x10065066`: every function `tools/edition.py --target MW2ATI
 functions` finds by tracing the code'''
 macros = ["MW2_ACCEL", "MW2_ATI"]
+code-end = 0x10065066
+import-thunks = 0x10065066
+vfx-data = { VFXA = 0x1019139c, VFX3D = 0x1018f8ac, VFXREND = 0x1018fa7c }
 covered-by = ["MW2MATROX"]
 
 [targets.MW2S3]
@@ -276,6 +293,8 @@ game-code = '''
 before the import thunks at `0x10051068`: every function `tools/edition.py --target MW2S3 functions`
 finds by tracing the code'''
 macros = ["MW2_ACCEL", "MW2_S3"]
+code-end = 0x10051068
+import-thunks = 0x10051068
 covered-by = ["MW2MATROX"]
 
 [targets.MW2POWERVR]
@@ -308,6 +327,9 @@ game-code = '''
 before the import thunks at `0x10062e80`: every function `tools/edition.py --target MW2POWERVR
 functions` finds by tracing the code'''
 macros = ["MW2_ACCEL", "MW2_POWERVR"]
+code-end = 0x10062e80
+import-thunks = 0x10062e80
+vfx-data = { VFXA = 0x101bc6e4, VFX3D = 0x101babf4, VFXREND = 0x101badc4 }
 covered-by = ["MW2MATROX"]
 
 [targets.NETMECHW]

@@ -34,6 +34,9 @@ import sys
 
 from capstone import CS_ARCH_X86, CS_MODE_32, Cs
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import targets as manifest  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 JCC = {
@@ -66,14 +69,17 @@ class Image:
                 return self.data[offset : offset + size]
         raise ValueError("0x%08x is outside the image" % address)
 
+MANIFEST = manifest.load()
+
 
 def annotated_names(module):
     """Address -> name for the module's annotated functions and globals."""
     names = {}
     marker = re.compile(r"\s*// (FUNCTION|STUB|GLOBAL|LIBRARY): %s 0x([0-9a-f]{8})" % module)
-    paths = glob.glob(os.path.join(ROOT, module, "**", "*.c"), recursive=True)
-    paths += glob.glob(os.path.join(ROOT, module, "**", "*.cpp"), recursive=True)
-    paths += glob.glob(os.path.join(ROOT, module, "**", "*.h"), recursive=True)
+    paths = []
+    for directory in MANIFEST[module]["sources"]:
+        for pattern in ("*.c", "*.cpp", "*.h"):
+            paths += glob.glob(os.path.join(ROOT, directory, "**", pattern), recursive=True)
     for path in paths:
         lines = open(path, errors="replace").read().split("\n")
         for i, line in enumerate(lines):
@@ -180,15 +186,15 @@ def transcribe(image, names, start, end, body, params):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--target", required=True, help="MW2 or MW2SHELL")
-    parser.add_argument("--dll", help="The original DLL (default: <target>.DLL in the repository root)")
+    parser.add_argument("--target", required=True, choices=list(MANIFEST), help="A target of targets.toml")
+    parser.add_argument("--dll", help="The original (default: the target's binary in the repository root)")
     parser.add_argument("start", help="The routine's address (hex)")
     parser.add_argument("end", help="The next routine's address (hex)")
     parser.add_argument("--body", action="store_true", help="Leave out the /Od frame")
     parser.add_argument("--params", default="", help="Parameter names for --body, comma-separated")
     args = parser.parse_args()
 
-    image = Image(args.dll or os.path.join(ROOT, args.target + ".DLL"))
+    image = Image(args.dll or os.path.join(ROOT, MANIFEST[args.target]["binary"]))
     names = annotated_names(args.target)
     params = [p for p in args.params.split(",") if p]
     print(transcribe(image, names, int(args.start, 16), int(args.end, 16), args.body, params))

@@ -26,9 +26,9 @@ DECOMP_SIZE_ASSERT(MissionEntry, 0x97)
 // FUNCTION: MW2POWERVR 0x100384c0
 void SetUpStarMission(MissionTable* p_table)
 {
+	MechS32 j;
 	MechS32 i;
 	MechS32 count;
-	MechS32 j;
 	MechS32 kind;
 
 	count = (p_table->m_header.m_size - 0x26) / sizeof(MissionEntry);

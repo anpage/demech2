@@ -9,8 +9,8 @@ declared `naked`, must be listed in `tools/asm_allowlist.txt` with a fingerprint
 hold nothing else.
 
 A fingerprint is a property of the original's code that a VC++ compiler at /Od doesn't produce,
-checked against the original of the first /Od target that annotates the function, in the order
-MW2, MW2SHELL, NETMECHW, MECH2, MW2MATROX, MW2GBL, MW2PREMERCS (`--verify`; a later edition may compile the function from
+checked against the original of the first /Od target that annotates the function, in targets.toml's
+order (`--verify`; a later edition may compile the function from
 other code, as the Matrox edition's float C replaces 1.1's assembly):
 
   div64       a `div`/`idiv` of a 64-bit dividend: edx not set by `cdq` or `xor edx, edx` just
@@ -41,12 +41,13 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import targets as manifest  # noqa: E402
 from unitbuild import ROOT, Image  # noqa: E402
 
-ROOTS = ("MW2", "MW2SHELL", "NETMECHW", "MECH2", "common", "util")
+ROOTS = (*manifest.source_dirs(), "util")
 # The /Od targets, in the order a function is verified (the first that annotates it and whose
 # original is here).
-OD_TARGETS = ("MW2", "MW2SHELL", "NETMECHW", "MECH2", "MW2MATROX", "MW2GBL", "MW2PREMERCS")
+OD_TARGETS = tuple(manifest.unoptimized())
 INSTRUCTIONS = {"bsr", "bsf", "bswap", "xlatb", "lodsb", "lodsw", "lodsd", "scasb", "scasw", "scasd", "loop", "loope",
                 "loopne", "jecxz", "pushal", "popal", "in", "out", "cli", "sti", "fsin", "fcos", "fsincos", "fpatan",
                 "fptan", "fyl2x", "fyl2xp1", "f2xm1", "fscale", "int3", "rcl", "rcr"}
