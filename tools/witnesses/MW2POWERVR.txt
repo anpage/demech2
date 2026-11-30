@@ -185,7 +185,7 @@
 0x10036350 GetPrjResourceSize prjfile.c pad 11
 0x100363f0 ReadPrjResource prjfile.c pad 1
 0x10038480 FreeBwdNames bwdnames.c pad 12
-0x100384c0 SetUpStarMission missionsetup.c pad 17
+0x100384c0 SetUpStarMission missionsetup.c pad 7
 0x10038a30 FindEventList missionsetup.c pad 7
 0x10038c20 FlushEventLists missionsetup.c pad 10
 0x10038d80 LoadReels config.c pad 20
@@ -194,7 +194,6 @@
 0x1003a590 GetMechValue mekfile.c pad 12
 0x1003b560 ExecuteInclude resource.c pad 17
 0x1003bd50 UpdateWeaponFireState weapons.c pad 2
-0x1003c670 SelectNextWeaponGroup weapons.c pad 12
 0x1003c7a0 IsSelectedWeaponReady weapons.c pad 1
 0x1003c940 FireRemoteWeapons weapons.c pad 19
 0x1003c9d0 FireWeaponGroup weapons.c pad 19

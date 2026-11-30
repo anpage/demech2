@@ -191,7 +191,7 @@
 0x1002be15 SpawnShot weapons.c rename def=zqak dx=zqan dy=zqao dz=zqap found=zqal i=zqaj result=zqai shot=zqam speed=zqaa spread=zqab
 0x1002c1ef SelectNextWeaponInGroup weapons.c pad 5 rename found=zqak group=zqam i=zqal index=zqaj selected=zqai slot=zqan
 0x1002c30d SelectNextWeapon weapons.c rename done=zqaj tries=zqai
-0x1002c421 SelectNextWeaponGroup weapons.c pad 13 rename current=zqal found=zqam group=zqak i=zqaj selected=zqai
+0x1002c421 SelectNextWeaponGroup weapons.c rename current=zqal found=zqam group=zqak i=zqaj selected=zqai
 0x1002c579 SelectWeaponGroup weapons.c pad 2 rename current=zqak found=zqal i=zqaj selected=zqai
 0x1002c721 JettisonAmmo weapons.c rename slot=zqaj text=zqai
 0x1002c801 LoadWeaponSounds weapons.c rename def=zqai i=zqaj
@@ -440,7 +440,7 @@
 0x1007ef93 FixedAtan2 floatmath.c rename angle=zqak xNegative=zqaj zNegative=zqai
 0x1007f25b ApproximateVectorLength floatmath.c rename swap=zqal swap2=zqam x=zqai y=zqaj z=zqak
 0x1007f336 Hypot2D floatmath.c pad 3
-0x1007f550 SetUpStarMission missionsetup.c pad 8 rename count=zqak i=zqai j=zqaj kind=zqal
+0x1007f550 SetUpStarMission missionsetup.c pad 4 rename count=zqak i=zqai j=zqaj kind=zqal
 0x1007fe7b FindEventList missionsetup.c rename i=zqam j=zqak lists=zqai state=zqaj unk0x04=zqal
 0x10080007 PostEventToList missionsetup.c rename count=zqai i=zqal j=zqak state=zqaj
 0x100801be FlushEventLists missionsetup.c rename i=zqaj j=zqai

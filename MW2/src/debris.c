@@ -493,8 +493,14 @@ void UpdateDebrisPiece(MechS32 p_index)
 // FUNCTION: MW2POWERVR 0x10014c70
 void PushDebrisPiece(MechS32 p_index, MechScalar p_x, MechScalar p_y, MechScalar p_z)
 {
+#ifdef MW2_FLOAT_SCALARS
+	// The float editions' comparison of the two takes them declared the other way round.
 	MechScalar length;
 	MechScalar speed;
+#else
+	MechScalar speed;
+	MechScalar length;
+#endif
 	DebrisPiece* piece;
 
 	piece = &g_debrisPieces[p_index];

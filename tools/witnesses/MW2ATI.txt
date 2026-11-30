@@ -211,7 +211,7 @@
 0x1003b4f0 GetPrjResourceSize prjfile.c pad 11
 0x1003b590 ReadPrjResource prjfile.c pad 1
 0x1003d620 FreeBwdNames bwdnames.c pad 12
-0x1003d660 SetUpStarMission missionsetup.c pad 17
+0x1003d660 SetUpStarMission missionsetup.c pad 7
 0x1003dbd0 FindEventList missionsetup.c pad 7
 0x1003ddc0 FlushEventLists missionsetup.c pad 10
 0x1003e630 SaveSndCfg config.c pad 7
@@ -221,7 +221,6 @@
 0x10041510 SpawnShot weapons.c pad 6
 0x100417d0 SelectNextWeaponInGroup weapons.c pad 2
 0x10041880 SelectNextWeapon weapons.c pad 23
-0x10041910 SelectNextWeaponGroup weapons.c pad 7
 0x10041a40 IsSelectedWeaponReady weapons.c pad 11
 0x10041b70 SetWeaponGroup weapons.c pad 5
 0x10041c90 FireWeaponGroup weapons.c pad 23

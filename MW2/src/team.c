@@ -244,10 +244,10 @@ MechS32 PlaceTeam(MechS32 p_team, MechScalar p_x, MechScalar p_y, MechScalar p_z
 {
 	MechS32 result;
 	MechScalar z;
-	MechU32 leader;
 	Player* player;
 	MechScalar heading;
 	MechScalar x;
+	MechU32 leader;
 	MechU32 i;
 
 	result = FALSE;

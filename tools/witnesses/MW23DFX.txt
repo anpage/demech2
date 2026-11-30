@@ -232,7 +232,7 @@
 0x1003d720 ReadPrjResource prjfile.c pad 1
 0x1003f6f0 AfterWorldLoader world.c pad 30
 0x1003f8c0 FreeBwdNames bwdnames.c pad 12
-0x1003f900 SetUpStarMission missionsetup.c pad 17
+0x1003f900 SetUpStarMission missionsetup.c pad 7
 0x1003fe70 FindEventList missionsetup.c pad 7
 0x10040060 FlushEventLists missionsetup.c pad 10
 0x10040a10 SaveSndCfg config.c pad 21
@@ -245,7 +245,6 @@
 0x10043cc0 SpawnShot weapons.c pad 3
 0x10043f80 SelectNextWeaponInGroup weapons.c pad 16
 0x10044030 SelectNextWeapon weapons.c pad 2
-0x100440c0 SelectNextWeaponGroup weapons.c pad 6
 0x10044220 JettisonAmmo weapons.c pad 4
 0x10044440 FireWeaponGroup weapons.c pad 5
 0x10044560 UpdateWeaponLock weapons.c pad 45

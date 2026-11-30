@@ -1106,11 +1106,11 @@ void SelectNextWeapon(Mech* p_mech)
 // FUNCTION: MW2POWERVR 0x1003c670
 void SelectNextWeaponGroup(Mech* p_mech)
 {
-	MechS32 group;
 	MechS32 i;
 	MechS32 found;
 	MechS32 selected;
 	MechS32 current;
+	MechS32 group;
 #ifdef MW2_WEAPON_FUNCTIONS
 	MechS32 type;
 	WeaponDef* def;
