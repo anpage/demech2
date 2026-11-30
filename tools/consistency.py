@@ -23,6 +23,16 @@ its locals are renamed (`s`: only slots differ, and they give an allocation orde
 Optimized units are compared by padding alone (no renaming), as tools/witness.py searches them.
 A measurement, not a check: nothing here fails a build.
 
+--suggest looks for the cheapest repair a unit that isn't consistent can have: the order of one
+function's local declarations. Two locals' operand order follows their declarations, and a
+renamed witness never pinned it, so a function that compares two locals fits few paddings until
+they are declared in the original's order (`UpdateMenus`, whose `state` and `requested` fit one
+padding of seventeen, and all of them once swapped). For the padding that suits the most
+functions of the unit, it moves each local of each function that padding doesn't suit to every
+other place among its declarations, and lists the moves after which the function fits. Apply
+one, rerun tools/witness.py --write on the unit for every target that compiles it, and measure
+again; a move is a finding only when the other targets' units agree with it.
+
 usage (from the repository root):
   python tools/consistency.py --target MW2 [--unit ai.c ...] [--json FILE] [--wine <wine>] [-v]
 """
@@ -33,12 +43,16 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import re  # noqa: E402
+
 from certify import pads_text, read_records  # noqa: E402
 from funccmp import symbol_name  # noqa: E402
 from unitbuild import ROOT, Request  # noqa: E402
 from witness import Search, optimized, slot_plan  # noqa: E402
 
 PADS = 17
+DECL = re.compile(r"^\t(?!return\b)[A-Za-z_][\w ]*?[\s*]+(\w+)(\[[^\]]*\])*;$")
+MOST = 24  # --suggest leaves a function with more locals than this alone (their moves are too many)
 
 
 def states(search, unit):
@@ -52,14 +66,60 @@ def states(search, unit):
             continue
         for symbol, (comparison, local_list, annotation) in compared.items():
             name = symbol_name(symbol)
-            if comparison.exact:
-                state = "="
-            elif comparison.slots_only and not optimized(unit) and slot_plan(local_list, comparison.slots)[0]:
-                state = "s"
-            else:
-                state = "."
+            state = "=" if comparison.exact else "s" if fits(comparison, local_list, unit) else "."
             out.setdefault(name, (annotation.offset, ["."] * PADS))[1][q] = state
     search.compiler.discard(requests)
+    return out
+
+
+def fits(comparison, local_list, unit):
+    return comparison.exact or (comparison.slots_only and not optimized(unit) and bool(slot_plan(local_list, comparison.slots)[0]))
+
+
+def suggest(search, unit, functions, pad):
+    """{function: [(the local moved, its new place, the order)]}: the single moves of a local among
+    its function's first run of declarations after which the function fits at `pad`, for the
+    functions that don't fit there."""
+    out = {}
+    for path in unit.files(ROOT).values():
+        lines = path.read_text(encoding="utf-8").split("\n")
+        for name, (_, row) in functions.items():
+            if row[pad] != "." or set(row) == {"."}:
+                continue
+            heads = [i for i, line in enumerate(lines) if re.match(r"^[A-Za-z_].*\b%s\(" % re.escape(name), line) and not line.rstrip().endswith(";")]
+            for head in heads:
+                at = head + 1
+                while at < len(lines) and not DECL.match(lines[at]) and lines[at].strip() != "}":
+                    at += 1
+                group = []
+                while at < len(lines) and DECL.match(lines[at]):
+                    group.append(at)
+                    at += 1
+                if not 2 <= len(group) <= MOST:
+                    continue
+                declared, requests, seen = [lines[i] for i in group], [], set()
+                for a in range(len(declared)):
+                    for b in range(len(declared)):
+                        order = declared[:a] + declared[a + 1 :]
+                        order.insert(b, declared[a])
+                        if order == declared or tuple(order) in seen:
+                            continue
+                        seen.add(tuple(order))
+                        text = lines[:]
+                        for i, line in zip(group, order):
+                            text[i] = line
+                        request = Request(unit, ROOT, "m%d" % len(requests), {path.name: "\n".join(text)}, prefix=pads_text(pad, ()), listing=True)
+                        request.move = (DECL.match(declared[a]).group(1), b, [DECL.match(line).group(1) for line in order])
+                        requests.append(request)
+                search.compiler.run(search.target, requests)
+                for request in requests:
+                    compared = search.compare(request)
+                    if isinstance(compared, str):
+                        continue
+                    for symbol, (comparison, local_list, _) in compared.items():
+                        if symbol_name(symbol) == name and fits(comparison, local_list, unit):
+                            out.setdefault(name, []).append(request.move)
+                search.compiler.discard(requests)
     return out
 
 
@@ -89,6 +149,7 @@ def main():
     parser.add_argument("--wine", default="wine")
     parser.add_argument("--jobs", type=int, default=8)
     parser.add_argument("--json")
+    parser.add_argument("--suggest", action="store_true", help="For the units that aren't consistent: the single moves of a local declaration that make a function fit the padding most of the unit's functions fit")
     parser.add_argument("-v", "--verbose", action="store_true", help="Each function's states, for the units that aren't consistent")
     args = parser.parse_args()
     ns = argparse.Namespace(target=args.target, build=args.build, original=None, wine=args.wine, unit=args.unit or None,
@@ -122,6 +183,15 @@ def main():
             if never:
                 line += "  never: " + ", ".join(e["name"] + (" (early)" if e["early"] else "") for e in entry["never"])
             print(line, flush=True)
+            if args.suggest and len(found) > 1:
+                pad = max(range(PADS), key=lambda q: sum(row[q] != "." for _, row in fitting.values()))
+                moves = suggest(search, unit, fitting, pad)
+                entry["suggest"] = {"pad": pad, "moves": {name: [list(m) for m in found_moves] for name, found_moves in moves.items()}}
+                left = [name for name, (_, row) in fitting.items() if row[pad] == "." and name not in moves]
+                print("    at padding %d: %d functions don't fit; a move fits %d of them%s" % (pad, len(left) + len(moves), len(moves), ("; none found for " + ", ".join(left)) if left else ""))
+                for name, found_moves in moves.items():
+                    local, place, order = found_moves[0]
+                    print("    %s: %d moves, e.g. %s to place %d: %s" % (name, len(found_moves), local, place, " ".join(order)))
             if args.verbose and len(found) > 1:
                 for name, (address, row) in sorted(fitting.items(), key=lambda item: item[1][0]):
                     print("    %#x %-36s %s" % (address, name, "".join(row)))

@@ -495,9 +495,9 @@
 0x10074266 LayoutMenu menu.c rename background=zqaj dx=zqaf origin=zqai scale=zqad shape=zqae size=zqag target=zqah
 0x100747a0 FirstMenu menu.c rename count=zqah i=zqag j=zqai menu=zqae ok=zqad page=zqaj subpage=zqaf
 0x100748e4 UpdateMenuKey menu.c rename flags=zqae menu=zqad
-0x10074b55 UpdateMenus menu.c pad 7 rename done=zqag requested=zqad slot=zqaf state=zqae
+0x10074b55 UpdateMenus menu.c rename done=zqag requested=zqad slot=zqaf state=zqae
 0x10074c5a DrawAndRunMenu menu.c rename backgroundTarget=zqaf result=zqad target=zqae
-0x10074e6b RunMenuItems menu.c rename back=zqid controlPos=zqad cursor=zqhx font=zqd8 hasHeading=zqcl heading=zqa4 height=zqb0 i=zqet item=zqbp key=zqdh move=zqdx n=zqat number=zqh8 numberWidth=zqhh offset=zqe4 page=zqgl selected=zqf0 target=zqed textPos=zqfp
+0x10074e6b RunMenuItems menu.c rename back=zqee controlPos=zqad cursor=zqdy font=zqae hasHeading=zqcl heading=zqa4 height=zqb0 i=zqa5 item=zqbp key=zqdh move=zqdx n=zqat number=zqd9 numberWidth=zqdi offset=zqba page=zqcm selected=zqb1 target=zqau textPos=zqbq
 0x10075729 GetMenuSlotState menu.c rename result=zqae slot=zqad
 0x10075780 UpdateCameraShake camerashake.c rename base0c=zqag base10=zqaf base14=zqah x=zqai y=zqad z=zqae
 0x10075928 StartCameraShakeKey camerashake.c rename key=zqae off0c=zqah off10=zqag off14=zqai seconds=zqaj x=zqak y=zqad z=zqaf

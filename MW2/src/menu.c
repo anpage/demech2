@@ -645,8 +645,8 @@ void UpdateMenuKey(void)
 // FUNCTION: MW2POWERVR 0x1005df40
 void UpdateMenus(void)
 {
-	MechS32 requested;
 	MechS32 state;
+	MechS32 requested;
 	MenuSlot* slot;
 	MechS32 done;
 
