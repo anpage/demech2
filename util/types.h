@@ -741,10 +741,10 @@ double __cdecl fabs(double);
 /* Mechs have 14 weapon slots, not 10 (WEAPON_SLOT_COUNT) */
 #define MW2_FOURTEEN_WEAPON_SLOTS
 /* An AI player whose gunnery is above 6 takes its skills from a table of pilots, with two more
-   values and a flag the AI's fire decisions test (Player::m_unk0x160, m_unk0x1b0, m_unk0x1b4) */
+   values and a flag the AI's fire decisions test (Player::m_groupFire, m_range, m_maneuverTable) */
 #define MW2_PILOT_TABLE
 /* The maneuver tables are data, five of them the pilot table's, and each player has its table and a
-   range (Player::m_maneuverTable, m_unk0x1b0: InitializeManeuvers) */
+   range (Player::m_maneuverTable, m_range: InitializeManeuvers) */
 #define MW2_STATIC_MANEUVER_TABLES
 /* Representation: a player's AI flags are an int, not a short (PlayerAi::m_flags) */
 #define MW2_AI_FLAGS_INT
@@ -892,10 +892,10 @@ double __cdecl fabs(double);
 /* The scene's shapes are filed in a grid of 12 by 12 cells, 25000 units each, around the origin, each shape
    keeping its cell (Shape::m_gridX, m_gridZ; shapelists.c) */
 #define MW2_SHAPE_GRID
-/* Players have 0x46 bytes more than GBL's, in three places (Player::m_navTargetInfo, m_unk0x184,
-   m_unk0x1a0 and m_unk0x1a4) */
+/* Players have 0x46 bytes more than GBL's, in three places (Player::m_navTargetInfo, m_unk0x184
+   and m_pilotIndex, m_spreadTargets to m_leadsTarget) */
 #define MW2_PLAYER_UNK_MEMBERS
-/* Mechs, their weapon slots and their ammunition bins have 0x8f, 0xc and 8 bytes more than GBL's (Mech::m_unk0x114,
+/* Mechs, their weapon slots and their ammunition bins have 0x8f, 0xc and 8 bytes more than GBL's (Mech::m_fallPitch,
    WeaponSlot::m_unk0x64 and m_unk0x6c, AmmoBin::m_unk0x14 and WeaponBin::m_unk0x14) */
 #define MW2_MECH_UNK_MEMBERS
 /* Cockpit panels are 0xf0 bytes, with a member and a setter of their own first (CockpitPanel::m_unk0x30,
@@ -926,7 +926,7 @@ double __cdecl fabs(double);
    (Player::m_navTargetInfo), which the local player's autopilot steers for (GetTargetBearing), and retargeting hands
    the steering to the autopilot only while it has none (CycleTarget, TargetAtReticle) */
 #define MW2_NAV_TARGET_KEPT
-/* A player with Player::m_unk0x1b4 1 targets a mech at its feet: its object's origin less its height
+/* A player with Player::m_aimAtFeet 1 targets a mech at its feet: its object's origin less its height
    (TargetGamePiece) */
 #define MW2_AIM_AT_FEET
 /* AssignStarObjective queues the members' state with the objective's target (the leader they follow), not 2 */
@@ -992,11 +992,11 @@ double __cdecl fabs(double);
    its maneuver table, range, group fire, heat limit, lock chance and aim (InitializePilot); there are 17
    maneuver tables, the pilot table's from 9 on */
 #define MW2_PILOT_SKILLS
-/* Maneuver 13, "pong" (ManeuverPong, in player type 7's table), closes on the target as ManeuverCircle does */
+/* Maneuver 13, "pong" (ManeuverPong, in player type 8's table), closes on the target as ManeuverCircle does */
 #define MW2_PONG_MANEUVER
 /* The AI log marks a player firing its group as well as its weapon (LogPlayerStatusLines) */
 #define MW2_LOG_GROUP_FIRE
-/* FUN_1006ba63 pauses with 1.1's pause sound and the banner until a key is pressed */
+/* PauseUntilKey pauses with 1.1's pause sound and the banner until a key is pressed */
 #define MW2_PAUSE_UNTIL_KEY
 /* The local mech cycles its weapon group in UpdateLocalMech only while the group isn't firing, and in
    LateUpdateMech, after the shots, while it is; UpdateWeaponFireState doesn't turn the fire into group fire while
@@ -1043,7 +1043,7 @@ double __cdecl fabs(double);
 #define MW2_INI_SECTION_HEADERS
 /* A nuke's blast reaches this far, whatever its effect's shape (StartNuke) */
 #define MW2_NUKE_RADIUS 10000
-/* A player in the target state resolves a symbolic target to the nearest one when Player::m_unk0x1a0 is set, else
+/* A player in the target state resolves a symbolic target to the nearest one when Player::m_spreadTargets is set, else
    to the best, whatever g_aiSpreadTargets (ResolveTarget) */
 #define MW2_RESOLVE_NEAREST_FLAG
 /* With bit 2 of Mech::m_unk0x112 set the weapons aim along the eye tilted by the torso's pitch, not at the torso's
@@ -1065,10 +1065,10 @@ double __cdecl fabs(double);
 /* Mechs have 14 weapon slots, not 10 (WEAPON_SLOT_COUNT) */
 #define MW2_FOURTEEN_WEAPON_SLOTS
 /* An AI player whose gunnery is above 6 takes its skills from a table of pilots, with two more
-   values and a flag the AI's fire decisions test (Player::m_unk0x160, m_unk0x1b0, m_unk0x1b4) */
+   values and a flag the AI's fire decisions test (Player::m_groupFire, m_range, m_maneuverTable) */
 #define MW2_PILOT_TABLE
 /* The maneuver tables are data, five of them the pilot table's, and each player has its table and a
-   range (Player::m_maneuverTable, m_unk0x1b0: InitializeManeuvers) */
+   range (Player::m_maneuverTable, m_range: InitializeManeuvers) */
 #define MW2_STATIC_MANEUVER_TABLES
 /* Representation: a player's AI flags are an int, not a short (PlayerAi::m_flags) */
 #define MW2_AI_FLAGS_INT

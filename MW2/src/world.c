@@ -955,7 +955,7 @@ MechS32 BwdExecuteStream(BwdStream* p_stream)
 					&mech->m_radius
 				);
 #ifdef MW2_MECH_UNK_MEMBERS
-				mech->m_unk0x138 = mech->m_height;
+				mech->m_standingHeight = mech->m_height;
 #endif
 			}
 		}

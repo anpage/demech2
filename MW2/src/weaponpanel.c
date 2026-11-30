@@ -22,7 +22,7 @@
 #include <stdio.h>
 
 #ifdef MW2_MFD_PANELS
-// The early Mercenaries build's: drawn while g_unk0x100b20f8 is set, with five weapon groups.
+// The early Mercenaries build's: drawn while g_showWeapons is set, with five weapon groups.
 // FUNCTION: MW2PREMERCS 0x1004b630
 void DrawWeaponPanel(CockpitPanel* p_panel)
 {
@@ -32,7 +32,7 @@ void DrawWeaponPanel(CockpitPanel* p_panel)
 	MechChar text[64];
 	WeaponSlot* weapon;
 
-	if (p_panel->m_weapon < 0 || !g_unk0x100b20f8) {
+	if (p_panel->m_weapon < 0 || !g_showWeapons) {
 		return;
 	}
 

@@ -165,7 +165,7 @@
 0x10037619 FindAIName ai.c pad 11
 0x100376af LogPlayerStatusLines ai.c pad 11 rename behavior=zqaa color=zqaj fireMark=zqap i=zqai input=zqal invalidLine=zqan line=zqag objective=zqah player=zqaf saved=zqae secondsLeft=zqak sensor=zqao steering=zqam target=zqad
 0x10037c53 TargetAttacker ai.c rename best=zqag nearest=zqae other=zqaf target=zqad
-0x10037da7 FUN_10037da7 ai.c rename roll=zqae scale=zqad sign=zqaf
+0x10037da7 BankIntoTurn ai.c rename roll=zqae scale=zqad sign=zqaf
 0x10037e3e FUN_10037e3e ai.c rename delta=zqaf step=zqae y=zqad
 0x10037f95 FUN_10037f95 ai.c rename matrix=zqae x=zqaf x2=zqag y=zqah y2=zqaj z=zqai z2=zqad
 0x10038035 LogPlayerSkillLines ai.c pad 15 rename color=zqag i=zqaf line=zqae player=zqad

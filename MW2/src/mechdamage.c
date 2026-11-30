@@ -977,7 +977,7 @@ void DestroySection(MechS32 p_attacker, Mech* p_mech, MechU32 p_section)
 // 1.1's DestroySection, which with p_quiet takes the sections' objects out of the scene
 // (DestroyPartTree) instead of blowing them off, and doesn't kill the mech. A leg's first loss
 // cripples an AI mech instead, 95 times in 100, and in a game that isn't a network game gives
-// m_unk0x120 a random value.
+// m_fallRate a random value.
 // FUNCTION: MW2PREMERCS 0x1003e50c
 void DestroySectionEx(MechS32 p_attacker, Mech* p_mech, MechU32 p_section, MechS32 p_quiet)
 {
@@ -1026,7 +1026,7 @@ void DestroySectionEx(MechS32 p_attacker, Mech* p_mech, MechU32 p_section, MechS
 				p_mech->m_flags |= 0x20;
 				if (p_mech->m_player->m_type == c_playerTypeMech && !g_isNetworkGame) {
 					p_mech->m_unk0x112 |= 4;
-					p_mech->m_unk0x120 = (RandomNormal() << 16) / 1024;
+					p_mech->m_fallRate = (RandomNormal() << 16) / 1024;
 				}
 			}
 			return;

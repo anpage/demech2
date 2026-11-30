@@ -76,9 +76,9 @@ MechS32 g_inspectResult = 0;
 MechS32 g_reticleTargeting = 0;
 
 #ifdef MW2_MFD_PANELS
-// Saved with the MFDs' modes (SaveMfdModes); ResetMfdModes sets it.
+// Whether the weapon panels are drawn (ToggleWeaponPanels); saved with the MFDs' modes (SaveMfdModes).
 // GLOBAL: MW2PREMERCS 0x100b20f8
-undefined4 g_unk0x100b20f8 = 1;
+undefined4 g_showWeapons = 1;
 #endif
 
 // GLOBAL: MW2 0x10177160
@@ -521,7 +521,7 @@ MechS32 TargetGamePiece(MechS32 p_player, MechS32 p_index, MechU32 p_flags)
 	y = target->m_position.m_y;
 	z = target->m_position.m_z;
 #ifdef MW2_AIM_AT_FEET
-	if (player->m_unk0x1b4 == 1 && target->m_type == c_playerTypeMech) {
+	if (player->m_aimAtFeet == 1 && target->m_type == c_playerTypeMech) {
 		y = y - target->m_mech->m_height;
 	}
 #endif

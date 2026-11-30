@@ -72,20 +72,20 @@ typedef struct Mech {
 	// between groups, 0x8000 the target is in the lock cone.
 	MechU16 m_flags; // 0x10c
 #ifdef MW2_MECH_SECOND_FLAGS
-	MechU16
-		m_unk0x112; // 0x112 — bit 0: hit by a NARC shot (UpdateShot); bit 1: loaded from a .MEK file (LoadMechConfig)
+	MechU16 m_unk0x112; // 0x112 — bit 0: hit by a NARC shot (UpdateShot); bit 1: loaded from a .MEK file
+						// (LoadMechConfig); bit 2: lost a leg and falls over (DestroySectionEx)
 #endif
 #ifdef MW2_MECH_UNK_MEMBERS
-	MechS32 m_unk0x114;                    // 0x114 — cleared by FirstMech, as are the next eight
-	MechS32 m_unk0x118;                    // 0x118
+	MechS32 m_fallPitch;                   // 0x114 — how far a mech that lost a leg has fallen over (UpdateMech)
+	MechS32 m_unk0x118;                    // 0x118 — only ever cleared, as are the other m_unk0x... up to 0x134
 	MechS32 m_unk0x11c;                    // 0x11c
-	MechS32 m_unk0x120;                    // 0x120 — set at random when a leg goes (DestroySectionEx)
+	MechS32 m_fallRate;                    // 0x120 — its rate, random when the leg goes (DestroySectionEx)
 	MechS32 m_unk0x124;                    // 0x124
 	MechS32 m_unk0x128;                    // 0x128
 	MechS32 m_unk0x12c;                    // 0x12c
 	MechS32 m_unk0x130;                    // 0x130
 	MechS32 m_unk0x134;                    // 0x134
-	MechScalar m_unk0x138;                 // 0x138 — m_height, as the MGD file gave it (BwdExecuteStream)
+	MechScalar m_standingHeight;           // 0x138 — m_height upright, as the MGD file gave it (BwdExecuteStream)
 	MechS32 m_headHits;                    // 0x13c — head hits that shut the mech down instead (DestroySection)
 	MechChar m_configName[0x159 - 0x140];  // 0x140 — the .MEK file it was loaded from, empty for a resource
 	MechChar m_variantName[0x177 - 0x159]; // 0x159 — the name in the .MEK file's variant record

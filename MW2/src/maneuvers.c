@@ -133,9 +133,9 @@ ManeuverEntry g_behindManeuvers = {{1, 1, 1, 0, 0, 0, 0, 0, 0}};
 #endif
 
 #ifdef MW2_PILOT_SKILLS
-// The early Mercenaries build's table of player type 7.
+// The early Mercenaries build's table of player type 8, the one that banks (BankIntoTurn).
 // GLOBAL: MW2PREMERCS 0x100b2888
-ManeuverEntry g_unk0x100b2888[4] = {
+ManeuverEntry g_type8Maneuvers[4] = {
 	{{2, 2, 7, 13, 0, 0, 0, 0, 0}},
 	{{3, 2, 7, 13, 0, 0, 0, 0, 0}},
 	{{7, 3, 13, 2, 3, 0, 0, 0, 0}},
@@ -267,7 +267,7 @@ ManeuverTable g_maneuverTables[MANEUVER_TABLE_COUNT] = {
 	{1, 0, &g_stupidManeuvers},
 	{1, 0, &g_stupidManeuvers},
 	{1, 0, &g_stupidManeuvers},
-	{4, 2, g_unk0x100b2888},
+	{4, 2, g_type8Maneuvers},
 	{14, 7, g_altMechManeuvers},
 	{14, 7, g_mechManeuvers},
 	{14, 7, g_mechManeuvers},
@@ -545,8 +545,8 @@ void InitializeManeuvers(Player* p_player)
 		}
 	}
 
-	if (!p_player->m_unk0x1b0) {
-		p_player->m_unk0x1b0 = 15000;
+	if (!p_player->m_range) {
+		p_player->m_range = 15000;
 	}
 }
 #else
@@ -1151,7 +1151,7 @@ void ManeuverStupid(Player* p_player, MechS16 p_target)
 		p_player->m_steering->m_throttle = GetApproachThrottle(p_player, 15000);
 #else
 #ifdef MW2_PILOT_SKILLS
-		range = p_player->m_unk0x1b0;
+		range = p_player->m_range;
 #else
 		range = 15000;
 #endif
@@ -1166,16 +1166,16 @@ void ManeuverStupid(Player* p_player, MechS16 p_target)
 
 #if defined(MW2_PILOT_SKILLS)
 	// The early Mercenaries build's avoids within the pilot's range, 4500 at most.
-	if ((p_player->m_unk0x1b0 < 4500 ? p_player->m_unk0x1b0 : 4500) > p_player->m_targetInfo.m_distance) {
+	if ((p_player->m_range < 4500 ? p_player->m_range : 4500) > p_player->m_targetInfo.m_distance) {
 		p_player->m_nextManeuver = c_maneuverAvoid;
 	}
 #elif defined(MW2_STATIC_MANEUVER_TABLES)
-	if (p_player->m_unk0x1b0 <= 15000) {
+	if (p_player->m_range <= 15000) {
 		if (p_player->m_targetInfo.m_distance < 4500) {
 			p_player->m_nextManeuver = c_maneuverAvoid;
 		}
 	}
-	else if (p_player->m_targetInfo.m_distance < p_player->m_unk0x1b0) {
+	else if (p_player->m_targetInfo.m_distance < p_player->m_range) {
 		p_player->m_nextManeuver = c_maneuverAvoid;
 	}
 #else
@@ -1638,7 +1638,7 @@ MechS32 ManeuverCircle(Player* p_player, MechS16 p_target)
 }
 
 #ifdef MW2_PONG_MANEUVER
-// The early Mercenaries build's maneuver 13 (player type 7's table): ManeuverCircle's, without giving up
+// The early Mercenaries build's maneuver 13 (player type 8's table): ManeuverCircle's, without giving up
 // the goal.
 // FUNCTION: MW2PREMERCS 0x1004da17
 MechS32 ManeuverPong(Player* p_player, MechS16 p_target)
