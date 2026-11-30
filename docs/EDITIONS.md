@@ -615,7 +615,7 @@ Every edition that has one of these has them all, so no binary separates one fro
 | `MW2_EXTERNAL_HEAT` |  |  | yes |  |  |  | yes |  | 3 | Mechs take heat from outside (Mech::m_externalHeat, which the radius damage adds to and CalculateHeat adds to the frame's heat) |
 | `MW2_MECH_SECOND_FLAGS` |  |  | yes |  |  |  | yes |  | 2 | Mechs have a second word of flags (Mech::m_unk0x112, whose bit 0 UpdateShot sets for a NARC hit) |
 | `MW2_FOURTEEN_WEAPON_SLOTS` |  |  | yes |  |  |  | yes |  | 7 | Mechs have 14 weapon slots, not 10 (WEAPON_SLOT_COUNT) |
-| `MW2_PILOT_TABLE` |  |  | yes |  |  |  | yes |  | 12 | An AI player whose gunnery is above 6 takes its skills from a table of pilots, with two more values and a flag the AI's fire decisions test (Player::m_groupFire, m_range, m_maneuverTable) |
+| `MW2_PILOT_TABLE` |  |  | yes |  |  |  | yes |  | 13 | An AI player whose gunnery is above 6 takes its skills from a table of pilots, with two more values and a flag the AI's fire decisions test (Player::m_groupFire, m_range, m_maneuverTable) |
 | `MW2_STATIC_MANEUVER_TABLES` |  |  | yes |  |  |  | yes |  | 7 | The maneuver tables are data, five of them the pilot table's, and each player has its table and a range (Player::m_maneuverTable, m_range: InitializeManeuvers) |
 | `MW2_AI_FLAGS_INT` |  |  | yes |  |  |  | yes |  | 4 | *Representation.* A player's AI flags are an int, not a short (PlayerAi::m_flags) |
 | `MW2_CHAT_KEY` |  |  | yes |  |  |  | yes |  | 2 | The CHAT_MODE game key, action 66: the later actions are one higher (GAME_KEY_ACTION) |
@@ -689,7 +689,7 @@ Every edition that has one of these has them all, so no binary separates one fro
 | `MW2_WEATHER_RECORD` |  |  | yes |  |  |  |  |  | 6 | A BWD stream's WTHR record starts rain or snow (StartPrecipitation, premercs/precipitation.c) |
 | `MW2_AI_LEAD_TARGET` |  |  | yes |  |  |  |  |  | 3 | The AI leads its target when Player::m_leadsTarget is set (LeadAITarget: where the target will be when the shot reaches it), fires below its pilot's heat limit and locks on by its lock chance (RollAILock), and decides the group's fire apart (DecideAIGroupFire) |
 | `MW2_SOUND_CONFIG_DEFAULTS` |  |  | yes |  |  |  |  |  | 1 | LoadSndCfg makes default sound settings (full volumes, every detail on, mcga.dll) when it can't read MW2SND.CFG, where the later builds clear them |
-| `MW2_PILOT_SKILLS` |  |  | yes |  |  |  |  |  | 10 | The pilot table is indexed by the gpspec's seventh AI parameter (Player::m_pilotIndex) and gives a mech's AI its maneuver table, range, group fire, heat limit, lock chance and aim (InitializePilot); there are 17 maneuver tables, the pilot table's from 9 on |
+| `MW2_PILOT_SKILLS` |  |  | yes |  |  |  |  |  | 9 | The pilot table is indexed by the gpspec's seventh AI parameter (Player::m_pilotIndex) and gives a mech's AI its maneuver table, range, group fire, heat limit, lock chance and aim (InitializePilot); there are 17 maneuver tables, the pilot table's from 9 on |
 | `MW2_PONG_MANEUVER` |  |  | yes |  |  |  |  |  | 7 | Maneuver 13, "pong" (ManeuverPong, in player type 8's table), closes on the target as ManeuverCircle does |
 | `MW2_LOG_GROUP_FIRE` |  |  | yes |  |  |  |  |  | 3 | The AI log marks a player firing its group as well as its weapon (LogPlayerStatusLines) |
 | `MW2_PAUSE_UNTIL_KEY` |  |  | yes |  |  |  |  |  | 2 | PauseUntilKey pauses with 1.1's pause sound and the banner until a key is pressed |
@@ -904,7 +904,7 @@ Every edition that has one of these has them all, so no binary separates one fro
 - `MW2_EXTERNAL_HEAT`: `MW2/include/mech.h`: `Mech`; `MW2/src/mechclass.c`: file scope; `MW2/src/mechdamage.c`: the definition of `CalculateHeat`
 - `MW2_MECH_SECOND_FLAGS`: `MW2/include/mech.h`: `Mech`; `MW2/src/mechclass.c`: file scope
 - `MW2_FOURTEEN_WEAPON_SLOTS`: `MW2/include/cockpitpanel.h`: `enum`; `MW2/include/weaponslot.h`: file scope; `MW2/src/cockpitpanels.c`: file scope (4); `MW2/src/config.c`: `LoadCptFile`
-- `MW2_PILOT_TABLE`: `MW2/include/aiweapons.h`: file scope; `MW2/include/players.h`: `Player` (2); `MW2/src/ai.c`: `InitializeAI` (3), file scope (2); `MW2/src/aiweapons.c`: `RunAIWeapons`, the definition of `DecideAIFire`, the definition of `GroupAIWeapons`; `MW2/src/poolsizes.c`: `BuildStaticMemoryTable`
+- `MW2_PILOT_TABLE`: `MW2/include/aiweapons.h`: file scope; `MW2/include/players.h`: `Player` (2); `MW2/src/ai.c`: `InitializeAI` (3), file scope (3); `MW2/src/aiweapons.c`: `RunAIWeapons`, the definition of `DecideAIFire`, the definition of `GroupAIWeapons`; `MW2/src/poolsizes.c`: `BuildStaticMemoryTable`
 - `MW2_STATIC_MANEUVER_TABLES`: `MW2/include/maneuvers.h`: file scope; `MW2/src/maneuvers.c`: `ChooseManeuver`, `ManeuverStupid`, file scope (3), the definition of `InitializeManeuvers`
 - `MW2_AI_FLAGS_INT`: `MW2/include/playerai.h`: `PlayerAi`; `MW2/src/ai.c`: `AssignStarObjective`, `LeadStar`, file scope
 - `MW2_CHAT_KEY`: `MW2/src/gamekeys.c`: `RunGameKey`; `MW2/src/inputmap.c`: `g_gameKeyNames`
@@ -982,7 +982,7 @@ Every edition that has one of these has them all, so no binary separates one fro
 - `MW2_WEATHER_RECORD`: `MW2/src/simmain.c`: `SimMain` (2), file scope; `MW2/src/world.c`: `BwdExecuteStream`, file scope (2)
 - `MW2_AI_LEAD_TARGET`: `MW2/include/aiweapons.h`: file scope; `MW2/src/aiweapons.c`: file scope, the definitions of `DecideAIFire`, `DecideAIGroupFire`, `LeadAITarget`, `RollAILock`, `RunAIWeapons`, `RunAIWeaponsDirect`, `RunAIWeaponsLeading`
 - `MW2_SOUND_CONFIG_DEFAULTS`: `MW2/src/config.c`: the definition of `LoadSndCfg`
-- `MW2_PILOT_SKILLS`: `MW2/include/maneuvers.h`: file scope; `MW2/src/ai.c`: file scope (3), the definitions of `InitializeAI`, `InitializePilot`; `MW2/src/maneuvers.c`: `ManeuverStupid` (2), file scope (3)
+- `MW2_PILOT_SKILLS`: `MW2/include/maneuvers.h`: file scope; `MW2/src/ai.c`: file scope (2), the definitions of `InitializeAI`, `InitializePilot`; `MW2/src/maneuvers.c`: `ManeuverStupid` (2), file scope (3)
 - `MW2_PONG_MANEUVER`: `MW2/include/maneuvers.h`: `enum`, file scope; `MW2/src/ai.c`: `g_aiBehaviorNames`, file scope; `MW2/src/maneuvers.c`: `StartManeuver`, file scope, the definition of `ManeuverPong`
 - `MW2_LOG_GROUP_FIRE`: `MW2/src/ai.c`: `LogPlayerStatusLines` (3)
 - `MW2_PAUSE_UNTIL_KEY`: `MW2/src/pausebanner.c`: file scope, the definition of `PauseUntilKey`
