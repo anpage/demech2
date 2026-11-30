@@ -84,6 +84,12 @@ python ../tools/check_units.py --target MW2SHELL
 python ../tools/check_addresses.py --target MW2SHELL
 python tools/check_addresses.py --ratchet <the base branch's check_addresses_expected.txt>
 
+# The tables' lengths (from build/): no table is shorter than the count stored with its address
+# (tools/check_counts_pairs.txt says what each count is), and a report of the original's nonzero data
+# that follows a known global and nothing covers
+python ../tools/check_counts.py --target MW2SHELL
+python ../tools/report_uncovered.py --target MW2SHELL [--tails]
+
 # The imports (from build/): the build's import table against the original's, and the imports each
 # function uses, game code and library
 python ../tools/check_imports.py --target MW2SHELL
@@ -121,7 +127,7 @@ python tools/edition_sites.py --doc              # rewrite the generated part of
 python tools/edition_sites.py --check            # the table, the sources and docs/EDITIONS.md agree, as CI checks
 
 # The tools' own tests (from the repository root): where they find an annotated function's definition, and
-# check_addresses' rules
+# the rules of check_addresses, check_counts and report_uncovered
 python -m unittest discover tools/tests
 
 # Assembly (from the repository root): every function and macro with __asm, _emit or naked is in
@@ -166,6 +172,8 @@ A `// GLOBAL:` marks the address of the pointer variable itself. If the variable
 Run `reccmp-datacmp` after adding/modifying globals with non-zero initial values to verify they match.
 
 **A global without an address is never compared.** datacmp reads only the globals annotated for the target and says nothing of the others, and certify compares code: three of the early Mercenaries build's menu settings had GBL's key numbers while every function was proven. CI fails on a global the build defines that has no address in the original (`tools/check_addresses.py`), unless `tools/check_addresses_expected.txt` lists it with the reason, and on a listed one that has an address now or is gone. Globals are told by their `g_` names, not their objects: the linker map lacks statics, puts C's tentative definitions under `<common>`, and doesn't exist for MECH2. The entries "not yet checked" (nearly all in the 3D editions) are a backlog, not explanations, and CI fails a PR that gives a target more of them: annotate the global, or say what the original has instead. So port a new edition's or feature's data along with its code. An address doesn't prove a global's size: datacmp compares only the size declared.
+
+**A table declared too short passes datacmp.** The early Mercenaries build's maneuver tables have 14 entries and were declared with 13. `tools/check_counts.py` (CI) takes every structure in the initialized globals that has a count (`m_count`, `m_itemCount`, `m_numEntries`…) and a pointer to another global, and fails when the table is shorter than the count. `tools/check_counts_pairs.txt` says, by structure, which counts are the table's length (`counts`, or `counts:<first>` when another member gives the first element) and which aren't (`unrelated`); a pair that isn't there fails, so add a new structure's. It can't see tables filled in at run time (1.1's and the 3D editions' maneuver tables), or types reccmp can't resolve (its summary counts them; only the Matrox edition has any). `tools/report_uncovered.py` lists the original's nonzero data after a known global that nothing covers: `tail` when nothing points to it (it may be the table's end), `object` when something does. It never fails, since most entries aren't a table's end: look for padding before an 8-aligned start (another object) and for the C runtime's data after the last unit's. A missing last row of zeros shows in neither, unless a count covers it.
 
 **Blocks of globals are one struct.** When the original reads, writes, copies or clears a run of globals as one unit (`fread(&first, 0x3c, 1, file)`), declare the run as a single struct global. Separate globals only sit together by accident, in the declared order and within one translation unit, and not at all in the modern-compiler builds; datacmp and reccmp compare symbol by symbol and pass either way. `SoundConfig g_soundConfig` (MW2SND.CFG) is the example. CI enforces this from both sides: `tools/check_block_sizes.py` checks the source's constant-size block calls against their objects, and `tools/check_block_layout.py` checks the original's block calls and inline `rep stos`/`rep movs` against the recompiled object at each address. The same tool fails on a global declared larger than the original's room for it before the next known address: in the original, code reaching its last elements touches the neighbour (the modifier bits in the last word of the key states, a NULL terminator the original's table doesn't have), and datacmp can't see that either.
 

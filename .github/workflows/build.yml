@@ -417,6 +417,30 @@ jobs:
           done
           exit $status
 
+      - name: Check Counts
+        if: ${{ steps.detection.conclusion == 'success' && always() }}
+        shell: bash
+        run: |
+          # Check Variables compares a global only as far as it is declared: no
+          # table may be shorter than the count stored with its address
+          # (tools/check_counts.py; what each count is: tools/check_counts_pairs.txt).
+          status=0
+          for entry in $TARGET_ENTRIES; do
+            python tools/check_counts.py --target "${entry%%:*}" || status=1
+          done
+          exit $status
+
+      - name: Report Uncovered Data
+        if: ${{ steps.detection.conclusion == 'success' && always() }}
+        shell: bash
+        run: |
+          # The original's nonzero data after a known global that nothing
+          # covers: a table declared too short, or data nobody has annotated
+          # (tools/report_uncovered.py). Findings don't fail the job: each needs a look.
+          for entry in $TARGET_ENTRIES; do
+            python tools/report_uncovered.py --target "${entry%%:*}"
+          done
+
       - name: Check Folding
         if: ${{ steps.detection.conclusion == 'success' && always() }}
         shell: bash

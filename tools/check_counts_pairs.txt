@@ -1,0 +1,19 @@
+# What the pairs of members that tools/check_counts.py finds are: <structure> <count> <pointer>
+# counts[:<first>]|unrelated  # why
+# counts: the count is the length of the table the pointer points to; with :<first>, of its part from the
+# element the member <first> gives. unrelated: the count is something else's.
+# The check fails on a pair that isn't here.
+
+ManeuverTable m_count m_entries counts  # ChooseManeuver
+PilotGroup m_count m_entries counts  # InitializeAI (GBL), InitializePilot (the early Mercenaries build)
+MenuScreen m_count m_buttons counts  # MW2SHELL's screens
+LancemateVoice m_ackCount m_lines counts:m_ackFirst  # speech.c
+LancemateVoice m_killCount m_lines counts:m_killFirst  # speech.c
+
+# m_lineCount gives the line spacing; these point to one object each, or to the pages left open.
+MenuDefinition m_lineCount m_target unrelated
+MenuDefinition m_lineCount m_pageStack unrelated
+MenuDefinition m_lineCount m_backgroundTarget unrelated
+MenuDefinition m_lineCount m_rootPage unrelated
+# The items follow in the page itself.
+MenuPage m_itemCount m_title unrelated
