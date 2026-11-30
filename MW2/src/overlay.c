@@ -64,6 +64,7 @@ MechS32 g_showPalette = 0;
 // GLOBAL: MW2 0x100a94a0
 // GLOBAL: MW2GBL 0x100b5ab8
 // GLOBAL: MW2PREMERCS 0x100beb08
+// GLOBAL: MW2MATROX 0x100bcc18
 MechS32 g_unk0x100a94a0 = 0;
 
 // The row MonoPrint last wrote to; MonoClear resets it and its neighbours to the top row.
@@ -130,6 +131,7 @@ MechS32 g_showFrameRateMain = 0;
 // GLOBAL: MW2 0x100a94bc
 // GLOBAL: MW2GBL 0x100b5ad4
 // GLOBAL: MW2PREMERCS 0x100beb24
+// GLOBAL: MW2MATROX 0x100bcc34
 MechS32 g_unk0x100a94bc = 0;
 
 // Where the _MAIN readouts are drawn, in 16.16 fractions of the screen until
@@ -217,6 +219,7 @@ MechS32 g_showEyePositionMain = 0;
 // GLOBAL: MW2 0x100a94ec
 // GLOBAL: MW2GBL 0x100b5b04
 // GLOBAL: MW2PREMERCS 0x100beb54
+// GLOBAL: MW2MATROX 0x100bcc64
 MechS32 g_eyePositionShown = 0;
 
 // GLOBAL: MW2 0x100a94f0

@@ -803,7 +803,7 @@ InputSink g_inputSinks[] = {
 	{"torso_tilt_minus", &g_localSteering.m_torsoTiltMinus, 1, 0, 0, 0, 0, 0},
 	{"torso_tilt_reset", &g_localSteering.m_torsoTiltReset, 1, 0, 0, 0, 0, 0},
 #ifdef MW2_NARROW_TORSO_PAN
-	// The 3Dfx edition has other ranges for the torso pan and the throttle.
+	// The 3D editions and the early Mercenaries build have other ranges for the torso pan and the throttle.
 	{"torso_pan", &g_localSteering.m_torsoPan, 0, 0, -90, 90, 3, 0},
 #else
 	{"torso_pan", &g_localSteering.m_torsoPan, 0, 0, -140, 140, 3, 0},

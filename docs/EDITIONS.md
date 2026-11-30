@@ -328,6 +328,8 @@ Every edition that has one of these has them all, so no binary separates one fro
 | `MW2_BRIGHT_MAP_COLORS` |  | yes |  | yes | yes | yes |  | yes | 3 | The maps' colours are other (brighter) palette entries |
 | `MW2_COCKPIT_POINT_ONLY` |  | yes |  | yes | yes | yes |  | yes | 3 | The cockpit layout keeps only its point, and SetRes scales no gauge pane or point |
 | `MW2_UNRESOLVED_GAUGE_INDICES` |  | yes |  | yes | yes | yes |  | yes | 2 | LoadCockpitLayout doesn't map the gauge indices to functions |
+| `MW2_LAYOUT_GAUGE_FUNCTIONS` |  | yes |  | yes | yes | yes |  | yes | 5 | The map layouts hold their gauge functions from the start, not indices in g_cockpitGauges |
+| `MW2_MESSAGE_BACKGROUND_SHAPES` |  | yes |  | yes | yes | yes |  | yes | 1 | Message boxes' backgrounds are shape 0x4f, not 0x4c |
 | `MW2_DEBUG_OVERLAY_COLOR` |  | yes |  | yes | yes | yes |  | yes | 1 | The debug overlays' text is colour 0x52, not 0x4f |
 | `MW2_NO_EYE_POSITION_OVERLAY` |  | yes |  | yes | yes | yes |  | yes | 1 | No eye position overlay |
 | `MW2_NO_BOUNDING_SPHERES` |  | yes |  | yes | yes | yes |  | yes | 2 | No debug drawing of the shapes' bounding spheres |
@@ -367,6 +369,8 @@ Every edition that has one of these has them all, so no binary separates one fro
 
 | Feature | 1.1 | ATI | Pre-Mercs | S3 | Matrox | PowerVR | GBL | 3Dfx | Sites | What it does |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|--:|---|
+| `MW2_NARROW_TORSO_PAN` |  | yes | yes | yes | yes | yes |  | yes | 1 | The torso pan's range is -90 to 90 |
+| `MW2_NO_REVERSE_THROTTLE` |  | yes | yes | yes | yes | yes |  | yes | 1 | The throttle's range is 0 to 1024 |
 | `MW2_JOYINFOEX_UNCLEARED` |  | yes | yes | yes | yes | yes |  | yes | 1 | JoystickPoll neither clears its JOYINFOEX nor sets its size |
 
 ### The ATI, Pre-Mercs, Matrox and 3Dfx editions (`MW2_MATROX`, `MW2_3DFX`, `MW2_ATI`, `MW2_PREMERCS`)
@@ -427,11 +431,9 @@ Every edition that has one of these has them all, so no binary separates one fro
 | Feature | 1.1 | ATI | Pre-Mercs | S3 | Matrox | PowerVR | GBL | 3Dfx | Sites | What it does |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|--:|---|
 | `MW2_SLOPE_ONCE` |  | yes |  | yes |  | yes |  | yes | 2 | InitSlopeTables computes each slope once, for its cosine and its sine |
-| `MW2_MESSAGE_BACKGROUND_SHAPES` |  | yes |  | yes |  | yes |  | yes | 1 | Message boxes' backgrounds are shape 0x4f, not 0x4c |
 | `MW2_HIT_FEEDBACK_FLAG_CHECK` |  | yes |  | yes |  | yes |  | yes | 1 | No hit feedback for the local player while its flag 2 is set |
 | `MW2_NET_RETURN_ZERO` |  | yes |  | yes |  | yes |  | yes | 2 | FindSession and StopExternalIO return 0 where the others fall off the end |
 | `MW2_NO_NET_DEBUG_PRINTS` |  | yes |  | yes |  | yes |  | yes | 3 | NetSend and NetReceive log nothing |
-| `MW2_LAYOUT_GAUGE_FUNCTIONS` |  | yes |  | yes |  | yes |  | yes | 5 | The map layouts hold their gauge functions from the start, not indices in g_cockpitGauges |
 | `MW2_INLINE_HELPERS` |  | yes |  | yes |  | yes |  | yes | 12 | *Artefact.* The edition's headers define FixedMul16, FixedDiv16, MulDiv64, HashName and DebugBreakpoint __inline (its /Ox expands them in every caller), and MemCopy and MemSet are C |
 | `MW2_BLOCK_SCOPED_LOCALS` |  | yes |  | yes |  | yes |  | yes | 20 | *Artefact.* The edition's source declares some of UpdateMech's, LateUpdateMech's, DodgeShot's and the HUD brackets' locals in the blocks that use them, where VC++ 2.2 and 4.1 let them share the frame (1.1's and the Matrox edition's declare them at the top) |
 | `MW2_DODGE_SIDE_FIRST` |  | yes |  | yes |  | yes |  | yes | 3 | *Artefact.* DodgeShot picks the side before it divides the heading |
@@ -473,13 +475,6 @@ Every edition that has one of these has them all, so no binary separates one fro
 | `MW2_SKY_GROUND_COLORS` |  | yes |  |  |  |  |  | yes | 1 | DrawSkyAndGround sets the sky and ground palette entries |
 | `MW2_SKY_GROUND_ALL_CASES` |  | yes |  |  |  |  |  | yes | 1 | DrawSkyAndGround goes through the horizon's cases when it draws neither the sky nor the ground |
 | `MW2_DEBUG_LOG_FORMATS` |  | yes |  |  |  |  |  | yes | 1 | The debug log prints the sky's and the ground's colours on one line |
-
-### The ATI, Pre-Mercs, S3, PowerVR and 3Dfx editions (`MW2_3DFX`, `MW2_ATI`, `MW2_S3`, `MW2_POWERVR`, `MW2_PREMERCS`)
-
-| Feature | 1.1 | ATI | Pre-Mercs | S3 | Matrox | PowerVR | GBL | 3Dfx | Sites | What it does |
-|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|--:|---|
-| `MW2_NARROW_TORSO_PAN` |  | yes | yes | yes |  | yes |  | yes | 1 | The torso pan's range is -90 to 90 |
-| `MW2_NO_REVERSE_THROTTLE` |  | yes | yes | yes |  | yes |  | yes | 1 | The throttle's range is 0 to 1024 |
 
 ### The ATI, Pre-Mercs, GBL and 3Dfx editions (`MW2_3DFX`, `MW2_ATI`, `MW2_GBL`, `MW2_PREMERCS`)
 
@@ -758,6 +753,10 @@ Every edition that has one of these has them all, so no binary separates one fro
 - `MW2_BRIGHT_MAP_COLORS`: `MW2/src/cockpitlayouts.c`: file scope (3)
 - `MW2_COCKPIT_POINT_ONLY`: `MW2/include/cockpit.h`: file scope; `MW2/src/cockpit.c`: file scope; `MW2/src/setres.c`: `SetRes`
 - `MW2_UNRESOLVED_GAUGE_INDICES`: `MW2/src/cockpit.c`: `LoadCockpitLayout` (2)
+- `MW2_LAYOUT_GAUGE_FUNCTIONS`: `MW2/src/cockpitlayouts.c`: `g_largeMapLayout`, `g_satelliteLayout`, `g_smallMapLayout`, file scope; `MW2/src/targeting.c`: file scope
+- `MW2_MESSAGE_BACKGROUND_SHAPES`: `MW2/src/timedoverlays.c`: file scope
+- `MW2_NARROW_TORSO_PAN`: `MW2/src/inputmap.c`: `g_inputSinks`
+- `MW2_NO_REVERSE_THROTTLE`: `MW2/src/inputmap.c`: `g_inputSinks`
 - `MW2_DEBUG_OVERLAY_COLOR`: `MW2/src/overlay.c`: file scope
 - `MW2_NO_EYE_POSITION_OVERLAY`: `MW2/src/overlay.c`: `DrawDebugOverlays`
 - `MW2_NO_BOUNDING_SPHERES`: `MW2/src/render.c`: `DrawScene`, the definition of `DrawBoundingSpheres`
@@ -818,15 +817,11 @@ Every edition that has one of these has them all, so no binary separates one fro
 - `MW2_SKY_DEFAULTS_AT_END`: `MW2/src/polydraw.c`: `LoadSkyGroundSettings`
 - `MW2_SKY_GROUND_COLORS`: `MW2/src/polydraw.c`: `DrawSkyAndGround`
 - `MW2_SKY_GROUND_ALL_CASES`: `MW2/src/polydraw.c`: `DrawSkyAndGround`
-- `MW2_MESSAGE_BACKGROUND_SHAPES`: `MW2/src/timedoverlays.c`: file scope
 - `MW2_OUTLINE_CLEARS_FLAGS`: `MW2/src/depthsort.c`: `DrawQueuedPolygon`
-- `MW2_NARROW_TORSO_PAN`: `MW2/src/inputmap.c`: `g_inputSinks`
-- `MW2_NO_REVERSE_THROTTLE`: `MW2/src/inputmap.c`: `g_inputSinks`
 - `MW2_HIT_FEEDBACK_FLAG_CHECK`: `MW2/src/shots.c`: `UpdateShot`
 - `MW2_NET_RETURN_ZERO`: `MW2/src/network.c`: `FindSession`, `StopExternalIO`
 - `MW2_NO_NET_DEBUG_PRINTS`: `MW2/src/netio.c`: `NetReceive`, `NetSend` (2)
 - `MW2_NO_STATE_7_POWER_TEST`: `MW2/src/gamekeys.c`: `RunGameKey`
-- `MW2_LAYOUT_GAUGE_FUNCTIONS`: `MW2/src/cockpitlayouts.c`: `g_largeMapLayout`, `g_satelliteLayout`, `g_smallMapLayout`, file scope; `MW2/src/targeting.c`: file scope
 - `MW2_INLINE_HELPERS`: `MW2/include/debugbreak.h`: the definition of `DebugBreakpoint`; `MW2/include/fixeddiv.h`: the definition of `FixedDiv16`; `MW2/include/fixedmul.h`: the definition of `FixedMul16`; `MW2/include/muldiv.h`: the definition of `MulDiv64`; `MW2/include/namehash.h`: the definition of `HashName`; `MW2/src/debugbreak.c`: the definition of `DebugBreakpoint`; `MW2/src/fixeddiv.c`: the definition of `FixedDiv16`; `MW2/src/fixedmul.c`: the definition of `FixedMul16`; `MW2/src/loadres.c`: `MemCopy`, `MemSet`; `MW2/src/muldiv.c`: the definition of `MulDiv64`; `MW2/src/namehash.c`: the definition of `HashName`
 - `MW2_BLOCK_SCOPED_LOCALS`: `MW2/src/hud.c`: `DrawObjectBrackets` (4), `DrawPlayerBrackets` (3); `MW2/src/maneuvers.c`: `DodgeShot` (5); `MW2/src/mechclass.c`: `LateUpdateMech` (2), `UpdateMech` (6)
 - `MW2_DRAG_DIVIDED_ONCE`: `MW2/src/mechclass.c`: `UpdateMech`
