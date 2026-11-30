@@ -85,6 +85,7 @@ MechChar* g_supAnimShapeName = NULL;
 // The first 16 palette entries in single player.
 // GLOBAL: MW2 0x100a0168
 // GLOBAL: MW2GBL 0x100b2d68
+// GLOBAL: MW2PREMERCS 0x100b0100
 // GLOBAL: MW2MATROX 0x100a8668
 // GLOBAL: MW23DFX 0x1024a868
 // GLOBAL: MW2ATI 0x1017ecc0

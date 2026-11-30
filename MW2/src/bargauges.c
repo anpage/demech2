@@ -89,10 +89,12 @@ undefined4 g_unk0x100a831c = 0;
 // GLOBAL: MW2POWERVR 0x101abaa0
 EasedValue g_jumpFuelBarLevel = {0, 0, 1};
 
+#ifndef MW2_MFD_PANELS
 // GLOBAL: MW2 0x100a832c
 // GLOBAL: MW2GBL 0x100b594c
 // GLOBAL: MW23DFX 0x1024c854
 undefined4 g_unk0x100a832c = 0;
+#endif
 
 #ifdef MW2_MFD_PANELS
 // The early Mercenaries build keeps each MFD's gauges in the panel (CockpitPanel::m_throttleSize

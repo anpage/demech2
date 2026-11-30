@@ -333,6 +333,7 @@ MechChar g_joinFormationItem[] = "Join Formation";
 
 // GLOBAL: MW2 0x100a7400
 // GLOBAL: MW2GBL 0x1009f4e8
+// GLOBAL: MW2PREMERCS 0x100c1fc0
 MechChar g_disengageItem[] = "Disengage";
 
 // GLOBAL: MW2 0x100a7410
@@ -705,6 +706,7 @@ MenuControl g_defendControl = {2, 0, &g_noChoices, 0, SetControlSlot, NULL, NULL
 
 // GLOBAL: MW2 0x100a7898
 // GLOBAL: MW2GBL 0x1009f980
+// GLOBAL: MW2PREMERCS 0x100c2458
 MenuControl g_disengageControl = {2, 0, &g_noChoices, 0, SetControlSlot, NULL, NULL, OrderDisengage, NULL};
 
 // GLOBAL: MW2 0x100a78c0

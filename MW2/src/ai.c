@@ -150,6 +150,7 @@ MechS32 g_debugListedStar = -1;
 
 // GLOBAL: MW2 0x100a8908
 // GLOBAL: MW2GBL 0x100b5d50
+// GLOBAL: MW2PREMERCS 0x100b0dd8
 // GLOBAL: MW2MATROX 0x100bb020
 AiName g_aiMessageNames[8] = {
 	{"NO_MESSAGE", c_aiMessageNone},
@@ -164,6 +165,7 @@ AiName g_aiMessageNames[8] = {
 
 // GLOBAL: MW2 0x100a8948
 // GLOBAL: MW2GBL 0x100b5d90
+// GLOBAL: MW2PREMERCS 0x100b0e18
 // GLOBAL: MW2MATROX 0x100bb060
 AiName g_aiTransitionNames[7] = {
 	{"T_NULL", c_aiTransitionNull},
@@ -244,6 +246,7 @@ AiName g_aiSymbolicTargetNames[7] = {
 
 // GLOBAL: MW2 0x100a8a90
 // GLOBAL: MW2GBL 0x100b5ed8
+// GLOBAL: MW2PREMERCS 0x100b0f60
 // GLOBAL: MW2MATROX 0x100bb1a8
 AiName g_aiTargetTypeNames[3] = {
 	{"nv", c_aiTargetNav},
@@ -267,6 +270,7 @@ AiName g_aiTargetTypeLetters[3] = {
 
 // GLOBAL: MW2 0x100a8ac0
 // GLOBAL: MW2GBL 0x100b5f08
+// GLOBAL: MW2PREMERCS 0x100b0f90
 // GLOBAL: MW2MATROX 0x100bb1d8
 // GLOBAL: MW23DFX 0x1024b7d8
 // GLOBAL: MW2ATI 0x1017fb58
@@ -280,6 +284,7 @@ AiName g_shapeKindNames[3] = {
 
 // GLOBAL: MW2 0x100a8ad8
 // GLOBAL: MW2GBL 0x100b5f20
+// GLOBAL: MW2PREMERCS 0x100b0fa8
 // GLOBAL: MW2MATROX 0x100bb1f0
 AiName g_playerTypeNames[9] = {
 	{"GP_NULL", 0},
@@ -615,6 +620,11 @@ PilotGroup g_pilotGroups[1] = {{4, g_pilotEntries}};
 // GLOBAL: MW2POWERVR 0x101aad74
 MechS32 g_lairdoCheat = 0;
 
+#ifdef MW2_RESOLVE_NEAREST_FLAG
+// Nothing refers to it in the early Mercenaries build (Player::m_unk0x1a0 replaced it).
+// GLOBAL: MW2PREMERCS 0x100b1418
+MechS32 g_aiSpreadTargets = 0;
+#else
 // GLOBAL: MW2 0x100a90b8
 // GLOBAL: MW2GBL 0x100b63ec
 // GLOBAL: MW2MATROX 0x100bb7d0
@@ -623,6 +633,7 @@ MechS32 g_lairdoCheat = 0;
 // GLOBAL: MW2S3 0x10064978
 // GLOBAL: MW2POWERVR 0x101aad78
 MechS32 g_aiSpreadTargets = 1;
+#endif
 
 // GLOBAL: MW2 0x100a90c0
 // GLOBAL: MW2GBL 0x100b63f4

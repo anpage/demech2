@@ -185,12 +185,22 @@ MechS32 g_showCompass = 1;
 
 // GLOBAL: MW2 0x100a5f2c
 // GLOBAL: MW2GBL 0x100b698c
+// GLOBAL: MW2PREMERCS 0x100b2fe8
 // GLOBAL: MW2MATROX 0x100a4e44
 // GLOBAL: MW23DFX 0x1024d134
 // GLOBAL: MW2ATI 0x101814b4
 // GLOBAL: MW2S3 0x100605b4
 // GLOBAL: MW2POWERVR 0x101ac4e4
 MechS32 g_showAltimeter = 1;
+
+#ifdef MW2_NO_HUD_ALTIMETER
+// The early Mercenaries build's, after g_showAltimeter: nothing refers to any of the three.
+// GLOBAL: MW2PREMERCS 0x100b2fec
+undefined4 g_unk0x100b2fec = 1;
+
+// GLOBAL: MW2PREMERCS 0x100b2ff0
+undefined4 g_unk0x100b2ff0 = 1;
+#endif
 
 #ifdef MW2_HUD_MARKER_LAG
 // Set while the target marker has a place kept (DrawTargetMarker), and the kind of target it marks.
