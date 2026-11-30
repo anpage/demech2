@@ -16,6 +16,7 @@ DECOMP_SIZE_ASSERT(SoundTableEntry, 0x08)
 // GLOBAL: MW2PREMERCS 0x100b3e90
 // GLOBAL: MW2MATROX 0x100a4110
 // GLOBAL: MW23DFX 0x1024e6a8
+// GLOBAL: MW2ATI 0x101829b8
 SoundTableEntry g_soundTable[0x8c] = {
 	{15, 80, 1, -1},   {14, 80, 1, -1},    {64, 80, 1, -1},   {327, 10, 1, -1},   {136, 80, -1, -1}, {118, 80, -1, -1},
 	{120, 80, -1, -1}, {121, 80, -1, -1},  {131, 80, -1, -1}, {135, 80, -1, -1},  {64, 80, -1, -1},  {75, 80, -1, -1},

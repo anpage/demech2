@@ -72,6 +72,7 @@ MechS32 g_animInitialized = -2;
 // GLOBAL: MW2PREMERCS 0x100b3c74
 // GLOBAL: MW2MATROX 0x100aa1bc
 // GLOBAL: MW23DFX 0x1024e484
+// GLOBAL: MW2ATI 0x10182794
 // GLOBAL: MW2S3 0x100650ac
 MechS32 g_lumaResourceId = 0;
 
@@ -105,6 +106,15 @@ MechS32 g_animSetUsed = 0;
 // GLOBAL: MW2POWERVR 0x101ad7dc
 MechS32 g_animSetIsSequence = 0;
 
+// GLOBAL: MW2 0x100ad29c
+// GLOBAL: MW2GBL 0x1009ef3c
+// GLOBAL: MW2PREMERCS 0x100b3c84
+// GLOBAL: MW2MATROX 0x100aa1cc
+// GLOBAL: MW2ATI 0x101827a4
+// GLOBAL: MW2S3 0x100650bc
+// GLOBAL: MW2POWERVR 0x101ad7e0
+MechU16* g_lumaTables = NULL;
+
 #ifdef MW2_A3D
 // The accelerated editions' tint of the animated textures, for the palettes 0xc, 0x10 and 0x11
 // (StartPaletteFade): whether it is on, and its color.
@@ -116,16 +126,12 @@ MechS32 g_animSetIsSequence = 0;
 MechS32 g_unk0x100aa1d0 = 0;
 #endif
 
-// GLOBAL: MW2 0x100ad29c
-// GLOBAL: MW2GBL 0x1009ef3c
-// GLOBAL: MW2PREMERCS 0x100b3c84
-MechU16* g_lumaTables = NULL;
-
 // GLOBAL: MW2 0x100ad2a0
 // GLOBAL: MW2GBL 0x1009ef40
 // GLOBAL: MW2PREMERCS 0x100b3c88
 // GLOBAL: MW2MATROX 0x100aa1d8
 // GLOBAL: MW23DFX 0x1024e498
+// GLOBAL: MW2ATI 0x101827b0
 MechS32 g_preloadCels[] = {
 #ifdef MW2_PRJ_CEL_IDS
 	// The Matrox edition's resource file numbers the cels differently.

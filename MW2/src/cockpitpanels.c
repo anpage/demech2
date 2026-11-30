@@ -455,6 +455,7 @@ undefined4 g_cockpitPanelLightUpTimes[c_panelCount] = {0x16a, 0xb5,  0xb5,  0x21
 // GLOBAL: MW2PREMERCS 0x100b26b8
 // GLOBAL: MW2MATROX 0x100b1910
 // GLOBAL: MW23DFX 0x1024cd50
+// GLOBAL: MW2ATI 0x101810d0
 // GLOBAL: MW2S3 0x10076aa0
 MechS32 g_lastWarningPowerState = 0;
 
@@ -463,6 +464,7 @@ MechS32 g_lastWarningPowerState = 0;
 // GLOBAL: MW2PREMERCS 0x100b26bc
 // GLOBAL: MW2MATROX 0x100b1914
 // GLOBAL: MW23DFX 0x1024cd54
+// GLOBAL: MW2ATI 0x101810d4
 // GLOBAL: MW2S3 0x10076aa4
 MechS32 g_lockedTonePlayed = 0;
 
@@ -471,6 +473,7 @@ MechS32 g_lockedTonePlayed = 0;
 // GLOBAL: MW2PREMERCS 0x100b26c0
 // GLOBAL: MW2MATROX 0x100b1918
 // GLOBAL: MW23DFX 0x1024cd58
+// GLOBAL: MW2ATI 0x101810d8
 // GLOBAL: MW2S3 0x10076aa8
 MechS32 g_lockingTonePlayed = 0;
 

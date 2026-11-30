@@ -186,6 +186,7 @@ MechChar g_smallMapRangeLabel[4] = "R: ";
 // GLOBAL: MW2GBL 0x100b00c8
 // GLOBAL: MW2PREMERCS 0x100af358
 // GLOBAL: MW2MATROX 0x100bce00
+// GLOBAL: MW2ATI 0x1017e0a0
 MechChar g_smallMapBearingLabel[12] = "Bearing: ";
 
 // GLOBAL: MW2 0x100aabec
@@ -212,6 +213,7 @@ MechChar g_largeMapRangeLabel[8] = "R: ";
 // GLOBAL: MW2GBL 0x100b00e0
 // GLOBAL: MW2PREMERCS 0x100af370
 // GLOBAL: MW2MATROX 0x100bce18
+// GLOBAL: MW2ATI 0x1017e0b8
 MechChar g_largeMapBearingLabel[12] = "Bearing: ";
 
 // GLOBAL: MW2 0x100aac04

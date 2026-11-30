@@ -20,6 +20,7 @@
 // GLOBAL: MW2GBL 0x1009e368
 // GLOBAL: MW2PREMERCS 0x100c64d0
 // GLOBAL: MW2MATROX 0x100a8168
+// GLOBAL: MW2ATI 0x10198e70
 MechChar g_gameCtrlItem[] = "Game Ctrl";
 
 // GLOBAL: MW2 0x100aa880
@@ -66,6 +67,7 @@ MechChar g_hudItem[] = "HUD";
 // GLOBAL: MW2GBL 0x1009e3b8
 // GLOBAL: MW2PREMERCS 0x100c6520
 // GLOBAL: MW2MATROX 0x100a81b8
+// GLOBAL: MW2ATI 0x10198ec0
 // GLOBAL: MW2POWERVR 0x101c4238
 MechChar g_autoThermOverrideItem[] = "Auto Therm Override";
 
@@ -116,6 +118,7 @@ MenuControl g_hudControl =
 // GLOBAL: MW2GBL 0x1009e458
 // GLOBAL: MW2PREMERCS 0x100c65c0
 // GLOBAL: MW2MATROX 0x100a8258
+// GLOBAL: MW2ATI 0x10198f60
 // GLOBAL: MW2POWERVR 0x101c42d8
 MenuControl g_overrideShutdownControl =
 	{3, 0, &g_offOnChoices, GAME_KEY_ACTION(64), NULL, GetSystemSetting, NULL, SetSystemSetting, NULL};

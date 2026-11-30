@@ -23,6 +23,7 @@ enum ScreenshotState {
 // GLOBAL: MW2PREMERCS 0x100beabc
 // GLOBAL: MW2MATROX 0x100ae2b0
 // GLOBAL: MW23DFX 0x1025940c
+// GLOBAL: MW2ATI 0x1018d71c
 MechS32 g_screenshotState = c_screenshotIdle;
 
 // GLOBAL: MW2 0x100c75e0

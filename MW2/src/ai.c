@@ -152,6 +152,7 @@ MechS32 g_debugListedStar = -1;
 // GLOBAL: MW2GBL 0x100b5d50
 // GLOBAL: MW2PREMERCS 0x100b0dd8
 // GLOBAL: MW2MATROX 0x100bb020
+// GLOBAL: MW2ATI 0x1017f828
 AiName g_aiMessageNames[8] = {
 	{"NO_MESSAGE", c_aiMessageNone},
 	{"M_PROX", c_aiMessageProx},
@@ -167,25 +168,26 @@ AiName g_aiMessageNames[8] = {
 // GLOBAL: MW2GBL 0x100b5d90
 // GLOBAL: MW2PREMERCS 0x100b0e18
 // GLOBAL: MW2MATROX 0x100bb060
-AiName g_aiTransitionNames[7] = {
+// GLOBAL: MW2ATI 0x1017f8a8
+AiName g_aiTransitionNames[6] = {
 	{"T_NULL", c_aiTransitionNull},
 	{"T_CLEAR_STACK", c_aiTransitionClearStack},
 	{"T_PUSH", c_aiTransitionPush},
 	{"T_POP", c_aiTransitionPop},
 	{"T_NOTIFY", c_aiTransitionNotify},
 	{"T_EVALUATE", c_aiTransitionEvaluate},
-	{"nothing", -1},
 };
 
-// GLOBAL: MW2 0x100a8980
-// GLOBAL: MW2GBL 0x100b5dc8
-// GLOBAL: MW2PREMERCS 0x100b0e50
-// GLOBAL: MW2MATROX 0x100bb098
-// GLOBAL: MW23DFX 0x1024b5d0
-// GLOBAL: MW2ATI 0x1017f950
-// GLOBAL: MW2S3 0x10064240
-// GLOBAL: MW2POWERVR 0x101aa720
-AiName g_aiStateNames[13] = {
+// GLOBAL: MW2 0x100a8978
+// GLOBAL: MW2GBL 0x100b5dc0
+// GLOBAL: MW2PREMERCS 0x100b0e48
+// GLOBAL: MW2MATROX 0x100bb090
+// GLOBAL: MW23DFX 0x1024b5c8
+// GLOBAL: MW2ATI 0x1017f948
+// GLOBAL: MW2S3 0x10064238
+// GLOBAL: MW2POWERVR 0x101aa718
+AiName g_aiStateNames[14] = {
+	{"nothing", -1},
 	{"idle", c_aiStateIdle},
 	{"avoid", c_aiStateAvoid},
 	{"target", c_aiStateTarget},
@@ -248,6 +250,7 @@ AiName g_aiSymbolicTargetNames[7] = {
 // GLOBAL: MW2GBL 0x100b5ed8
 // GLOBAL: MW2PREMERCS 0x100b0f60
 // GLOBAL: MW2MATROX 0x100bb1a8
+// GLOBAL: MW2ATI 0x1017fb08
 AiName g_aiTargetTypeNames[3] = {
 	{"nv", c_aiTargetNav},
 	{"gp", c_aiTargetPlayer},
@@ -286,6 +289,7 @@ AiName g_shapeKindNames[3] = {
 // GLOBAL: MW2GBL 0x100b5f20
 // GLOBAL: MW2PREMERCS 0x100b0fa8
 // GLOBAL: MW2MATROX 0x100bb1f0
+// GLOBAL: MW2ATI 0x1017fbe0
 AiName g_playerTypeNames[9] = {
 	{"GP_NULL", 0},
 	{"GP_MW2MECH", 1},
@@ -382,6 +386,7 @@ AiName g_aiBehaviorNames[AI_BEHAVIOR_NAME_COUNT] = {
 // GLOBAL: MW2GBL 0x100b6090
 // GLOBAL: MW2PREMERCS 0x100b1120
 // GLOBAL: MW2MATROX 0x100bb360
+// GLOBAL: MW2ATI 0x1017fe20
 MechS16 g_invalidTargetLogCount = 0;
 
 // GLOBAL: MW2 0x100a8f38
@@ -649,6 +654,7 @@ MechS32 g_localStarAssigned = 0;
 // GLOBAL: MW2GBL 0x100b6578
 // GLOBAL: MW2PREMERCS 0x100b16a8
 // GLOBAL: MW2MATROX 0x100bb7e0
+// GLOBAL: MW2ATI 0x1017ffb8
 // GLOBAL: MW2S3 0x10064988
 // GLOBAL: MW2POWERVR 0x101aad88
 AiStateFn g_aiStateFns[14] = {
@@ -2700,7 +2706,7 @@ void EnterAIState(Player* p_player, MechU16 p_state)
 			g_currentClock,
 			logged->m_player->m_team,
 			logged->m_player->m_index,
-			g_aiStateNames[logged->m_player->m_ai.m_state].m_name,
+			g_aiStateNames[logged->m_player->m_ai.m_state + 1].m_name,
 			targetType,
 			logged->m_player->m_ai.m_target & 0xff,
 			goalType,

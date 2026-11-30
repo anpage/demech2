@@ -12,7 +12,6 @@ MW2GBL g_unk0x100ba68c  # not yet checked
 MW2PREMERCS g_unk0x100a9474  # not yet checked
 MW2PREMERCS g_unk0x100ba68c  # not yet checked
 MW2MATROX g_unk0x100a9474  # nothing uses it; no room between g_bwdNames and g_debugSlot
-MW2MATROX g_lumaTables  # nothing uses it; the zero word at 0x100aa1d4, before the aligned g_preloadCels, may be it or padding
 MW2MATROX g_pulseInset  # only DrawPulsingFrame uses it, which the original doesn't have; no room between g_textMargins and g_localStar
 MW2MATROX g_pulseColor  # only DrawPulsingFrame uses it, which the original doesn't have; no room between g_textMargins and g_localStar
 MW2MATROX g_pulseTime  # only DrawPulsingFrame uses it, which the original doesn't have; no room between g_textMargins and g_localStar
@@ -49,7 +48,7 @@ MW23DFX g_aiStateFns  # not yet checked
 MW23DFX g_unk0x100a2bf4  # not yet checked
 MW23DFX g_unk0x100ba694  # not yet checked
 MW23DFX g_unk0x100adeec  # not yet checked
-MW23DFX g_lumaTables  # not yet checked
+MW23DFX g_lumaTables  # nothing uses it; no room between g_animSetIsSequence and g_unk0x100aa1d0
 MW23DFX g_unk0x100a96ec  # not yet checked
 MW23DFX g_unk0x100a9774  # not yet checked
 MW23DFX g_unk0x100a97cc  # not yet checked
@@ -108,229 +107,40 @@ MW23DFX g_outlineRemap  # not yet checked
 MW23DFX g_animFiles  # not yet checked
 MW23DFX g_sqrtTable  # not yet checked
 MW23DFX g_sqrtTableData  # not yet checked
-MW2ATI g_artResolutionSuffixes  # not yet checked
-MW2ATI g_unk0x100adef4  # not yet checked
-MW2ATI g_unk0x100adf0c  # not yet checked
-MW2ATI g_savedFrameDrawCallback  # not yet checked
-MW2ATI g_savedShowCrosshair  # not yet checked
-MW2ATI g_hudSettingsSaved  # not yet checked
-MW2ATI g_cockpitGauges  # not yet checked
-MW2ATI g_unk0x100ae424  # not yet checked
-MW2ATI g_initDrawModeParam2  # not yet checked
-MW2ATI g_bannerName  # not yet checked
-MW2ATI g_framePane  # not yet checked
-MW2ATI g_hasLightObject  # not yet checked
-MW2ATI g_lightFollowsObject  # not yet checked
-MW2ATI g_lightObject  # not yet checked
-MW2ATI g_gdiColorTable  # not yet checked
-MW2ATI g_smallMapBearingLabel  # not yet checked
-MW2ATI g_largeMapBearingLabel  # not yet checked
-MW2ATI g_unk0x100b1cc4  # not yet checked
-MW2ATI g_pulseInset  # not yet checked
-MW2ATI g_pulseColor  # not yet checked
-MW2ATI g_pulseTime  # not yet checked
-MW2ATI g_pulseStep  # not yet checked
-MW2ATI g_soundDelayPerUnit  # not yet checked
-MW2ATI g_unk0x100ba608  # not yet checked
-MW2ATI g_daysPerYear  # not yet checked
-MW2ATI g_dayOfYear  # not yet checked
-MW2ATI g_clockPaused  # not yet checked
-MW2ATI g_unk0x100ba574  # not yet checked
-MW2ATI g_clockModeBeforePause  # not yet checked
-MW2ATI g_detachedTasks  # not yet checked
-MW2ATI g_remoteWaitTime  # not yet checked
-MW2ATI g_simModule  # not yet checked
-MW2ATI g_drawModeReady  # not yet checked
-MW2ATI g_shouldToggleFullscreen  # not yet checked
-MW2ATI g_desktopWidth  # not yet checked
-MW2ATI g_desktopHeight  # not yet checked
-MW2ATI g_rayBoxEntryBehind  # not yet checked
-MW2ATI g_aiMessageNames  # not yet checked
-MW2ATI g_aiTransitionNames  # not yet checked
-MW2ATI g_aiTargetTypeNames  # not yet checked
-MW2ATI g_playerTypeNames  # not yet checked
-MW2ATI g_invalidTargetLogCount  # not yet checked
-MW2ATI g_aiStateFns  # not yet checked
-MW2ATI g_localMechHidden  # not yet checked
-MW2ATI g_criticalHeatWarned  # not yet checked
-MW2ATI g_playerTypes  # not yet checked
-MW2ATI g_jumpJetDrag  # not yet checked
-MW2ATI g_slideSlope  # not yet checked
-MW2ATI g_unk0x100a2bf4  # not yet checked
-MW2ATI g_manualWeaponCycle  # not yet checked
-MW2ATI g_recenterLastHeading  # not yet checked
-MW2ATI g_lastMascRoll  # not yet checked
-MW2ATI g_ejectStarted  # not yet checked
-MW2ATI g_unk0x100a82fc  # not yet checked
-MW2ATI g_unk0x100a830c  # not yet checked
-MW2ATI g_unk0x100a831c  # not yet checked
-MW2ATI g_unk0x100a832c  # not yet checked
-MW2ATI g_lastWarningPowerState  # not yet checked
-MW2ATI g_lockedTonePlayed  # not yet checked
-MW2ATI g_lockingTonePlayed  # not yet checked
-MW2ATI g_announceTargetSide  # not yet checked
-MW2ATI g_targetFullNameTime  # not yet checked
-MW2ATI g_lastPanelTarget  # not yet checked
-MW2ATI g_targetPanelStatic  # not yet checked
-MW2ATI g_unk0x100ba694  # not yet checked
-MW2ATI g_inRepeat  # not yet checked
-MW2ATI g_repeatPass  # not yet checked
-MW2ATI g_nextBlock  # not yet checked
-MW2ATI g_defaultXform  # not yet checked
-MW2ATI g_unk0x100adeec  # not yet checked
-MW2ATI g_backgroundColor  # not yet checked
-MW2ATI g_horizonMapColor  # not yet checked
-MW2ATI g_brightenDamage  # not yet checked
-MW2ATI g_bandTexCoords  # not yet checked
-MW2ATI g_paneIndex  # not yet checked
-MW2ATI g_paletteCycleResource  # not yet checked
-MW2ATI g_lumaResourceId  # not yet checked
-MW2ATI g_lumaTables  # not yet checked
-MW2ATI g_preloadCels  # not yet checked
-MW2ATI g_trackDistance  # not yet checked
-MW2ATI g_trackMinDistance  # not yet checked
-MW2ATI g_trackMaxDistance  # not yet checked
-MW2ATI g_trackHeight  # not yet checked
-MW2ATI g_trackTurn  # not yet checked
-MW2ATI g_soundTable  # not yet checked
-MW2ATI g_unk0x100a96ec  # not yet checked
-MW2ATI g_unk0x100a9774  # not yet checked
-MW2ATI g_unk0x100a97cc  # not yet checked
-MW2ATI g_unk0x100a97f4  # not yet checked
-MW2ATI g_sampleTag  # not yet checked
-MW2ATI g_clockSynced  # not yet checked
-MW2ATI g_messagesReceived  # not yet checked
-MW2ATI g_unrecognizedMessages  # not yet checked
-MW2ATI g_debugSlot  # not yet checked
-MW2ATI g_debugSection  # not yet checked
-MW2ATI g_chatLength  # not yet checked
-MW2ATI g_gameKeyNames  # not yet checked
-MW2ATI g_screenshotState  # not yet checked
-MW2ATI g_strChr  # not yet checked
-MW2ATI g_strNxt  # not yet checked
-MW2ATI g_strHsh  # not yet checked
-MW2ATI g_colorTable  # not yet checked
-MW2ATI g_unk0x100a94a0  # not yet checked
-MW2ATI g_unk0x100a94bc  # not yet checked
-MW2ATI g_eyePositionShown  # not yet checked
-MW2ATI g_spinnerArrows  # not yet checked
-MW2ATI g_resTagXyc  # not yet checked
-MW2ATI g_resTagMenu  # not yet checked
-MW2ATI g_resTagDisp  # not yet checked
-MW2ATI g_resTagXmid  # not yet checked
-MW2ATI g_resTagText  # not yet checked
-MW2ATI g_resTagVpt  # not yet checked
-MW2ATI g_resTagMpit  # not yet checked
-MW2ATI g_resTagVer  # not yet checked
-MW2ATI g_resTagLuma  # not yet checked
-MW2ATI g_resTagGif  # not yet checked
-MW2ATI g_resTagNtxt  # not yet checked
-MW2ATI g_resExtSfl  # not yet checked
-MW2ATI g_resExtXel  # not yet checked
-MW2ATI g_resExtXyc  # not yet checked
-MW2ATI g_resExtShp  # not yet checked
-MW2ATI g_resExtFnt  # not yet checked
-MW2ATI g_resExtMenuDll  # not yet checked
-MW2ATI g_resExtDispDll  # not yet checked
-MW2ATI g_resExtXmi  # not yet checked
-MW2ATI g_resExtCol  # not yet checked
-MW2ATI g_resExtTbl  # not yet checked
-MW2ATI g_resExtWtb  # not yet checked
-MW2ATI g_resExtXxt  # not yet checked
-MW2ATI g_resExtVpi  # not yet checked
-MW2ATI g_resExtPit  # not yet checked
-MW2ATI g_resExtBwd  # not yet checked
-MW2ATI g_resExtAit  # not yet checked
-MW2ATI g_resExtLum  # not yet checked
-MW2ATI g_resExtMus  # not yet checked
-MW2ATI g_resExtGif  # not yet checked
-MW2ATI g_resExtTxt  # not yet checked
-MW2ATI g_prjAlloc  # not yet checked
-MW2ATI g_randomIndex  # not yet checked
-MW2ATI g_normalRandomIndex  # not yet checked
-MW2ATI g_randomIndex2  # not yet checked
-MW2ATI g_normalRandomIndex2  # not yet checked
-MW2ATI g_loadHudFile  # not yet checked
-MW2ATI g_nextShotRecord  # not yet checked
-MW2ATI g_unk0x100a9474  # not yet checked
-MW2ATI g_faceIdCount  # not yet checked
-MW2ATI g_unk0x100ba68c  # not yet checked
-MW2ATI g_nextMangleBase  # not yet checked
-MW2ATI g_singleWeaponFire  # not yet checked
-MW2ATI g_effectCameraActive  # not yet checked
-MW2ATI g_effectCameraEffect  # not yet checked
-MW2ATI g_effectCameraEnabled  # not yet checked
-MW2ATI g_disengageItem  # not yet checked
-MW2ATI g_disengageControl  # not yet checked
-MW2ATI g_dorcsPreviousDrawCallback  # not yet checked
-MW2ATI g_dorcsPoint  # not yet checked
-MW2ATI g_dorcsRectFrom  # not yet checked
-MW2ATI g_dorcsRectTo  # not yet checked
-MW2ATI g_dorcsRect  # not yet checked
-MW2ATI g_dorcsTransitionState  # not yet checked
-MW2ATI g_dorcsTransitionDef  # not yet checked
-MW2ATI g_dorcsTransition  # not yet checked
-MW2ATI g_dorcsGif  # not yet checked
-MW2ATI g_dorcsPalette  # not yet checked
-MW2ATI g_dorcsGifState  # not yet checked
-MW2ATI g_dorcsGifLoaded  # not yet checked
-MW2ATI g_dorcsTime  # not yet checked
-MW2ATI g_dorcsReverse  # not yet checked
-MW2ATI g_areYouSureText  # not yet checked
-MW2ATI g_noText  # not yet checked
-MW2ATI g_yesText  # not yet checked
-MW2ATI g_mediumText  # not yet checked
-MW2ATI g_noYesChoices  # not yet checked
-MW2ATI g_offLowMediumHighChoices  # not yet checked
-MW2ATI g_gameCtrlItem  # not yet checked
-MW2ATI g_autoThermOverrideItem  # not yet checked
-MW2ATI g_overrideShutdownControl  # not yet checked
-MW2ATI g_affineText  # not yet checked
-MW2ATI g_perspectiveText  # not yet checked
-MW2ATI g_affinePerspectiveChoices  # not yet checked
-MW2ATI g_bettyMessageItem  # not yet checked
-MW2ATI g_monitorBrightnessItem  # not yet checked
-MW2ATI g_unusedItem  # not yet checked
-MW2ATI g_brightnessControl  # not yet checked
-MW2ATI g_unusedControl  # not yet checked
-MW2ATI g_soundFileEntries  # not yet checked
-MW2ATI g_soundFileTable  # not yet checked
-MW2ATI g_criticalHeatWarningTime  # not yet checked
-MW2ATI g_imageWidth  # not yet checked
-MW2ATI g_getPixel  # not yet checked
-MW2ATI g_imageLeft  # not yet checked
-MW2ATI g_bitsLeft  # not yet checked
-MW2ATI g_gifScreenWidth  # not yet checked
-MW2ATI g_gifIndex  # not yet checked
-MW2ATI g_imageHeight  # not yet checked
-MW2ATI g_numColors  # not yet checked
-MW2ATI g_relPixX  # not yet checked
-MW2ATI g_relPixY  # not yet checked
-MW2ATI g_bitsPrPrimColor  # not yet checked
-MW2ATI g_gifScreenHeight  # not yet checked
-MW2ATI g_imageTop  # not yet checked
-MW2ATI g_gifBuffer  # not yet checked
-MW2ATI g_outFile  # not yet checked
-MW2ATI g_numStrings  # not yet checked
-MW2ATI g_savedDistanceFade  # not yet checked
-MW2ATI g_savedAmbientLight  # not yet checked
-MW2ATI g_savedDirectionalLight  # not yet checked
-MW2ATI g_savedLightX  # not yet checked
-MW2ATI g_savedLightY  # not yet checked
-MW2ATI g_savedLightZ  # not yet checked
-MW2ATI g_musicName  # not yet checked
-MW2ATI g_trackMinHeight  # not yet checked
-MW2ATI g_trackMaxHeight  # not yet checked
-MW2ATI g_a3dClippedCount  # not yet checked
-MW2ATI g_facesTried  # not yet checked
-MW2ATI g_facesFrontFacing  # not yet checked
-MW2ATI g_polygonsQueued  # not yet checked
-MW2ATI g_verticesTransformed  # not yet checked
-MW2ATI g_polygonPointCursor  # not yet checked
-MW2ATI g_nextTimeOfDayUpdate  # not yet checked
-MW2ATI g_ddrawCaps  # not yet checked
-MW2ATI g_unk0x100a5bb0  # not yet checked
-MW2ATI g_cockpitGaugePanes  # not yet checked
+MW2ATI g_cockpitGauges  # nothing uses it (MW2_UNRESOLVED_GAUGE_INDICES); no room between g_mapShadeRange and g_unk0x100ae424
+MW2ATI g_pulseInset  # only DrawPulsingFrame uses it, which the original doesn't have; no room between g_textMargins and g_displayBrightness
+MW2ATI g_pulseColor  # only DrawPulsingFrame uses it, which the original doesn't have; no room between g_textMargins and g_displayBrightness
+MW2ATI g_pulseTime  # only DrawPulsingFrame uses it, which the original doesn't have; no room between g_textMargins and g_displayBrightness
+MW2ATI g_pulseStep  # only DrawPulsingFrame uses it, which the original doesn't have; no room between g_textMargins and g_displayBrightness
+MW2ATI g_rayBoxEntryBehind  # nothing uses it (MW2_NO_RAY_BOX_ENTRY_BEHIND); no room before g_sceneShapes, which follows a string
+MW2ATI g_unk0x100a96ec  # nothing uses it; no room between g_slotSpeech and the string "cannot do this"
+MW2ATI g_unk0x100a9774  # nothing uses it; no room between g_lancemateSpeech and the string "Formation change to"
+MW2ATI g_unk0x100a97cc  # nothing uses it; no room between g_formationSpeech and the string "disengaged"
+MW2ATI g_unk0x100a97f4  # nothing uses it; no room between g_engageSpeech and the string "Heat level critical"
+MW2ATI g_unk0x100a9474  # nothing uses it; no room between g_bwdNames and g_gameDir
+MW2ATI g_unk0x100ba68c  # nothing uses it; no room between g_subShapeCollisionType and g_scenarios
+MW2ATI g_dorcsGif  # only UpdateDorcs uses it, which the original doesn't have; no room between g_dorcsTransition and g_dorcsPageTitle
+MW2ATI g_dorcsPalette  # only UpdateDorcs uses it, which the original doesn't have; no room between g_dorcsTransition and g_dorcsPageTitle
+MW2ATI g_dorcsGifState  # only UpdateDorcs uses it, which the original doesn't have; no room between g_dorcsTransition and g_dorcsPageTitle
+MW2ATI g_dorcsGifLoaded  # only UpdateDorcs uses it, which the original doesn't have; no room between g_dorcsTransition and g_dorcsPageTitle
+MW2ATI g_dorcsTime  # only UpdateDorcs uses it, which the original doesn't have; no room between g_dorcsTransition and g_dorcsPageTitle
+MW2ATI g_dorcsReverse  # only UpdateDorcs uses it, which the original doesn't have; no room between g_dorcsTransition and g_dorcsPageTitle
+MW2ATI g_imageWidth  # uninitialized, and only gifsave.c's functions use it, which the original doesn't have; probably in the 0x140 bytes at 0x100725e0 that nothing refers to, where its place is unknown
+MW2ATI g_getPixel  # uninitialized, and only gifsave.c's functions use it, which the original doesn't have; probably in the 0x140 bytes at 0x100725e0 that nothing refers to, where its place is unknown
+MW2ATI g_imageLeft  # uninitialized, and only gifsave.c's functions use it, which the original doesn't have; probably in the 0x140 bytes at 0x100725e0 that nothing refers to, where its place is unknown
+MW2ATI g_bitsLeft  # uninitialized, and only gifsave.c's functions use it, which the original doesn't have; probably in the 0x140 bytes at 0x100725e0 that nothing refers to, where its place is unknown
+MW2ATI g_gifScreenWidth  # uninitialized, and only gifsave.c's functions use it, which the original doesn't have; probably in the 0x140 bytes at 0x100725e0 that nothing refers to, where its place is unknown
+MW2ATI g_gifIndex  # uninitialized, and only gifsave.c's functions use it, which the original doesn't have; probably in the 0x140 bytes at 0x100725e0 that nothing refers to, where its place is unknown
+MW2ATI g_imageHeight  # uninitialized, and only gifsave.c's functions use it, which the original doesn't have; probably in the 0x140 bytes at 0x100725e0 that nothing refers to, where its place is unknown
+MW2ATI g_numColors  # uninitialized, and only gifsave.c's functions use it, which the original doesn't have; probably in the 0x140 bytes at 0x100725e0 that nothing refers to, where its place is unknown
+MW2ATI g_relPixX  # uninitialized, and only gifsave.c's functions use it, which the original doesn't have; probably in the 0x140 bytes at 0x100725e0 that nothing refers to, where its place is unknown
+MW2ATI g_relPixY  # uninitialized, and only gifsave.c's functions use it, which the original doesn't have; probably in the 0x140 bytes at 0x100725e0 that nothing refers to, where its place is unknown
+MW2ATI g_bitsPrPrimColor  # uninitialized, and only gifsave.c's functions use it, which the original doesn't have; probably in the 0x140 bytes at 0x100725e0 that nothing refers to, where its place is unknown
+MW2ATI g_gifScreenHeight  # uninitialized, and only gifsave.c's functions use it, which the original doesn't have; probably in the 0x140 bytes at 0x100725e0 that nothing refers to, where its place is unknown
+MW2ATI g_imageTop  # uninitialized, and only gifsave.c's functions use it, which the original doesn't have; probably in the 0x140 bytes at 0x100725e0 that nothing refers to, where its place is unknown
+MW2ATI g_gifBuffer  # uninitialized, and only gifsave.c's functions use it, which the original doesn't have; probably in the 0x140 bytes at 0x100725e0 that nothing refers to, where its place is unknown
+MW2ATI g_outFile  # uninitialized, and only gifsave.c's functions use it, which the original doesn't have; probably in the 0x140 bytes at 0x100725e0 that nothing refers to, where its place is unknown
+MW2ATI g_numStrings  # uninitialized, and only gifsave.c's functions use it, which the original doesn't have; probably in the 0x140 bytes at 0x100725e0 that nothing refers to, where its place is unknown
 MW2S3 g_unk0x100ba694  # not yet checked
 MW2S3 g_depthListCapacity  # not yet checked
 MW2S3 g_downUpAxisName  # not yet checked
@@ -420,7 +230,6 @@ MW2S3 g_mechManeuvers  # not yet checked
 MW2S3 g_circleManeuvers  # not yet checked
 MW2S3 g_behindManeuvers  # not yet checked
 MW2S3 g_altMechManeuvers  # not yet checked
-MW2S3 g_lumaTables  # not yet checked
 MW2S3 g_preloadCels  # not yet checked
 MW2S3 g_rayBoxEntryBehind  # not yet checked
 MW2S3 g_unk0x100a94a0  # not yet checked
@@ -579,7 +388,6 @@ MW2POWERVR g_unk0x100a5558  # not yet checked
 MW2POWERVR g_bandTexCoords  # not yet checked
 MW2POWERVR g_paletteCycleResource  # not yet checked
 MW2POWERVR g_lumaResourceId  # not yet checked
-MW2POWERVR g_lumaTables  # not yet checked
 MW2POWERVR g_preloadCels  # not yet checked
 MW2POWERVR g_eyeTwist  # not yet checked
 MW2POWERVR g_soundTable  # not yet checked

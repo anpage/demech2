@@ -65,6 +65,7 @@ MechS32 g_showPalette = 0;
 // GLOBAL: MW2GBL 0x100b5ab8
 // GLOBAL: MW2PREMERCS 0x100beb08
 // GLOBAL: MW2MATROX 0x100bcc18
+// GLOBAL: MW2ATI 0x1018d758
 MechS32 g_unk0x100a94a0 = 0;
 
 // The row MonoPrint last wrote to; MonoClear resets it and its neighbours to the top row.
@@ -132,6 +133,7 @@ MechS32 g_showFrameRateMain = 0;
 // GLOBAL: MW2GBL 0x100b5ad4
 // GLOBAL: MW2PREMERCS 0x100beb24
 // GLOBAL: MW2MATROX 0x100bcc34
+// GLOBAL: MW2ATI 0x1018d774
 MechS32 g_unk0x100a94bc = 0;
 
 // Where the _MAIN readouts are drawn, in 16.16 fractions of the screen until
@@ -220,6 +222,7 @@ MechS32 g_showEyePositionMain = 0;
 // GLOBAL: MW2GBL 0x100b5b04
 // GLOBAL: MW2PREMERCS 0x100beb54
 // GLOBAL: MW2MATROX 0x100bcc64
+// GLOBAL: MW2ATI 0x1018d7a4
 MechS32 g_eyePositionShown = 0;
 
 // GLOBAL: MW2 0x100a94f0
@@ -287,6 +290,7 @@ MechS32 g_showSpinner = 1;
 // GLOBAL: MW2GBL 0x100b5b20
 // GLOBAL: MW2PREMERCS 0x100beb70
 // GLOBAL: MW2MATROX 0x100bcc80
+// GLOBAL: MW2ATI 0x1018d7c0
 MechChar g_spinnerArrows[4] = {0x1e, 0x11, 0x1f, 0x10};
 
 // A repeated cache dump (DUMP_CACHE_REPEAT, whose key does nothing in this build) every
