@@ -26,6 +26,7 @@ DECOMP_SIZE_ASSERT(BwdNameNode, 0xf)
 BwdNameNode* g_bwdNames = NULL;
 
 // GLOBAL: MW2 0x100a9474
+// GLOBAL: MW2S3 0x1006220c
 undefined4 g_unk0x100a9474 = 0;
 
 // GLOBAL: MW2 0x100e9694

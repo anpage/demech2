@@ -47,6 +47,7 @@ EasedValue g_heatBarLevel = {0, 0, 1};
 // GLOBAL: MW2MATROX 0x100bbd5c
 // GLOBAL: MW23DFX 0x1024c824
 // GLOBAL: MW2ATI 0x10180ba4
+// GLOBAL: MW2S3 0x1006412c
 undefined4 g_unk0x100a82fc = 0;
 
 // GLOBAL: MW2 0x100a8300
@@ -65,6 +66,7 @@ EasedValue g_throttleBarLevel = {0, 0, 1};
 // GLOBAL: MW2MATROX 0x100bbd6c
 // GLOBAL: MW23DFX 0x1024c834
 // GLOBAL: MW2ATI 0x10180bb4
+// GLOBAL: MW2S3 0x1006413c
 undefined4 g_unk0x100a830c = 0;
 
 // GLOBAL: MW2 0x100a8310
@@ -83,6 +85,7 @@ EasedValue g_heatRateBarLevel = {0, 0, 4};
 // GLOBAL: MW2MATROX 0x100bbd7c
 // GLOBAL: MW23DFX 0x1024c844
 // GLOBAL: MW2ATI 0x10180bc4
+// GLOBAL: MW2S3 0x1006414c
 undefined4 g_unk0x100a831c = 0;
 
 // GLOBAL: MW2 0x100a8320
@@ -101,6 +104,7 @@ EasedValue g_jumpFuelBarLevel = {0, 0, 1};
 // GLOBAL: MW2MATROX 0x100bbd8c
 // GLOBAL: MW23DFX 0x1024c854
 // GLOBAL: MW2ATI 0x10180bd4
+// GLOBAL: MW2S3 0x1006415c
 undefined4 g_unk0x100a832c = 0;
 #endif
 

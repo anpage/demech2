@@ -141,197 +141,35 @@ MW2ATI g_imageTop  # uninitialized, and only gifsave.c's functions use it, which
 MW2ATI g_gifBuffer  # uninitialized, and only gifsave.c's functions use it, which the original doesn't have; probably in the 0x140 bytes at 0x100725e0 that nothing refers to, where its place is unknown
 MW2ATI g_outFile  # uninitialized, and only gifsave.c's functions use it, which the original doesn't have; probably in the 0x140 bytes at 0x100725e0 that nothing refers to, where its place is unknown
 MW2ATI g_numStrings  # uninitialized, and only gifsave.c's functions use it, which the original doesn't have; probably in the 0x140 bytes at 0x100725e0 that nothing refers to, where its place is unknown
-MW2S3 g_unk0x100ba694  # not yet checked
-MW2S3 g_depthListCapacity  # not yet checked
-MW2S3 g_downUpAxisName  # not yet checked
-MW2S3 g_leftRightAxisName  # not yet checked
-MW2S3 g_throttleAxisName  # not yet checked
-MW2S3 g_rudderAxisName  # not yet checked
-MW2S3 g_fifthAxisName  # not yet checked
-MW2S3 g_sixthAxisName  # not yet checked
-MW2S3 g_downUpAxisShortName  # not yet checked
-MW2S3 g_leftRightAxisShortName  # not yet checked
-MW2S3 g_throttleAxisShortName  # not yet checked
-MW2S3 g_rudderAxisShortName  # not yet checked
-MW2S3 g_fifthAxisShortName  # not yet checked
-MW2S3 g_sixthAxisShortName  # not yet checked
-MW2S3 g_headRollAxisName  # not yet checked
-MW2S3 g_headRollAxisShortName  # not yet checked
-MW2S3 g_hatUpName  # not yet checked
-MW2S3 g_hatRightName  # not yet checked
-MW2S3 g_hatDownName  # not yet checked
-MW2S3 g_hatLeftName  # not yet checked
-MW2S3 g_hatUpShortName  # not yet checked
-MW2S3 g_hatRightShortName  # not yet checked
-MW2S3 g_hatDownShortName  # not yet checked
-MW2S3 g_hatLeftShortName  # not yet checked
-MW2S3 g_pulseInset  # not yet checked
-MW2S3 g_pulseColor  # not yet checked
-MW2S3 g_pulseTime  # not yet checked
-MW2S3 g_pulseStep  # not yet checked
-MW2S3 g_savedShowCrosshair  # not yet checked
-MW2S3 g_cockpitGauges  # not yet checked
-MW2S3 g_unk0x100ae424  # not yet checked
-MW2S3 g_resTagXyc  # not yet checked
-MW2S3 g_resTagMenu  # not yet checked
-MW2S3 g_resTagDisp  # not yet checked
-MW2S3 g_resTagText  # not yet checked
-MW2S3 g_resTagVpt  # not yet checked
-MW2S3 g_resTagMpit  # not yet checked
-MW2S3 g_resTagVer  # not yet checked
-MW2S3 g_resTagLuma  # not yet checked
-MW2S3 g_resTagGif  # not yet checked
-MW2S3 g_resTagNtxt  # not yet checked
-MW2S3 g_resExtSfl  # not yet checked
-MW2S3 g_resExtXel  # not yet checked
-MW2S3 g_resExtXyc  # not yet checked
-MW2S3 g_resExtShp  # not yet checked
-MW2S3 g_resExtFnt  # not yet checked
-MW2S3 g_resExtMenuDll  # not yet checked
-MW2S3 g_resExtDispDll  # not yet checked
-MW2S3 g_resExtXmi  # not yet checked
-MW2S3 g_resExtCol  # not yet checked
-MW2S3 g_resExtTbl  # not yet checked
-MW2S3 g_resExtWtb  # not yet checked
-MW2S3 g_resExtXxt  # not yet checked
-MW2S3 g_resExtVpi  # not yet checked
-MW2S3 g_resExtPit  # not yet checked
-MW2S3 g_resExtBwd  # not yet checked
-MW2S3 g_resExtAit  # not yet checked
-MW2S3 g_resExtLum  # not yet checked
-MW2S3 g_resExtMus  # not yet checked
-MW2S3 g_resExtGif  # not yet checked
-MW2S3 g_resExtTxt  # not yet checked
-MW2S3 g_unk0x100adeec  # not yet checked
-MW2S3 g_localMechHidden  # not yet checked
-MW2S3 g_unk0x100a9474  # not yet checked
-MW2S3 g_gameCtrlItem  # not yet checked
-MW2S3 g_autoThermOverrideItem  # not yet checked
-MW2S3 g_overrideShutdownControl  # not yet checked
-MW2S3 g_disengageItem  # not yet checked
-MW2S3 g_disengageControl  # not yet checked
-MW2S3 g_bannerName  # not yet checked
-MW2S3 g_framePane  # not yet checked
-MW2S3 g_hasLightObject  # not yet checked
-MW2S3 g_lightObject  # not yet checked
-MW2S3 g_drawnPolygonCount  # not yet checked
-MW2S3 g_unk0x100ba574  # not yet checked
-MW2S3 g_unk0x100a82fc  # not yet checked
-MW2S3 g_unk0x100a830c  # not yet checked
-MW2S3 g_unk0x100a831c  # not yet checked
-MW2S3 g_unk0x100a832c  # not yet checked
-MW2S3 g_aiMessageNames  # not yet checked
-MW2S3 g_aiTransitionNames  # not yet checked
-MW2S3 g_aiTargetTypeNames  # not yet checked
-MW2S3 g_playerTypeNames  # not yet checked
-MW2S3 g_invalidTargetLogCount  # not yet checked
-MW2S3 g_aiMessageFns  # not yet checked
-MW2S3 g_mechManeuvers  # not yet checked
-MW2S3 g_circleManeuvers  # not yet checked
-MW2S3 g_behindManeuvers  # not yet checked
-MW2S3 g_altMechManeuvers  # not yet checked
-MW2S3 g_preloadCels  # not yet checked
-MW2S3 g_rayBoxEntryBehind  # not yet checked
-MW2S3 g_unk0x100a94a0  # not yet checked
-MW2S3 g_unk0x100a94bc  # not yet checked
-MW2S3 g_eyePositionShown  # not yet checked
-MW2S3 g_spinnerArrows  # not yet checked
-MW2S3 g_bettyMessageItem  # not yet checked
-MW2S3 g_monitorBrightnessItem  # not yet checked
-MW2S3 g_unusedItem  # not yet checked
-MW2S3 g_brightnessControl  # not yet checked
-MW2S3 g_unusedControl  # not yet checked
-MW2S3 g_playerTypes  # not yet checked
-MW2S3 g_remoteWaitTime  # not yet checked
-MW2S3 g_simModule  # not yet checked
-MW2S3 g_shouldToggleFullscreen  # not yet checked
-MW2S3 g_desktopHeight  # not yet checked
-MW2S3 g_dorcsPreviousDrawCallback  # not yet checked
-MW2S3 g_dorcsPoint  # not yet checked
-MW2S3 g_dorcsRectFrom  # not yet checked
-MW2S3 g_dorcsRectTo  # not yet checked
-MW2S3 g_dorcsRect  # not yet checked
-MW2S3 g_dorcsTransitionState  # not yet checked
-MW2S3 g_dorcsTransitionDef  # not yet checked
-MW2S3 g_dorcsTransition  # not yet checked
-MW2S3 g_dorcsGif  # not yet checked
-MW2S3 g_dorcsPalette  # not yet checked
-MW2S3 g_dorcsGifState  # not yet checked
-MW2S3 g_dorcsGifLoaded  # not yet checked
-MW2S3 g_dorcsTime  # not yet checked
-MW2S3 g_dorcsReverse  # not yet checked
-MW2S3 g_gdiColorTable  # not yet checked
-MW2S3 g_affineText  # not yet checked
-MW2S3 g_perspectiveText  # not yet checked
-MW2S3 g_affinePerspectiveChoices  # not yet checked
-MW2S3 g_unk0x100b1cc4  # not yet checked
-MW2S3 g_randomIndex2  # not yet checked
-MW2S3 g_normalRandomIndex2  # not yet checked
-MW2S3 g_soundDelayPerUnit  # not yet checked
-MW2S3 g_sampleTag  # not yet checked
-MW2S3 g_recvRetries  # not yet checked
-MW2S3 g_unk0x100a96ec  # not yet checked
-MW2S3 g_unk0x100a9774  # not yet checked
-MW2S3 g_unk0x100a97cc  # not yet checked
-MW2S3 g_unk0x100a97f4  # not yet checked
-MW2S3 g_weaponValues  # not yet checked
-MW2S3 g_outlinePartSections  # not yet checked
-MW2S3 g_htalLabelHPosition  # not yet checked
-MW2S3 g_htalLabelTPosition  # not yet checked
-MW2S3 g_outlinePartOffsets  # not yet checked
-MW2S3 g_htalLabelH  # not yet checked
-MW2S3 g_htalLabelT  # not yet checked
-MW2S3 g_htalLabelA  # not yet checked
-MW2S3 g_htalLabelL  # not yet checked
-MW2S3 g_smallMapBearingLabel  # not yet checked
-MW2S3 g_largeMapBearingLabel  # not yet checked
-MW2S3 g_sessionGuid  # not yet checked
-MW2S3 g_paletteCycleResource  # not yet checked
-MW2S3 g_areYouSureText  # not yet checked
-MW2S3 g_noText  # not yet checked
-MW2S3 g_yesText  # not yet checked
-MW2S3 g_mediumText  # not yet checked
-MW2S3 g_noYesChoices  # not yet checked
-MW2S3 g_offLowMediumHighChoices  # not yet checked
-MW2S3 g_bandTexCoords  # not yet checked
-MW2S3 g_unk0x100adef4  # not yet checked
-MW2S3 g_unk0x100adf0c  # not yet checked
-MW2S3 g_soundTable  # not yet checked
-MW2S3 g_unk0x100a2bf4  # not yet checked
-MW2S3 g_lastMascRoll  # not yet checked
-MW2S3 g_artResolutionSuffixes  # not yet checked
-MW2S3 g_faceIdCount  # not yet checked
-MW2S3 g_unk0x100ba68c  # not yet checked
-MW2S3 g_screenshotState  # not yet checked
-MW2S3 g_strChr  # not yet checked
-MW2S3 g_strNxt  # not yet checked
-MW2S3 g_strHsh  # not yet checked
-MW2S3 g_colorTable  # not yet checked
-MW2S3 g_numStrings  # not yet checked
-MW2S3 g_gifScreenWidth  # not yet checked
-MW2S3 g_numColors  # not yet checked
-MW2S3 g_imageHeight  # not yet checked
-MW2S3 g_gifBuffer  # not yet checked
-MW2S3 g_bitsLeft  # not yet checked
-MW2S3 g_imageTop  # not yet checked
-MW2S3 g_gifScreenHeight  # not yet checked
-MW2S3 g_getPixel  # not yet checked
-MW2S3 g_imageWidth  # not yet checked
-MW2S3 g_outFile  # not yet checked
-MW2S3 g_bitsPrPrimColor  # not yet checked
-MW2S3 g_gifIndex  # not yet checked
-MW2S3 g_imageLeft  # not yet checked
-MW2S3 g_relPixY  # not yet checked
-MW2S3 g_relPixX  # not yet checked
-MW2S3 g_fullSectionArmor  # not yet checked
-MW2S3 g_armorBarPositions  # not yet checked
-MW2S3 g_objectiveAnnounced  # not yet checked
-MW2S3 g_maneuverTables  # not yet checked
-MW2S3 g_unk0x100a5bb0  # not yet checked
-MW2S3 g_cockpitGaugePanes  # not yet checked
-MW2S3 g_facesFrontFacing  # not yet checked
-MW2S3 g_facesTried  # not yet checked
-MW2S3 g_verticesTransformed  # not yet checked
+MW2S3 g_pulseInset  # only DrawPulsingFrame uses it, which the original doesn't have; no room between g_textMargins and g_debugOutputMode
+MW2S3 g_pulseColor  # only DrawPulsingFrame uses it, which the original doesn't have; no room between g_textMargins and g_debugOutputMode
+MW2S3 g_pulseTime  # only DrawPulsingFrame uses it, which the original doesn't have; no room between g_textMargins and g_debugOutputMode
+MW2S3 g_pulseStep  # only DrawPulsingFrame uses it, which the original doesn't have; no room between g_textMargins and g_debugOutputMode
+MW2S3 g_cockpitGauges  # nothing uses it (MW2_UNRESOLVED_GAUGE_INDICES); no room between g_mapShadeRange and g_unk0x100ae424
+MW2S3 g_rayBoxEntryBehind  # nothing uses it (MW2_NO_RAY_BOX_ENTRY_BEHIND); no room between g_preloadCels and g_forceMissionSuccess
+MW2S3 g_dorcsGif  # only UpdateDorcs uses it, which the original doesn't have; no room between g_dorcsTransition and g_gdiWindowDc
+MW2S3 g_dorcsPalette  # only UpdateDorcs uses it, which the original doesn't have; no room between g_dorcsTransition and g_gdiWindowDc
+MW2S3 g_dorcsGifState  # only UpdateDorcs uses it, which the original doesn't have; no room between g_dorcsTransition and g_gdiWindowDc
+MW2S3 g_dorcsGifLoaded  # only UpdateDorcs uses it, which the original doesn't have; no room between g_dorcsTransition and g_gdiWindowDc
+MW2S3 g_dorcsTime  # only UpdateDorcs uses it, which the original doesn't have; no room between g_dorcsTransition and g_gdiWindowDc
+MW2S3 g_dorcsReverse  # only UpdateDorcs uses it, which the original doesn't have; no room between g_dorcsTransition and g_gdiWindowDc
+MW2S3 g_unk0x100ba68c  # nothing uses it; no room between g_subShapeCollisionType and g_soundUpsampleBuffer
+MW2S3 g_numStrings  # uninitialized, and only gifsave.c's functions use it, which the original doesn't have; probably in the 0x13c bytes at 0x1007f018 that nothing refers to, where its place is unknown
+MW2S3 g_gifScreenWidth  # uninitialized, and only gifsave.c's functions use it, which the original doesn't have; probably in the 0x13c bytes at 0x1007f018 that nothing refers to, where its place is unknown
+MW2S3 g_numColors  # uninitialized, and only gifsave.c's functions use it, which the original doesn't have; probably in the 0x13c bytes at 0x1007f018 that nothing refers to, where its place is unknown
+MW2S3 g_imageHeight  # uninitialized, and only gifsave.c's functions use it, which the original doesn't have; probably in the 0x13c bytes at 0x1007f018 that nothing refers to, where its place is unknown
+MW2S3 g_gifBuffer  # uninitialized, and only gifsave.c's functions use it, which the original doesn't have; probably in the 0x13c bytes at 0x1007f018 that nothing refers to, where its place is unknown
+MW2S3 g_bitsLeft  # uninitialized, and only gifsave.c's functions use it, which the original doesn't have; probably in the 0x13c bytes at 0x1007f018 that nothing refers to, where its place is unknown
+MW2S3 g_imageTop  # uninitialized, and only gifsave.c's functions use it, which the original doesn't have; probably in the 0x13c bytes at 0x1007f018 that nothing refers to, where its place is unknown
+MW2S3 g_gifScreenHeight  # uninitialized, and only gifsave.c's functions use it, which the original doesn't have; probably in the 0x13c bytes at 0x1007f018 that nothing refers to, where its place is unknown
+MW2S3 g_getPixel  # uninitialized, and only gifsave.c's functions use it, which the original doesn't have; probably in the 0x13c bytes at 0x1007f018 that nothing refers to, where its place is unknown
+MW2S3 g_imageWidth  # uninitialized, and only gifsave.c's functions use it, which the original doesn't have; probably in the 0x13c bytes at 0x1007f018 that nothing refers to, where its place is unknown
+MW2S3 g_outFile  # uninitialized, and only gifsave.c's functions use it, which the original doesn't have; probably in the 0x13c bytes at 0x1007f018 that nothing refers to, where its place is unknown
+MW2S3 g_bitsPrPrimColor  # uninitialized, and only gifsave.c's functions use it, which the original doesn't have; probably in the 0x13c bytes at 0x1007f018 that nothing refers to, where its place is unknown
+MW2S3 g_gifIndex  # uninitialized, and only gifsave.c's functions use it, which the original doesn't have; probably in the 0x13c bytes at 0x1007f018 that nothing refers to, where its place is unknown
+MW2S3 g_imageLeft  # uninitialized, and only gifsave.c's functions use it, which the original doesn't have; probably in the 0x13c bytes at 0x1007f018 that nothing refers to, where its place is unknown
+MW2S3 g_relPixY  # uninitialized, and only gifsave.c's functions use it, which the original doesn't have; probably in the 0x13c bytes at 0x1007f018 that nothing refers to, where its place is unknown
+MW2S3 g_relPixX  # uninitialized, and only gifsave.c's functions use it, which the original doesn't have; probably in the 0x13c bytes at 0x1007f018 that nothing refers to, where its place is unknown
 MW2POWERVR g_artResolutionSuffixes  # not yet checked
 MW2POWERVR g_fastestRefreshMode  # not yet checked
 MW2POWERVR g_lastProfiledRefreshMode  # not yet checked

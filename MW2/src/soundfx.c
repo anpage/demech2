@@ -53,6 +53,7 @@ AudioEngine* g_audioEngine = NULL;
 // GLOBAL: MW2PREMERCS 0x100b52d4
 // GLOBAL: MW2MATROX 0x100bbbfc
 // GLOBAL: MW2ATI 0x10183a78
+// GLOBAL: MW2S3 0x100732a8
 MechChar g_sampleTag[] = "SFLX";
 
 // GLOBAL: MW2 0x10174930

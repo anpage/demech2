@@ -86,6 +86,7 @@ ProbeDirection g_probeDirections[16] = {
 // GLOBAL: MW2MATROX 0x100a4b88
 // GLOBAL: MW23DFX 0x1024cdf0
 // GLOBAL: MW2ATI 0x10181170
+// GLOBAL: MW2S3 0x10064d98
 // GLOBAL: MW2POWERVR 0x101ac0d0
 ManeuverEntry g_mechManeuvers[MANEUVER_ENTRY_COUNT] = {
 	{{0, 6, 0, 1, 2, 3, 4, 4, 0}},
@@ -119,6 +120,7 @@ ManeuverEntry g_stupidManeuvers = {{0, 1, 0, 0, 0, 0, 0, 0, 0}};
 // GLOBAL: MW2MATROX 0x100a4c90
 // GLOBAL: MW23DFX 0x1024cef8
 // GLOBAL: MW2ATI 0x10181278
+// GLOBAL: MW2S3 0x10064ea0
 // GLOBAL: MW2POWERVR 0x101ac1d8
 ManeuverEntry g_circleManeuvers = {{12, 1, 12, 0, 0, 0, 0, 0, 0}};
 
@@ -128,6 +130,7 @@ ManeuverEntry g_circleManeuvers = {{12, 1, 12, 0, 0, 0, 0, 0, 0}};
 // GLOBAL: MW2MATROX 0x100a4ca8
 // GLOBAL: MW23DFX 0x1024cf10
 // GLOBAL: MW2ATI 0x10181290
+// GLOBAL: MW2S3 0x10064eb8
 // GLOBAL: MW2POWERVR 0x101ac1f0
 ManeuverEntry g_behindManeuvers = {{1, 1, 1, 0, 0, 0, 0, 0, 0}};
 #endif
@@ -150,6 +153,7 @@ ManeuverEntry g_type8Maneuvers[4] = {
 // GLOBAL: MW2MATROX 0x100a4cc0
 // GLOBAL: MW23DFX 0x1024cf28
 // GLOBAL: MW2ATI 0x101812a8
+// GLOBAL: MW2S3 0x10064ed0
 // GLOBAL: MW2POWERVR 0x101ac208
 ManeuverEntry g_altMechManeuvers[MANEUVER_ENTRY_COUNT] = {
 	{{0, 7, 0, 1, 2, 3, 4, 4, 4}},
@@ -300,6 +304,7 @@ ManeuverTable g_maneuverTables[MANEUVER_TABLE_COUNT] = {
 // GLOBAL: MW2MATROX 0x10212cf0
 // GLOBAL: MW23DFX 0x101de7b0
 // GLOBAL: MW2ATI 0x10112470
+// GLOBAL: MW2S3 0x1014d2a0
 // GLOBAL: MW2POWERVR 0x1013d130
 ManeuverTable g_maneuverTables[9];
 #endif

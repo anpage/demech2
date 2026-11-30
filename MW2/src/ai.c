@@ -153,6 +153,7 @@ MechS32 g_debugListedStar = -1;
 // GLOBAL: MW2PREMERCS 0x100b0dd8
 // GLOBAL: MW2MATROX 0x100bb020
 // GLOBAL: MW2ATI 0x1017f828
+// GLOBAL: MW2S3 0x100641c8
 AiName g_aiMessageNames[8] = {
 	{"NO_MESSAGE", c_aiMessageNone},
 	{"M_PROX", c_aiMessageProx},
@@ -169,6 +170,7 @@ AiName g_aiMessageNames[8] = {
 // GLOBAL: MW2PREMERCS 0x100b0e18
 // GLOBAL: MW2MATROX 0x100bb060
 // GLOBAL: MW2ATI 0x1017f8a8
+// GLOBAL: MW2S3 0x10064208
 AiName g_aiTransitionNames[6] = {
 	{"T_NULL", c_aiTransitionNull},
 	{"T_CLEAR_STACK", c_aiTransitionClearStack},
@@ -251,6 +253,7 @@ AiName g_aiSymbolicTargetNames[7] = {
 // GLOBAL: MW2PREMERCS 0x100b0f60
 // GLOBAL: MW2MATROX 0x100bb1a8
 // GLOBAL: MW2ATI 0x1017fb08
+// GLOBAL: MW2S3 0x10064350
 AiName g_aiTargetTypeNames[3] = {
 	{"nv", c_aiTargetNav},
 	{"gp", c_aiTargetPlayer},
@@ -290,6 +293,7 @@ AiName g_shapeKindNames[3] = {
 // GLOBAL: MW2PREMERCS 0x100b0fa8
 // GLOBAL: MW2MATROX 0x100bb1f0
 // GLOBAL: MW2ATI 0x1017fbe0
+// GLOBAL: MW2S3 0x10064398
 AiName g_playerTypeNames[9] = {
 	{"GP_NULL", 0},
 	{"GP_MW2MECH", 1},
@@ -387,6 +391,7 @@ AiName g_aiBehaviorNames[AI_BEHAVIOR_NAME_COUNT] = {
 // GLOBAL: MW2PREMERCS 0x100b1120
 // GLOBAL: MW2MATROX 0x100bb360
 // GLOBAL: MW2ATI 0x1017fe20
+// GLOBAL: MW2S3 0x10064508
 MechS16 g_invalidTargetLogCount = 0;
 
 // GLOBAL: MW2 0x100a8f38
@@ -680,6 +685,7 @@ AiStateFn g_aiStateFns[14] = {
 // GLOBAL: MW2MATROX 0x100bb818
 // GLOBAL: MW23DFX 0x1024bc70
 // GLOBAL: MW2ATI 0x1017fff0
+// GLOBAL: MW2S3 0x100649c0
 // GLOBAL: MW2POWERVR 0x101aadc0
 AiMessageFn g_aiMessageFns[8] = {
 	NULL,

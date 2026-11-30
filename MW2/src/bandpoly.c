@@ -24,6 +24,7 @@
 // GLOBAL: MW2MATROX 0x100a85a8
 // GLOBAL: MW23DFX 0x1024e430
 // GLOBAL: MW2ATI 0x10182740
+// GLOBAL: MW2S3 0x10076510
 FloatPoint g_bandTexCoords[4] = {{0, 0}, {1.0f, 0}, {1.0f, 1.0f}, {0, 1.0f}};
 #else
 // GLOBAL: MW2 0x100a2330

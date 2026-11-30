@@ -26,6 +26,7 @@ DECOMP_SIZE_ASSERT(PlayerSteering, 0x48)
 // GLOBAL: MW2MATROX 0x100aa738
 // GLOBAL: MW23DFX 0x1024c330
 // GLOBAL: MW2ATI 0x101806b0
+// GLOBAL: MW2S3 0x10065a48
 PlayerType g_playerTypes[9] = {
 	{0, NULL, NULL, NULL, NULL, NULL, NULL, NULL},
 	{1, CreateMech, FirstMech, UpdateMech, LateUpdateMech, UpdateLocalMech, DrawMechCockpit, ShutdownMech},

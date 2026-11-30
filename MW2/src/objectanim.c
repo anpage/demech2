@@ -255,6 +255,7 @@ MechU8* g_polygonPointCursor;
 // GLOBAL: MW2MATROX 0x101d6904
 // GLOBAL: MW23DFX 0x101b0e54
 // GLOBAL: MW2ATI 0x100e4e44
+// GLOBAL: MW2S3 0x100b1d7c
 MechS32 g_facesTried;
 
 // GLOBAL: MW2 0x1010b538
@@ -263,6 +264,7 @@ MechS32 g_facesTried;
 // GLOBAL: MW2MATROX 0x101d6988
 // GLOBAL: MW23DFX 0x101b0ee8
 // GLOBAL: MW2ATI 0x100e4ec8
+// GLOBAL: MW2S3 0x100b1cf8
 MechS32 g_facesFrontFacing;
 
 // GLOBAL: MW2 0x1010b5b4
@@ -271,6 +273,7 @@ MechS32 g_facesFrontFacing;
 // GLOBAL: MW2MATROX 0x101d6984
 // GLOBAL: MW23DFX 0x101b0ee4
 // GLOBAL: MW2ATI 0x100e4ec4
+// GLOBAL: MW2S3 0x100b1d74
 MechS32 g_verticesTransformed;
 
 // GLOBAL: MW2 0x1010b5a8

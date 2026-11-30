@@ -93,6 +93,7 @@ MechS32 g_currentObjective[16]; // by team
 // GLOBAL: MW2MATROX 0x101d6a30
 // GLOBAL: MW23DFX 0x10208040
 // GLOBAL: MW2ATI 0x1013bd00
+// GLOBAL: MW2S3 0x100bf4a0
 // GLOBAL: MW2POWERVR 0x101669c0
 MechS32 g_objectiveAnnounced[48];
 

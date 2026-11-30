@@ -38,6 +38,7 @@ PANE g_topMessagePane = {&g_mainPixelBuffer, 0, 0, 0x10000, 0x10000};
 // GLOBAL: MW2MATROX 0x100b10dc
 // GLOBAL: MW23DFX 0x10249834
 // GLOBAL: MW2ATI 0x1017d6dc
+// GLOBAL: MW2S3 0x10076544
 undefined4 g_unk0x100adef4 = 0;
 
 // GLOBAL: MW2 0x100adef8
@@ -56,6 +57,7 @@ PANE g_bottomMessagePane = {&g_mainPixelBuffer, 0, 0, 0x10000, 0x10000};
 // GLOBAL: MW2MATROX 0x100b10f4
 // GLOBAL: MW23DFX 0x1024984c
 // GLOBAL: MW2ATI 0x1017d6f4
+// GLOBAL: MW2S3 0x1007655c
 undefined4 g_unk0x100adf0c = 0;
 
 // GLOBAL: MW2 0x100c3360
