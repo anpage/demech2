@@ -78,6 +78,12 @@ python tools/check_block_sizes.py --msvc-include <path-to-msvc410>/include MW2SH
 # The source split against the original's object layout (from build/; see "Decompilation Principles")
 python ../tools/check_units.py --target MW2SHELL
 
+# The globals' addresses (from build/): every global the build defines has one in the original, or is
+# listed in tools/check_addresses_expected.txt (--write rewrites the target's lines); and the ratchet
+# (no build): no target has more "not yet checked" than in the base branch's list
+python ../tools/check_addresses.py --target MW2SHELL
+python tools/check_addresses.py --ratchet <the base branch's check_addresses_expected.txt>
+
 # The imports (from build/): the build's import table against the original's, and the imports each
 # function uses, game code and library
 python ../tools/check_imports.py --target MW2SHELL
@@ -114,7 +120,8 @@ python tools/edition_sites.py [--states MW2=STATES.json ...] [--json FILE] [--ma
 python tools/edition_sites.py --doc              # rewrite the generated part of docs/EDITIONS.md (needs a configured build tree, no states)
 python tools/edition_sites.py --check            # the table, the sources and docs/EDITIONS.md agree, as CI checks
 
-# The tools' own tests (from the repository root): where they find an annotated function's definition
+# The tools' own tests (from the repository root): where they find an annotated function's definition, and
+# check_addresses' rules
 python -m unittest discover tools/tests
 
 # Assembly (from the repository root): every function and macro with __asm, _emit or naked is in
@@ -157,6 +164,8 @@ Functions in a compilation unit must be ordered by address (ascending). Object b
 A `// GLOBAL:` marks the address of the pointer variable itself. If the variable points at data (e.g. a `char*` string literal), the data address belongs in a `reccmp/` data-source CSV (added as needed, following the reccmp convention).
 
 Run `reccmp-datacmp` after adding/modifying globals with non-zero initial values to verify they match.
+
+**A global without an address is never compared.** datacmp reads only the globals annotated for the target and says nothing of the others, and certify compares code: three of the early Mercenaries build's menu settings had GBL's key numbers while every function was proven. CI fails on a global the build defines that has no address in the original (`tools/check_addresses.py`), unless `tools/check_addresses_expected.txt` lists it with the reason, and on a listed one that has an address now or is gone. Globals are told by their `g_` names, not their objects: the linker map lacks statics, puts C's tentative definitions under `<common>`, and doesn't exist for MECH2. The entries "not yet checked" (nearly all in the 3D editions) are a backlog, not explanations, and CI fails a PR that gives a target more of them: annotate the global, or say what the original has instead. So port a new edition's or feature's data along with its code. An address doesn't prove a global's size: datacmp compares only the size declared.
 
 **Blocks of globals are one struct.** When the original reads, writes, copies or clears a run of globals as one unit (`fread(&first, 0x3c, 1, file)`), declare the run as a single struct global. Separate globals only sit together by accident, in the declared order and within one translation unit, and not at all in the modern-compiler builds; datacmp and reccmp compare symbol by symbol and pass either way. `SoundConfig g_soundConfig` (MW2SND.CFG) is the example. CI enforces this from both sides: `tools/check_block_sizes.py` checks the source's constant-size block calls against their objects, and `tools/check_block_layout.py` checks the original's block calls and inline `rep stos`/`rep movs` against the recompiled object at each address. The same tool fails on a global declared larger than the original's room for it before the next known address: in the original, code reaching its last elements touches the neighbour (the modifier bits in the last word of the key states, a NULL terminator the original's table doesn't have), and datacmp can't see that either.
 
@@ -221,6 +230,7 @@ undefined m_unk0x92c[0x944 - 0x92c]; // 0x92c
 - **Enums for magic numbers:** hoist fixed enumerations (flag bits, event tags, state codes) into a named `enum` at class or namespace scope. `c_camelCase` per NCC.
 - **No leading `const` on return-by-value** (`const RetType Get() const` — meaningless, trips NCC).
 - **Language per translation unit.** A unit is `.c` or `.cpp`, decided by which one matches — not by target. If a unit won't match as C, try C++ (and vice versa) before contorting the source.
+- **Every function is declared before it's called.** `types.h` makes C4013 (an undeclared function, taken to return `int`, its arguments unchecked) an error in every VC++ and modern MSVC build, with a pragma: VC++ 2.2, 4.0 and 4.1 ignore `/we4013`. The include an edition's code needs goes under the feature that code is under. The pragma moves no code, but an added include can: search the unit's witnesses again for every target that takes it.
 - **Declarations live in headers.** A unit whose functions or globals other units use has a header named after it (`video.cpp` → `video.h`; a class unit adds them to its class header), declaring them as the definitions do. The unit includes its own header, and C units' headers wrap the declarations in `extern "C"` guards. Source files don't redeclare another unit's functions or globals. Adding a declaration can flip a comparison's operand order in any unit that includes the header (see "Codegen Patterns"), so rerun the full compare after header changes.
 - **clang-format the files you touch.** NCC naming runs in CI only.
 

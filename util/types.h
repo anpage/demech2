@@ -13,6 +13,12 @@
 #define NULL 0
 #endif
 
+/* A call to an undeclared function is an error: C takes it to return int, and its arguments go unchecked.
+   A pragma, since VC++ 2.2, 4.0 and 4.1 ignore /we4013. */
+#ifdef _MSC_VER
+#pragma warning(error : 4013)
+#endif
+
 /* Project type vocabulary. Typedefs are codegen-neutral; the underlying type
    (signed/unsigned, char/int, float/double) is what affects /Od codegen, so the
    width and signedness are explicit here. */

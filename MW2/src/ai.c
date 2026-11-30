@@ -35,7 +35,7 @@ extern MechS32 g_debugFirstLine;
 #include "premercs/tracers.h"
 #include "transform.h"
 #endif
-#ifdef MW2_PILOT_SKILLS
+#ifdef MW2_PILOT_TABLE
 #include "weapons.h"
 #endif
 

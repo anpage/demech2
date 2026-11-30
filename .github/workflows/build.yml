@@ -404,6 +404,19 @@ jobs:
             reccmp-datacmp --target "${entry%%:*}"
           done
 
+      - name: Check Addresses
+        if: ${{ steps.detection.conclusion == 'success' && always() }}
+        shell: bash
+        run: |
+          # Check Variables compares only the annotated globals: every global the
+          # build defines must have an address in the original; known exceptions
+          # are listed in tools/check_addresses_expected.txt (tools/check_addresses.py).
+          status=0
+          for entry in $TARGET_ENTRIES; do
+            python tools/check_addresses.py --target "${entry%%:*}" || status=1
+          done
+          exit $status
+
       - name: Check Folding
         if: ${{ steps.detection.conclusion == 'success' && always() }}
         shell: bash
@@ -710,6 +723,21 @@ jobs:
           # the annotations only, no compiler and no originals.
           pip install -r tools/requirements.txt
           python -m unittest discover tools/tests
+
+      - name: Check that no target has more unchecked globals than the base branch
+        if: ${{ github.event_name == 'pull_request' && always() }}
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          # tools/check_addresses_expected.txt's "not yet checked" entries may only go down
+          # (a base branch without the list has nothing to compare with).
+          git fetch --depth=1 origin "refs/heads/$BASE_REF"
+          if git cat-file -e FETCH_HEAD:tools/check_addresses_expected.txt 2>/dev/null; then
+            git show FETCH_HEAD:tools/check_addresses_expected.txt >"$RUNNER_TEMP/base_expected.txt"
+            python tools/check_addresses.py --ratchet "$RUNNER_TEMP/base_expected.txt"
+          else
+            echo "$BASE_REF has no list yet"
+          fi
 
   clang-format:
     name: clang-format

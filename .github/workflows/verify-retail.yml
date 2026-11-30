@@ -203,6 +203,22 @@ jobs:
             reccmp-datacmp --target "$target"
           done
 
+      - name: Check Addresses
+        if: ${{ steps.detection.conclusion == 'success' && always() }}
+        shell: bash
+        working-directory: pr
+        run: |
+          # Check Variables compares only the annotated globals: every global the
+          # build defines must have an address in the original
+          # (tools/check_addresses.py). The known findings are data: they come
+          # from the PR's checkout, like the sources; Build's tool-tests job checks that the PR
+          # doesn't add to those not yet checked.
+          status=0
+          for entry in $RETAIL_ENTRIES; do
+            python ../tools/check_addresses.py --target "${entry%%:*}" --expected tools/check_addresses_expected.txt || status=1
+          done
+          exit $status
+
       - name: Check Folding
         if: ${{ steps.detection.conclusion == 'success' && always() }}
         shell: bash
