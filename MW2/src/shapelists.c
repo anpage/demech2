@@ -111,7 +111,7 @@ ShapeGridCell g_shapeGrid[SHAPE_GRID_SIZE][SHAPE_GRID_SIZE];
 // The four cells ListShapeGridCellsAround takes for each quadrant of a cell, as x and z offsets:
 // the cell and three of its neighbours (the third quadrant takes the cell on the other side).
 // GLOBAL: MW2PREMERCS 0x100cae50
-MechS32 g_shapeGridNeighbours[4][4][2];
+static MechS32 g_shapeGridNeighbours[4][4][2];
 
 // The quadrant ListShapeGridCellsAround found.
 // GLOBAL: MW2PREMERCS 0x101d67e4

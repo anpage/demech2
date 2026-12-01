@@ -259,7 +259,7 @@ static MechDouble g_unk0x100e26a0[8];
 
 // The 64x64 16-bit texture HEAPCACHE_loaditem loads for the ID 0x29b6.
 // GLOBAL: MW2MATROX 0x100e26e0
-undefined g_unk0x100e26e0[0x2000];
+static undefined g_unk0x100e26e0[0x2000];
 
 // The palette entries of FUN_1005f0c0's 15-bit colors and of its 12-bit colors (the low bit of each
 // component dropped).
@@ -271,16 +271,16 @@ static A3DPaletteEntry* g_unk0x101046e0[0x8000];
 
 // The bounds of the polygon being drawn (maximum x and y, minimum x and y).
 // GLOBAL: MW2MATROX 0x101246e0
-MechFloat g_unk0x101246e0;
+static MechFloat g_unk0x101246e0;
 
 // GLOBAL: MW2MATROX 0x101246e4
-MechFloat g_unk0x101246e4;
+static MechFloat g_unk0x101246e4;
 
 // GLOBAL: MW2MATROX 0x101246e8
-MechFloat g_unk0x101246e8;
+static MechFloat g_unk0x101246e8;
 
 // GLOBAL: MW2MATROX 0x101246ec
-MechFloat g_unk0x101246ec;
+static MechFloat g_unk0x101246ec;
 
 // Takes p_item off the list p_head to p_tail, through its members p_next and p_prev (p_nextItem holds
 // p_item->p_next).

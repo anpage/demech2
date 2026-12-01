@@ -70,7 +70,7 @@ undefined4 g_unk0x100adf0c = 0;
 // GLOBAL: MW2ATI 0x10178b90
 // GLOBAL: MW2S3 0x100844d0
 // GLOBAL: MW2POWERVR 0x101a3710
-static MechChar g_bottomMessageText[0x100];
+MechChar g_bottomMessageText[0x100];
 
 // GLOBAL: MW2 0x100c3460
 // GLOBAL: MW2GBL 0x1015e110
@@ -80,7 +80,7 @@ static MechChar g_bottomMessageText[0x100];
 // GLOBAL: MW2ATI 0x10178c90
 // GLOBAL: MW2S3 0x100845d0
 // GLOBAL: MW2POWERVR 0x101a3810
-static MechChar g_topMessageText[0x100];
+MechChar g_topMessageText[0x100];
 
 // The 3D editions' backgrounds are three shapes further on.
 #ifdef MW2_MESSAGE_BACKGROUND_SHAPES

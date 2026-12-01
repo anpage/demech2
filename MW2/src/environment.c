@@ -164,7 +164,7 @@ MechS32 g_hostileAtmosphere = 0;
 // GLOBAL: MW2ATI 0x10070064
 // GLOBAL: MW2S3 0x1007d808
 // GLOBAL: MW2POWERVR 0x1006e064
-MechS32 g_timeOfDayFrames;
+static MechS32 g_timeOfDayFrames;
 
 // GLOBAL: MW2 0x100bfaa8
 // GLOBAL: MW2GBL 0x100b9d68
@@ -174,7 +174,7 @@ MechS32 g_timeOfDayFrames;
 // GLOBAL: MW2ATI 0x10070068
 // GLOBAL: MW2S3 0x1007d810
 // GLOBAL: MW2POWERVR 0x1006e068
-MechS32 g_timeOfDayStarts[4];
+static MechS32 g_timeOfDayStarts[4];
 
 // GLOBAL: MW2 0x100bfab8
 // GLOBAL: MW2GBL 0x100b9d78
@@ -184,7 +184,7 @@ MechS32 g_timeOfDayStarts[4];
 // GLOBAL: MW2ATI 0x10070060
 // GLOBAL: MW2S3 0x1007d820
 // GLOBAL: MW2POWERVR 0x1006e060
-MechS32 g_timeOfDayEnabled;
+static MechS32 g_timeOfDayEnabled;
 
 // GLOBAL: MW2 0x100bfd4c
 // GLOBAL: MW2GBL 0x100e98d4

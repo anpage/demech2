@@ -34,6 +34,18 @@ original's layout against that split:
 - static: a C tentative definition (a communal variable, allocated after all
   objects' .bss in the recompiled build) that the original allocates among
   the objects' own .bss: it was `static` there.
+- external: the reverse, a `static` that the original allocates among the
+  communal variables.
+
+A C target has no uninitialized global in the map but the communal ones: it
+leaves the statics out. There, static and external take each global's unit
+from the file its annotation is in. The original's own .bss is the longest
+run from its first uninitialized global on in which the units follow the link
+order (the communal variables' don't). The run's last unit may be the first
+of the communal ones, by chance in order, so it counts as neither, but a
+static after a communal variable in it is external all the same: statics
+come first. Not checked: units without functions, whose place in the link
+order the map doesn't show, and statics of a C++ target.
 
 Findings the project knows about are listed in tools/check_units_expected.txt
 with a reason; the check fails on any other finding, and on listed entries
@@ -44,9 +56,11 @@ import argparse
 import logging
 import re
 import sys
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
+from typing import NamedTuple
 
 from reccmp.compare import Compare
+from reccmp.parser import DecompCodebase
 from reccmp.project.detect import (
     RecCmpProjectException,
     argparse_add_project_target_args,
@@ -256,6 +270,57 @@ def check_data(group: str, variables: list[Symbol], findings):
             )
 
 
+class Uninitialized(NamedTuple):
+    """An uninitialized global of a C target: its unit from its annotation, and whether the build
+    makes it communal (not static)."""
+
+    orig: int
+    name: str
+    unit: str
+    communal: bool
+
+
+def check_storage(symbols: list[Uninitialized], rank: dict[str, int]) -> list[tuple[str, int, str]]:
+    """The globals, in the original's order, that are static or communal where the original has the
+    other. rank is the units' link order."""
+    symbols = [symbol for symbol in symbols if symbol.unit in rank]
+    end = 0  # of the prefix in link order
+    while end < len(symbols) and (end == 0 or rank[symbols[end].unit] >= rank[symbols[end - 1].unit]):
+        end += 1
+    last = end  # where its last unit starts
+    while last > 0 and symbols[last - 1].unit == symbols[end - 1].unit:
+        last -= 1
+
+    findings = []
+    for symbol in symbols[:last]:
+        if symbol.communal:
+            findings.append(
+                (
+                    "static",
+                    symbol.orig,
+                    f".bss: {symbol.name} (0x{symbol.orig:08x}) from {symbol.unit} is communal in the build, "
+                    f"but the original allocates it among the objects' own .bss: static?",
+                )
+            )
+    communal = False
+    for i, symbol in enumerate(symbols[last:], last):
+        communal = communal or symbol.communal
+        if not symbol.communal and (i >= end or communal):
+            findings.append(
+                (
+                    "external",
+                    symbol.orig,
+                    f".bss: {symbol.name} (0x{symbol.orig:08x}) from {symbol.unit} is static in the build, "
+                    f"but the original allocates it among the communal variables: not static?",
+                )
+            )
+    return findings
+
+
+def unit_name(filename: str) -> str:
+    return PureWindowsPath(filename).name.lower()
+
+
 def orig_section(orig_bin, addr: int) -> str | None:
     for section in orig_bin.sections:
         if section.virtual_address <= addr < section.virtual_address + section.virtual_size:
@@ -302,10 +367,32 @@ def main():
     functions: list[Symbol] = []
     variables: dict[str, list[Symbol]] = {}
     findings: list[tuple[str, int, str]] = []
+    uninitialized: list[Uninitialized] = []
+    annotated = {
+        variable.offset: variable.filename
+        for variable in DecompCodebase(compare.code_files, target.target_id).iter_variables()
+        if variable.filename is not None
+    }
     for entity in compare.get_all():
         if entity.orig_addr is None or entity.recomp_addr is None or entity.get("library"):
             continue
         obj = linker_map.objects.get(entity.recomp_addr)
+        # The map has no statics. The annotation gives a C target's their unit (check_storage).
+        if (
+            entity.entity_type in VARIABLE_TYPES
+            and obj in (None, "<common>")
+            and entity.orig_addr in annotated
+            and orig_section(compare.orig_bin, entity.orig_addr) not in (None, ".text", ".rdata")
+            and (obj == "<common>" or linker_map.group(entity.recomp_addr) == ".bss")
+        ):
+            uninitialized.append(
+                Uninitialized(
+                    entity.orig_addr,
+                    entity.best_name() or f"0x{entity.orig_addr:08x}",
+                    unit_name(annotated[entity.orig_addr]),
+                    obj == "<common>",
+                )
+            )
         # Skip library objects (LIBCMT:x.obj) and linker-made symbols.
         if obj is None or ":" in obj or (obj.startswith("<") and obj != "<common>"):
             continue
@@ -340,6 +427,13 @@ def main():
     check_code(compare, functions, findings, ambiguous, complete, comdat)
     for group in sorted(variables):
         check_data(group, sorted(variables[group], key=lambda symbol: symbol.orig), findings)
+    # Where the map has the objects' own .bss (C++), check_data has checked against it.
+    if all(symbol.obj == "<common>" for symbol in variables.get(".bss", [])):
+        rank: dict[str, int] = {}
+        for function in functions:
+            unit = unit_name(function.unit)
+            rank[unit] = min(rank.get(unit, function.recomp), function.recomp)
+        findings += check_storage(sorted(uninitialized), rank)
 
     if args.verbose:
         for line in ambiguous:

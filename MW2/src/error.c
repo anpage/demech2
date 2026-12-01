@@ -61,7 +61,7 @@ MechS32 g_errorCode = 0;
 // GLOBAL: MW2ATI 0x10072730
 // GLOBAL: MW2S3 0x1007c678
 // GLOBAL: MW2POWERVR 0x10070778
-MechChar g_errorMessage[0x400];
+static MechChar g_errorMessage[0x400];
 
 // Reports error p_code, with a printf-style message: codes that are warnings are logged, the
 // others are fatal and end the game, most of them after shutting the subsystems down.

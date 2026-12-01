@@ -43,7 +43,7 @@ MechS32 g_staticPoolCount = 0;
 // GLOBAL: MW2ATI 0x10071678
 // GLOBAL: MW2S3 0x1007cb70
 // GLOBAL: MW2POWERVR 0x1006f6c0
-StaticPoolGroup g_staticPoolGroups[5];
+static StaticPoolGroup g_staticPoolGroups[5];
 
 // GLOBAL: MW2 0x100be620
 // GLOBAL: MW2GBL 0x100b91c0
@@ -53,7 +53,7 @@ StaticPoolGroup g_staticPoolGroups[5];
 // GLOBAL: MW2ATI 0x100713f8
 // GLOBAL: MW2S3 0x1007cbb0
 // GLOBAL: MW2POWERVR 0x1006f440
-StaticPool g_staticPools[32];
+static StaticPool g_staticPools[32];
 
 void ResetStaticPools(void);
 MechS32 ParseStaticPoolConfig(char* p_mission);

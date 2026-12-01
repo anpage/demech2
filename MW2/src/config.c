@@ -103,7 +103,7 @@ MechS32 g_screenshotCount = 0;
 // GLOBAL: MW2ATI 0x10072b30
 // GLOBAL: MW2S3 0x1007ce30
 // GLOBAL: MW2POWERVR 0x10070b78
-MechChar g_gamePath[0x100];
+static MechChar g_gamePath[0x100];
 
 // The three values of the HUD layout (LoadHudFile).
 // GLOBAL: MW2 0x10109c30

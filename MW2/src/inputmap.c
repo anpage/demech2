@@ -1142,7 +1142,7 @@ GameKeyModifier g_gameKeyModifiers[] = {
 // GLOBAL: MW2ATI 0x10071e80
 // GLOBAL: MW2S3 0x1007cf38
 // GLOBAL: MW2POWERVR 0x1006fec8
-MechChar g_inputErrorText[0x400];
+static MechChar g_inputErrorText[0x400];
 
 // GLOBAL: MW2 0x100bf5d0
 // GLOBAL: MW2GBL 0x100b9848
@@ -1152,7 +1152,7 @@ MechChar g_inputErrorText[0x400];
 // GLOBAL: MW2ATI 0x10071e68
 // GLOBAL: MW2S3 0x1007d338
 // GLOBAL: MW2POWERVR 0x1006feb0
-MechS32 g_inputDevicePresent[5];
+static MechS32 g_inputDevicePresent[5];
 
 // GLOBAL: MW2 0x100bf5e8
 // GLOBAL: MW2GBL 0x100b9860
@@ -1162,7 +1162,7 @@ MechS32 g_inputDevicePresent[5];
 // GLOBAL: MW2ATI 0x10071b40
 // GLOBAL: MW2S3 0x1007d350
 // GLOBAL: MW2POWERVR 0x1006fb88
-InputDeviceInfo g_inputDeviceInfos[5];
+static InputDeviceInfo g_inputDeviceInfos[5];
 
 // What each device's last poll reported.
 // GLOBAL: MW2 0x100bf830
@@ -1173,7 +1173,7 @@ InputDeviceInfo g_inputDeviceInfos[5];
 // GLOBAL: MW2ATI 0x10072280
 // GLOBAL: MW2S3 0x1007d598
 // GLOBAL: MW2POWERVR 0x100702c8
-InputDeviceState g_inputDeviceStates[5];
+static InputDeviceState g_inputDeviceStates[5];
 
 // The INPUT.MAP name of each device.
 // GLOBAL: MW2 0x100bf9c0
@@ -1184,7 +1184,7 @@ InputDeviceState g_inputDeviceStates[5];
 // GLOBAL: MW2ATI 0x10071da0
 // GLOBAL: MW2S3 0x1007d728
 // GLOBAL: MW2POWERVR 0x1006fde8
-MechChar g_inputDeviceNames[5][0x28];
+static MechChar g_inputDeviceNames[5][0x28];
 
 // GLOBAL: MW2 0x100bfa88
 // GLOBAL: MW2GBL 0x100b9d00
@@ -1194,7 +1194,7 @@ MechChar g_inputDeviceNames[5][0x28];
 // GLOBAL: MW2ATI 0x10071d88
 // GLOBAL: MW2S3 0x1007d7f0
 // GLOBAL: MW2POWERVR 0x1006fdd0
-InputDriverModule* g_inputDrivers[5];
+static InputDriverModule* g_inputDrivers[5];
 
 // Finds the device INPUT.MAP calls p_name among the drivers' devices and opens it. Returns its
 // index, or -1 if it can't be opened; a missing device still takes an index.

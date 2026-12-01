@@ -43,7 +43,7 @@ MechS32 g_cameraShakeActive = 0;
 // GLOBAL: MW2ATI 0x10071860
 // GLOBAL: MW2S3 0x1007db88
 // GLOBAL: MW2POWERVR 0x1006f8a8
-ScalarRamp g_cameraShakeHeading;
+static ScalarRamp g_cameraShakeHeading;
 
 // GLOBAL: MW2 0x100becd8
 // GLOBAL: MW2GBL 0x100bb588
@@ -53,7 +53,7 @@ ScalarRamp g_cameraShakeHeading;
 // GLOBAL: MW2ATI 0x10071840
 // GLOBAL: MW2S3 0x1007db98
 // GLOBAL: MW2POWERVR 0x1006f888
-MechS32 g_cameraShakeKey;
+static MechS32 g_cameraShakeKey;
 
 // GLOBAL: MW2 0x100bece0
 // GLOBAL: MW2GBL 0x100bb590
@@ -63,7 +63,7 @@ MechS32 g_cameraShakeKey;
 // GLOBAL: MW2ATI 0x10071708
 // GLOBAL: MW2S3 0x1007dba0
 // GLOBAL: MW2POWERVR 0x1006f750
-ScalarRamp g_cameraShakeZ;
+static ScalarRamp g_cameraShakeZ;
 
 // GLOBAL: MW2 0x100becf0
 // GLOBAL: MW2GBL 0x100bb5a0
@@ -73,7 +73,7 @@ ScalarRamp g_cameraShakeZ;
 // GLOBAL: MW2ATI 0x10071858
 // GLOBAL: MW2S3 0x1007dbb0
 // GLOBAL: MW2POWERVR 0x1006f8a0
-MechS32 g_cameraShakeKeyTime;
+static MechS32 g_cameraShakeKeyTime;
 
 // GLOBAL: MW2 0x100becf8
 // GLOBAL: MW2GBL 0x100bb5a8
@@ -83,7 +83,7 @@ MechS32 g_cameraShakeKeyTime;
 // GLOBAL: MW2ATI 0x100716f8
 // GLOBAL: MW2S3 0x1007dbb8
 // GLOBAL: MW2POWERVR 0x1006f740
-ScalarRamp g_cameraShakeRoll;
+static ScalarRamp g_cameraShakeRoll;
 
 // GLOBAL: MW2 0x100bed08
 // GLOBAL: MW2GBL 0x100bb5b8
@@ -93,7 +93,7 @@ ScalarRamp g_cameraShakeRoll;
 // GLOBAL: MW2ATI 0x10071848
 // GLOBAL: MW2S3 0x1007dbc8
 // GLOBAL: MW2POWERVR 0x1006f890
-ScalarRamp g_cameraShakeX;
+static ScalarRamp g_cameraShakeX;
 
 // GLOBAL: MW2 0x100bed18
 // GLOBAL: MW2GBL 0x100bb5c8
@@ -103,7 +103,7 @@ ScalarRamp g_cameraShakeX;
 // GLOBAL: MW2ATI 0x10071830
 // GLOBAL: MW2S3 0x1007dbd8
 // GLOBAL: MW2POWERVR 0x1006f878
-ScalarRamp g_cameraShakePitch;
+static ScalarRamp g_cameraShakePitch;
 
 // GLOBAL: MW2 0x100bed28
 // GLOBAL: MW2GBL 0x100bb5d8
@@ -113,7 +113,7 @@ ScalarRamp g_cameraShakePitch;
 // GLOBAL: MW2ATI 0x10071718
 // GLOBAL: MW2S3 0x1007dbe8
 // GLOBAL: MW2POWERVR 0x1006f760
-CameraShakeKey g_cameraShakeKeys[10];
+static CameraShakeKey g_cameraShakeKeys[10];
 
 // GLOBAL: MW2 0x100bee40
 // GLOBAL: MW2GBL 0x100bb6f0
@@ -123,7 +123,7 @@ CameraShakeKey g_cameraShakeKeys[10];
 // GLOBAL: MW2ATI 0x100716e8
 // GLOBAL: MW2S3 0x1007dd00
 // GLOBAL: MW2POWERVR 0x1006f730
-ScalarRamp g_cameraShakeY;
+static ScalarRamp g_cameraShakeY;
 
 // FUNCTION: MW2 0x100665e0
 // FUNCTION: MW2GBL 0x10075770

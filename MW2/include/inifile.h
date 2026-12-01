@@ -10,7 +10,6 @@ extern "C"
 #endif
 
 	extern MechS32 g_iniSectionOffset;
-	extern MechChar g_iniLine[0x85];
 
 	MechS32 FindIniSection(MechChar* p_section);
 #ifdef MW2_INI_COMMENTS

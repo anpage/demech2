@@ -61,7 +61,7 @@ static ProjectFileEntry* g_soundFileTable[0x65];
 // GLOBAL: MW2ATI 0x10070078
 // GLOBAL: MW2S3 0x1007eed0
 // GLOBAL: MW2POWERVR 0x1006e078
-MechChar g_soundFileDir[0x100];
+static MechChar g_soundFileDir[0x100];
 
 // Returns the entry named p_name, or adds it if p_add; NULL when it is missing.
 // Matches but for the registers, which VC++ 2.2 allocates differently.

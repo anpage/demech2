@@ -1269,17 +1269,17 @@ void CloseInGameMenus(void)
 // GLOBAL: MW2 0x100bf084
 // GLOBAL: MW2GBL 0x100b917c
 // GLOBAL: MW2PREMERCS 0x100cc944
-MechS32 g_dorcsState;
+static MechS32 g_dorcsState;
 
 // GLOBAL: MW2 0x100bf058
 // GLOBAL: MW2GBL 0x100b9150
 // GLOBAL: MW2PREMERCS 0x100cc918
-PANE g_dorcsSavedTarget;
+static PANE g_dorcsSavedTarget;
 
 // GLOBAL: MW2 0x100bf070
 // GLOBAL: MW2GBL 0x100b9168
 // GLOBAL: MW2PREMERCS 0x100cc930
-PANE g_dorcsGifTarget;
+static PANE g_dorcsGifTarget;
 
 // GLOBAL: MW2 0x100c2cec
 // GLOBAL: MW2GBL 0x10134ec0

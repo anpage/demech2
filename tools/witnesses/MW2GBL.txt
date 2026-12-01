@@ -428,7 +428,7 @@
 0x10054321 DrawDamageOutline damagepanel.c pad 2 rename color=zqae front=zqaf i=zqal index=zqak level=zqaj rear=zqad remap=zqag scale=zqai section=zqam shape=zqah
 0x100545c6 DrawArmorBars damagepanel.c rename armor=zqah color=zqaf font=zqag full=zqad i=zqae section=zqaj width=zqai
 0x10054b57 UpdateEyepoint eyepoint.c rename climb=zqae mode=zqad pan=zqaj pitch=zqai speed=zqah strafe=zqaf turn=zqag
-0x10055054 CycleTrackedPlayer eyepoint.c pad 2
+0x10055054 CycleTrackedPlayer eyepoint.c pad 3
 0x10055123 GetPlayerEyeView eyepoint.c rename player=zqag x=zqad y=zqae z=zqaf
 0x1005531c UpdateTrackView eyepoint.c pad 2 rename angle=zqah cosine=zqcj distance=zqa2 dx=zqae dy=zqag dz=zqai floor=zqal heading=zqaa height=zqbn mech=zqa3 offsetX=zqam offsetY=zqao offsetZ=zqab pitch=zqan roll=zqar sine=zqap tilt=zqak turn=zqaj unused=zqas x=zqac y=zqad z=zqaf
 0x100558a5 GetCockpitEyeView eyepoint.c rename pan=zqae tilt=zqad
