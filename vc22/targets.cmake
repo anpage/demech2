@@ -594,7 +594,8 @@ endfunction()
 # months earlier and the 3Dfx edition six weeks later: VC++ 2.2, optimized, __fastcall the default
 # (/Gr), int3 between the functions, and 2.2's LIBC. MW2_ACCEL and MW2_POWERVR are defined. The
 # flags and the units' order are the ATI edition's (docs/EDITIONS.md, "The ATI edition", says what
-# settled the flags); powervr/a3d.c is its renderer, over SGL.
+# settled the flags); powervr/a3d.c is its renderer, over
+# a3dsgl.c's layer over SGL.
 function(demech2_add_mw2powervr)
   set(od
     "${DEMECH2_SOURCE_DIR}/MW2/src/network.c"
@@ -741,6 +742,7 @@ function(demech2_add_mw2powervr)
     "${DEMECH2_SOURCE_DIR}/MW2/src/audiomenu.c"
     "${DEMECH2_SOURCE_DIR}/MW2/src/menu.c"
     "${DEMECH2_SOURCE_DIR}/MW2/src/accel/graphicsmenu.c"
+    "${DEMECH2_SOURCE_DIR}/MW2/src/powervr/a3dsgl.c"
     "${DEMECH2_SOURCE_DIR}/MW2/src/powervr/a3d.c"
   )
   foreach(source IN LISTS sources)
