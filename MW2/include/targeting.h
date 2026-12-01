@@ -33,11 +33,6 @@ extern "C"
 #ifdef MW2_MFD_PANELS
 	extern undefined4 g_showWeapons;
 #endif
-	// g_cockpitReadout and g_cockpitLayouts are cockpitlayouts.c's, declared here for now (to move
-	// later), where they were before it was split from targeting.c: moving them to a header of its
-	// own would shift the code of every unit that includes targeting.h.
-	extern struct CockpitReadout* g_cockpitReadout;
-	extern struct CockpitLayout* g_cockpitLayouts[6];
 	extern NavPoint g_navTable[128];
 
 	MechS32 AddNavPoint(MechU32 p_owner, MechScalar p_x, MechScalar p_y, MechScalar p_z);

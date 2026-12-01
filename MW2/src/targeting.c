@@ -2,7 +2,6 @@
 #include "targeting.h"
 
 #include "cockpit.h"
-#include "cockpitreadout.h"
 #include "compat.h"
 #include "decomp.h"
 #include "fixeddiv29.h"
@@ -14,10 +13,6 @@
 #include "object.h"
 #include "players.h"
 #include "playersteering.h"
-#include "recttransition.h"
-#ifdef MW2_LAYOUT_GAUGE_FUNCTIONS
-#include "screenscale.h"
-#endif
 #include "shape.h"
 #include "simmain.h"
 #include "soundfx.h"

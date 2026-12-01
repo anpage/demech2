@@ -2,6 +2,7 @@
 
 #include "config.h"
 #include "decomp.h"
+#include "environment.h"
 #include "error.h"
 #include "fixeddiv.h"
 #include "fixedmul.h"

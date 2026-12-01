@@ -5,6 +5,7 @@
 #include "cockpit.h"
 #include "config.h"
 #include "displaybackend.h"
+#include "environment.h"
 #include "gamekeys.h"
 #include "hud.h"
 #include "mechdamage.h"

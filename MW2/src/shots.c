@@ -149,7 +149,7 @@ MechS32 g_nukeTimeLeft = 0;
 // GLOBAL: MW2ATI 0x10072c6c
 // GLOBAL: MW2S3 0x1007cad8
 // GLOBAL: MW2POWERVR 0x10070cb4
-MechScalar g_nukeMaxRadius;
+static MechScalar g_nukeMaxRadius;
 
 // The view that follows a tracked shot: its position, heading and three more angles.
 // GLOBAL: MW2 0x100bee58
@@ -160,7 +160,7 @@ MechScalar g_nukeMaxRadius;
 // GLOBAL: MW2ATI 0x10072c50
 // GLOBAL: MW2S3 0x1007cae0
 // GLOBAL: MW2POWERVR 0x10070c98
-MechScalar g_trackedShotView[7];
+static MechScalar g_trackedShotView[7];
 
 // GLOBAL: MW2 0x100bee74
 // GLOBAL: MW2GBL 0x100bb724
@@ -170,7 +170,7 @@ MechScalar g_trackedShotView[7];
 // GLOBAL: MW2ATI 0x10072c70
 // GLOBAL: MW2S3 0x1007cafc
 // GLOBAL: MW2POWERVR 0x10070cb8
-MechScalar g_nukeRadius;
+static MechScalar g_nukeRadius;
 
 // GLOBAL: MW2 0x100bee78
 // GLOBAL: MW2GBL 0x100bb728
@@ -180,7 +180,7 @@ MechScalar g_nukeRadius;
 // GLOBAL: MW2ATI 0x10072c40
 // GLOBAL: MW2S3 0x1007cb00
 // GLOBAL: MW2POWERVR 0x10070c88
-Vector3 g_nukePosition;
+static Vector3 g_nukePosition;
 
 // The eyepoint's settings while an effect has the camera.
 // GLOBAL: MW2 0x100c75f0

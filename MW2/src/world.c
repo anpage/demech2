@@ -29,6 +29,7 @@
 #include "includerecord2.h"
 #include "maneuvers.h"
 #include "mech.h"
+#include "mechclass.h"
 #include "mekfile.h"
 #include "missionsetup.h"
 #include "missiontable.h"

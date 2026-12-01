@@ -46,11 +46,6 @@ extern "C"
 {
 #endif
 
-	// Defined in mechclass.c (in every edition its data sits in that object). For now the
-	// declarations stay here, where they were before (to move later): moving them to another header
-	// would shift the code of every unit that includes either one.
-	extern MechScalar g_jumpJetDrag;
-	extern MechScalar g_slideSlope;
 #ifdef MW2_STATIC_MANEUVER_TABLES
 	extern ManeuverTable g_maneuverTables[MANEUVER_TABLE_COUNT];
 #endif

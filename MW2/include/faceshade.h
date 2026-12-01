@@ -13,6 +13,11 @@ extern "C"
 {
 #endif
 
+	extern MechS32 g_backgroundColor;
+	extern MechS32 g_skyColor;
+	extern MechS32 g_groundColor;
+	extern MechS32 g_horizonMapColor;
+	extern MechS32 g_unk0x100a5558;
 	extern MechS32 g_brightenDamage;
 	extern MechS32 g_ambientLight;
 

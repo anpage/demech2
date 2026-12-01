@@ -2,6 +2,8 @@
    data-only object: its data follows view.c's in 1.1 (commandmenu.c's follows it), settings.c's
    in the Matrox edition and commandmenu.c's in the 3Dfx edition. */
 
+#include "commandpoint2menu.h"
+
 #include "commandmenu.h"
 #include "menu.h"
 #include "menupage.h"

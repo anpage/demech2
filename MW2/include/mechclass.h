@@ -5,6 +5,7 @@ struct Mech;
 struct Player;
 
 #include "decomp.h"
+#include "fixedfloat.h"
 #include "types.h"
 
 // The functions and globals of mechclass.c that other units use.
@@ -13,7 +14,8 @@ extern "C"
 {
 #endif
 
-	extern MechS32 g_collisionSoundPlayed;
+	extern MechScalar g_jumpJetDrag;
+	extern MechScalar g_slideSlope;
 	extern MechS32 g_infiniteJumpFuel;
 	extern MechS32 g_jettisonAmmoRequested;
 	extern MechS32 g_toggleMascRequested;
