@@ -6,6 +6,7 @@
 #include "collision.h"
 #include "decomp.h"
 #include "eyepoint.h"
+#include "faceshade.h"
 #include "fixeddivu.h"
 #include "fixedfloat.h"
 #include "fixedmul.h"
@@ -800,16 +801,22 @@ MechS32 FUN_10067b90(MechU32 p_count, MechU32 p_edges, MechS32 p_unk0x08)
 // coordinates and a depth), and the mode in bits 12 to 14 of p_flags picks how it is drawn.
 
 #ifndef MW2_A3D
-// The end of the last line DrawLineTo drew.
-// GLOBAL: MW2 0x100be5d4
-// GLOBAL: MW2GBL 0x100b9058
+// The end of the last line DrawLineTo drew. The early Mercenaries build's hud.c sets it too.
+#ifdef MW2_LOCK_BOXES
 // GLOBAL: MW2PREMERCS 0x1017baa4
 MechS32 g_lineEndX;
 
-// GLOBAL: MW2 0x100be5d8
-// GLOBAL: MW2GBL 0x100b905c
 // GLOBAL: MW2PREMERCS 0x1017baa8
 MechS32 g_lineEndY;
+#else
+// GLOBAL: MW2 0x100be5d4
+// GLOBAL: MW2GBL 0x100b9058
+static MechS32 g_lineEndX;
+
+// GLOBAL: MW2 0x100be5d8
+// GLOBAL: MW2GBL 0x100b905c
+static MechS32 g_lineEndY;
+#endif
 #endif
 
 // The Matrox edition's takes the projected vertices themselves, and modes in bits 12 to 15: 8 to 11

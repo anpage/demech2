@@ -1,6 +1,8 @@
 /* The cockpit's text readout and the layouts of its map and satellite views (g_cockpitLayouts),
    which cockpit.c draws. A data-only object: its data follows targeting.c's in 1.1, overlay.c's
    in the Matrox edition and gdi.c's in the 3Dfx edition. */
+#include "cockpitlayouts.h"
+
 #include "cockpit.h"
 #include "cockpitreadout.h"
 #include "recttransition.h"

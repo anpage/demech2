@@ -38,14 +38,9 @@ extern "C"
 	extern Shape* g_sceneShapes;
 	extern Shape* g_hiddenShapes;
 
-	extern ShapeListHead g_sceneShapeHead;
-	extern ShapeListHead g_hiddenShapeHead;
-	extern ShapeListHead g_detachedShapeHead;
 #ifdef MW2_SHAPE_GRID
 	extern MechS32 g_shapeGridEnabled;
 	extern Shape* g_offGridShapes;
-	extern ShapeListHead g_offGridShapeHead;
-	extern ShapeGridCell g_shapeGrid[SHAPE_GRID_SIZE][SHAPE_GRID_SIZE];
 	extern Shape* g_shapeGridLists[SHAPE_GRID_SIZE * SHAPE_GRID_SIZE + 2];
 #endif
 

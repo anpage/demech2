@@ -31,7 +31,6 @@ extern "C"
 	extern MechS32 g_showBoundingSpheres;
 	extern MechS32 g_drawModeIndex;
 	extern MechS32 g_initDrawModeParam2;
-	extern PANE g_screenPane;
 	extern PANE g_currentPane;
 	extern WINDOW g_mainPixelBuffer;
 	extern MechS32 g_hasLightObject;

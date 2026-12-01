@@ -27,6 +27,7 @@
 #include "environment.h"
 #include "error.h"
 #include "eyepoint.h"
+#include "faceshade.h"
 #include "fadepal.h"
 #include "gamekeys.h"
 #include "gdi.h"

@@ -79,10 +79,6 @@ extern "C"
 	extern MechS32 g_effectCameraEnabled;
 	extern MechS32 g_lastHitShooter;
 	extern MechS32 g_nukeTimeLeft;
-	extern MechScalar g_nukeMaxRadius;
-	extern MechScalar g_trackedShotView[7];
-	extern MechScalar g_nukeRadius;
-	extern Vector3 g_nukePosition;
 	extern CareerRecord g_careerRecord;
 	extern Shot g_shots[SHOT_COUNT];
 	extern Effect g_effects[EFFECT_COUNT];

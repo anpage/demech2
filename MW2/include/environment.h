@@ -21,6 +21,8 @@ extern "C"
 	extern MechS32 g_secondsPerDay;
 	extern MechS32 g_timeOfDayPhase;
 	extern MechScalar g_gravityScale;
+	extern MechS32 g_temperature;
+	extern MechS32 g_hostileAtmosphere;
 
 	void FirstEnvironment(void);
 	void UpdateTimeOfDay(void);

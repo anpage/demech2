@@ -78,7 +78,7 @@ Shape* g_hiddenShapes = NULL;
 // GLOBAL: MW2ATI 0x100712c8
 // GLOBAL: MW2S3 0x1007cb28
 // GLOBAL: MW2POWERVR 0x1006f2c8
-ShapeListHead g_sceneShapeHead;
+static ShapeListHead g_sceneShapeHead;
 
 // GLOBAL: MW2 0x100bef28
 // GLOBAL: MW2GBL 0x100b9d30
@@ -88,7 +88,7 @@ ShapeListHead g_sceneShapeHead;
 // GLOBAL: MW2ATI 0x100712b0
 // GLOBAL: MW2S3 0x1007cb40
 // GLOBAL: MW2POWERVR 0x1006f2b0
-ShapeListHead g_hiddenShapeHead;
+static ShapeListHead g_hiddenShapeHead;
 
 // GLOBAL: MW2 0x100bef40
 // GLOBAL: MW2GBL 0x100b9d48
@@ -98,15 +98,15 @@ ShapeListHead g_hiddenShapeHead;
 // GLOBAL: MW2ATI 0x100712e0
 // GLOBAL: MW2S3 0x1007cb58
 // GLOBAL: MW2POWERVR 0x1006f2e0
-ShapeListHead g_detachedShapeHead;
+static ShapeListHead g_detachedShapeHead;
 
 #ifdef MW2_SHAPE_GRID
 // The shapes outside the grid, while it is on.
 // GLOBAL: MW2PREMERCS 0x100ca088
-ShapeListHead g_offGridShapeHead;
+static ShapeListHead g_offGridShapeHead;
 
 // GLOBAL: MW2PREMERCS 0x100ca0b8
-ShapeGridCell g_shapeGrid[SHAPE_GRID_SIZE][SHAPE_GRID_SIZE];
+static ShapeGridCell g_shapeGrid[SHAPE_GRID_SIZE][SHAPE_GRID_SIZE];
 
 // The four cells ListShapeGridCellsAround takes for each quadrant of a cell, as x and z offsets:
 // the cell and three of its neighbours (the third quadrant takes the cell on the other side).

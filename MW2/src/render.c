@@ -218,7 +218,7 @@ MechS32 g_drawnPolygonCount = 0;
 // GLOBAL: MW2ATI 0x10070010
 // GLOBAL: MW2S3 0x1007cac0
 // GLOBAL: MW2POWERVR 0x1006e010
-PANE g_screenPane;
+static PANE g_screenPane;
 
 // GLOBAL: MW2 0x10176eb4
 // GLOBAL: MW2GBL 0x10134ef4

@@ -6,6 +6,7 @@
 #include "clock.h"
 #include "config.h"
 #include "decomp.h"
+#include "environment.h"
 #ifdef MW2_EXTRA_DEBUG_PRINTS
 #include "debugprint.h"
 #endif

@@ -1,6 +1,7 @@
 #include "menu.h"
 
 #include "commandmenu.h"
+#include "commandpoint2menu.h"
 #include "commandpointmenu.h"
 #include "decomp.h"
 #include "dorcs.h"
