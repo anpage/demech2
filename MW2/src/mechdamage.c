@@ -73,6 +73,7 @@ MechScalar g_localArmorPerLevel = 4;
 // GLOBAL: MW2PREMERCS 0x100b1a30
 // GLOBAL: MW2MATROX 0x100a4624
 // GLOBAL: MW23DFX 0x1024bfc8
+// GLOBAL: MW2ATI 0x10180348
 MechS32 g_localMechHidden = 0;
 
 // The kill count the cockpit shows in a network game.
@@ -92,6 +93,7 @@ MechS32 g_killCount = 0;
 // GLOBAL: MW2PREMERCS 0x100b1a38
 // GLOBAL: MW2MATROX 0x100a462c
 // GLOBAL: MW23DFX 0x1024bfd0
+// GLOBAL: MW2ATI 0x10180350
 // GLOBAL: MW2S3 0x100621d0
 // GLOBAL: MW2POWERVR 0x101ab150
 MechS32 g_criticalHeatWarned = 0;
@@ -102,6 +104,7 @@ MechS32 g_criticalHeatWarned = 0;
 // GLOBAL: MW2PREMERCS 0x100caef0
 // GLOBAL: MW2MATROX 0x100c1e24
 // GLOBAL: MW23DFX 0x1007c310
+// GLOBAL: MW2ATI 0x10071310
 // GLOBAL: MW2S3 0x1007cab4
 // GLOBAL: MW2POWERVR 0x1006f310
 static MechS32 g_criticalHeatWarningTime;

@@ -129,6 +129,7 @@
 0x10024180 AddStaticPoolType staticmem.c pad 1
 0x10024240 LockCacheEntry loadres.c pad 1
 0x10024500 DumpResourceCache loadres.c pad 24
+0x10024dc0 BeginBlock geocache.c pad 26
 0x10025260 RunStaticObjectTasks geocache.c pad 7
 0x10025350 DestroyStaticObject geocache.c pad 6
 0x10025930 GetStaticSceneObject geocache.c pad 10

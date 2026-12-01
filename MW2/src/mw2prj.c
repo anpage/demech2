@@ -43,6 +43,7 @@ char* g_resTagCel = "CEL";
 // GLOBAL: MW2PREMERCS 0x100bedbc
 // GLOBAL: MW2MATROX 0x100a5a4c
 // GLOBAL: MW23DFX 0x102596b8
+// GLOBAL: MW2ATI 0x1018d9b8
 char* g_resTagXyc = "XYC";
 
 // GLOBAL: MW2 0x100a8680
@@ -70,6 +71,7 @@ char* g_resTagFont = "FONT";
 // GLOBAL: MW2PREMERCS 0x100bedc8
 // GLOBAL: MW2MATROX 0x100a5a58
 // GLOBAL: MW23DFX 0x102596d8
+// GLOBAL: MW2ATI 0x1018d9d8
 char* g_resTagMenu = "MENU";
 
 // GLOBAL: MW2 0x100a868c
@@ -77,6 +79,7 @@ char* g_resTagMenu = "MENU";
 // GLOBAL: MW2PREMERCS 0x100bedcc
 // GLOBAL: MW2MATROX 0x100a5a5c
 // GLOBAL: MW23DFX 0x102596e4
+// GLOBAL: MW2ATI 0x1018d9e4
 char* g_resTagDisp = "DISP";
 
 // GLOBAL: MW2 0x100a8690
@@ -84,6 +87,7 @@ char* g_resTagDisp = "DISP";
 // GLOBAL: MW2PREMERCS 0x100bedd0
 // GLOBAL: MW2MATROX 0x100a5a60
 // GLOBAL: MW23DFX 0x102596f0
+// GLOBAL: MW2ATI 0x1018d9f0
 // GLOBAL: MW2S3 0x10061728
 char* g_resTagXmid = "XMID";
 
@@ -122,6 +126,7 @@ char* g_resTagPoly = "POLY";
 // GLOBAL: MW2PREMERCS 0x100bede0
 // GLOBAL: MW2MATROX 0x100a5a70
 // GLOBAL: MW23DFX 0x1025971c
+// GLOBAL: MW2ATI 0x1018da1c
 char* g_resTagText = "TEXT";
 
 // GLOBAL: MW2 0x100a86a4
@@ -168,6 +173,7 @@ char* g_resTagCpit = "CPIT";
 // GLOBAL: MW2PREMERCS 0x100bedf4
 // GLOBAL: MW2MATROX 0x100a5a84
 // GLOBAL: MW23DFX 0x10259750
+// GLOBAL: MW2ATI 0x1018da50
 char* g_resTagVpt = "VPT";
 
 // GLOBAL: MW2 0x100a86b8
@@ -175,6 +181,7 @@ char* g_resTagVpt = "VPT";
 // GLOBAL: MW2PREMERCS 0x100bedf8
 // GLOBAL: MW2MATROX 0x100a5a88
 // GLOBAL: MW23DFX 0x1025975c
+// GLOBAL: MW2ATI 0x1018da5c
 char* g_resTagMpit = "MPIT";
 
 // GLOBAL: MW2 0x100a86bc
@@ -192,6 +199,7 @@ char* g_resTagBwd = "BWD";
 // GLOBAL: MW2PREMERCS 0x100bee00
 // GLOBAL: MW2MATROX 0x100a5a90
 // GLOBAL: MW23DFX 0x1025976c
+// GLOBAL: MW2ATI 0x1018da6c
 char* g_resTagVer = "VER";
 
 // GLOBAL: MW2 0x100a86c4
@@ -219,6 +227,7 @@ char* g_resTagMek = "MEK";
 // GLOBAL: MW2PREMERCS 0x100bee0c
 // GLOBAL: MW2MATROX 0x100a5a9c
 // GLOBAL: MW23DFX 0x10259788
+// GLOBAL: MW2ATI 0x1018da88
 char* g_resTagLuma = "LUMA";
 
 // GLOBAL: MW2 0x100a86d0
@@ -236,6 +245,7 @@ char* g_resTagMus = "MUS";
 // GLOBAL: MW2PREMERCS 0x100bee14
 // GLOBAL: MW2MATROX 0x100a5aa4
 // GLOBAL: MW23DFX 0x10259798
+// GLOBAL: MW2ATI 0x1018da98
 char* g_resTagGif = "GIF";
 
 // GLOBAL: MW2 0x100a86d8
@@ -243,6 +253,7 @@ char* g_resTagGif = "GIF";
 // GLOBAL: MW2PREMERCS 0x100bee18
 // GLOBAL: MW2MATROX 0x100a5aa8
 // GLOBAL: MW23DFX 0x102597a4
+// GLOBAL: MW2ATI 0x1018daa4
 char* g_resTagNtxt = "NTXT";
 
 // GLOBAL: MW2 0x100a86dc
@@ -250,6 +261,7 @@ char* g_resTagNtxt = "NTXT";
 // GLOBAL: MW2PREMERCS 0x100bee20
 // GLOBAL: MW2MATROX 0x100a5aac
 // GLOBAL: MW23DFX 0x102597b0
+// GLOBAL: MW2ATI 0x1018dab0
 char* g_resExtSfl = ".sfl";
 
 // GLOBAL: MW2 0x100a86e0
@@ -257,6 +269,7 @@ char* g_resExtSfl = ".sfl";
 // GLOBAL: MW2PREMERCS 0x100bee24
 // GLOBAL: MW2MATROX 0x100a5ab0
 // GLOBAL: MW23DFX 0x102597bc
+// GLOBAL: MW2ATI 0x1018dabc
 char* g_resExtXel = ".xel";
 
 // GLOBAL: MW2 0x100a86e4
@@ -264,6 +277,7 @@ char* g_resExtXel = ".xel";
 // GLOBAL: MW2PREMERCS 0x100bee28
 // GLOBAL: MW2MATROX 0x100a5ab4
 // GLOBAL: MW23DFX 0x102597c8
+// GLOBAL: MW2ATI 0x1018dac8
 char* g_resExtXyc = ".xyc";
 
 // GLOBAL: MW2 0x100a86e8
@@ -271,6 +285,7 @@ char* g_resExtXyc = ".xyc";
 // GLOBAL: MW2PREMERCS 0x100bee2c
 // GLOBAL: MW2MATROX 0x100a5ab8
 // GLOBAL: MW23DFX 0x102597d4
+// GLOBAL: MW2ATI 0x1018dad4
 char* g_resExtShp = ".shp";
 
 // GLOBAL: MW2 0x100a86ec
@@ -278,6 +293,7 @@ char* g_resExtShp = ".shp";
 // GLOBAL: MW2PREMERCS 0x100bee30
 // GLOBAL: MW2MATROX 0x100a5abc
 // GLOBAL: MW23DFX 0x102597e0
+// GLOBAL: MW2ATI 0x1018dae0
 char* g_resExtFnt = ".fnt";
 
 // GLOBAL: MW2 0x100a86f0
@@ -285,6 +301,7 @@ char* g_resExtFnt = ".fnt";
 // GLOBAL: MW2PREMERCS 0x100bee34
 // GLOBAL: MW2MATROX 0x100a5ac0
 // GLOBAL: MW23DFX 0x102597ec
+// GLOBAL: MW2ATI 0x1018daec
 char* g_resExtMenuDll = ".dll";
 
 // GLOBAL: MW2 0x100a86f4
@@ -292,6 +309,7 @@ char* g_resExtMenuDll = ".dll";
 // GLOBAL: MW2PREMERCS 0x100bee38
 // GLOBAL: MW2MATROX 0x100a5ac4
 // GLOBAL: MW23DFX 0x102597f8
+// GLOBAL: MW2ATI 0x1018daf8
 char* g_resExtDispDll = ".dll";
 
 // GLOBAL: MW2 0x100a86f8
@@ -299,6 +317,7 @@ char* g_resExtDispDll = ".dll";
 // GLOBAL: MW2PREMERCS 0x100bee3c
 // GLOBAL: MW2MATROX 0x100a5ac8
 // GLOBAL: MW23DFX 0x10259804
+// GLOBAL: MW2ATI 0x1018db04
 char* g_resExtXmi = ".xmi";
 
 // GLOBAL: MW2 0x100a86fc
@@ -306,6 +325,7 @@ char* g_resExtXmi = ".xmi";
 // GLOBAL: MW2PREMERCS 0x100bee40
 // GLOBAL: MW2MATROX 0x100a5acc
 // GLOBAL: MW23DFX 0x10259810
+// GLOBAL: MW2ATI 0x1018db10
 char* g_resExtCol = ".col";
 
 // GLOBAL: MW2 0x100a8700
@@ -313,6 +333,7 @@ char* g_resExtCol = ".col";
 // GLOBAL: MW2PREMERCS 0x100bee44
 // GLOBAL: MW2MATROX 0x100a5ad0
 // GLOBAL: MW23DFX 0x1025981c
+// GLOBAL: MW2ATI 0x1018db1c
 char* g_resExtTbl = ".tbl";
 
 // GLOBAL: MW2 0x100a8704
@@ -320,6 +341,7 @@ char* g_resExtTbl = ".tbl";
 // GLOBAL: MW2PREMERCS 0x100bee48
 // GLOBAL: MW2MATROX 0x100a5ad4
 // GLOBAL: MW23DFX 0x10259828
+// GLOBAL: MW2ATI 0x1018db28
 char* g_resExtWtb = ".wtb";
 
 // GLOBAL: MW2 0x100a8708
@@ -327,6 +349,7 @@ char* g_resExtWtb = ".wtb";
 // GLOBAL: MW2PREMERCS 0x100bee4c
 // GLOBAL: MW2MATROX 0x100a5ad8
 // GLOBAL: MW23DFX 0x10259834
+// GLOBAL: MW2ATI 0x1018db34
 char* g_resExtXxt = ".xxt";
 
 // GLOBAL: MW2 0x100a870c
@@ -373,6 +396,7 @@ char* g_resExtCpi = ".cpi";
 // GLOBAL: MW2PREMERCS 0x100bee60
 // GLOBAL: MW2MATROX 0x100a5aec
 // GLOBAL: MW23DFX 0x10259870
+// GLOBAL: MW2ATI 0x1018db70
 char* g_resExtVpi = ".vpi";
 
 // GLOBAL: MW2 0x100a8720
@@ -380,6 +404,7 @@ char* g_resExtVpi = ".vpi";
 // GLOBAL: MW2PREMERCS 0x100bee64
 // GLOBAL: MW2MATROX 0x100a5af0
 // GLOBAL: MW23DFX 0x1025987c
+// GLOBAL: MW2ATI 0x1018db7c
 char* g_resExtPit = ".pit";
 
 // GLOBAL: MW2 0x100a8724
@@ -387,6 +412,7 @@ char* g_resExtPit = ".pit";
 // GLOBAL: MW2PREMERCS 0x100bee68
 // GLOBAL: MW2MATROX 0x100a5af4
 // GLOBAL: MW23DFX 0x10259888
+// GLOBAL: MW2ATI 0x1018db88
 char* g_resExtBwd = ".bwd";
 
 // GLOBAL: MW2 0x100a8728
@@ -394,6 +420,7 @@ char* g_resExtBwd = ".bwd";
 // GLOBAL: MW2PREMERCS 0x100bee6c
 // GLOBAL: MW2MATROX 0x100a5af8
 // GLOBAL: MW23DFX 0x10259894
+// GLOBAL: MW2ATI 0x1018db94
 char* g_resExtAit = ".ait";
 
 // GLOBAL: MW2 0x100a872c
@@ -411,6 +438,7 @@ char* g_resExtMek = ".mek";
 // GLOBAL: MW2PREMERCS 0x100bee74
 // GLOBAL: MW2MATROX 0x100a5b00
 // GLOBAL: MW23DFX 0x102598ac
+// GLOBAL: MW2ATI 0x1018dbac
 char* g_resExtLum = ".lum";
 
 // GLOBAL: MW2 0x100a8734
@@ -418,6 +446,7 @@ char* g_resExtLum = ".lum";
 // GLOBAL: MW2PREMERCS 0x100bee78
 // GLOBAL: MW2MATROX 0x100a5b04
 // GLOBAL: MW23DFX 0x102598b8
+// GLOBAL: MW2ATI 0x1018dbb8
 char* g_resExtMus = ".mus";
 
 // GLOBAL: MW2 0x100a8738
@@ -425,6 +454,7 @@ char* g_resExtMus = ".mus";
 // GLOBAL: MW2PREMERCS 0x100bee7c
 // GLOBAL: MW2MATROX 0x100a5b08
 // GLOBAL: MW23DFX 0x102598c4
+// GLOBAL: MW2ATI 0x1018dbc4
 char* g_resExtGif = ".gif";
 
 // GLOBAL: MW2 0x100a873c
@@ -432,6 +462,7 @@ char* g_resExtGif = ".gif";
 // GLOBAL: MW2PREMERCS 0x100bee80
 // GLOBAL: MW2MATROX 0x100a5b0c
 // GLOBAL: MW23DFX 0x102598d0
+// GLOBAL: MW2ATI 0x1018dbd0
 char* g_resExtTxt = ".txt";
 
 // GLOBAL: MW2 0x100a8740

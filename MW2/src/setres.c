@@ -26,6 +26,7 @@
 // GLOBAL: MW2PREMERCS 0x100ae210
 // GLOBAL: MW2MATROX 0x100bca48
 // GLOBAL: MW23DFX 0x10249298
+// GLOBAL: MW2ATI 0x1017d298
 MechChar g_artResolutionSuffixes[4][2] = {"", "6", "k", ""};
 
 // The largest coordinates of the three resolutions the art comes in.

@@ -77,6 +77,7 @@ MechS32 g_satelliteStaticState = 0;
 // GLOBAL: MW2PREMERCS 0x100ae81c
 // GLOBAL: MW2MATROX 0x100ae404
 // GLOBAL: MW23DFX 0x1024989c
+// GLOBAL: MW2ATI 0x1017d744
 // GLOBAL: MW2S3 0x100616cc
 // GLOBAL: MW2POWERVR 0x101a8740
 void (*g_savedFrameDrawCallback)(void) = DrawScene;
@@ -89,6 +90,7 @@ void (*g_savedFrameDrawCallback)(void) = DrawScene;
 // GLOBAL: MW2PREMERCS 0x100ae820
 // GLOBAL: MW2MATROX 0x100ae408
 // GLOBAL: MW23DFX 0x102498a0
+// GLOBAL: MW2ATI 0x1017d748
 // GLOBAL: MW2POWERVR 0x101a8744
 MechS32 g_savedShowCrosshair = 1;
 
@@ -117,6 +119,7 @@ MechS32 g_savedShowTargetMarker = 1;
 // GLOBAL: MW2PREMERCS 0x100ae82c
 // GLOBAL: MW2MATROX 0x100ae414
 // GLOBAL: MW23DFX 0x102498ac
+// GLOBAL: MW2ATI 0x1017d754
 // GLOBAL: MW2S3 0x100616dc
 // GLOBAL: MW2POWERVR 0x101a8750
 MechS32 g_hudSettingsSaved = 0;
@@ -174,6 +177,7 @@ CockpitGaugeFn g_cockpitGauges[10] = {
 #ifdef MW2_ACCEL
 // GLOBAL: MW2MATROX 0x1012fc80
 // GLOBAL: MW23DFX 0x10244cd0
+// GLOBAL: MW2ATI 0x10178b10
 PANE g_cockpitGaugePanes[5];
 #else
 // GLOBAL: MW2 0x100a5a68
@@ -193,11 +197,13 @@ PANE g_cockpitGaugePanes[5] = {
 // pointer to it, where 1.1 has a table of four pointers whose last one is the point.
 // GLOBAL: MW2MATROX 0x1012fcf0
 // GLOBAL: MW23DFX 0x10244d40
+// GLOBAL: MW2ATI 0x10178b80
 // GLOBAL: MW2POWERVR 0x101a3700
 Point g_unk0x100a5bb0;
 
 // GLOBAL: MW2MATROX 0x100ae424
 // GLOBAL: MW23DFX 0x102498bc
+// GLOBAL: MW2ATI 0x1017d764
 // GLOBAL: MW2POWERVR 0x101a8760
 Point* g_unk0x100ae424 = &g_unk0x100a5bb0;
 #else

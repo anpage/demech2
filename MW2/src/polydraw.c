@@ -247,6 +247,7 @@ MechS32 g_tileLumaStep = 1;
 
 #ifdef MW2_A3D
 // GLOBAL: MW2MATROX 0x100adeec
+// GLOBAL: MW2ATI 0x10182554
 MechS32 g_unk0x100adeec = 0;
 
 // The textured sky's four quads, four corners each: a position, and whether the corner takes the
@@ -355,6 +356,7 @@ A3DVertex g_a3dVertices[16];
 // The point count of g_a3dClipped.
 // GLOBAL: MW2MATROX 0x1015dc10
 // GLOBAL: MW23DFX 0x101b16a0
+// GLOBAL: MW2ATI 0x100e5400
 MechU32 g_a3dClippedCount;
 
 #ifndef MW2_S3

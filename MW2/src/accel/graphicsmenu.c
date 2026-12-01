@@ -64,6 +64,7 @@ MechChar g_graphicsTitle[] = "GRAPHICS";
 
 // GLOBAL: MW2MATROX 0x100aa490
 // GLOBAL: MW23DFX 0x10265440
+// GLOBAL: MW2ATI 0x10199738
 // GLOBAL: MW2POWERVR 0x101c4ae0
 MechChar g_monitorBrightnessItem[] = "Monitor Brightness";
 
@@ -100,6 +101,7 @@ MechChar g_filterTexturesItem[] = "Filter Textures";
 
 // GLOBAL: MW2MATROX 0x100aa4d8
 // GLOBAL: MW23DFX 0x10265490
+// GLOBAL: MW2ATI 0x10199780
 // GLOBAL: MW2POWERVR 0x101c4b10
 MechChar g_unusedItem[] = "Unused";
 
@@ -149,6 +151,7 @@ MechS32 g_unusedSetting = 1;
 
 // GLOBAL: MW2MATROX 0x100aa4f0
 // GLOBAL: MW23DFX 0x102654a8
+// GLOBAL: MW2ATI 0x10199798
 // GLOBAL: MW2POWERVR 0x101c4b28
 MenuControl g_brightnessControl = {
 	2,
@@ -201,6 +204,7 @@ MenuControl g_filterTexturesControl =
 
 // GLOBAL: MW2MATROX 0x100aa590
 // GLOBAL: MW23DFX 0x10265548
+// GLOBAL: MW2ATI 0x10199838
 // GLOBAL: MW2POWERVR 0x101c4bc8
 MenuControl g_unusedControl = {2, 0, &g_offOnChoices, 0, NULL, GetUnusedSetting, NULL, SetUnusedSetting, NULL};
 
