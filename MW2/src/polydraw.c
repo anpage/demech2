@@ -248,6 +248,7 @@ MechS32 g_tileLumaStep = 1;
 #ifdef MW2_A3D
 // GLOBAL: MW2MATROX 0x100adeec
 // GLOBAL: MW2ATI 0x10182554
+// GLOBAL: MW2S3 0x10061fe4
 MechS32 g_unk0x100adeec = 0;
 
 // The textured sky's four quads, four corners each: a position, and whether the corner takes the

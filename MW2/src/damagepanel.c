@@ -42,6 +42,7 @@
 // GLOBAL: MW2MATROX 0x100ac6a8
 // GLOBAL: MW23DFX 0x1024c5c0
 // GLOBAL: MW2ATI 0x10180940
+// GLOBAL: MW2S3 0x10073ff0
 MechS32 g_outlinePartSections[16] = {1, 3, 3, 2, 2, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 0};
 
 // The Matrox edition keeps the full armor values as floats.
@@ -63,6 +64,7 @@ typedef struct ArmorPoint {
 // GLOBAL: MW2MATROX 0x100ac6e8
 // GLOBAL: MW23DFX 0x1024c600
 // GLOBAL: MW2ATI 0x10180980
+// GLOBAL: MW2S3 0x10074030
 // GLOBAL: MW2POWERVR 0x101ab828
 Point g_htalLabelHPosition = {0x1e1e, 0x199a};
 
@@ -72,6 +74,7 @@ Point g_htalLabelHPosition = {0x1e1e, 0x199a};
 // GLOBAL: MW2MATROX 0x100ac6f0
 // GLOBAL: MW23DFX 0x1024c608
 // GLOBAL: MW2ATI 0x10180988
+// GLOBAL: MW2S3 0x10074038
 // GLOBAL: MW2POWERVR 0x101ab830
 Point g_htalLabelTPosition = {0x5050, 0x199a};
 
@@ -166,6 +169,7 @@ Point g_outlinePartOffsets[8][16];
 // GLOBAL: MW2MATROX 0x100ac868
 // GLOBAL: MW23DFX 0x1024c780
 // GLOBAL: MW2ATI 0x10180b00
+// GLOBAL: MW2S3 0x100741b0
 Point g_outlinePartOffsets[16] = {0};
 #endif
 
@@ -188,6 +192,7 @@ MechS32 g_frameOutlineParts = 0;
 // GLOBAL: MW2MATROX 0x100ac8ec
 // GLOBAL: MW23DFX 0x1024c808
 // GLOBAL: MW2ATI 0x10180b88
+// GLOBAL: MW2S3 0x10074238
 // GLOBAL: MW2POWERVR 0x101aba30
 MechChar g_htalLabelH[4] = "H";
 
@@ -197,6 +202,7 @@ MechChar g_htalLabelH[4] = "H";
 // GLOBAL: MW2MATROX 0x100ac8f0
 // GLOBAL: MW23DFX 0x1024c80c
 // GLOBAL: MW2ATI 0x10180b8c
+// GLOBAL: MW2S3 0x1007423c
 // GLOBAL: MW2POWERVR 0x101aba34
 MechChar g_htalLabelT[4] = "T";
 
@@ -206,6 +212,7 @@ MechChar g_htalLabelT[4] = "T";
 // GLOBAL: MW2MATROX 0x100ac8f4
 // GLOBAL: MW23DFX 0x1024c810
 // GLOBAL: MW2ATI 0x10180b90
+// GLOBAL: MW2S3 0x10074240
 // GLOBAL: MW2POWERVR 0x101aba38
 MechChar g_htalLabelA[4] = "A";
 
@@ -215,6 +222,7 @@ MechChar g_htalLabelA[4] = "A";
 // GLOBAL: MW2MATROX 0x100ac8f8
 // GLOBAL: MW23DFX 0x1024c814
 // GLOBAL: MW2ATI 0x10180b94
+// GLOBAL: MW2S3 0x10074244
 // GLOBAL: MW2POWERVR 0x101aba3c
 MechChar g_htalLabelL[4] = "L";
 
@@ -225,6 +233,7 @@ MechChar g_htalLabelL[4] = "L";
 // GLOBAL: MW2MATROX 0x100c25f8
 // GLOBAL: MW23DFX 0x1007c340
 // GLOBAL: MW2ATI 0x10071340
+// GLOBAL: MW2S3 0x1007dae0
 // GLOBAL: MW2POWERVR 0x1006f340
 Point g_armorBarPositions[8];
 
@@ -235,6 +244,7 @@ Point g_armorBarPositions[8];
 // GLOBAL: MW2MATROX 0x100c2640
 // GLOBAL: MW23DFX 0x1007c388
 // GLOBAL: MW2ATI 0x10071388
+// GLOBAL: MW2S3 0x1007db20
 // GLOBAL: MW2POWERVR 0x1006f388
 ArmorPoint g_fullSectionArmor[8];
 

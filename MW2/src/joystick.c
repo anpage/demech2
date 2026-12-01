@@ -42,6 +42,7 @@ MechS32 g_joystickUsesPosEx = 0;
 // GLOBAL: MW2MATROX 0x100a5608
 // GLOBAL: MW23DFX 0x102590d0
 // GLOBAL: MW2ATI 0x1018d3e0
+// GLOBAL: MW2S3 0x10060fc8
 // GLOBAL: MW2POWERVR 0x101b8650
 MechChar g_downUpAxisName[] = "Down/Up Movement";
 
@@ -51,6 +52,7 @@ MechChar g_downUpAxisName[] = "Down/Up Movement";
 // GLOBAL: MW2MATROX 0x100a5620
 // GLOBAL: MW23DFX 0x102590e8
 // GLOBAL: MW2ATI 0x1018d3f8
+// GLOBAL: MW2S3 0x10060fe0
 // GLOBAL: MW2POWERVR 0x101b8668
 MechChar g_leftRightAxisName[] = "Left/Right Movement";
 
@@ -60,6 +62,7 @@ MechChar g_leftRightAxisName[] = "Left/Right Movement";
 // GLOBAL: MW2MATROX 0x100a5638
 // GLOBAL: MW23DFX 0x10259100
 // GLOBAL: MW2ATI 0x1018d410
+// GLOBAL: MW2S3 0x10060ff8
 // GLOBAL: MW2POWERVR 0x101b8680
 MechChar g_throttleAxisName[] = "Throttle Control";
 
@@ -69,6 +72,7 @@ MechChar g_throttleAxisName[] = "Throttle Control";
 // GLOBAL: MW2MATROX 0x100a5650
 // GLOBAL: MW23DFX 0x10259118
 // GLOBAL: MW2ATI 0x1018d428
+// GLOBAL: MW2S3 0x10061010
 // GLOBAL: MW2POWERVR 0x101b8698
 MechChar g_rudderAxisName[] = "Rudder Movement";
 
@@ -78,6 +82,7 @@ MechChar g_rudderAxisName[] = "Rudder Movement";
 // GLOBAL: MW2MATROX 0x100a5660
 // GLOBAL: MW23DFX 0x10259128
 // GLOBAL: MW2ATI 0x1018d438
+// GLOBAL: MW2S3 0x10061020
 // GLOBAL: MW2POWERVR 0x101b86a8
 MechChar g_fifthAxisName[] = "5th axis Movement";
 
@@ -87,6 +92,7 @@ MechChar g_fifthAxisName[] = "5th axis Movement";
 // GLOBAL: MW2MATROX 0x100a5678
 // GLOBAL: MW23DFX 0x10259140
 // GLOBAL: MW2ATI 0x1018d450
+// GLOBAL: MW2S3 0x10061038
 // GLOBAL: MW2POWERVR 0x101b86c0
 MechChar g_sixthAxisName[] = "6th axis Movement";
 
@@ -96,6 +102,7 @@ MechChar g_sixthAxisName[] = "6th axis Movement";
 // GLOBAL: MW2MATROX 0x100a5690
 // GLOBAL: MW23DFX 0x10259158
 // GLOBAL: MW2ATI 0x1018d468
+// GLOBAL: MW2S3 0x10061050
 // GLOBAL: MW2POWERVR 0x101b86d8
 MechChar g_downUpAxisShortName[] = "Down/Up";
 
@@ -105,6 +112,7 @@ MechChar g_downUpAxisShortName[] = "Down/Up";
 // GLOBAL: MW2MATROX 0x100a5698
 // GLOBAL: MW23DFX 0x10259160
 // GLOBAL: MW2ATI 0x1018d470
+// GLOBAL: MW2S3 0x10061058
 // GLOBAL: MW2POWERVR 0x101b86e0
 MechChar g_leftRightAxisShortName[] = "Left/Right";
 
@@ -114,6 +122,7 @@ MechChar g_leftRightAxisShortName[] = "Left/Right";
 // GLOBAL: MW2MATROX 0x100a56a8
 // GLOBAL: MW23DFX 0x10259170
 // GLOBAL: MW2ATI 0x1018d480
+// GLOBAL: MW2S3 0x10061068
 // GLOBAL: MW2POWERVR 0x101b86f0
 MechChar g_throttleAxisShortName[] = "Throttle";
 
@@ -123,6 +132,7 @@ MechChar g_throttleAxisShortName[] = "Throttle";
 // GLOBAL: MW2MATROX 0x100a56b8
 // GLOBAL: MW23DFX 0x10259180
 // GLOBAL: MW2ATI 0x1018d490
+// GLOBAL: MW2S3 0x10061078
 // GLOBAL: MW2POWERVR 0x101b8700
 MechChar g_rudderAxisShortName[] = "Rudder";
 
@@ -132,6 +142,7 @@ MechChar g_rudderAxisShortName[] = "Rudder";
 // GLOBAL: MW2MATROX 0x100a56c0
 // GLOBAL: MW23DFX 0x10259188
 // GLOBAL: MW2ATI 0x1018d498
+// GLOBAL: MW2S3 0x10061080
 // GLOBAL: MW2POWERVR 0x101b8708
 MechChar g_fifthAxisShortName[] = "5thAxis";
 
@@ -141,6 +152,7 @@ MechChar g_fifthAxisShortName[] = "5thAxis";
 // GLOBAL: MW2MATROX 0x100a56c8
 // GLOBAL: MW23DFX 0x10259190
 // GLOBAL: MW2ATI 0x1018d4a0
+// GLOBAL: MW2S3 0x10061088
 // GLOBAL: MW2POWERVR 0x101b8710
 MechChar g_sixthAxisShortName[] = "6thAxis";
 
@@ -150,6 +162,7 @@ MechChar g_sixthAxisShortName[] = "6thAxis";
 // GLOBAL: MW2MATROX 0x100a56d0
 // GLOBAL: MW23DFX 0x10259198
 // GLOBAL: MW2ATI 0x1018d4a8
+// GLOBAL: MW2S3 0x10061090
 // GLOBAL: MW2POWERVR 0x101b8718
 MechChar g_headRollAxisName[] = "Left/Right Head Roll";
 
@@ -159,6 +172,7 @@ MechChar g_headRollAxisName[] = "Left/Right Head Roll";
 // GLOBAL: MW2MATROX 0x100a56e8
 // GLOBAL: MW23DFX 0x102591b0
 // GLOBAL: MW2ATI 0x1018d4c0
+// GLOBAL: MW2S3 0x100610a8
 // GLOBAL: MW2POWERVR 0x101b8730
 MechChar g_headRollAxisShortName[] = "HeadRoll";
 
@@ -168,6 +182,7 @@ MechChar g_headRollAxisShortName[] = "HeadRoll";
 // GLOBAL: MW2MATROX 0x100a56f8
 // GLOBAL: MW23DFX 0x102591c0
 // GLOBAL: MW2ATI 0x1018d4d0
+// GLOBAL: MW2S3 0x100610b8
 // GLOBAL: MW2POWERVR 0x101b8740
 MechChar g_hatUpName[] = "Hat Up";
 
@@ -177,6 +192,7 @@ MechChar g_hatUpName[] = "Hat Up";
 // GLOBAL: MW2MATROX 0x100a5700
 // GLOBAL: MW23DFX 0x102591c8
 // GLOBAL: MW2ATI 0x1018d4d8
+// GLOBAL: MW2S3 0x100610c0
 // GLOBAL: MW2POWERVR 0x101b8748
 MechChar g_hatRightName[] = "Hat Right";
 
@@ -186,6 +202,7 @@ MechChar g_hatRightName[] = "Hat Right";
 // GLOBAL: MW2MATROX 0x100a5710
 // GLOBAL: MW23DFX 0x102591d8
 // GLOBAL: MW2ATI 0x1018d4e8
+// GLOBAL: MW2S3 0x100610d0
 // GLOBAL: MW2POWERVR 0x101b8758
 MechChar g_hatDownName[] = "Hat Down";
 
@@ -195,6 +212,7 @@ MechChar g_hatDownName[] = "Hat Down";
 // GLOBAL: MW2MATROX 0x100a5720
 // GLOBAL: MW23DFX 0x102591e8
 // GLOBAL: MW2ATI 0x1018d4f8
+// GLOBAL: MW2S3 0x100610e0
 // GLOBAL: MW2POWERVR 0x101b8768
 MechChar g_hatLeftName[] = "Hat Left";
 
@@ -204,6 +222,7 @@ MechChar g_hatLeftName[] = "Hat Left";
 // GLOBAL: MW2MATROX 0x100a5730
 // GLOBAL: MW23DFX 0x102591f8
 // GLOBAL: MW2ATI 0x1018d508
+// GLOBAL: MW2S3 0x100610f0
 // GLOBAL: MW2POWERVR 0x101b8778
 MechChar g_hatUpShortName[] = "HatUp";
 
@@ -213,6 +232,7 @@ MechChar g_hatUpShortName[] = "HatUp";
 // GLOBAL: MW2MATROX 0x100a5738
 // GLOBAL: MW23DFX 0x10259200
 // GLOBAL: MW2ATI 0x1018d510
+// GLOBAL: MW2S3 0x100610f8
 // GLOBAL: MW2POWERVR 0x101b8780
 MechChar g_hatRightShortName[] = "HatRight";
 
@@ -222,6 +242,7 @@ MechChar g_hatRightShortName[] = "HatRight";
 // GLOBAL: MW2MATROX 0x100a5748
 // GLOBAL: MW23DFX 0x10259210
 // GLOBAL: MW2ATI 0x1018d520
+// GLOBAL: MW2S3 0x10061108
 // GLOBAL: MW2POWERVR 0x101b8790
 MechChar g_hatDownShortName[] = "HatDown";
 
@@ -231,6 +252,7 @@ MechChar g_hatDownShortName[] = "HatDown";
 // GLOBAL: MW2MATROX 0x100a5750
 // GLOBAL: MW23DFX 0x10259218
 // GLOBAL: MW2ATI 0x1018d528
+// GLOBAL: MW2S3 0x10061110
 // GLOBAL: MW2POWERVR 0x101b8798
 MechChar g_hatLeftShortName[] = "HatLeft";
 

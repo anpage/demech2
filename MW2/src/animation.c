@@ -132,6 +132,7 @@ MechS32 g_unk0x100aa1d0 = 0;
 // GLOBAL: MW2MATROX 0x100aa1d8
 // GLOBAL: MW23DFX 0x1024e498
 // GLOBAL: MW2ATI 0x101827b0
+// GLOBAL: MW2S3 0x100650c8
 MechS32 g_preloadCels[] = {
 #ifdef MW2_PRJ_CEL_IDS
 	// The Matrox edition's resource file numbers the cels differently.

@@ -74,6 +74,7 @@ MechScalar g_localArmorPerLevel = 4;
 // GLOBAL: MW2MATROX 0x100a4624
 // GLOBAL: MW23DFX 0x1024bfc8
 // GLOBAL: MW2ATI 0x10180348
+// GLOBAL: MW2S3 0x100621c8
 MechS32 g_localMechHidden = 0;
 
 // The kill count the cockpit shows in a network game.

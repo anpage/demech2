@@ -126,6 +126,7 @@ function(demech2_add_mw2s3)
     "${DEMECH2_SOURCE_DIR}/MW2/src/callbacks.c"
     "${DEMECH2_SOURCE_DIR}/MW2/src/missionaudio.c"
     "${DEMECH2_SOURCE_DIR}/MW2/src/anim2d.c"
+    "${DEMECH2_SOURCE_DIR}/MW2/src/screenshot.c"
     "${DEMECH2_SOURCE_DIR}/MW2/src/lineofsight.c"
     "${DEMECH2_SOURCE_DIR}/MW2/src/aiweapons.c"
     "${DEMECH2_SOURCE_DIR}/MW2/src/network.c"
@@ -145,6 +146,7 @@ function(demech2_add_mw2s3)
     "${DEMECH2_SOURCE_DIR}/MW2/src/setres.c"
     "${DEMECH2_SOURCE_DIR}/MW2/src/quadtree.c"
     "${DEMECH2_SOURCE_DIR}/MW2/src/world.c"
+    "${DEMECH2_SOURCE_DIR}/MW2/src/gifsave.c"
     "${DEMECH2_SOURCE_DIR}/MW2/src/accel/registry.c"
     "${DEMECH2_SOURCE_DIR}/MW2/src/faceshade.c"
     "${DEMECH2_SOURCE_DIR}/MW2/src/recttransition.c"
@@ -157,8 +159,6 @@ function(demech2_add_mw2s3)
     # Units with nothing placed yet (the fixed-point helpers compile nothing: the edition expands
     # them inline), linked after the others.
     "${DEMECH2_SOURCE_DIR}/MW2/src/debugbreak.c"
-    "${DEMECH2_SOURCE_DIR}/MW2/src/screenshot.c"
-    "${DEMECH2_SOURCE_DIR}/MW2/src/gifsave.c"
   )
   foreach(source IN LISTS sources)
     if (source MATCHES "\\.c$" AND NOT source IN_LIST od)

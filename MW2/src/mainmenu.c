@@ -109,6 +109,7 @@ MechChar g_monitorBrightnessTitle[] = "MONITOR BRIGHTNESS";
 // GLOBAL: MW2PREMERCS 0x100c5cd8
 // GLOBAL: MW2MATROX 0x100a24c0
 // GLOBAL: MW2ATI 0x101987f8
+// GLOBAL: MW2S3 0x10075e98
 MechChar g_areYouSureText[] = "Are you sure?";
 
 // GLOBAL: MW2 0x100a1b48
@@ -137,6 +138,7 @@ MechChar g_confirmationRequestedText[] = "Confirmation requested";
 // GLOBAL: MW2MATROX 0x100a2500
 // GLOBAL: MW23DFX 0x10264540
 // GLOBAL: MW2ATI 0x10198838
+// GLOBAL: MW2S3 0x10075ed8
 // GLOBAL: MW2POWERVR 0x101c3bb0
 MechChar g_noText[] = "No";
 
@@ -146,6 +148,7 @@ MechChar g_noText[] = "No";
 // GLOBAL: MW2MATROX 0x100a2504
 // GLOBAL: MW23DFX 0x10264544
 // GLOBAL: MW2ATI 0x1019883c
+// GLOBAL: MW2S3 0x10075edc
 // GLOBAL: MW2POWERVR 0x101c3bb4
 MechChar g_yesText[] = "Yes";
 
@@ -184,6 +187,7 @@ MechChar g_lowText[] = "Low";
 // GLOBAL: MW2PREMERCS 0x100c5d30
 // GLOBAL: MW2MATROX 0x100a2518
 // GLOBAL: MW2ATI 0x10198850
+// GLOBAL: MW2S3 0x10075ef0
 MechChar g_mediumText[] = "Medium";
 
 // GLOBAL: MW2 0x100a1b98
@@ -212,6 +216,7 @@ MenuChoices g_offOnChoices = {NULL, 2, {g_offText, g_onText}};
 // GLOBAL: MW2MATROX 0x100a2570
 // GLOBAL: MW23DFX 0x102645b0
 // GLOBAL: MW2ATI 0x101988a8
+// GLOBAL: MW2S3 0x10075f48
 // GLOBAL: MW2POWERVR 0x101c3c20
 MenuChoices g_noYesChoices = {NULL, 2, {g_noText, g_yesText}};
 
@@ -230,6 +235,7 @@ MenuChoices g_lowHighChoices = {NULL, 2, {g_lowText, g_highText}};
 // GLOBAL: MW2PREMERCS 0x100c5e18
 // GLOBAL: MW2MATROX 0x100a2600
 // GLOBAL: MW2ATI 0x10198938
+// GLOBAL: MW2S3 0x10075fd8
 MenuChoices g_offLowMediumHighChoices = {NULL, 4, {g_offText, g_lowText, g_mediumText, g_highText}};
 
 // GLOBAL: MW2 0x100a1cc0

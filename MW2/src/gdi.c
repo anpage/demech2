@@ -69,6 +69,7 @@ HPALETTE g_gdiPalette = NULL;
 // GLOBAL: MW2MATROX 0x100a2d48
 // GLOBAL: MW23DFX 0x10249938
 // GLOBAL: MW2ATI 0x1017d7c8
+// GLOBAL: MW2S3 0x100696c8
 RGBQUAD g_gdiColorTable[256] = {0};
 
 // Cleared by GdiEnd, never set.
