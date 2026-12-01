@@ -94,9 +94,9 @@ typedef struct BwdPlanetRecord {
 
 // The second planet record (c_bwdClimate).
 typedef struct BwdClimateRecord {
-	BwdRecord m_header;   // 0x00
-	undefined4 m_unk0x08; // 0x08
-	MechS16 m_unk0x0c;    // 0x0c
+	BwdRecord m_header;         // 0x00
+	undefined4 m_unk0x08;       // 0x08
+	MechS16 m_soundCutoffRange; // 0x0c
 } BwdClimateRecord;
 
 // hiddentext.
@@ -454,7 +454,7 @@ MechS32 BwdExecuteStream(BwdStream* p_stream)
 		else if (type.m_code == g_bwdTypeCodes[c_bwdClimate].m_code) {
 			BwdClimateRecord* climate = (BwdClimateRecord*) node;
 
-			g_unk0x100ba608 = climate->m_unk0x0c;
+			g_soundCutoffRange = climate->m_soundCutoffRange;
 		}
 		else if (type.m_code == g_bwdTypeCodes[c_bwdHiddenText].m_code) {
 			BwdTextRecord* text = (BwdTextRecord*) node;
@@ -882,7 +882,7 @@ MechS32 BwdExecuteStream(BwdStream* p_stream)
 			ref = &cockpit->m_ref;
 			if (g_lastPlayer && !g_lastPlayer->m_aiMode) {
 #ifdef MW2_ACCEL
-				LoadCptFile(ref, g_cockpitGaugePanes, g_cockpitPanelPanes, g_unk0x100ae424);
+				LoadCptFile(ref, g_cockpitGaugePanes, g_cockpitPanelPanes, g_cockpitPointPtr);
 #else
 				LoadCptFile(ref, g_cockpitGaugePanes, g_cockpitPanelPanes, g_unk0x100a5bb8[3]);
 #endif
@@ -1094,7 +1094,7 @@ MechS32 BwdExecuteStream(BwdStream* p_stream)
 						if (obj) {
 							g_shots[g_nextShotRecord].m_type = shotType;
 							g_shots[g_nextShotRecord].m_object = obj;
-							g_shots[g_nextShotRecord].m_unk0x3c = 0;
+							g_shots[g_nextShotRecord].m_updateKind = 0;
 							HideObjTree(obj);
 							DisableObjTreeCollision(obj);
 							SetObjTreeKind(obj, 0x400);

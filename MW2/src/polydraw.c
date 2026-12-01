@@ -2001,7 +2001,7 @@ MechS32 DrawTiledPolygon(MechS32 p_texture, ProjectedVertex** p_points, MechS32 
 	pixels = NULL;
 	luma = NULL;
 	p_texture += 0x100;
-	pixels = (MechU8*) FUN_10051dfe(p_texture, &width, &height);
+	pixels = (MechU8*) GetAnimFrameTexture(p_texture, &width, &height);
 	if (!pixels) {
 		return 0;
 	}

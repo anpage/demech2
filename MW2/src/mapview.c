@@ -223,7 +223,7 @@ void DrawMapViewScene(MapViewFlags p_flags)
 #else
 	DrawShapeList(g_sceneShapes);
 #endif
-	FUN_10069591();
+	FlushRenderer();
 #endif
 }
 

@@ -120,8 +120,8 @@ MechScalar AimTorsoTilt(struct Player* p_player, MechS32 p_delta);
 #endif
 	MechScalar SteerToTarget(struct Player* p_player);
 #ifdef MW2_BANKING_PLAYER_TYPE
-	void FUN_10037e3e(struct Player* p_player, MechScalar* p_y);
-	void FUN_10037f95(struct Player* p_player);
+	void AdjustHeightByThrottle(struct Player* p_player, MechScalar* p_y);
+	void StartPlayerMissileTrail(struct Player* p_player);
 #endif
 	void LeaveAIState(struct Player* p_player);
 	void EnterAIState(struct Player* p_player, MechU16 p_state);

@@ -15,7 +15,7 @@ extern "C"
 
 	extern MechScalar g_soundDelayPerUnit;
 	extern MechScalar g_gravity;
-	extern MechS32 g_unk0x100ba608;
+	extern MechS32 g_soundCutoffRange;
 	extern MechS32 g_daysPerYear;
 	extern MechS32 g_dayOfYear;
 	extern MechS32 g_secondsPerDay;
@@ -27,8 +27,8 @@ extern "C"
 	void FirstEnvironment(void);
 	void UpdateTimeOfDay(void);
 	void FadeToTimeOfDayPhase(MechS32 p_index);
-	MechS32 IsInfraredOn(undefined4 p_unk0x00);
-	void SetInfrared(undefined4 p_unk0x00, MechS32 p_state);
+	MechS32 IsInfraredOn(undefined4 p_arg);
+	void SetInfrared(undefined4 p_arg, MechS32 p_state);
 	void QuadrupleMechCooling(void);
 	void QuarterMechCooling(void);
 

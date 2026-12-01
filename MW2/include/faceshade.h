@@ -25,8 +25,8 @@ extern "C"
 	void ToggleTextureMaps(MechU32 p_flags);
 	MechS32 AreTextureMapsOn(MechU32 p_flags);
 	void EnableTextureMaps(MechU32 p_flags, MechS32 p_enable);
-	MechS32 ArePerspectiveTexturesOn(undefined4 p_unk0x00);
-	void EnablePerspectiveTextures(undefined4 p_unk0x00, MechS32 p_enable);
+	MechS32 ArePerspectiveTexturesOn(undefined4 p_arg);
+	void EnablePerspectiveTextures(undefined4 p_arg, MechS32 p_enable);
 
 #ifdef __cplusplus
 }

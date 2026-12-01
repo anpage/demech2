@@ -80,8 +80,8 @@ MechS32 GetMouseDeviceCount(void);
 MechS32 FillMouseDeviceInfo(MechS32 p_index, InputDeviceInfo* p_info);
 MechS32 MouseOpenDevice(void);
 MechS32 MouseCloseDevice(void);
-MechS32 CenterCursor(undefined4 p_unk0x00, MechS32 p_axis);
-MechS32 MousePoll(undefined4 p_unk0x00, MechS32* p_position, MechU32* p_buttons);
+MechS32 CenterCursor(undefined4 p_driverData, MechS32 p_axis);
+MechS32 MousePoll(undefined4 p_driverData, MechS32* p_position, MechU32* p_buttons);
 MechS32 MouseReadKeyCode(void);
 MechS32 MouseFlushKeyCodes(void);
 void GetClientScreenRect(RECT* p_rect, MechS32 p_width, MechS32 p_height);
@@ -218,7 +218,7 @@ MechS32 MouseCloseDevice(void)
 // FUNCTION: MW2ATI 0x10034cd0
 // FUNCTION: MW2S3 0x1001b310
 // FUNCTION: MW2POWERVR 0x1002f750
-MechS32 CenterCursor(undefined4 p_unk0x00, MechS32 p_axis)
+MechS32 CenterCursor(undefined4 p_driverData, MechS32 p_axis)
 {
 	POINT point;
 
@@ -247,7 +247,7 @@ MechS32 CenterCursor(undefined4 p_unk0x00, MechS32 p_axis)
 // FUNCTION: MW2ATI 0x10034d50
 // FUNCTION: MW2S3 0x1001b390
 // FUNCTION: MW2POWERVR 0x1002f7d0
-MechS32 MousePoll(undefined4 p_unk0x00, MechS32* p_position, MechU32* p_buttons)
+MechS32 MousePoll(undefined4 p_driverData, MechS32* p_position, MechU32* p_buttons)
 {
 	MechS16 left;
 	MechS16 middle;
@@ -258,8 +258,8 @@ MechS32 MousePoll(undefined4 p_unk0x00, MechS32* p_position, MechU32* p_buttons)
 		if (!g_cursorClipped || g_reclipCursor) {
 			GetClientScreenRect(&g_cursorClipRect, g_gameWindowWidth, g_gameWindowHeight);
 			ClipCursor(&g_cursorClipRect);
-			CenterCursor(p_unk0x00, 0);
-			CenterCursor(p_unk0x00, 1);
+			CenterCursor(p_driverData, 0);
+			CenterCursor(p_driverData, 1);
 			g_cursorClipped = TRUE;
 			g_reclipCursor = 0;
 		}

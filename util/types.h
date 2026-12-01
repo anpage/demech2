@@ -318,7 +318,7 @@ double __cdecl fabs(double);
 #define MW2_SKY_GROUND_CLIPPED_HELPERS
 /* The polygon drawers clip to the pane's edges themselves (FUN_10067b90), and the outline is closed */
 #define MW2_CLIP_TO_PANE_EDGES
-/* The textures are the animations' frames as they are, 16-bit texels (FUN_10051dfe), and their
+/* The textures are the animations' frames as they are, 16-bit texels (GetAnimFrameTexture), and their
    average colors are computed from them */
 #define MW2_FRAME_TEXELS
 /* Artefact: RestoreBrightness passes the brightness to PreviewBrightness through its store */
@@ -395,7 +395,7 @@ double __cdecl fabs(double);
 #define MW2_OBJECTIVE_TARGET_BYTES
 /* The polygon drawers clip to the pane's edges themselves (FUN_10067b90), and the outline is closed */
 #define MW2_CLIP_TO_PANE_EDGES
-/* The textures are the animations' frames as they are, 16-bit texels (FUN_10051dfe), and their
+/* The textures are the animations' frames as they are, 16-bit texels (GetAnimFrameTexture), and their
    average colors are computed from them */
 #define MW2_FRAME_TEXELS
 /* VESA480.DLL is 512x384 when DirectDraw has the mode in 16 bits (FUN_100059b0), 640x480 otherwise */
@@ -501,7 +501,7 @@ double __cdecl fabs(double);
 #define MW2_OBJECTIVE_TARGET_BYTES
 /* The polygon drawers clip to the pane's edges themselves (FUN_10067b90), and the outline is closed */
 #define MW2_CLIP_TO_PANE_EDGES
-/* The textures are the animations' frames as they are, 16-bit texels (FUN_10051dfe), and their
+/* The textures are the animations' frames as they are, 16-bit texels (GetAnimFrameTexture), and their
    average colors are computed from them */
 #define MW2_FRAME_TEXELS
 /* The "Filter" registry setting, passed to the renderer */
@@ -551,7 +551,7 @@ double __cdecl fabs(double);
 #define MW2_SATELLITE_CLIP_ALL_EDGES
 /* The wireframe outline clears flag bits 12, 14 and 15 */
 #define MW2_OUTLINE_CLEARS_FLAGS
-/* DrawQueuedPolygon flushes the renderer (FUN_10069591) between a wireframe polygon's fill and its
+/* DrawQueuedPolygon flushes the renderer (FlushRenderer) between a wireframe polygon's fill and its
    outline */
 #define MW2_OUTLINE_FLUSH
 /* DrawQueuedPolygon passes 0xff for a filled polygon's edges, not 0xf */
@@ -626,7 +626,7 @@ double __cdecl fabs(double);
 #define MW2_OBJECTIVE_TARGET_BYTES
 /* The polygon drawers clip to the pane's edges themselves (FUN_10067b90), and the outline is closed */
 #define MW2_CLIP_TO_PANE_EDGES
-/* The textures are the animations' frames as they are, 16-bit texels (FUN_10051dfe), and their
+/* The textures are the animations' frames as they are, 16-bit texels (GetAnimFrameTexture), and their
    average colors are computed from them */
 #define MW2_FRAME_TEXELS
 /* The game starts with no draw mode (-1, as in 1.1), though without 1.1's fallback to the others */
@@ -718,7 +718,7 @@ double __cdecl fabs(double);
 /* Mechs take heat from outside (Mech::m_externalHeat, which the radius damage adds to and
    CalculateHeat adds to the frame's heat) */
 #define MW2_EXTERNAL_HEAT
-/* Mechs have a second word of flags (Mech::m_unk0x112, whose bit 0 UpdateShot sets for a NARC hit) */
+/* Mechs have a second word of flags (Mech::m_flags2, whose bit 0 UpdateShot sets for a NARC hit) */
 #define MW2_MECH_SECOND_FLAGS
 /* Mechs have 14 weapon slots, not 10 (WEAPON_SLOT_COUNT) */
 #define MW2_FOURTEEN_WEAPON_SLOTS
@@ -762,7 +762,7 @@ double __cdecl fabs(double);
    of each and 36 effect types, with four more words each (WeaponDef, Shot, Effect, EffectInfo) */
 #define MW2_WEAPON_FUNCTIONS
 /* PlayPositionalSound takes the sample's flags (PlayPositionalSoundEx; the old entry point passes
-   0x32), and plays nothing beyond a cutoff distance, g_unk0x100ba608 hundred units, when that is set */
+   0x32), and plays nothing beyond a cutoff distance, g_soundCutoffRange hundred units, when that is set */
 #define MW2_POSITIONAL_SOUND_FLAGS
 /* A game thing's destruction counts for the local team whoever's shot destroyed it, and forgets the
    shooter (KillGameThing) */
@@ -874,7 +874,7 @@ double __cdecl fabs(double);
 /* The scene's shapes are filed in a grid of 12 by 12 cells, 25000 units each, around the origin, each shape
    keeping its cell (Shape::m_gridX, m_gridZ; shapelists.c) */
 #define MW2_SHAPE_GRID
-/* Players have 0x46 bytes more than GBL's, in three places (Player::m_navTargetInfo, m_unk0x184
+/* Players have 0x46 bytes more than GBL's, in three places (Player::m_navTargetInfo, m_behaviorPreset
    and m_pilotIndex, m_spreadTargets to m_leadsTarget) */
 #define MW2_PLAYER_UNK_MEMBERS
 /* Mechs, their weapon slots and their ammunition bins have 0x8f, 0xc and 8 bytes more than GBL's (Mech::m_fallPitch,
@@ -901,7 +901,7 @@ double __cdecl fabs(double);
 /* SatelliteDrawPolygon and SatelliteFaceColor take a polygon's kind from bits 12-15 of its flags, not 12-14, as the
    3D editions do */
 #define MW2_SATELLITE_KIND_FOUR_BITS
-/* ReloadPlayerMech presses the torso's reset buttons and clears the mech's NARC mark (Mech::m_unk0x112), and copies
+/* ReloadPlayerMech presses the torso's reset buttons and clears the mech's NARC mark (Mech::m_flags2), and copies
    its fourth argument over its third */
 #define MW2_RELOAD_RESETS_TORSO
 /* A player keeps a second target, the nav point TargetNavPoint last targeted and CycleTarget chose
@@ -999,7 +999,7 @@ double __cdecl fabs(double);
 #define MW2_ERROR_TEXT_RAW
 /* ScatterDebris throws its pieces without showing their objects */
 #define MW2_DEBRIS_NOT_SHOWN
-/* Players of a type 8 bank into their turns (FUN_10037d84 from UpdateAI) */
+/* Players of a type 8 bank into their turns (UpdateBanking from UpdateAI) */
 #define MW2_BANKING_PLAYER_TYPE
 /* AimTorsoTilt takes the pitch it aims at, which its callers pass (the target's or another) */
 #define MW2_TORSO_TILT_TAKES_PITCH
@@ -1028,7 +1028,7 @@ double __cdecl fabs(double);
 /* A player in the target state resolves a symbolic target to the nearest one when Player::m_spreadTargets is set, else
    to the best, whatever g_aiSpreadTargets (ResolveTarget) */
 #define MW2_RESOLVE_NEAREST_FLAG
-/* With bit 2 of Mech::m_unk0x112 set the weapons aim along the eye tilted by the torso's pitch, not at the torso's
+/* With bit 2 of Mech::m_flags2 set the weapons aim along the eye tilted by the torso's pitch, not at the torso's
    pitch (GetEyeAimDirection) */
 #define MW2_EYE_AIM_ADDS_PITCH
 /* The depth sort's entries are 0x20 bytes, 0x18 nothing decompiled reads (DepthEntry::m_unk0x08) */
@@ -1042,7 +1042,7 @@ double __cdecl fabs(double);
 /* Mechs take heat from outside (Mech::m_externalHeat, which the radius damage adds to and
    CalculateHeat adds to the frame's heat) */
 #define MW2_EXTERNAL_HEAT
-/* Mechs have a second word of flags (Mech::m_unk0x112, whose bit 0 UpdateShot sets for a NARC hit) */
+/* Mechs have a second word of flags (Mech::m_flags2, whose bit 0 UpdateShot sets for a NARC hit) */
 #define MW2_MECH_SECOND_FLAGS
 /* Mechs have 14 weapon slots, not 10 (WEAPON_SLOT_COUNT) */
 #define MW2_FOURTEEN_WEAPON_SLOTS
@@ -1082,7 +1082,7 @@ double __cdecl fabs(double);
    of each and 36 effect types, with four more words each (WeaponDef, Shot, Effect, EffectInfo) */
 #define MW2_WEAPON_FUNCTIONS
 /* PlayPositionalSound takes the sample's flags (PlayPositionalSoundEx; the old entry point passes
-   0x32), and plays nothing beyond a cutoff distance, g_unk0x100ba608 hundred units, when that is set */
+   0x32), and plays nothing beyond a cutoff distance, g_soundCutoffRange hundred units, when that is set */
 #define MW2_POSITIONAL_SOUND_FLAGS
 /* Artefact: weapons.c, ai.c, maneuvers.c and gridobject.c call the C runtime's abs, which GBL's
    other units expand (MW2_GBL's pragma above), and bandpoly.c, AssignStarTarget and
@@ -1130,7 +1130,7 @@ double __cdecl fabs(double);
 #define MW2_DEEP_COLD_ELSE
 /* A weapon repeats once its volley is exactly empty, not once it has none left (UpdateWeaponFireState) */
 #define MW2_REPEAT_ON_EMPTY_VOLLEY
-/* A mech that has lost a leg (Mech::m_unk0x112 bit 2) topples over until it reaches the ground, and aims
+/* A mech that has lost a leg (Mech::m_flags2 bit 2) topples over until it reaches the ground, and aims
    from its eye's pitch (UpdateMech) */
 #define MW2_TOPPLING_MECHS
 /* A critical hit on a flamer and on the AMS has a message of its own (DestroyCriticalSlot) */
@@ -1202,7 +1202,7 @@ double __cdecl fabs(double);
 /* Artefact: DdrawInit's DDCAPS is DirectX 1's, 0xac bytes (the edition was built with DirectX 1's headers) */
 #define MW2_DDRAW_CAPS_DX1
 /* Outside a network game, UpdateMech holds a truck at its height and moves a type 8 player's
-   height by its throttle (FUN_10037e3e) */
+   height by its throttle (AdjustHeightByThrottle) */
 #define MW2_NETWORK_HEIGHTS_LOCAL
 #endif
 

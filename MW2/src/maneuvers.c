@@ -136,9 +136,10 @@ ManeuverEntry g_behindManeuvers = {{1, 1, 1, 0, 0, 0, 0, 0, 0}};
 #endif
 
 #ifdef MW2_PILOT_SKILLS
-// The early Mercenaries build's table of player type 8, the one that banks (BankIntoTurn).
+// The early Mercenaries build's table of player type 8, the one that banks (BankIntoTurn): the
+// Aerotechs, fighters and dropships, by their names in Mercenaries' missions.
 // GLOBAL: MW2PREMERCS 0x100b2888
-ManeuverEntry g_type8Maneuvers[4] = {
+ManeuverEntry g_aerospaceManeuvers[4] = {
 	{{2, 2, 7, 13, 0, 0, 0, 0, 0}},
 	{{3, 2, 7, 13, 0, 0, 0, 0, 0}},
 	{{7, 3, 13, 2, 3, 0, 0, 0, 0}},
@@ -176,7 +177,7 @@ ManeuverEntry g_altMechManeuvers[MANEUVER_ENTRY_COUNT] = {
 // has them too, but nothing refers to them there.
 // GLOBAL: MW2GBL 0x100a3db0
 // GLOBAL: MW2PREMERCS 0x100b29d0
-ManeuverEntry g_unk0x100a3db0[MANEUVER_ENTRY_COUNT] = {
+ManeuverEntry g_pilotManeuvers1[MANEUVER_ENTRY_COUNT] = {
 	{{0, 7, 0, 1, 2, 3, 4, 4, 4}},
 	{{1, 6, 0, 1, 2, 3, 4, 4, 0}},
 	{{2, 4, 7, 8, 4, 4, 0, 0, 0}},
@@ -194,7 +195,7 @@ ManeuverEntry g_unk0x100a3db0[MANEUVER_ENTRY_COUNT] = {
 
 // GLOBAL: MW2GBL 0x100a3ea0
 // GLOBAL: MW2PREMERCS 0x100b2ad0
-ManeuverEntry g_unk0x100a3ea0[MANEUVER_ENTRY_COUNT] = {
+ManeuverEntry g_pilotManeuvers2[MANEUVER_ENTRY_COUNT] = {
 	{{0, 7, 0, 0, 0, 0, 0, 8, 8}},
 	{{1, 6, 0, 0, 0, 0, 0, 1, 0}},
 	{{2, 7, 0, 0, 0, 0, 0, 7, 1}},
@@ -212,7 +213,7 @@ ManeuverEntry g_unk0x100a3ea0[MANEUVER_ENTRY_COUNT] = {
 
 // GLOBAL: MW2GBL 0x100a3f90
 // GLOBAL: MW2PREMERCS 0x100b2bd0
-ManeuverEntry g_unk0x100a3f90[MANEUVER_ENTRY_COUNT] = {
+ManeuverEntry g_pilotManeuvers3[MANEUVER_ENTRY_COUNT] = {
 	{{0, 6, 0, 1, 2, 3, 4, 4, 0}},
 	{{1, 5, 0, 1, 2, 3, 4, 0, 0}},
 	{{2, 2, 7, 4, 0, 0, 0, 0, 0}},
@@ -230,7 +231,7 @@ ManeuverEntry g_unk0x100a3f90[MANEUVER_ENTRY_COUNT] = {
 
 // GLOBAL: MW2GBL 0x100a4080
 // GLOBAL: MW2PREMERCS 0x100b2cd0
-ManeuverEntry g_unk0x100a4080[MANEUVER_ENTRY_COUNT] = {
+ManeuverEntry g_pilotManeuvers4[MANEUVER_ENTRY_COUNT] = {
 	{{0, 7, 0, 0, 0, 0, 0, 2, 8}},
 	{{1, 6, 0, 0, 0, 0, 0, 1, 0}},
 	{{2, 7, 0, 0, 0, 0, 0, 7, 1}},
@@ -271,7 +272,7 @@ ManeuverTable g_maneuverTables[MANEUVER_TABLE_COUNT] = {
 	{1, 0, &g_stupidManeuvers},
 	{1, 0, &g_stupidManeuvers},
 	{1, 0, &g_stupidManeuvers},
-	{4, 2, g_type8Maneuvers},
+	{4, 2, g_aerospaceManeuvers},
 	{14, 7, g_altMechManeuvers},
 	{14, 7, g_mechManeuvers},
 	{14, 7, g_mechManeuvers},
@@ -293,10 +294,10 @@ ManeuverTable g_maneuverTables[MANEUVER_TABLE_COUNT] = {
 	{1, 0, &g_stupidManeuvers},
 	{1, 0, &g_stupidManeuvers},
 	{13, 7, g_altMechManeuvers},
-	{13, 7, g_unk0x100a3db0},
-	{13, 7, g_unk0x100a3ea0},
-	{13, 7, g_unk0x100a3f90},
-	{13, 7, g_unk0x100a4080},
+	{13, 7, g_pilotManeuvers1},
+	{13, 7, g_pilotManeuvers2},
+	{13, 7, g_pilotManeuvers3},
+	{13, 7, g_pilotManeuvers4},
 };
 #else
 // GLOBAL: MW2 0x101748e0

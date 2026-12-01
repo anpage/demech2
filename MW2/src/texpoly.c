@@ -28,7 +28,7 @@ void DrawTexturedPolygon(
 	MechU8* rows[128];
 	MechS32 i;
 	MechU32* points;
-	MechU32 unk0x08;
+	MechU32 color;
 
 	mode = 0x11;
 	p_useLuma = TRUE;
@@ -59,6 +59,6 @@ void DrawTexturedPolygon(
 	texture.m_width = texture.m_height = p_height;
 	texture.m_vAddrs = rows;
 	points = p_points;
-	unk0x08 = points[2];
-	VFX_polygon_clip_XY_and_render(p_target, p_points, p_count, mode, unk0x08, &texture, p_luma, 0);
+	color = points[2];
+	VFX_polygon_clip_XY_and_render(p_target, p_points, p_count, mode, color, &texture, p_luma, 0);
 }

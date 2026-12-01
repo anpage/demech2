@@ -60,7 +60,7 @@ extern "C"
 	extern CockpitGaugeFn g_cockpitGauges[10];
 	extern PANE g_cockpitGaugePanes[5];
 #ifdef MW2_COCKPIT_POINT_ONLY
-	extern Point* g_unk0x100ae424;
+	extern Point* g_cockpitPointPtr;
 #else
 extern void* g_unk0x100a5bb8[4];
 #endif

@@ -191,7 +191,7 @@ MechS32 LoadReels(ResourceRef* p_ref)
 {
 	MechS32 ids[32];
 	MechS32 size;
-	MechS32 unk0x08;
+	MechS32 kind;
 	MechU8* frames;
 	MechS32 base;
 	MechS32 offset;
@@ -228,7 +228,7 @@ MechS32 LoadReels(ResourceRef* p_ref)
 	for (i = 0; i < count; i++) {
 		index = *(MechS32*) (data + offset);
 		offset += stride;
-		unk0x08 = *(MechS32*) (data + offset);
+		kind = *(MechS32*) (data + offset);
 		offset += stride;
 		if (index >= 0x20) {
 			return FALSE;
@@ -251,7 +251,7 @@ MechS32 LoadReels(ResourceRef* p_ref)
 		if (frameCount) {
 			for (j = 0; j < frameCount; j++) {
 				amount = (MechS32*) frames + j;
-				if (unk0x08 < 3) {
+				if (kind < 3) {
 					((MechFloat*) frames)[j] = *amount;
 				}
 				else {
@@ -262,7 +262,7 @@ MechS32 LoadReels(ResourceRef* p_ref)
 #endif
 
 		g_reels[index]->m_amounts = (MechScalar*) frames;
-		g_reels[index]->m_kind = unk0x08;
+		g_reels[index]->m_kind = kind;
 		g_reels[index]->m_frameCount = frameCount;
 		g_reels[index]->m_byName = p_ref->m_id == -1;
 

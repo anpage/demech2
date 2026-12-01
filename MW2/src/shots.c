@@ -355,7 +355,7 @@ void ResetShotSlot(MechS32 p_index)
 	shot->m_target = 0;
 	shot->m_targetKind = 0;
 	shot->m_flags = 0;
-	shot->m_unk0x3c = 0;
+	shot->m_updateKind = 0;
 	shot->m_damage = shot->m_heat = 0;
 	shot->m_tracked = 0;
 #ifdef MW2_WEAPON_FUNCTIONS
@@ -383,7 +383,7 @@ void UpdateAllShots(void)
 		if (shot->m_flags && shot->m_object) {
 			shot->m_age += g_deltaTime;
 			shot->m_lifetime -= g_deltaTime;
-			switch (shot->m_unk0x3c) {
+			switch (shot->m_updateKind) {
 			case 0:
 				UpdateShot(i);
 				break;
@@ -503,7 +503,7 @@ void UpdateShot(MechS32 p_index)
 
 #ifdef MW2_WEAPON_FUNCTIONS
 			if (shot->m_weaponFlags & c_weaponNarc) {
-				g_players[victim]->m_mech->m_unk0x112 |= 1;
+				g_players[victim]->m_mech->m_flags2 |= 1;
 			}
 #endif
 

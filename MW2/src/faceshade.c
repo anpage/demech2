@@ -527,7 +527,7 @@ void EnableTextureMaps(MechU32 p_flags, MechS32 p_enable)
 // FUNCTION: MW2ATI 0x1002a460
 // FUNCTION: MW2S3 0x100476a0
 // FUNCTION: MW2POWERVR 0x10026a30
-MechS32 ArePerspectiveTexturesOn(undefined4 p_unk0x00)
+MechS32 ArePerspectiveTexturesOn(undefined4 p_arg)
 {
 	return !g_renderSettings.m_affineTextures;
 }
@@ -540,7 +540,7 @@ MechS32 ArePerspectiveTexturesOn(undefined4 p_unk0x00)
 // FUNCTION: MW2ATI 0x1002a470
 // FUNCTION: MW2S3 0x100476b0
 // FUNCTION: MW2POWERVR 0x10026a40
-void EnablePerspectiveTextures(undefined4 p_unk0x00, MechS32 p_enable)
+void EnablePerspectiveTextures(undefined4 p_arg, MechS32 p_enable)
 {
 	g_renderSettings.m_affineTextures = !p_enable;
 }

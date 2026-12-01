@@ -16,7 +16,7 @@ struct Player;
 #pragma pack(push, 1)
 
 // GBL's has m_externalHeat at 0x98, so its members from m_heat on are 4 bytes further than the
-// offsets below say, and m_unk0x112 at the end: 0x114 bytes.
+// offsets below say, and m_flags2 at the end: 0x114 bytes.
 // SIZE 0x10e
 typedef struct Mech {
 	struct Player* m_player;          // 0x00
@@ -45,7 +45,7 @@ typedef struct Mech {
 	MechS32 m_weaponCount;        // 0xa8
 	MechS32 m_selectedWeapon;     // 0xac — an index into m_weapons, or -1
 	MechScalar m_mobility;        // 0xb0 — 16.16, scales the throttle: each leg hit takes 0.1
-	MechS32 m_unk0xb4;            // 0xb4 — blocks the weapon cycle when set, but nothing sets it
+	MechS32 m_weaponCycleBlocked; // 0xb4 — blocks the weapon cycle when set, but nothing sets it
 	MechS32 m_lastSelectedWeapon; // 0xb8 — m_selectedWeapon before this tick's weapon input
 	MechS32 m_autopilot;          // 0xbc — 1 and 2 are on
 	MechS32 m_jumpFuel;           // 0xc0 — the jump jets fire while it is positive; -2 without jets
@@ -72,8 +72,8 @@ typedef struct Mech {
 	// between groups, 0x8000 the target is in the lock cone.
 	MechU16 m_flags; // 0x10c
 #ifdef MW2_MECH_SECOND_FLAGS
-	MechU16 m_unk0x112; // 0x112 — bit 0: hit by a NARC shot (UpdateShot); bit 1: loaded from a .MEK file
-						// (LoadMechConfig); bit 2: lost a leg and falls over (DestroySectionEx)
+	MechU16 m_flags2; // 0x112 — bit 0: hit by a NARC shot (UpdateShot); bit 1: loaded from a .MEK file
+					  // (LoadMechConfig); bit 2: lost a leg and falls over (DestroySectionEx)
 #endif
 #ifdef MW2_MECH_UNK_MEMBERS
 	MechS32 m_fallPitch;                   // 0x114 — how far a mech that lost a leg has fallen over (UpdateMech)

@@ -94,7 +94,7 @@ MechS32 IsDebrisFull(void)
 // FUNCTION: MW2ATI 0x10015640
 // FUNCTION: MW2S3 0x100248e0
 // FUNCTION: MW2POWERVR 0x10014580
-MechS32 AddDebrisPiece(SceneObject* p_obj, MechS32 p_unk0x00)
+MechS32 AddDebrisPiece(SceneObject* p_obj, MechS32 p_kind)
 {
 	MechS32 i;
 	DebrisPiece* piece;
@@ -120,7 +120,7 @@ MechS32 AddDebrisPiece(SceneObject* p_obj, MechS32 p_unk0x00)
 	DetachObj(p_obj);
 
 	piece = &g_debrisPieces[i];
-	piece->m_unk0x00 = p_unk0x00;
+	piece->m_kind = p_kind;
 	piece->m_obj = p_obj;
 	piece->m_acceleration = -g_gravity;
 	return i;
@@ -170,7 +170,7 @@ void ThrowDebrisPiece(MechS32 p_index)
 // FUNCTION: MW2ATI 0x10015820
 // FUNCTION: MW2S3 0x10024a80
 // FUNCTION: MW2POWERVR 0x10014760
-void BlowOffChunk(SceneObject* p_obj, ObjectCallback p_callback, MechU32 p_unk0x16)
+void BlowOffChunk(SceneObject* p_obj, ObjectCallback p_callback, MechU32 p_partId)
 {
 	MechS32 i;
 	MechS32 destroy;
@@ -182,7 +182,7 @@ void BlowOffChunk(SceneObject* p_obj, ObjectCallback p_callback, MechU32 p_unk0x
 	}
 
 	destroy = FALSE;
-	if ((p_obj->m_shape->m_kind & 0xf0) == 0x70 || (p_unk0x16 && p_obj->m_shape->m_partId == 0)) {
+	if ((p_obj->m_shape->m_kind & 0xf0) == 0x70 || (p_partId && p_obj->m_shape->m_partId == 0)) {
 		SetShapeKind(p_obj->m_shape, 0x50);
 		destroy = TRUE;
 	}
@@ -228,7 +228,7 @@ void BlowOffChunk(SceneObject* p_obj, ObjectCallback p_callback, MechU32 p_unk0x
 // FUNCTION: MW2ATI 0x10015940
 // FUNCTION: MW2S3 0x10024ba0
 // FUNCTION: MW2POWERVR 0x10014880
-void BlowOffObjTree(SceneObject* p_obj, ObjectCallback p_callback, MechU32 p_unk0x16)
+void BlowOffObjTree(SceneObject* p_obj, ObjectCallback p_callback, MechU32 p_partId)
 {
 	SceneObject* child;
 	SceneObject* sibling;
@@ -239,15 +239,15 @@ void BlowOffObjTree(SceneObject* p_obj, ObjectCallback p_callback, MechU32 p_unk
 
 	child = GetObjFirstChild(p_obj);
 	if (child) {
-		BlowOffObjTree(child, p_callback, p_unk0x16);
+		BlowOffObjTree(child, p_callback, p_partId);
 	}
 
 	sibling = GetObjNextSibling(p_obj);
 	if (sibling) {
-		BlowOffObjTree(sibling, p_callback, p_unk0x16);
+		BlowOffObjTree(sibling, p_callback, p_partId);
 	}
 
-	BlowOffChunk(p_obj, p_callback, p_unk0x16);
+	BlowOffChunk(p_obj, p_callback, p_partId);
 }
 
 // FUNCTION: MW2 0x1000457e
@@ -470,7 +470,7 @@ void UpdateDebrisPiece(MechS32 p_index)
 		g_debrisCount--;
 		ResetDebrisPiece(p_index);
 	}
-	else if (piece->m_unk0x00 == 1) {
+	else if (piece->m_kind == 1) {
 		StartSparks(oldX, oldY, oldZ, newX - oldX, endY - oldY, newZ - oldZ);
 	}
 #else
@@ -575,7 +575,7 @@ void ResetDebrisPiece(MechS32 p_index)
 	DebrisPiece* piece;
 
 	piece = &g_debrisPieces[p_index];
-	piece->m_unk0x00 = 0;
+	piece->m_kind = 0;
 	piece->m_obj = NULL;
 	piece->m_velocityX = piece->m_velocityY = piece->m_velocityZ = 0;
 	piece->m_spinX = piece->m_spinY = piece->m_spinZ = 0;

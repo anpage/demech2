@@ -10,7 +10,7 @@ struct SceneObject;
 // terrain until it comes to rest (UpdateDebrisPiece).
 // SIZE 0x24
 typedef struct DebrisPiece {
-	MechS32 m_unk0x00;         // 0x00
+	MechS32 m_kind;            // 0x00
 	struct SceneObject* m_obj; // 0x04
 	MechScalar m_velocityX;    // 0x08
 	MechScalar m_velocityY;    // 0x0c

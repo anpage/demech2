@@ -205,14 +205,14 @@ PANE g_cockpitGaugePanes[5] = {
 // GLOBAL: MW2ATI 0x10178b80
 // GLOBAL: MW2S3 0x10161608
 // GLOBAL: MW2POWERVR 0x101a3700
-Point g_unk0x100a5bb0;
+Point g_cockpitPoint;
 
 // GLOBAL: MW2MATROX 0x100ae424
 // GLOBAL: MW23DFX 0x102498bc
 // GLOBAL: MW2ATI 0x1017d764
 // GLOBAL: MW2S3 0x100616ec
 // GLOBAL: MW2POWERVR 0x101a8760
-Point* g_unk0x100ae424 = &g_unk0x100a5bb0;
+Point* g_cockpitPointPtr = &g_cockpitPoint;
 #else
 // GLOBAL: MW2 0x100a5ad0
 // GLOBAL: MW2GBL 0x100b1f10
@@ -241,12 +241,12 @@ Point g_unk0x100a5b90[4] = {0};
 // GLOBAL: MW2 0x100a5bb0
 // GLOBAL: MW2GBL 0x100b1ff0
 // GLOBAL: MW2PREMERCS 0x100ae9b0
-Point g_unk0x100a5bb0 = {0, 0};
+Point g_cockpitPoint = {0, 0};
 
 // GLOBAL: MW2 0x100a5bb8
 // GLOBAL: MW2GBL 0x100b1ff8
 // GLOBAL: MW2PREMERCS 0x100ae9b8
-void* g_unk0x100a5bb8[4] = {g_unk0x100a5b90, g_unk0x100a5b70, g_unk0x100a5ad0, &g_unk0x100a5bb0};
+void* g_unk0x100a5bb8[4] = {g_unk0x100a5b90, g_unk0x100a5b70, g_unk0x100a5ad0, &g_cockpitPoint};
 #endif
 
 #ifdef MW2_POWERVR

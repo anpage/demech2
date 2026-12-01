@@ -1031,7 +1031,7 @@ void DestroySectionEx(MechS32 p_attacker, Mech* p_mech, MechU32 p_section, MechS
 				p_mech->m_mobility = 0;
 				p_mech->m_flags |= 0x20;
 				if (p_mech->m_player->m_type == c_playerTypeMech && !g_isNetworkGame) {
-					p_mech->m_unk0x112 |= 4;
+					p_mech->m_flags2 |= 4;
 					p_mech->m_fallRate = (RandomNormal() << 16) / 1024;
 				}
 			}

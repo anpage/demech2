@@ -77,7 +77,7 @@ MechS32 IsGroundLevelToward(Player* p_player, MechS32 p_x, MechS32 p_y, MechS32 
 	MechS32 level;
 	MechS32 pitch;
 	MechU32 distance;
-	MechS32 unk0x10;
+	MechS32 length;
 	MechS32 height;
 	MechS32 i;
 	MechS32 yaw;
@@ -91,7 +91,7 @@ MechS32 IsGroundLevelToward(Player* p_player, MechS32 p_x, MechS32 p_y, MechS32 
 		p_player->m_position.m_y - p_y,
 		p_player->m_position.m_z - p_z,
 		&yaw,
-		&unk0x10,
+		&length,
 		&distance,
 		&pitch
 	);

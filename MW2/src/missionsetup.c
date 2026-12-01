@@ -115,7 +115,7 @@ void SetUpStarMission(MissionTable* p_table)
 // FUNCTION: MW2POWERVR 0x10038a30
 MechU32 FindEventList(MechChar* p_name)
 {
-	MechU32 unk0x04;
+	MechU32 target;
 	MechS32 j;
 	MechU8 state;
 	MechS32 i;
@@ -131,7 +131,7 @@ MechU32 FindEventList(MechChar* p_name)
 			for (j = 0; j < g_objectiveTable[i].m_objectiveCount; j++) {
 				state = g_objectiveTable[i].m_objectives[j].m_state;
 				if (state == 0 || state == 1 || state == 7) {
-					unk0x04 = (MechU8) g_objectiveTable[i].m_objectives[j].m_targets[0];
+					target = (MechU8) g_objectiveTable[i].m_objectives[j].m_targets[0];
 					if (!_strcmpi(p_name, g_missionTables[i]->m_entries[j].m_name)) {
 						lists |= 1 << j;
 						lists |= (1 << i) << 16;

@@ -82,7 +82,7 @@ MechScalar g_gravityScale = FIXED_RAW(0x10000);
 // GLOBAL: MW2ATI 0x1017ede8
 // GLOBAL: MW2S3 0x10073258
 // GLOBAL: MW2POWERVR 0x101a9b38
-MechS32 g_unk0x100ba608 = 0;
+MechS32 g_soundCutoffRange = 0;
 
 // GLOBAL: MW2 0x100ba60c
 // GLOBAL: MW2GBL 0x100adbdc
@@ -368,7 +368,7 @@ void FadeToTimeOfDayPhase(MechS32 p_phase)
 // FUNCTION: MW2ATI 0x100083a0
 // FUNCTION: MW2S3 0x10035340
 // FUNCTION: MW2POWERVR 0x10007110
-MechS32 IsInfraredOn(undefined4 p_unk0x00)
+MechS32 IsInfraredOn(undefined4 p_arg)
 {
 	return g_infraredOn;
 }
@@ -381,7 +381,7 @@ MechS32 IsInfraredOn(undefined4 p_unk0x00)
 // FUNCTION: MW2ATI 0x100083b0
 // FUNCTION: MW2S3 0x10035350
 // FUNCTION: MW2POWERVR 0x10007120
-void SetInfrared(undefined4 p_unk0x00, MechS32 p_state)
+void SetInfrared(undefined4 p_arg, MechS32 p_state)
 {
 	if (g_infraredOn != p_state) {
 		if (p_state == 1) {

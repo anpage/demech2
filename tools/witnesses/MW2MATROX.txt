@@ -47,14 +47,14 @@
 0x10009431 GetPlayerEyeView eyepoint.c rename player=zqal x=zqai y=zqaj z=zqak
 0x10009653 UpdateTrackView eyepoint.c pad 11 rename angle=zqct cosine=zqbx distance=zqan dx=zqbz dy=zqbk dz=zqap floor=zqb8 heading=zqaj height=zqbh mech=zqaq offsetX=zqay offsetY=zqaz offsetZ=zqal pitch=zqai roll=zqak sine=zqao tilt=zqbi turn=zqcd unused=zqaa x=zqam y=zqby z=zqbj
 0x10009c7c GetCockpitEyeView eyepoint.c rename pan=zqai tilt=zqaj
-0x10009d1d UpdateDropView eyepoint.c pad 1 rename midpointStep=zqao unk0x0c=zqaj unk0x10=zqai unk0x14=zqak x=zqal y=zqam z=zqan
+0x10009d1d UpdateDropView eyepoint.c pad 1 rename heading=zqaj midpointStep=zqao pitch=zqai roll=zqak x=zqal y=zqam z=zqan
 0x10009e0a UpdateFreeEyeView eyepoint.c pad 11 rename cosHeading=zqaj cosPitch=zqak floor=zqai sinHeading=zqal sinPitch=zqam speed=zqan
 0x1000a065 TurnBillboards eyepoint.c rename heading=zqaj obj=zqao pitch=zqai shape=zqak x=zqal y=zqam z=zqan
 0x1000a170 FindIniSection inifile.c rename buffer=zqal end=zqak file=zqaj line=zqai
 0x1000a2a0 GetIniValue inifile.c rename file=zqal length=zqak line=zqaj value=zqai
 0x1000a700 ComputeModelBounds boundbox.c rename count=zqak model=zqaj selected=zqal vertex=zqai
 0x1000acd0 LoadMgdFile config.c rename cursor=zqai data=zqak file=zqal size=zqaj
-0x1000ae34 LoadReels config.c pad 5 rename amount=zqah base=zqam count=zqao data=zqae end=zqak file=zqag frameCount=zqab frames=zqaf i=zqaa ids=zqai index=zqad j=zqac offset=zqaj size=zqan stride=zqap unk0x08=zqal
+0x1000ae34 LoadReels config.c pad 5 rename amount=zqah base=zqam count=zqao data=zqae end=zqak file=zqag frameCount=zqab frames=zqaf i=zqaa ids=zqai index=zqad j=zqac kind=zqal offset=zqaj size=zqan stride=zqap
 0x1000b1c6 LoadHudFile config.c rename bottom=zqal cursor=zqai data=zqaa file=zqab i=zqao left=zqam right=zqak size=zqaj top=zqan value=zqap
 0x1000b40e LoadCptFile config.c rename data=zqam file=zqao frame=zqak i=zqaj size=zqai target=zqan value=zqal
 0x1000b612 WriteScreenPicture config.c rename file=zqai header=zqak pixels=zqaj
@@ -242,7 +242,7 @@
 0x1004989d RunIncludedStream resource.c rename buffer=zqal id=zqai key=zqan keyData=zqao record=zqam result=zqak stream=zqaj
 0x10049bc4 GetTriangleNormal resource.c pad 2 rename a=zqaj b=zqal c=zqan ux=zqai uy=zqak uz=zqam vx=zqao vy=zqap vz=zqaa
 0x10049d0f GetPointNormalPlane resource.c pad 5
-0x10049d9d CreateObjectNode resource.c pad 6 rename classShape=zqck data=zqaq first=zqaa flags=zqbw fromResource=zqai handle=zqao id=zqac kind=zqbk mapped=zqak matrix=zqab name=zqbh obj=zqbo offset=zqay parent=zqan parentIndex=zqaj parentObj=zqa3 record=zqbg resource=zqal shape=zqam size=zqas thing=zqap unk0x34=zqbi xform=zqar
+0x10049d9d CreateObjectNode resource.c pad 6 rename classShape=zqck data=zqaq first=zqaa flags=zqbw fromResource=zqai handle=zqao id=zqac kind=zqbk mapped=zqak matrix=zqab name=zqbh obj=zqbo offset=zqay parent=zqan parentIndex=zqaj parentObj=zqa3 record=zqbg resource=zqal shape=zqam shapeKind=zqbi size=zqas thing=zqap xform=zqar
 0x1004a510 StartSupAnim supanim.c rename backdropPath=zqak drive=zqai palette=zqaj shapePath=zqal
 0x10050540 InitPaletteCycle palfade.c rename dst=zqai i=zqak working=zqaj
 0x100505de RotatePaletteCycle palfade.c rename first=zqaj i=zqal p=zqak start=zqai
@@ -256,7 +256,7 @@
 0x1005188b FreeAnimations animation.c pad 4 rename anim=zqaj frame=zqai i=zqak j=zqal
 0x100519b0 FUN_100519b0 animation.c pad 4 rename anim=zqam blue=zqak count=zqad data=zqac end=zqao frame=zqai green=zqan height=zqap pixel=zqaj pixels=zqae red=zqal size=zqaa width=zqab
 0x10051c07 FUN_10051c07 animation.c pad 15 rename height=zqak i=zqaj point=zqam texture=zqai vertex=zqao vertices=zqan width=zqal
-0x10051dfe FUN_10051dfe animation.c rename anim=zqak frame=zqaj texture=zqai
+0x10051dfe GetAnimFrameTexture animation.c rename anim=zqak frame=zqaj texture=zqai
 0x10051ea2 FUN_10051ea2 animation.c pad 2 rename height=zqak i=zqaj point=zqam texture=zqai vertex=zqao vertices=zqan width=zqal
 0x1005207d CalcAverageBitmapColors animation.c rename anim=zqal blue=zqai frame=zqak green=zqam i=zqan red=zqaj
 0x10052170 TestPointInBox shapecollision.c rename inColumn=zqai inside=zqak top=zqaj
@@ -440,7 +440,7 @@
 0x1007f25b ApproximateVectorLength floatmath.c rename swap=zqal swap2=zqam x=zqai y=zqaj z=zqak
 0x1007f336 Hypot2D floatmath.c pad 3
 0x1007f550 SetUpStarMission missionsetup.c pad 4 rename count=zqak i=zqai j=zqaj kind=zqal
-0x1007fe7b FindEventList missionsetup.c rename i=zqam j=zqak lists=zqai state=zqaj unk0x04=zqal
+0x1007fe7b FindEventList missionsetup.c rename i=zqam j=zqak lists=zqai state=zqaj target=zqal
 0x10080007 PostEventToList missionsetup.c rename count=zqai i=zqal j=zqak state=zqaj
 0x100801be FlushEventLists missionsetup.c rename i=zqaj j=zqai
 0x100803d1 RunAIRules ai.c rename arg=zqak i=zqaj posted=zqal rule=zqam target=zqai valid=zqan
@@ -519,7 +519,7 @@
 0x1008e2f1 HideMemInfo overlay.c rename format=zqaj text=zqai
 0x1008e3a5 MonoPrintLine overlay.c rename dst=zqai i=zqaj text=zqak
 0x1008e48c MonoPrint overlay.c pad 5 rename ch=zqal i=zqaj length=zqai newline=zqak
-0x1008e7b2 PrepareCommandPointPage lancemenu.c pad 5 rename count=zqai index=zqak slot=zqan src=zqam unk0x08=zqal valid=zqaj
+0x1008e7b2 PrepareCommandPointPage lancemenu.c pad 5 rename aiSlot=zqal count=zqai index=zqak slot=zqan src=zqam valid=zqaj
 0x1008e963 GetSlotAiState lancemenu.c rename ai=zqal index=zqaj player=zqak state=zqai
 0x1008ea05 InstallGoalSuffix lancemenu.c rename choices=zqaj old=zqai
 0x1008ebbc GetSlotGoalName lancemenu.c pad 4 rename goal=zqai index=zqaj player=zqak target=zqal
