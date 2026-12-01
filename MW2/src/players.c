@@ -20,6 +20,8 @@ DECOMP_SIZE_ASSERT(PlayerSteering, 0x48)
 
 // The kinds of player a gamepiece record can create, by Player::m_type: 3 has its own
 // callbacks (artillery.c), 7 another (door.c); the others are mechs.
+// The world loader reads only the first nine (BwdExecuteStream). The originals all have 0x20 zero
+// bytes after those, which nothing refers to: taken as an empty last entry.
 // GLOBAL: MW2 0x100ad4a0
 // GLOBAL: MW2GBL 0x1009f170
 // GLOBAL: MW2PREMERCS 0x100b1da8
@@ -28,7 +30,7 @@ DECOMP_SIZE_ASSERT(PlayerSteering, 0x48)
 // GLOBAL: MW2ATI 0x101806b0
 // GLOBAL: MW2S3 0x10065a48
 // GLOBAL: MW2POWERVR 0x101ab4f8
-PlayerType g_playerTypes[9] = {
+PlayerType g_playerTypes[10] = {
 	{0, NULL, NULL, NULL, NULL, NULL, NULL, NULL},
 	{1, CreateMech, FirstMech, UpdateMech, LateUpdateMech, UpdateLocalMech, DrawMechCockpit, ShutdownMech},
 	{2, CreateMech, FirstMech, UpdateMech, LateUpdateMech, UpdateLocalMech, DrawMechCockpit, ShutdownMech},
@@ -38,6 +40,7 @@ PlayerType g_playerTypes[9] = {
 	{6, CreateMech, FirstMech, UpdateMech, LateUpdateMech, UpdateLocalMech, DrawMechCockpit, ShutdownMech},
 	{7, CreateDoor, FirstDoor, UpdateDoor, LateUpdateDoor, NULL, NULL, ShutdownDoor},
 	{8, CreateMech, FirstMech, UpdateMech, LateUpdateMech, UpdateLocalMech, DrawMechCockpit, ShutdownMech},
+	{0, NULL, NULL, NULL, NULL, NULL, NULL, NULL},
 };
 
 // GLOBAL: MW2 0x100ad5e0

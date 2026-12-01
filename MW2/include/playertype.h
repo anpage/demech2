@@ -24,7 +24,7 @@ extern "C"
 {
 #endif
 
-	extern PlayerType g_playerTypes[9];
+	extern PlayerType g_playerTypes[10];
 
 #ifdef __cplusplus
 }
