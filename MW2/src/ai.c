@@ -1392,8 +1392,9 @@ void LogPlayerStatusLines(void)
 #endif
 
 #ifdef MW2_BANKING_PLAYER_TYPE
-// The early Mercenaries build's: banks a player of type 8, a type GBL doesn't have, into its turn
-// (UpdateAI).
+// The early Mercenaries build's: banks a player of type 8 into its turn (UpdateAI). Type 8 is the
+// aerospace craft: 1.1's and GBL's missions have it for dropships, Mercenaries' for Aerotechs and
+// fighters too. g_playerTypeNames has no name for it.
 // FUNCTION: MW2PREMERCS 0x10037d84
 void UpdateBanking(Player* p_player)
 {

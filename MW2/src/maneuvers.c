@@ -136,9 +136,10 @@ ManeuverEntry g_behindManeuvers = {{1, 1, 1, 0, 0, 0, 0, 0, 0}};
 #endif
 
 #ifdef MW2_PILOT_SKILLS
-// The early Mercenaries build's table of player type 8, the one that banks (BankIntoTurn).
+// The early Mercenaries build's table of player type 8, the one that banks (BankIntoTurn): the
+// Aerotechs, fighters and dropships, by their names in Mercenaries' missions.
 // GLOBAL: MW2PREMERCS 0x100b2888
-ManeuverEntry g_type8Maneuvers[4] = {
+ManeuverEntry g_aerospaceManeuvers[4] = {
 	{{2, 2, 7, 13, 0, 0, 0, 0, 0}},
 	{{3, 2, 7, 13, 0, 0, 0, 0, 0}},
 	{{7, 3, 13, 2, 3, 0, 0, 0, 0}},
@@ -271,7 +272,7 @@ ManeuverTable g_maneuverTables[MANEUVER_TABLE_COUNT] = {
 	{1, 0, &g_stupidManeuvers},
 	{1, 0, &g_stupidManeuvers},
 	{1, 0, &g_stupidManeuvers},
-	{4, 2, g_type8Maneuvers},
+	{4, 2, g_aerospaceManeuvers},
 	{14, 7, g_altMechManeuvers},
 	{14, 7, g_mechManeuvers},
 	{14, 7, g_mechManeuvers},

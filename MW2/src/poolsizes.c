@@ -32,7 +32,7 @@ typedef struct RevRecord {
 typedef struct DtblRecord {
 	BwdRecord m_header;       // 0x00
 	MechS16 m_players;        // 0x08
-	MechS16 m_unk0x0a;        // 0x0a
+	MechS16 m_mechs;          // 0x0a
 	MechS16 m_objects;        // 0x0c
 	MechS16 m_classEntries;   // 0x0e
 	MechS16 m_unk0x10;        // 0x10
@@ -80,7 +80,7 @@ MechS16 g_missionPlayers;
 // GLOBAL: MW2ATI 0x1008d7da
 // GLOBAL: MW2S3 0x1014d2fa
 // GLOBAL: MW2POWERVR 0x10083dba
-MechS16 g_unk0x100e9daa;
+MechS16 g_missionMechs;
 
 // GLOBAL: MW2 0x100e9dac
 // GLOBAL: MW2GBL 0x100bbb9c
@@ -274,7 +274,7 @@ MechS32 CountMissionStream(BwdStream* p_stream)
 
 			table = (DtblRecord*) node;
 			g_missionPlayers += table->m_players;
-			g_unk0x100e9daa += table->m_unk0x0a;
+			g_missionMechs += table->m_mechs;
 			g_missionObjects += table->m_objects;
 			g_missionClassEntries += table->m_classEntries;
 			g_unk0x100e9db0 += table->m_unk0x10;
