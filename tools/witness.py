@@ -58,11 +58,18 @@ way (a record's spelling) before the search.
 
 usage (from the repository root, with reccmp's environment):
   python tools/witness.py --target MW2 [--build build-wine] [--wine PATH] [--unit ai.c ...]
-                          [--function NAME ...] [--pads N] [--early N] [--recipe RECIPE] [--jobs N] [--write] [--json FILE] [-v]
+                          [--function NAME ...] [--pads N] [--early N] [--mid N [--mid-include H ...]] [--recipe RECIPE] [--jobs N] [--write] [--json FILE] [-v]
+
+Symbols after an include (`--mid N`, after those): a declaration the original's headers had and
+ours lack (or the reverse) moves the symbols declared after it and leaves the ones before, which
+padding, moving all of them, can't reproduce, and one redeclared global reproduces for that global
+alone. The unit is compiled with up to N typedefs declared after one of its own `#include "..."`
+lines (--mid-include: only these), at each padding up to --pads (at least 16), the fewest typedefs
+first. The record says `pad 47 mid shots.h 10`.
 
 --write records the witnesses in tools/witnesses/<TARGET>.txt: the records of the units and
-functions searched are replaced, the others kept; a search without --early keeps the records that
-redeclare a global unless it finds the function a witness without one.
+functions searched are replaced, the others kept; a search without --early or --mid keeps the
+records that need them unless it finds the function a witness without.
 """
 
 import argparse
@@ -76,7 +83,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from certify import EARLY, TOKEN, block_tokens, compiled_lines, pads_text, read_recipe, read_records, recipe, rename, unit_annotations  # noqa: E402
+from certify import block_tokens, compiled_lines, EARLY, MID, mid_text, pads_text, read_recipe, read_records, recipe, rename, TOKEN, unit_annotations  # noqa: E402
 from funccmp import Annotations, Comparison, read_yaml_paths, source_roots, symbol_name  # noqa: E402
 from unitbuild import ROOT, TARGETS, Compiler, Image, Object, Request, Target, Unit  # noqa: E402
 
@@ -552,6 +559,28 @@ def shared_plans(order, entries, declared, limit):
 # The search
 
 
+def split_ahead(ahead):
+    """A job's declarations as a record has them: (early, mid). In a job, the symbols after an
+    include travel with the redeclared global as (`@header`, count)."""
+    early = tuple(x for x in ahead if not x[0].startswith("@"))
+    mid = next(((x[0][1:], x[1]) for x in ahead if x[0].startswith("@")), ())
+    return early, mid
+
+
+def ahead_request(unit, tag, pads, ahead, texts=None):
+    """The compile of a unit with a job's declarations (and renamed files)."""
+    early, mid = split_ahead(ahead)
+    texts = dict(texts or {})
+    if mid:
+        texts[unit.name] = mid_text(texts.get(unit.name) or unit.path(ROOT).read_text(encoding="utf-8"), *mid)
+    return Request(unit, ROOT, tag, texts, prefix=pads_text(pads, early), listing=True)
+
+
+def ahead_recipe(pads, ahead, renames):
+    early, mid = split_ahead(ahead)
+    return recipe({"pads": pads, "early": early, "mid": mid, "renames": renames})
+
+
 class Entry:
     def __init__(self, unit, name, annotation):
         self.unit, self.name, self.annotation = unit, name, annotation
@@ -568,11 +597,11 @@ class Entry:
         record would (what tools/declorder.py's --pads and --early take)."""
         rank = {"slots": 0, "other": 1}
         if self.status not in rank or rank[status] < rank[self.status] or rank[status] == rank[self.status] and not self.detail:
-            ahead = recipe({"pads": pads, "early": early, "renames": {}})
+            ahead = ahead_recipe(pads, early, {})
             self.status, self.detail = status, detail + (" (with %s)" % ahead if ahead else "")
 
     def recipe(self):
-        return recipe({"pads": self.pads, "early": self.early, "renames": self.renames})
+        return ahead_recipe(self.pads, self.early, self.renames)
 
 
 class Search:
@@ -734,10 +763,13 @@ class Search:
             jobs = []
             for text in self.args.recipe:
                 record = read_recipe(text)
-                jobs += [(u, record["pads"], record["early"]) for n, u in by_name.items() if pending.get(n)]
+                ahead = record["early"] + ((("@" + record["mid"][0], record["mid"][1]),) if record["mid"] else ())
+                jobs += [(u, record["pads"], ahead) for n, u in by_name.items() if pending.get(n)]
             self.stage(jobs, base, pending, exact, slots_only=True)
         if self.args.early:
             self.early_stages(by_name, base, pending, exact)
+        if self.args.mid:
+            self.mid_stages(by_name, base, pending, exact)
         self.compiler.discard(base.values())
 
     def stage(self, jobs, base, pending, exact, slots_only=False):
@@ -746,7 +778,7 @@ class Search:
         renamed, compiled again, and witnessed if that gives the original. Returns the jobs that
         didn't compile."""
         ahead = [job for job in jobs if job[1] or job[2]]
-        padded = self.compiler.run(self.target, [Request(u, ROOT, "pad", prefix=pads_text(pads, early), listing=True) for u, pads, early in ahead])
+        padded = self.compiler.run(self.target, [ahead_request(u, "pad", pads, early) for u, pads, early in ahead])
         compiled = dict(zip(ahead, padded))
         failed, requests = [], []
         for job in jobs:
@@ -771,7 +803,7 @@ class Search:
                 left = {s: e for s, e in left.items() if steps.get(s) == []}
             texts, plans = self.plan(unit, compared, left)
             if texts:
-                request = Request(unit, ROOT, "rename", texts, prefix=pads_text(pads, early), listing=True)
+                request = ahead_request(unit, "rename", pads, early, texts)
                 request.job, request.plans = job, plans
                 requests.append(request)
         self.compiler.run(self.target, requests)
@@ -802,7 +834,7 @@ class Search:
                     if getattr(entry, "alternatives", None):
                         for path, annotation, names in entry.alternatives:
                             text = rename(path.read_text(encoding="utf-8"), annotation.line_number, annotation.end_line, names, self.target_name)
-                            alternative = Request(unit, ROOT, "share", {path.name: text}, prefix=pads_text(pads, early), listing=True)
+                            alternative = ahead_request(unit, "share", pads, early, {path.name: text})
                             alternative.entry, alternative.symbol, alternative.names, alternative.job = entry, symbol, names, request.job
                             alternatives.append(alternative)
         # The other bucket sharings of the functions whose renaming didn't give the original.
@@ -874,6 +906,37 @@ class Search:
                             found.add(named[starts[at]])
             out[symbol] = found
         return out
+
+    def mid_stages(self, by_name, base, pending, exact):
+        """For the functions still pending: up to --mid typedefs declared after one of the unit's own
+        includes, at each padding. A declaration added to a header or taken from it moves the symbols
+        after it and leaves the ones before, which no padding does and one redeclared global does for
+        that global alone (the S3 edition's UpdateObjective, `pad 45 mid shots.h 12`). --mid-include
+        names the includes to try (default: every quoted one of the unit's file); the fewest typedefs
+        first."""
+        paddings = range(max(16, self.args.pads) + 1)
+        queues = {}
+        for unit_name, entries in pending.items():
+            if not entries:
+                continue
+            unit = by_name[unit_name]
+            headers = []
+            for line in unit.path(ROOT).read_text(encoding="utf-8").split("\n"):
+                m = re.match(r'\s*#\s*include\s+"([^"]+)"\s*$', line)
+                if m and MID.match(m.group(1)) and m.group(1) not in headers and (not self.args.mid_include or m.group(1) in self.args.mid_include):
+                    headers.append(m.group(1))
+            queues[unit_name] = [(unit, a, (("@" + h, k),)) for k in range(1, self.args.mid + 1) for a in paddings for h in headers]
+        size = max(1, self.compiler.jobs * 4)
+        while True:
+            live = [n for n, queue in queues.items() if queue and pending.get(n)]
+            if not live:
+                break
+            share = max(1, size // len(live))
+            jobs = []
+            for unit_name in live:
+                jobs += queues[unit_name][:share]
+                queues[unit_name][:] = queues[unit_name][share:]
+            self.stage(jobs, base, pending, exact, slots_only=True)
 
     def early_stages(self, by_name, base, pending, exact):
         """For the functions padding left: a global the function names redeclared ahead of the unit,
@@ -987,10 +1050,11 @@ def claims(entry):
     return ""
 
 
-def write_records(path, target, entries, searched, early=True):
-    """Replace the records of the searched functions, keep the others, and (a search without --early)
-    the records that redeclare a global, which it couldn't have found again: certify checks them."""
-    kept = [r for r in read_records(path) if (r["unit"], r["address"]) not in searched or not early and r["early"]]
+def write_records(path, target, entries, searched, early=True, mid=True):
+    """Replace the records of the searched functions, keep the others, and (a search without --early
+    or --mid) the records that redeclare a global or declare symbols after an include, which it
+    couldn't have found again: certify checks them."""
+    kept = [r for r in read_records(path) if (r["unit"], r["address"]) not in searched or not early and r["early"] or not mid and r["mid"]]
     lines = {r["address"]: "%#010x %s %s %s" % (r["address"], r["name"], r["unit"], recipe(r)) for r in kept}
     for e in entries:
         if e.status == "exact":
@@ -999,7 +1063,8 @@ def write_records(path, target, entries, searched, early=True):
             lines[e.address] = "%#010x %s %s %s" % (e.address, e.name, e.unit.name, e.recipe())
     header = ["# %s: witnesses that a function differs from the original only by compiler entropy." % target,
               "# address, function, unit, then the recipe: `pad N` symbols declared ahead of the unit, `early DECL M`",
-              "# one global redeclared after them (spaces as ~) and M more symbols, and/or `rename old=new ...` of",
+              "# one global redeclared after them (spaces as ~) and M more symbols, `mid HEADER K` symbols declared",
+              "# after the unit's `#include \"HEADER\"`, and/or `rename old=new ...` of",
               "# the function's locals (`old@K`: inside the function's K-th brace block). Found by",
               "# tools/witness.py, checked by tools/certify.py.", ""]
     path.parent.mkdir(exist_ok=True)
@@ -1016,6 +1081,8 @@ def main():
     parser.add_argument("--function", nargs="*", help="Only these functions")
     parser.add_argument("--pads", type=int, default=0, help="Also try up to N symbols declared ahead of the unit")
     parser.add_argument("--early", type=int, default=0, help="Also try each global a function names redeclared ahead of the unit, among up to N typedefs before and after it")
+    parser.add_argument("--mid", type=int, default=0, help="Also try up to N typedefs declared after one of the unit's own includes, at each padding")
+    parser.add_argument("--mid-include", nargs="*", help="For --mid: only after these includes (shots.h)")
     parser.add_argument("--recipe", action="append", default=[], help="A padding to try first, as a record spells it: 'pad 4 early int~g_playerCount 4'")
     parser.add_argument("--jobs", type=int, default=os.cpu_count() or 4)
     parser.add_argument("--write", action="store_true", help="Record the witnesses in tools/witnesses/<TARGET>.txt")
@@ -1047,11 +1114,11 @@ def main():
     if args.json:
         Path(args.json).write_text(json.dumps([
             {"address": "%#010x" % e.address, "name": e.name, "unit": e.unit.name, "status": e.status, "detail": e.detail,
-             "pads": e.pads, "early": [list(x) for x in e.early], "renames": e.renames, "unverified": e.unverified, "claim": claims(e) if e.status != "exact" else ""}
+             "pads": e.pads, "early": [list(x) for x in split_ahead(e.early)[0]], "mid": list(split_ahead(e.early)[1]), "renames": e.renames, "unverified": e.unverified, "claim": claims(e) if e.status != "exact" else ""}
             for e in entries], indent=1) + "\n")
     if args.write:
         record_file = ROOT / "tools" / "witnesses" / (args.target + ".txt")
-        write_records(record_file, args.target, entries, {(e.unit.name, e.address) for e in entries}, bool(args.early))
+        write_records(record_file, args.target, entries, {(e.unit.name, e.address) for e in entries}, bool(args.early), bool(args.mid))
         print("wrote %s" % record_file.relative_to(ROOT))
     return 0
 

@@ -4,7 +4,9 @@
 A witness record (`tools/witnesses/<TARGET>.txt`, found by `tools/witness.py`) says that a
 function compiles to the original's bytes once its locals are renamed (a name several scopes
 declare, inside one brace block: `id@12`) and/or N typedefs are
-declared ahead of its unit, one of its globals redeclared among them (`early`): all change only what
+declared ahead of its unit, one of its globals redeclared among them (`early`), and/or M typedefs
+declared after one of the unit's own includes (`mid shots.h 12`: padding moves every symbol of the
+unit alike, this only the ones after that header): all change only what
 the original can't tell us (the locals' names are lost; its headers declared another number of
 things, in another order). This script trusts none of that: it
 applies each record to a scratch copy of the unit, compiles it with the build's own command
@@ -17,7 +19,8 @@ nothing about the compilers and searches for nothing.
 
 A record that no longer gives the original's bytes fails, and so does one whose function is
 exact without it. Every function has a cost, summed per target: 0 exact, 1 a witness by padding
-alone, 2 one that renames locals, 3 one that redeclares a global early, 1000 unproven.
+alone, 2 one that renames locals, 3 one that redeclares a global early, 4 one that declares symbols
+after an include, 1000 unproven.
 
 usage (from the repository root):
   python tools/certify.py --target MW2 [--build build-wine] [--wine PATH] [--json STATES.json]
@@ -45,10 +48,25 @@ from funccmp import Annotations, Comparison, active_lines, read_yaml_paths, sour
 from unitbuild import ROOT, TARGETS, Compiler, Image, Object, Request, Target  # noqa: E402
 
 PAD = "typedef int ZqWitnessPad%d;\n"
-COST = {"exact": 0, "pad": 1, "rename": 2, "early": 3, "unproven": 1000}
+MID_PAD = "typedef int ZqWitnessMid%d;\n"
+COST = {"exact": 0, "pad": 1, "rename": 2, "early": 3, "mid": 4, "unproven": 1000}
 # One global redeclared among the paddings: `extern` and a single declarator of base types, struct
 # tags and array bounds, its spaces written `~` in the record. Nothing else gets into the scratch copy.
 EARLY = re.compile(r"^(?:(?:unsigned|signed|char|short|int|long|float|double|struct~\w+)~?)+\**~?\w+(?:\[\d*\])*$")
+
+
+# Symbols declared after one of the unit's own includes: the header's name as the unit's `#include "..."`
+# line spells it.
+MID = re.compile(r"^[\w./-]+\.h$")
+
+
+def mid_text(text, header, count):
+    """The unit's text with `count` typedefs declared after its first `#include "header"` line."""
+    lines = text.split("\n")
+    for i, line in enumerate(lines):
+        if re.match(r'\s*#\s*include\s+"%s"\s*$' % re.escape(header), line):
+            return "\n".join(lines[: i + 1] + [(MID_PAD % k).rstrip("\n") for k in range(count)] + lines[i + 1 :])
+    raise SystemExit('no #include "%s" line in the unit' % header)
 
 
 def pads_text(count, early=()):
@@ -64,12 +82,12 @@ def pads_text(count, early=()):
 
 
 def read_recipe(words):
-    """{pads, early: ((declaration, typedefs after), ...), renames} from a record's recipe (its words,
-    or the text)."""
-    record = {"pads": 0, "early": (), "renames": {}}
+    """{pads, early: ((declaration, typedefs after), ...), mid: (header, typedefs) or (), renames} from
+    a record's recipe (its words, or the text)."""
+    record = {"pads": 0, "early": (), "mid": (), "renames": {}}
     mode = None
     for word in words.split() if isinstance(words, str) else words:
-        if word in ("pad", "early", "rename"):
+        if word in ("pad", "early", "mid", "rename"):
             mode, declaration = word, None
         elif mode == "pad":
             record["pads"] = int(word)
@@ -79,6 +97,14 @@ def read_recipe(words):
             if record["early"]:
                 raise SystemExit("a record redeclares one global, not two: %s and %s" % (record["early"][0][0], declaration))
             record["early"] = ((declaration, int(word)),)
+        elif mode == "mid" and declaration is None:
+            declaration = word
+        elif mode == "mid":
+            if record["mid"]:
+                raise SystemExit("a record declares symbols after one include, not two: %s and %s" % (record["mid"][0], declaration))
+            if not MID.match(declaration) or int(word) < 1:
+                raise SystemExit("not symbols after an include: mid %s %s" % (declaration, word))
+            record["mid"] = (declaration, int(word))
         else:
             old, new = word.split("=")
             record["renames"][old] = new
@@ -86,7 +112,7 @@ def read_recipe(words):
 
 
 def read_records(path):
-    """[{address, name, unit, pads, early: ((declaration, typedefs after), ...), renames}] from a witness file."""
+    """[{address, name, unit, pads, early: ((declaration, typedefs after), ...), mid, renames}] from a witness file."""
     records = []
     if not path.exists():
         return records
@@ -244,9 +270,9 @@ class Certify:
         requests = [Request(u, self.tree, "plain", listing=listings and u.language != "ASM_MASM") for u in units]
         groups = defaultdict(list)
         for record in self.records:
-            groups[(record["unit"], record["pads"], record["early"])].append(record)
+            groups[(record["unit"], record["pads"], record["early"], record["mid"])].append(record)
         variants = []
-        for (unit_name, pads, early), group in sorted(groups.items()):
+        for (unit_name, pads, early, mid), group in sorted(groups.items()):
             unit = by_name.get(unit_name)
             if unit is None:
                 self.failures += ["%s: no such unit (%s)" % (r["name"], unit_name) for r in group]
@@ -261,9 +287,12 @@ class Certify:
                     path = Path(found[0].filename)
                     text = texts.get(path.name) or path.read_text(encoding="utf-8")
                     texts[path.name] = rename(text, found[0].line_number, found[0].end_line, record["renames"], self.target_name, self.tree)
+            if mid:
+                # After the renames, which go by the annotations' line numbers.
+                texts[unit.name] = mid_text(texts.get(unit.name) or unit.path(self.tree).read_text(encoding="utf-8"), *mid)
             request = Request(unit, self.tree, "pad%d" % pads, texts, prefix=pads_text(pads, early))
             requests.append(request)
-            variants.append((unit_name, pads, early, request))
+            variants.append((unit_name, pads, early, mid, request))
         self.compiler.run(self.target, requests)
         out = Path(out)
         shutil.rmtree(out, ignore_errors=True)
@@ -282,11 +311,13 @@ class Certify:
                     entry["asm"] = "%d.asm" % k
                     shutil.copy(request.asm, out / entry["asm"])
                 manifest["units"][request.unit.name] = entry
-        for unit_name, pads, early, request in variants:
+        for unit_name, pads, early, mid, request in variants:
             if not request.error:
                 variant = {"unit": unit_name, "pads": pads, "obj": "%d.obj" % requests.index(request)}
                 if early:
                     variant.update(early=early[0][0], after=early[0][1])
+                if mid:
+                    variant.update(mid=list(mid))
                 manifest["variants"].append(variant)
         (out / "manifest.json").write_text(json.dumps(manifest, indent=1) + "\n")
         self.compiler.discard(requests)
@@ -299,7 +330,7 @@ class Certify:
         variants = {}
         for v in manifest["variants"]:
             early = ((v["early"], v.get("after", 0)),) if v.get("early") else ()
-            variants[(v["unit"], v["pads"], early)] = Object(objects / v["obj"])
+            variants[(v["unit"], v["pads"], early, tuple(v.get("mid", ())))] = Object(objects / v["obj"])
         records = {(r["unit"], r["address"]): r for r in self.records}
         used = set()
         states = []
@@ -316,12 +347,12 @@ class Certify:
                         self.failures.append("%s (%s): exact without its witness: remove the record" % (record["name"], unit_name))
                 elif record:
                     used.add((unit_name, annotation.offset))
-                    variant = variants.get((unit_name, record["pads"], record["early"]))
+                    variant = variants.get((unit_name, record["pads"], record["early"], record["mid"]))
                     witnessed = None
                     if variant is not None and symbol in variant.functions:
                         witnessed = Comparison(variant.functions[symbol], variant, image, annotation.offset, self.annotations)
                     if witnessed is not None and witnessed.exact:
-                        state["state"], kind = "witness", "early" if record["early"] else "rename" if record["renames"] else "pad"
+                        state["state"], kind = "witness", "mid" if record["mid"] else "early" if record["early"] else "rename" if record["renames"] else "pad"
                         state["recipe"] = recipe(record)
                     else:
                         state["state"], kind = "unproven", "unproven"
@@ -363,6 +394,8 @@ def recipe(record):
         parts.append("pad %d" % record["pads"])
     for declaration, after in record.get("early", ()):
         parts.append("early %s %d" % (declaration, after))
+    if record.get("mid"):
+        parts.append("mid %s %d" % tuple(record["mid"]))
     if record["renames"]:
         parts.append("rename " + " ".join("%s=%s" % item for item in sorted(record["renames"].items())))
     return " ".join(parts)
