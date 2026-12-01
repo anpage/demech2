@@ -89,6 +89,7 @@
 0x1001eed0 CollapseWhitespace objective.c pad 9
 0x1001f340 AnnounceObjective objective.c pad 10
 0x1001f530 AnnounceMissionResult objective.c pad 7
+0x1001f7b0 UpdateObjective objective.c pad 47
 0x100202c0 RestartStarMission objective.c pad 9
 0x100203b0 LoadBaseLevelShapes classtable.c pad 2
 0x10020980 ReleaseClassEntryShape classtable.c pad 1
@@ -150,7 +151,7 @@
 0x1002ecd0 InitRefreshMode refreshmode.c pad 16
 0x1002ef60 ProfileRefreshModes refreshmode.c pad 4
 0x1002f110 SelectFastestRefreshMode refreshmode.c pad 16
-0x1002f710 PlayMechLanding fadepal.c pad 5
+0x1002f710 PlayMechLanding fadepal.c pad 6
 0x1002feb0 FUN_10005950 directdraw.c pad 6
 0x10030f50 FindInputDevice inputmap.c pad 4
 0x10030fe0 FindInputAxis inputmap.c pad 10
@@ -189,7 +190,8 @@
 0x10038870 GetBearingAndRange targeting.c pad 4
 0x10038a20 TargetNearestEnemy targeting.c pad 14
 0x10039370 GetMechValue mekfile.c pad 3
-0x10039c90 DrawArmorBars damagepanel.c pad 12
+0x10039a80 DrawDamageOutline damagepanel.c pad 1
+0x10039c90 DrawArmorBars damagepanel.c pad 13
 0x1003b200 UpdateCameraShake camerashake.c pad 5
 0x1003b8b0 RemoveTask callbacks.c pad 1
 0x1003bdc0 LoadAnim2d anim2d.c pad 1
@@ -208,10 +210,10 @@
 0x1003e4f0 StartExternalIO network.c rename desc=zqaf guid=zqae p_netLaunch=zqah result=zqag unk0x04=zqad
 0x1003ea10 ElectMaster network.c pad 8
 0x1003eba0 InitPanes palette.c pad 3
-0x1003f690 FirstEyepoint eyepoint.c pad 10
-0x10040d60 UpdateCockpit eyepoint.c pad 4
-0x10041090 DamageCockpitPanels eyepoint.c pad 7
-0x100410e0 PlayCockpitWarnings eyepoint.c pad 8
+0x1003f690 FirstEyepoint eyepoint.c pad 11
+0x10040d60 UpdateCockpit eyepoint.c pad 5
+0x10041090 DamageCockpitPanels eyepoint.c pad 8
+0x100410e0 PlayCockpitWarnings eyepoint.c pad 9
 0x10041440 InitSoundInfo soundlimits.c pad 13
 0x10041cd0 RunMenuTextBox menucontrols.c pad 22
 0x10041ec0 FixedAtan2 floatmath.c pad 1

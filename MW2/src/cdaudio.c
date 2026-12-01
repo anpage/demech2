@@ -58,7 +58,7 @@ MechS32 g_cdAudioInitialized = 0;
 // GLOBAL: MW2ATI 0x1007188c
 // GLOBAL: MW2S3 0x1007d828
 // GLOBAL: MW2POWERVR 0x1006f8d4
-undefined4 g_unk0x100beca8;
+static undefined4 g_unk0x100beca8;
 
 // GLOBAL: MW2 0x100becac
 // GLOBAL: MW2GBL 0x100bb54c
@@ -68,7 +68,7 @@ undefined4 g_unk0x100beca8;
 // GLOBAL: MW2ATI 0x10071888
 // GLOBAL: MW2S3 0x1007d82c
 // GLOBAL: MW2POWERVR 0x1006f8d0
-undefined4 g_unk0x100becac;
+static undefined4 g_unk0x100becac;
 
 // GLOBAL: MW2 0x100becb0
 // GLOBAL: MW2GBL 0x100bb550
@@ -78,7 +78,7 @@ undefined4 g_unk0x100becac;
 // GLOBAL: MW2ATI 0x10071878
 // GLOBAL: MW2S3 0x1007d830
 // GLOBAL: MW2POWERVR 0x1006f8c0
-CdAudioPosition g_pausedCdAudioPosition;
+static CdAudioPosition g_pausedCdAudioPosition;
 
 // GLOBAL: MW2 0x100becc0
 // GLOBAL: MW2GBL 0x100bb560
@@ -88,7 +88,7 @@ CdAudioPosition g_pausedCdAudioPosition;
 // GLOBAL: MW2ATI 0x10071870
 // GLOBAL: MW2S3 0x1007d840
 // GLOBAL: MW2POWERVR 0x1006f8b8
-MechS32 g_cdStatus;
+static MechS32 g_cdStatus;
 
 // Picks the auxiliary audio device the CD volume goes through: the CD audio output, or failing
 // that the first auxiliary input.

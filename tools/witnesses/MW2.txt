@@ -71,7 +71,7 @@
 0x10010d99 StepPaletteFade palfade.c rename accum=zqae delta=zqag i=zqaf palette=zqad
 0x100110f7 UpdateEyepoint eyepoint.c rename climb=zqae mode=zqad pan=zqaj pitch=zqai speed=zqah strafe=zqaf turn=zqag
 0x100116c3 GetPlayerEyeView eyepoint.c rename player=zqag x=zqad y=zqae z=zqaf
-0x100118bc UpdateTrackView eyepoint.c pad 4 early int~g_trackHeight 0 rename angle=zqah cosine=zqcj distance=zqa2 dx=zqae dy=zqag dz=zqai floor=zqal heading=zqaa height=zqbn mech=zqa3 offsetX=zqam offsetY=zqao offsetZ=zqab pitch=zqan roll=zqar sine=zqap tilt=zqak turn=zqaj unused=zqas x=zqac y=zqad z=zqaf
+0x100118bc UpdateTrackView eyepoint.c pad 4 early int~g_trackHeight 1 rename angle=zqah cosine=zqcj distance=zqa2 dx=zqae dy=zqag dz=zqai floor=zqal heading=zqaa height=zqbn mech=zqa3 offsetX=zqam offsetY=zqao offsetZ=zqab pitch=zqan roll=zqar sine=zqap tilt=zqak turn=zqaj unused=zqas x=zqac y=zqad z=zqaf
 0x10011e45 GetCockpitEyeView eyepoint.c rename pan=zqae tilt=zqad
 0x10011edc UpdateDropView eyepoint.c rename unk0x0c=zqag unk0x10=zqaf unk0x14=zqah x=zqai y=zqad z=zqae
 0x10011f9a UpdateFreeEyeView eyepoint.c rename cosHeading=zqae cosPitch=zqai floor=zqag sinHeading=zqad sinPitch=zqaf speed=zqah

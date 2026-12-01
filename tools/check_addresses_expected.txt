@@ -63,7 +63,6 @@ MW23DFX g_viewShiftY  # uninitialized, and nothing uses it; its place is unknown
 MW23DFX g_viewProjectScaleX16  # uninitialized, and nothing uses it; its place is unknown
 MW23DFX g_viewProjectScaleY16  # uninitialized, and nothing uses it; its place is unknown
 MW23DFX g_viewFar  # uninitialized, and nothing uses it; its place is unknown
-MW23DFX g_outlineRemap  # uninitialized, and nothing uses it; its place is unknown
 MW23DFX g_sqrtTable  # uninitialized, and only InitSqrtTable uses it, which the original doesn't have (InitSinAtanTables' store at 0x1015e6e0 is one past g_sinTable)
 MW23DFX g_sqrtTableData  # uninitialized, and only InitSqrtTable uses it, which the original doesn't have
 MW2ATI g_cockpitGauges  # nothing uses it (MW2_UNRESOLVED_GAUGE_INDICES); no room between g_mapShadeRange and g_unk0x100ae424
@@ -100,6 +99,9 @@ MW2ATI g_imageTop  # uninitialized, and only gifsave.c's functions use it, which
 MW2ATI g_gifBuffer  # uninitialized, and only gifsave.c's functions use it, which the original doesn't have; probably in the 0x140 bytes at 0x100725e0 that nothing refers to, where its place is unknown
 MW2ATI g_outFile  # uninitialized, and only gifsave.c's functions use it, which the original doesn't have; probably in the 0x140 bytes at 0x100725e0 that nothing refers to, where its place is unknown
 MW2ATI g_numStrings  # uninitialized, and only gifsave.c's functions use it, which the original doesn't have; probably in the 0x140 bytes at 0x100725e0 that nothing refers to, where its place is unknown
+MW2ATI g_dorcsGifTarget  # uninitialized, and only UpdateDorcs uses it, which the original doesn't have
+MW2ATI g_dorcsSavedTarget  # uninitialized, and only UpdateDorcs uses it, which the original doesn't have
+MW2ATI g_dorcsState  # uninitialized, and only UpdateDorcs and ShowDorcs use it, which the original doesn't have
 MW2S3 g_pulseInset  # only DrawPulsingFrame uses it, which the original doesn't have; no room between g_textMargins and g_debugOutputMode
 MW2S3 g_pulseColor  # only DrawPulsingFrame uses it, which the original doesn't have; no room between g_textMargins and g_debugOutputMode
 MW2S3 g_pulseTime  # only DrawPulsingFrame uses it, which the original doesn't have; no room between g_textMargins and g_debugOutputMode
@@ -113,6 +115,9 @@ MW2S3 g_dorcsGifLoaded  # only UpdateDorcs uses it, which the original doesn't h
 MW2S3 g_dorcsTime  # only UpdateDorcs uses it, which the original doesn't have; no room between g_dorcsTransition and g_gdiWindowDc
 MW2S3 g_dorcsReverse  # only UpdateDorcs uses it, which the original doesn't have; no room between g_dorcsTransition and g_gdiWindowDc
 MW2S3 g_unk0x100ba68c  # nothing uses it; no room between g_subShapeCollisionType and g_soundUpsampleBuffer
+MW2S3 g_dorcsState  # uninitialized, and only UpdateDorcs and ShowDorcs use it, which the original doesn't have
+MW2S3 g_dorcsSavedTarget  # uninitialized, and only UpdateDorcs uses it, which the original doesn't have
+MW2S3 g_dorcsGifTarget  # uninitialized, and only UpdateDorcs uses it, which the original doesn't have
 MW2S3 g_numStrings  # uninitialized, and only gifsave.c's functions use it, which the original doesn't have; probably in the 0x13c bytes at 0x1007f018 that nothing refers to, where its place is unknown
 MW2S3 g_gifScreenWidth  # uninitialized, and only gifsave.c's functions use it, which the original doesn't have; probably in the 0x13c bytes at 0x1007f018 that nothing refers to, where its place is unknown
 MW2S3 g_numColors  # uninitialized, and only gifsave.c's functions use it, which the original doesn't have; probably in the 0x13c bytes at 0x1007f018 that nothing refers to, where its place is unknown
@@ -168,3 +173,6 @@ MW2POWERVR g_imageTop  # uninitialized, and only gifsave.c's functions use it, w
 MW2POWERVR g_gifBuffer  # uninitialized, and only gifsave.c's functions use it, which the original doesn't have; probably in the 0x140 bytes at 0x10070628 that nothing refers to, where its place is unknown
 MW2POWERVR g_outFile  # uninitialized, and only gifsave.c's functions use it, which the original doesn't have; probably in the 0x140 bytes at 0x10070628 that nothing refers to, where its place is unknown
 MW2POWERVR g_numStrings  # uninitialized, and only gifsave.c's functions use it, which the original doesn't have; probably in the 0x140 bytes at 0x10070628 that nothing refers to, where its place is unknown
+MW2POWERVR g_dorcsGifTarget  # uninitialized, and only UpdateDorcs uses it, which the original doesn't have
+MW2POWERVR g_dorcsSavedTarget  # uninitialized, and only UpdateDorcs uses it, which the original doesn't have
+MW2POWERVR g_dorcsState  # uninitialized, and only UpdateDorcs and ShowDorcs use it, which the original doesn't have

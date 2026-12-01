@@ -25,7 +25,6 @@ extern "C"
 
 	extern MechS32 g_cameraShakeKeyCount;
 	extern MechS32 g_cameraShakeActive;
-	extern CameraShakeKey g_cameraShakeKeys[10];
 
 	void ResetCameraShake(void);
 	MechS32 UpdateCameraShake(void);

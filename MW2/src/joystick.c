@@ -294,7 +294,7 @@ MechS32 g_joystickAxisSums[6] = {0};
 // GLOBAL: MW2ATI 0x10072418
 // GLOBAL: MW2S3 0x1007c520
 // GLOBAL: MW2POWERVR 0x10070460
-MechChar g_joystickOemName[0x40];
+static MechChar g_joystickOemName[0x40];
 
 // GLOBAL: MW2 0x100be8e0
 // GLOBAL: MW2GBL 0x100b89f8
@@ -304,7 +304,7 @@ MechChar g_joystickOemName[0x40];
 // GLOBAL: MW2ATI 0x10072458
 // GLOBAL: MW2S3 0x1007c560
 // GLOBAL: MW2POWERVR 0x100704a0
-MechChar g_joystickRegistryKey[0x100];
+static MechChar g_joystickRegistryKey[0x100];
 
 // FUNCTION: MW2 0x10049e70
 // FUNCTION: MW2GBL 0x10006870

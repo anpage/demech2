@@ -128,7 +128,7 @@ MechS32 g_supAnimFrame = 0;
 // GLOBAL: MW2ATI 0x10070058
 // GLOBAL: MW2S3 0x1007ca78
 // GLOBAL: MW2POWERVR 0x1006e058
-MechS32 g_supAnimY;
+static MechS32 g_supAnimY;
 
 // GLOBAL: MW2 0x100bcd54
 // GLOBAL: MW2GBL 0x100bb38c
@@ -138,7 +138,7 @@ MechS32 g_supAnimY;
 // GLOBAL: MW2ATI 0x10070054
 // GLOBAL: MW2S3 0x1007ca7c
 // GLOBAL: MW2POWERVR 0x1006e054
-MechS32 g_supAnimX;
+static MechS32 g_supAnimX;
 
 // GLOBAL: MW2 0x100bcd58
 // GLOBAL: MW2GBL 0x100bb390
@@ -148,7 +148,7 @@ MechS32 g_supAnimX;
 // GLOBAL: MW2ATI 0x10070028
 // GLOBAL: MW2S3 0x1007ca80
 // GLOBAL: MW2POWERVR 0x1006e028
-PANE g_supAnimTarget;
+static PANE g_supAnimTarget;
 
 // GLOBAL: MW2 0x100bcd70
 // GLOBAL: MW2GBL 0x100bb3a8
@@ -158,7 +158,7 @@ PANE g_supAnimTarget;
 // GLOBAL: MW2ATI 0x10070040
 // GLOBAL: MW2S3 0x1007ca98
 // GLOBAL: MW2POWERVR 0x1006e040
-WINDOW g_supAnimBuffer;
+static WINDOW g_supAnimBuffer;
 
 #ifdef MW2_STDCALL_TIMER_CALLBACK
 void __stdcall SupAnimTimerCallback(MechU32 p_user);

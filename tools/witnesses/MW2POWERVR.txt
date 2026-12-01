@@ -85,9 +85,10 @@
 0x10017fd0 SetPlayerSlot team.c pad 10
 0x10018000 SetTeamLeader team.c pad 4
 0x100181c0 GetTeamSlotPosition team.c pad 8
-0x1001a8d0 DrawDamageOutline damagepanel.c pad 5
-0x1001ab40 DrawArmorBars damagepanel.c pad 2
-0x1001b1c0 PlayMechLanding fadepal.c pad 23
+0x1001a8d0 DrawDamageOutline damagepanel.c pad 3
+0x1001ab40 DrawArmorBars damagepanel.c pad 3
+0x1001b0b0 FireJumpJetEffects fadepal.c pad 1
+0x1001b1c0 PlayMechLanding fadepal.c pad 24
 0x1001b370 ScaleBarGauges bargauges.c pad 8
 0x1001b5c0 DrawHeatRateBar bargauges.c pad 3
 0x1001b870 DrawJumpFuelBar bargauges.c pad 8
@@ -107,6 +108,7 @@
 0x10020d50 LateUpdateArtillery artillery.c pad 9
 0x10020f90 CreateArtillery artillery.c pad 9
 0x100214a0 CreateDoor door.c pad 16
+0x100215e0 DrawAltimeter hud.c pad 48
 0x10021cc0 DrawCompassMarkers hud.c pad 13
 0x100227b0 DecideAIFire aiweapons.c pad 12
 0x10022b00 ReloadPlayerMech mechreload.c rename flags=zqaj mech=zqai p_force=zqal p_player=zqak

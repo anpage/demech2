@@ -344,7 +344,7 @@ MechS32 g_speechLocked = 0;
 // GLOBAL: MW2ATI 0x10071890
 // GLOBAL: MW2S3 0x1007d848
 // GLOBAL: MW2POWERVR 0x1006f8d8
-SpeechEntry g_speechEntries[8];
+static SpeechEntry g_speechEntries[8];
 
 // Queues p_line, followed by p_suffix, by priority (-1: the sound's own). Returns whether it
 // was queued.

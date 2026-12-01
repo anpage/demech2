@@ -237,7 +237,7 @@ MechChar g_htalLabelL[4] = "L";
 // GLOBAL: MW2ATI 0x10071340
 // GLOBAL: MW2S3 0x1007dae0
 // GLOBAL: MW2POWERVR 0x1006f340
-Point g_armorBarPositions[8];
+static Point g_armorBarPositions[8];
 
 // Each section's full front and rear armor.
 // GLOBAL: MW2 0x100be458
@@ -248,13 +248,15 @@ Point g_armorBarPositions[8];
 // GLOBAL: MW2ATI 0x10071388
 // GLOBAL: MW2S3 0x1007db20
 // GLOBAL: MW2POWERVR 0x1006f388
-ArmorPoint g_fullSectionArmor[8];
+static ArmorPoint g_fullSectionArmor[8];
 
+#ifndef MW2_VFX16
 // The remap table that colors an outline part (entry 6) by its damage.
 // GLOBAL: MW2 0x100be498
 // GLOBAL: MW2GBL 0x100bb440
 // GLOBAL: MW2PREMERCS 0x100cafa0
-MechU8 g_outlineRemap[0x100];
+static MechU8 g_outlineRemap[0x100];
+#endif
 
 // The armor bars' width and full height.
 // GLOBAL: MW2 0x100be598
@@ -265,7 +267,7 @@ MechU8 g_outlineRemap[0x100];
 // GLOBAL: MW2ATI 0x10071380
 // GLOBAL: MW2S3 0x1007db60
 // GLOBAL: MW2POWERVR 0x1006f380
-Point g_armorBarSize;
+static Point g_armorBarSize;
 
 // Sets up the damage panel: the identity remap table, the outline's rectangle and parts, the
 // labels and armor bars' places, and the local mech's full armor.

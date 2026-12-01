@@ -166,14 +166,17 @@ MechS32 g_unk0x100ba68c = 0;
 // GLOBAL: MW2ATI 0x10072c34
 // GLOBAL: MW2S3 0x1007f154
 // GLOBAL: MW2POWERVR 0x10070c7c
-MechS32 g_shapeHasObject;
+static MechS32 g_shapeHasObject;
 
 // GLOBAL: MW2 0x100bfac0
 // GLOBAL: MW2GBL 0x100ba11c
 // GLOBAL: MW2PREMERCS 0x100cc90c
 // GLOBAL: MW2MATROX 0x100c1e98
 // GLOBAL: MW23DFX 0x1007dc38
-MechU32* g_faceIds;
+// GLOBAL: MW2ATI 0x10072c38
+// GLOBAL: MW2S3 0x1007f158
+// GLOBAL: MW2POWERVR 0x10070c80
+static MechU32* g_faceIds;
 
 // GLOBAL: MW2 0x100bfac4
 // GLOBAL: MW2GBL 0x100ba120
@@ -183,7 +186,7 @@ MechU32* g_faceIds;
 // GLOBAL: MW2ATI 0x10072c30
 // GLOBAL: MW2S3 0x1007f15c
 // GLOBAL: MW2POWERVR 0x10070c78
-MechS32 g_shapeHasKey;
+static MechS32 g_shapeHasKey;
 
 // The owner whose team colour LoadShapes gives a shape's faces (MapFaceId), while m_set is set: a
 // player (m_kind 0x100) or a game thing (0x200). One object: the optimized editions reload what

@@ -26,7 +26,7 @@ MechS32 g_iniSectionOffset = -1;
 // GLOBAL: MW2ATI 0x10072558
 // GLOBAL: MW2S3 0x1007dd10
 // GLOBAL: MW2POWERVR 0x100705a0
-MechChar g_iniLine[0x85];
+static MechChar g_iniLine[0x85];
 
 // Finds the section p_section in mw2.ini for GetIniValue. Returns 0, 0x36 when the file can't
 // be opened or 0x3f when the section isn't there. A line starting with '[' ends the search.

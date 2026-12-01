@@ -42,12 +42,11 @@
 0x100084b1 GdiStretchBlit gdi.c pad 11
 0x1000852f GdiStretchBlit2 gdi.c pad 11
 0x10008d87 UpdateEyepoint eyepoint.c rename climb=zqaj mode=zqak pan=zqam pitch=zqan speed=zqal strafe=zqao turn=zqai
-0x10009362 CycleTrackedPlayer eyepoint.c pad 1
 0x10009431 GetPlayerEyeView eyepoint.c rename player=zqal x=zqai y=zqaj z=zqak
 0x10009653 UpdateTrackView eyepoint.c pad 11 rename angle=zqct cosine=zqbx distance=zqan dx=zqbz dy=zqbk dz=zqap floor=zqb8 heading=zqaj height=zqbh mech=zqaq offsetX=zqay offsetY=zqaz offsetZ=zqal pitch=zqai roll=zqak sine=zqao tilt=zqbi turn=zqcd unused=zqaa x=zqam y=zqby z=zqbj
 0x10009c7c GetCockpitEyeView eyepoint.c rename pan=zqai tilt=zqaj
-0x10009d1d UpdateDropView eyepoint.c rename midpointStep=zqao unk0x0c=zqaj unk0x10=zqai unk0x14=zqak x=zqal y=zqam z=zqan
-0x10009e0a UpdateFreeEyeView eyepoint.c pad 10 rename cosHeading=zqaj cosPitch=zqak floor=zqai sinHeading=zqal sinPitch=zqam speed=zqan
+0x10009d1d UpdateDropView eyepoint.c pad 1 rename midpointStep=zqao unk0x0c=zqaj unk0x10=zqai unk0x14=zqak x=zqal y=zqam z=zqan
+0x10009e0a UpdateFreeEyeView eyepoint.c pad 11 rename cosHeading=zqaj cosPitch=zqak floor=zqai sinHeading=zqal sinPitch=zqam speed=zqan
 0x1000a065 TurnBillboards eyepoint.c rename heading=zqaj obj=zqao pitch=zqai shape=zqak x=zqal y=zqam z=zqan
 0x1000a170 FindIniSection inifile.c rename buffer=zqal end=zqak file=zqaj line=zqai
 0x1000a2a0 GetIniValue inifile.c rename file=zqal length=zqak line=zqaj value=zqai

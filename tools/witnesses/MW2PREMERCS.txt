@@ -406,7 +406,7 @@
 0x10060f08 StartCameraShakeKey camerashake.c pad 11 rename key=zqae off0c=zqah off10=zqag off14=zqai seconds=zqaj x=zqak y=zqad z=zqaf
 0x100613d7 UpdateEyepoint eyepoint.c rename climb=zqae mode=zqad pan=zqaj pitch=zqai speed=zqah strafe=zqaf turn=zqag
 0x100619a3 GetPlayerEyeView eyepoint.c rename player=zqag x=zqad y=zqae z=zqaf
-0x10061b9c UpdateTrackView eyepoint.c pad 23 rename angle=zqag cosine=zqcx distance=zqbl dx=zqat dy=zqaf dz=zqah floor=zqak heading=zqbk height=zqch mech=zqa1 offsetX=zqal offsetY=zqan offsetZ=zqap pitch=zqam roll=zqa0 sine=zqao tilt=zqaj turn=zqai unused=zqaq x=zqaa y=zqad z=zqae
+0x10061b9c UpdateTrackView eyepoint.c pad 7 rename angle=zqag cosine=zqcx distance=zqbl dx=zqat dy=zqaf dz=zqah floor=zqak heading=zqbk height=zqch mech=zqa1 offsetX=zqal offsetY=zqan offsetZ=zqap pitch=zqam roll=zqa0 sine=zqao tilt=zqaj turn=zqai unused=zqaq x=zqaa y=zqad z=zqae
 0x10062124 GetCockpitEyeView eyepoint.c rename pan=zqae tilt=zqad
 0x100621bb UpdateDropView eyepoint.c rename unk0x0c=zqag unk0x10=zqaf unk0x14=zqah x=zqai y=zqad z=zqae
 0x10062279 UpdateFreeEyeView eyepoint.c rename cosHeading=zqae cosPitch=zqai floor=zqag sinHeading=zqad sinPitch=zqaf speed=zqah
