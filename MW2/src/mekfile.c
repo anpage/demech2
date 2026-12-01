@@ -153,7 +153,7 @@ MechS32 LoadMechConfig(Mech* p_mech, MechChar* p_name, MechS32 p_id, MechChar* p
 
 #ifdef MW2_MECH_UNK_MEMBERS
 	p_mech->m_configName[0] = '\0';
-	p_mech->m_unk0x112 = 0;
+	p_mech->m_flags2 = 0;
 #endif
 	strcpy(name, "mek\\");
 	strcat(name, p_config);
@@ -186,7 +186,7 @@ MechS32 LoadMechConfig(Mech* p_mech, MechChar* p_name, MechS32 p_id, MechChar* p
 		_close(file);
 #ifdef MW2_MECH_UNK_MEMBERS
 		strcpy(p_mech->m_configName, p_config);
-		p_mech->m_unk0x112 = 2;
+		p_mech->m_flags2 = 2;
 #endif
 	}
 
@@ -340,7 +340,7 @@ MechS32 LoadMechConfig(Mech* p_mech, MechChar* p_name, MechS32 p_id, MechChar* p
 			slot->m_type = type;
 			slot->m_state = c_weaponReady;
 #ifdef MW2_MEK_WEAPON_GROUPS
-			slot->m_unk0x70 = weapon->m_type;
+			slot->m_mekWeaponType = weapon->m_type;
 			slot->m_destroyed = 0;
 			slot->m_time = 0;
 			slot->m_unk0x14 = 0;

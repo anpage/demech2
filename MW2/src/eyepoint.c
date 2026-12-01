@@ -1231,14 +1231,14 @@ void GetCockpitEyeView(
 // FUNCTION: MW2POWERVR 0x10028740
 void UpdateDropView(void)
 {
-	MechScalar unk0x10;
-	MechScalar unk0x0c;
-	MechScalar unk0x14;
+	MechScalar pitch;
+	MechScalar heading;
+	MechScalar roll;
 	MechScalar x;
 	MechScalar y;
 	MechScalar z;
 
-	GetPlayerEyeView(&unk0x10, &unk0x0c, &unk0x14, &x, &y, &z);
+	GetPlayerEyeView(&pitch, &heading, &roll, &x, &y, &z);
 	if (g_viewMode != c_viewDrop) {
 		g_dropSpeed = 0;
 		g_eyepoint->m_pitch = FIXED_CONST(90);

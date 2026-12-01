@@ -50,7 +50,7 @@ MechS32 g_logStreams = 0;
 // GLOBAL: MW2GBL 0x100e9890
 // GLOBAL: MW2PREMERCS 0x10156d90
 // GLOBAL: MW2MATROX 0x101d6830
-MechChar g_unk0x10109c40[28];
+MechChar g_keywordNameBuffer[28];
 
 // Opens the BWD stream p_key names into p_stream: from a file when the key has no resource id
 // (a name without an extension gets ".BWD"), or always with g_streamsFromFiles, and otherwise, or
@@ -267,7 +267,7 @@ void LogKeywordName(BwdTag p_code)
 	MechChar line[256];
 	MechChar* name;
 
-	name = g_unk0x10109c40;
+	name = g_keywordNameBuffer;
 	name = GetKeywordName(p_code);
 	sprintf(line, "%s, ", name);
 	LogDebugLine(line);

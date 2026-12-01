@@ -23,7 +23,7 @@ enum {
 	c_weaponSlowTurn = 0x10,     // its guided shot eases its turns toward the target (the torpedo)
 	c_weaponAnimation = 0x20,    // its shot starts the animations from m_animation on
 	c_weaponNoLaunchMove = 0x40, // the shot starts at the hardpoint, not a shot's length ahead of it
-	c_weaponNarc = 0x80          // its shot marks the mech it hits (Mech::m_unk0x112 bit 0)
+	c_weaponNarc = 0x80          // its shot marks the mech it hits (Mech::m_flags2 bit 0)
 };
 #endif
 

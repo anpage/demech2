@@ -226,7 +226,7 @@ MechS32 QueueShapeLod(Shape* p_shape, MechScalar p_depth)
 
 #ifdef MW2_OUTLINE_FLUSH
 // animation.c's: flushes the renderer.
-void FUN_10069591(void);
+void FlushRenderer(void);
 #endif
 
 #ifdef MW2_A3D
@@ -273,8 +273,8 @@ void DrawQueuedPolygon(QueuedPolygon* p_poly)
 	else if (g_renderSettings.m_wireframe == 1) {
 		g_renderSettings.m_drawPolygon(count, vertices, 0, 0xf);
 #if defined(MW2_OUTLINE_FLUSH)
-		// The S3 edition's flushes the renderer (FUN_10069591) between the fill and the outline.
-		FUN_10069591();
+		// The S3 edition's flushes the renderer (FlushRenderer) between the fill and the outline.
+		FlushRenderer();
 		g_renderSettings.m_drawPolygon(count, vertices, (flags & ~0xd000) | 0x2000, p_poly->m_outcodes);
 #elif defined(MW2_OUTLINE_CLEARS_FLAGS)
 		// The ATI, S3 and 3Dfx editions' outline also clears bits 12, 14 and 15 of the flags.

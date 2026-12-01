@@ -1236,7 +1236,7 @@ MechS32 CullHiddenShape(MechU16* p_flags)
 // FUNCTION: MW2ATI 0x1002efe0
 // FUNCTION: MW2S3 0x10006ed0
 // FUNCTION: MW2POWERVR 0x10029a60
-MechS32 IsLodQualityHigh(undefined4 p_unk0x00)
+MechS32 IsLodQualityHigh(undefined4 p_arg)
 {
 	return g_lodQuality == 1;
 }
@@ -1249,7 +1249,7 @@ MechS32 IsLodQualityHigh(undefined4 p_unk0x00)
 // FUNCTION: MW2ATI 0x1002eff0
 // FUNCTION: MW2S3 0x10006ee0
 // FUNCTION: MW2POWERVR 0x10029a70
-void SetLodQualityHigh(undefined4 p_unk0x00, MechS32 p_enable)
+void SetLodQualityHigh(undefined4 p_arg, MechS32 p_enable)
 {
 	if (p_enable) {
 		g_lodQuality = 1;

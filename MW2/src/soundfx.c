@@ -595,7 +595,7 @@ MechS32 PlayPositionalSound(MechScalar p_dx, MechScalar p_dy, MechScalar p_dz, M
 
 // Plays p_sound at the offset (p_dx, p_dy, p_dz) from the eyepoint with the sample flags p_flags,
 // delayed by its distance and fading with it; p_half halves the volume. Nothing plays beyond
-// g_unk0x100ba608 hundred units, when that is set. Returns the distance.
+// g_soundCutoffRange hundred units, when that is set. Returns the distance.
 // FUNCTION: MW2GBL 0x1003dc23
 // FUNCTION: MW2PREMERCS 0x10068323
 MechS32 PlayPositionalSoundEx(
@@ -617,7 +617,7 @@ MechS32 PlayPositionalSoundEx(
 
 	GetBearingAndRange(p_dx, p_dy, p_dz, &bearing, &distance, (BearingDistance*) &horizontal, &pitch);
 	range = distance / 100;
-	if (range < g_unk0x100ba608 || !g_unk0x100ba608) {
+	if (range < g_soundCutoffRange || !g_soundCutoffRange) {
 		volume = GetDistanceVolume(range);
 		if (volume > 0) {
 			if (p_half) {

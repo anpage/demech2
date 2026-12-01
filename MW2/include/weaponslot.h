@@ -48,7 +48,7 @@ enum {
 #define WEAPON_SLOT_COUNT 10
 #endif
 
-// One of a mech's WEAPON_SLOT_COUNT weapons (Mech::m_weapons). A slot with m_unk0x00 at -1 ends the list.
+// One of a mech's WEAPON_SLOT_COUNT weapons (Mech::m_weapons). A slot with m_status at -1 ends the list.
 // SIZE 0x68
 typedef struct WeaponSlot {
 	MechS32 m_status;     // 0x00
@@ -73,8 +73,8 @@ typedef struct WeaponSlot {
 #endif
 	WeaponBin* m_bin; // 0x64
 #ifdef MW2_MECH_UNK_MEMBERS
-	MechS32 m_destroyed;  // 0x6c — set by a critical hit (DestroyCriticalSlot)
-	undefined4 m_unk0x70; // 0x70 — the .MEK file's weapon type, as m_slotId (LoadMechConfig); nothing reads it
+	MechS32 m_destroyed;        // 0x6c — set by a critical hit (DestroyCriticalSlot)
+	undefined4 m_mekWeaponType; // 0x70 — the .MEK file's weapon type, as m_slotId (LoadMechConfig); nothing reads it
 #endif
 } WeaponSlot;
 

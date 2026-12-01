@@ -872,7 +872,7 @@ void CreateObjectNode(
 )
 {
 	MechS32 offset;
-	MechS32 unk0x34;
+	MechS32 shapeKind;
 	Xform xform;
 	MechS32 parent;
 	MechS32 fromResource;
@@ -912,7 +912,7 @@ void CreateObjectNode(
 	id = record->m_id;
 	parent = record->m_parent;
 	kind = record->m_kind;
-	unk0x34 = record->m_shapeKind;
+	shapeKind = record->m_shapeKind;
 	if (kind < 0 || kind >= 8) {
 		kind = 4;
 	}
@@ -958,7 +958,7 @@ void CreateObjectNode(
 			}
 
 			id = MapResourceId(id);
-			PlaceStaticObject(id, resource, xform, g_currentBlock, parentIndex, p_unk0x08, flags, kind, unk0x34);
+			PlaceStaticObject(id, resource, xform, g_currentBlock, parentIndex, p_unk0x08, flags, kind, shapeKind);
 			UnlockCachedResource(resource, g_resTagPoly);
 			return;
 		}
@@ -978,11 +978,11 @@ void CreateObjectNode(
 					parentIndex,
 					p_level,
 					thing,
-					unk0x34,
+					shapeKind,
 					flags
 				);
 #else
-				AddClassEntryLevel(resource, xform.m_x, xform.m_y, xform.m_z, parentIndex, p_level, thing, unk0x34);
+				AddClassEntryLevel(resource, xform.m_x, xform.m_y, xform.m_z, parentIndex, p_level, thing, shapeKind);
 #endif
 			g_thingCount++;
 			UnlockCachedResource(resource, g_resTagPoly);
@@ -1011,7 +1011,7 @@ void CreateObjectNode(
 	SetShapeFlags(flags);
 	shape = LoadShapes(data, &offset, size, NULL);
 	if (shape) {
-		shape->m_kind = unk0x34;
+		shape->m_kind = shapeKind;
 		if (kind >= 0 && kind < 8) {
 			SetShapeCollisionType(shape, kind);
 		}

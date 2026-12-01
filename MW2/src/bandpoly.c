@@ -92,7 +92,7 @@ void FUN_1002a480(
 // FUNCTION: MW2 0x10010750
 // FUNCTION: MW2GBL 0x10016f90
 // FUNCTION: MW2PREMERCS 0x1005eba0
-void DrawBandPolygon(MechU32 p_flags, MechS32 p_count, MechU32* p_points, MechS32 p_unk0x0c)
+void DrawBandPolygon(MechU32 p_flags, MechS32 p_count, MechU32* p_points, MechS32 p_luma)
 {
 	MechU32 color;
 	MechU32 mode;
@@ -103,7 +103,7 @@ void DrawBandPolygon(MechU32 p_flags, MechS32 p_count, MechU32* p_points, MechS3
 	case 0:
 	case 3:
 		if (g_renderSettings.m_flags & 1) {
-			DrawBand(color, p_count, (MechS32*) p_points, p_unk0x0c, 0);
+			DrawBand(color, p_count, (MechS32*) p_points, p_luma, 0);
 		}
 		break;
 	case 1:
@@ -364,11 +364,11 @@ MechS32 DrawBand(MechU32 p_color, MechS32 p_count, MechS32* p_points, MechS32 p_
 // FUNCTION: MW2 0x10010a7f
 // FUNCTION: MW2GBL 0x100172c3
 // FUNCTION: MW2PREMERCS 0x1005eed3
-MechS32 DrawBandWithFlash(undefined4 p_unk0x00, MechS32 p_unk0x04, undefined4* p_unk0x08)
+MechS32 DrawBandWithFlash(undefined4 p_color, MechS32 p_count, undefined4* p_points)
 {
 	MechS32 result;
 
-	result = DrawBand(p_unk0x00, p_unk0x04, (MechS32*) p_unk0x08, 15, 0);
+	result = DrawBand(p_color, p_count, (MechS32*) p_points, 15, 0);
 	if (result > 60) {
 		StartPaletteFade(17, 181, 1);
 	}

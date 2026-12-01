@@ -106,8 +106,8 @@ struct Player {
 	MechS8 m_gunnery;       // 0x158 — lower is better: it fires on one roll in m_gunnery
 	MechS8 m_piloting;      // 0x159 — 1 (best) to 4: the maneuvers it may make
 #ifdef MW2_PLAYER_UNK_MEMBERS
-	MechS8 m_unk0x184;   // 0x184 in the early Mercenaries build — the gpspec's sixth AI parameter: 0 to 2
-	MechS8 m_pilotIndex; // 0x185 in the early Mercenaries build — its entry of the pilot table (InitializePilot)
+	MechS8 m_behaviorPreset; // 0x184 in the early Mercenaries build — the gpspec's sixth AI parameter: 0 to 2
+	MechS8 m_pilotIndex;     // 0x185 in the early Mercenaries build — its entry of the pilot table (InitializePilot)
 #endif
 	MechS32 m_nextFireTime; // 0x15a — the clock when it next rolls to fire
 #ifdef MW2_PILOT_TABLE
@@ -127,8 +127,8 @@ struct Player {
 							 // leaves the mech's below it (DecideAIFire)
 	MechS32 m_lockChance;    // 0x1ac in the early Mercenaries build — the percent chance a guided volley locks
 							 // on (RollAILock)
-	MechS32
-		m_unk0x1b0; // 0x1b0 in the early Mercenaries build — 0 or 2, by m_unk0x184 (InitializePilot); nothing reads it
+	MechS32 m_unk0x1b0; // 0x1b0 in the early Mercenaries build — 0 or 2, by m_behaviorPreset (InitializePilot); nothing
+						// reads it
 	MechS32 m_aimAtFeet;   // 0x1b4 in the early Mercenaries build — 1: it aims at a mech's feet
 						   // (TargetGamePiece)
 	MechS32 m_leadsTarget; // 0x1b8 in the early Mercenaries build — its AI aims where the target will be

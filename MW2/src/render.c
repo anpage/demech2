@@ -693,7 +693,7 @@ void DrawScene(void)
 	}
 #endif
 
-	FUN_10069591();
+	FlushRenderer();
 	SelectPane(0);
 }
 #endif

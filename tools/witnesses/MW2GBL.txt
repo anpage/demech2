@@ -20,7 +20,7 @@
 0x1000491c UpdateCockpit cockpitpanels.c rename bearing=zqah distance=zqag i=zqaf pitch=zqad twistBearing=zqae
 0x100051c9 CloseMw2Log mw2log.c rename line=zqae now=zqad
 0x10005290 PrepareCommandComputerPage lancemenu.c pad 5 rename count=zqaf i=zqag index=zqah marked=zqad slot=zqae src=zqai
-0x10005403 PrepareCommandPointPage lancemenu.c pad 6 rename count=zqad index=zqaf slot=zqae src=zqag unk0x08=zqah valid=zqai
+0x10005403 PrepareCommandPointPage lancemenu.c pad 6 rename aiSlot=zqah count=zqad index=zqaf slot=zqae src=zqag valid=zqai
 0x100055b4 GetSlotAiState lancemenu.c rename ai=zqae index=zqaf player=zqad state=zqag
 0x10005656 InstallGoalSuffix lancemenu.c rename choices=zqae old=zqad
 0x1000580d GetSlotGoalName lancemenu.c pad 2 rename goal=zqag index=zqaf player=zqae target=zqad
@@ -126,7 +126,7 @@
 0x1001f9c1 DestroySectionSlots mechdamage.c rename count=zqaf i=zqad section=zqae
 0x1001fc77 DestroyCriticalSlot mechdamage.c rename bin=zqam damage=zqan i=zqah id=zqad kind=zqak obj=zqaj section=zqal weapon=zqae x=zqaf y=zqag z=zqai
 0x10020941 ApplyDamageToMech mechdamage.c pad 10 rename front=zqai i=zqag level=zqah levels=zqae rear=zqaf roll=zqaj section=zqak side=zqad
-0x10021670 DrawTexturedPolygon texpoly.c pad 8 rename i=zqaf mode=zqah points=zqae rows=zqag texture=zqai unk0x08=zqad
+0x10021670 DrawTexturedPolygon texpoly.c pad 8 rename color=zqad i=zqaf mode=zqah points=zqae rows=zqag texture=zqai
 0x10021880 UpdateMotion gpanim.c rename height=zqaf offset=zqad position=zqae
 0x10021a32 UpdateMotionSounds gpanim.c pad 8 rename id=zqad offset=zqaf sound=zqae
 0x10021be0 FindResourceIdByName resourcename.c rename c=zqaj entry=zqah header=zqae i=zqai j=zqad name=zqak result=zqaf table=zqag
@@ -231,7 +231,7 @@
 0x1003678f LoadClassEntryShape classtable.c rename data=zqaf entry=zqag flags=zqah kind=zqad obj=zqak offset=zqae parent=zqaj placed=zqal shape=zqam size=zqai
 0x10036c1b ReleasePendingDetailLevel classtable.c pad 5
 0x10036d5a GetClassShape classtable.c pad 9
-0x10036dd4 ChoosePlayerDetailLevels classtable.c early int~g_localPlayerId 4 rename best=zqai count=zqap dx=zqab dy=zqas dz=zqah entries=zqaa entry=zqal ex=zqbh ey=zqbj ez=zqbk ground=zqbi heading=zqan i=zqaq length=zqa0 level=zqak nearest=zqar player=zqac range0=zqao range1=zqag range2=zqbg range3=zqam scale=zqad second=zqaf third=zqae unk0x18=zqaj
+0x10036dd4 ChoosePlayerDetailLevels classtable.c early int~g_localPlayerId 4 rename best=zqai count=zqap dx=zqab dy=zqas dz=zqah entries=zqaa entry=zqal ex=zqbh ey=zqbj ez=zqbk ground=zqbi heading=zqan i=zqaq length=zqa0 level=zqak nearest=zqar pitch=zqaj player=zqac range0=zqao range1=zqag range2=zqbg range3=zqam scale=zqad second=zqaf third=zqae
 0x10037182 ReleaseObjShape classtable.c pad 4 rename entry=zqae i=zqad
 0x10037290 ProcessCmdLineArgs cmdline.c rename arg=zqae rate=zqag result=zqad value=zqaf
 0x100377e0 TransformPoint transform.c rename rx=zqaf ry=zqai rz=zqad x=zqae y=zqag z=zqah
@@ -241,7 +241,7 @@
 0x10037fcb BuildMatrixEx transform.c rename ca=zqah cb=zqai cc=zqaj sa=zqae sb=zqaf sc=zqag t=zqad
 0x1003847a GetMatrixAngles transform.c rename length=zqaf pitch=zqad roll=zqae yaw=zqag
 0x100385a0 SetUpStarMission missionsetup.c pad 16
-0x10038e76 FindEventList missionsetup.c rename i=zqag j=zqae lists=zqah state=zqaf unk0x04=zqad
+0x10038e76 FindEventList missionsetup.c rename i=zqag j=zqae lists=zqah state=zqaf target=zqad
 0x10039002 PostEventToList missionsetup.c pad 8 rename count=zqad i=zqag j=zqae state=zqaf
 0x100391b8 FlushEventLists missionsetup.c rename i=zqae j=zqad
 0x10039280 QueueShapeLod depthsort.c rename cursor=zqaf face=zqae i=zqaj model=zqad n=zqai prev=zqak shape=zqal vertex=zqah vertices=zqag
@@ -295,7 +295,7 @@
 0x10042375 FlushSpeechQueue speech.c rename cur=zqaf prev=zqad remove=zqae
 0x1004257d ResumeSpeech speech.c rename slot=zqad volume=zqae
 0x10042750 LoadMgdFile config.c rename cursor=zqaf data=zqae file=zqag size=zqad
-0x10042884 LoadReels config.c rename base=zqah count=zqaj data=zqam end=zqao file=zqaa frameCount=zqak frames=zqag i=zqal ids=zqad index=zqap offset=zqai size=zqae stride=zqan unk0x08=zqaf
+0x10042884 LoadReels config.c rename base=zqah count=zqaj data=zqam end=zqao file=zqaa frameCount=zqak frames=zqag i=zqal ids=zqad index=zqap kind=zqaf offset=zqai size=zqae stride=zqan
 0x10042b6a LoadHudFile config.c rename bottom=zqaj cursor=zqah data=zqag file=zqam i=zqaf left=zqak right=zqai size=zqad top=zqal value=zqae
 0x10042db2 LoadCptFile config.c rename data=zqah file=zqaj frame=zqag i=zqaf size=zqad target=zqae value=zqai
 0x10042fb6 WriteScreenPicture config.c rename file=zqae header=zqaf pixels=zqad
@@ -414,7 +414,7 @@
 0x10053041 GetTrianglePlane resource.c pad 23 rename a=zqad b=zqae c=zqaf d=zqag ux=zqah uy=zqai uz=zqaj vx=zqak vy=zqal vz=zqam
 0x100530f5 GetPointNormalPlane resource.c pad 4
 0x1005315a MapResourceId resource.c pad 8
-0x10053186 CreateObjectNode resource.c pad 1 rename classShape=zqd7 data=zqaj first=zqas flags=zqak fromResource=zqah handle=zqck id=zqa3 kind=zqal mapped=zqao matrix=zqab name=zqam obj=zqdw offset=zqad parent=zqag parentIndex=zqai parentObj=zqdg record=zqan resource=zqac shape=zqap size=zqbo thing=zqaa unk0x34=zqae xform=zqaf
+0x10053186 CreateObjectNode resource.c pad 1 rename classShape=zqd7 data=zqaj first=zqas flags=zqak fromResource=zqah handle=zqck id=zqa3 kind=zqal mapped=zqao matrix=zqab name=zqam obj=zqdw offset=zqad parent=zqag parentIndex=zqai parentObj=zqdg record=zqan resource=zqac shape=zqap shapeKind=zqae size=zqbo thing=zqaa xform=zqaf
 0x1005375f NextThingRecordObject resource.c rename id=zqad obj=zqae
 0x10053810 StartSupAnim supanim.c rename backdropPath=zqae drive=zqag palette=zqaf shapePath=zqad
 0x10053e30 InitDamagePanel damagepanel.c pad 30 rename color=zqae i=zqaj max=zqak mech=zqai min=zqal panel=zqad section=zqam shape=zqah size1=zqag size2=zqaf
@@ -424,7 +424,7 @@
 0x10055123 GetPlayerEyeView eyepoint.c rename player=zqag x=zqad y=zqae z=zqaf
 0x1005531c UpdateTrackView eyepoint.c pad 2 rename angle=zqah cosine=zqcj distance=zqa2 dx=zqae dy=zqag dz=zqai floor=zqal heading=zqaa height=zqbn mech=zqa3 offsetX=zqam offsetY=zqao offsetZ=zqab pitch=zqan roll=zqar sine=zqap tilt=zqak turn=zqaj unused=zqas x=zqac y=zqad z=zqaf
 0x100558a5 GetCockpitEyeView eyepoint.c rename pan=zqae tilt=zqad
-0x1005593c UpdateDropView eyepoint.c rename unk0x0c=zqag unk0x10=zqaf unk0x14=zqah x=zqai y=zqad z=zqae
+0x1005593c UpdateDropView eyepoint.c rename heading=zqag pitch=zqaf roll=zqah x=zqai y=zqad z=zqae
 0x100559fa UpdateFreeEyeView eyepoint.c rename cosHeading=zqae cosPitch=zqai floor=zqag sinHeading=zqad sinPitch=zqaf speed=zqah
 0x1006a683 PlayMidiSequence midi.c rename data=zqad i=zqae sequence=zqag slot=zqaf
 0x1006a86f AnyMidiPlaying midi.c rename i=zqad playing=zqae
@@ -449,7 +449,7 @@
 0x1006ce5b SkipCdTracks cdaudio.c rename position=zqad status=zqae track=zqaf
 0x1006cf7f PlayCdTrack cdaudio.c rename position=zqad status=zqaf tracks=zqae
 0x1006d1ee GetCdAudioTracks cdaudio.c rename count=zqaf parms=zqad track=zqae
-0x1006d91f UpdateMech mechclass.c pad 2 early int~g_slideSlope 9 rename a=zqbi accelX=zqal accelY=zqat accelZ=zqaw angle=zqa1 b=zqby c=zqan damage=zqch drag=zqay dragX=zqag dragZ=zqax dx=zqam dy=zqau dz=zqa7 heading=zqaj height=zqad hitPlayer=zqaf hitShape=zqah hitShape2=zqbk impact=zqak isLocal=zqa5 length=zqa6 mech=zqa9 objX=zqac objY=zqaq objZ=zqbm pitch=zqbf posX=zqbw posX2=zqbz posY=zqbx posY2=zqcf posZ=zqae posZ2=zqao ray=zqar rayLength=zqab savedUnk0xa4=zqcg slope=zqaa sound=zqbl sound2=zqap speed=zqav targetX=zqa8 targetZ=zqaz topSpeed=zqai topSpeed2=zqbj velX=zqbg velY=zqbh velZ=zqa4 volume=zqa0 volume2=zqcw
+0x1006d91f UpdateMech mechclass.c pad 2 early int~g_slideSlope 9 rename a=zqbi accelX=zqal accelY=zqat accelZ=zqaw angle=zqa1 b=zqby c=zqan damage=zqch drag=zqay dragX=zqag dragZ=zqax dx=zqam dy=zqau dz=zqa7 heading=zqaj height=zqad hitPlayer=zqaf hitShape=zqah hitShape2=zqbk impact=zqak isLocal=zqa5 length=zqa6 mech=zqa9 objX=zqac objY=zqaq objZ=zqbm pitch=zqbf posX=zqbw posX2=zqbz posY=zqbx posY2=zqcf posZ=zqae posZ2=zqao ray=zqar rayLength=zqab savedCollisionTicks=zqcg slope=zqaa sound=zqbl sound2=zqap speed=zqav targetX=zqa8 targetZ=zqaz topSpeed=zqai topSpeed2=zqbj velX=zqbg velY=zqbh velZ=zqa4 volume=zqa0 volume2=zqcw
 0x1006eb4f LateUpdateMech mechclass.c rename active=zqao cosine=zqaf degrees=zqaa delta=zqac dx=zqaj dy=zqal dz=zqam heading=zqab isLocal=zqae jumping=zqag mech=zqak previousDegrees=zqap speed=zqai text=zqas throttle=zqad turn=zqah turnRate=zqan x=zqa3 y=zqbo z=zqck
 0x1006fdea UpdateLocalMech mechclass.c rename dx=zqad dy=zqaf dz=zqag mech=zqae text=zqah
 0x1007024c CreateMech mechclass.c rename buffer=zqad i=zqae mech=zqag size=zqaf
@@ -547,7 +547,7 @@
 0x1007e484 StartNuke shots.c rename duration=zqae effect=zqaf i=zqad shape=zqag
 0x1007e58e UpdateNuke shots.c pad 5
 0x1007e660 CanSeeTarget lineofsight.c rename bearing=zqaf hit=zqag ray=zqah surface=zqad target=zqae
-0x1007e7e7 IsGroundLevelToward lineofsight.c pad 9 rename distance=zqag height=zqai i=zqaj level=zqae pitch=zqaf stepX=zqal stepY=zqam stepZ=zqan steps=zqad unk0x10=zqah yaw=zqak
+0x1007e7e7 IsGroundLevelToward lineofsight.c pad 9 rename distance=zqag height=zqai i=zqaj length=zqah level=zqae pitch=zqaf stepX=zqal stepY=zqam stepZ=zqan steps=zqad yaw=zqak
 0x1007ea29 ScreenshotWritePalette screenshot.c rename color=zqaf i=zqae numColors=zqad
 0x1007eaa9 ScreenshotWriteImage screenshot.c rename height=zqaf result=zqae width=zqad
 0x1007ed0c DrawAltimeter hud.c rename gauge=zqad height=zqae level=zqam mark=zqaj mech=zqaf shape=zqal target=zqah unused=zqak x=zqag y=zqai

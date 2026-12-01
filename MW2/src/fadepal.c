@@ -100,7 +100,7 @@ void RenderViewToPane(MechU32 p_target, MechScalar p_fovX, MechS32* p_view, stru
 		DrawShapeList(g_sceneShapes);
 	}
 
-	FUN_10069591();
+	FlushRenderer();
 	g_palettePending = palette;
 	ResetPane();
 	g_eyepoint->m_fovX = fovX;
@@ -164,7 +164,7 @@ void RenderViewToPaneFor(
 		}
 	}
 
-	FUN_10069591();
+	FlushRenderer();
 	if (p_mech) {
 		DrawCrosshair(p_mech, 0, 0, 0);
 	}

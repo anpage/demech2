@@ -1456,7 +1456,7 @@ void FUN_10069586(void)
 // FUNCTION: MW23DFX 0x1002d210
 // FUNCTION: MW2ATI 0x1002c470
 // FUNCTION: MW2S3 0x1001e270
-void FUN_10069591(void)
+void FlushRenderer(void)
 {
 #if defined(MW2_ATI)
 	FUN_10063d30();
@@ -1506,9 +1506,9 @@ void FreeAnimations(void)
 
 #ifdef MW2_TILED_SKY
 // Returns the pixels of animation p_index's current frame (its CEL resource, from the cache), and
-// its size; NULL if it has none (the 3D editions' FUN_10051dfe).
+// its size; NULL if it has none (the 3D editions' GetAnimFrameTexture).
 // FUNCTION: MW2PREMERCS 0x10060c89
-MechU16* FUN_10051dfe(MechS32 p_index, MechS16* p_width, MechS16* p_height)
+MechU16* GetAnimFrameTexture(MechS32 p_index, MechS16* p_width, MechS16* p_height)
 {
 	MechU16* data;
 	AnimFrame* frame;
@@ -1543,7 +1543,7 @@ MechU16* FUN_10051dfe(MechS32 p_index, MechS16* p_width, MechS16* p_height)
 // FUNCTION: MW23DFX 0x1002d2b0
 // FUNCTION: MW2ATI 0x1002c480
 // FUNCTION: MW2S3 0x1001e280
-MechU16* FUN_10051dfe(MechS32 p_index, MechS16* p_width, MechS16* p_height)
+MechU16* GetAnimFrameTexture(MechS32 p_index, MechS16* p_width, MechS16* p_height)
 {
 	MechU16* data;
 	AnimFrame* frame;
@@ -1586,7 +1586,7 @@ MechS32 FUN_1001e300(MechS32 p_index, MechFloat* p_red, MechFloat* p_green, Mech
 	MechS16 width;
 	MechS16 height;
 
-	data = FUN_10051dfe(p_index, &width, &height);
+	data = GetAnimFrameTexture(p_index, &width, &height);
 	if (!data) {
 		return 0;
 	}
@@ -1692,7 +1692,7 @@ MechS32 FUN_100519b0(MechS32 p_index, MechFloat* p_red, MechFloat* p_green, Mech
 #else
 // Computes the average color of animation p_index's current texture, 0-31 per component (the
 // sums of the 5-bit components over an eighth of the pixel count); returns 0 if it has none.
-// MW23DFX takes the texture from FUN_10051dfe (the resource cache) rather than reading it.
+// MW23DFX takes the texture from GetAnimFrameTexture (the resource cache) rather than reading it.
 // FUNCTION: MW2MATROX 0x100519b0
 // FUNCTION: MW23DFX 0x1002d330
 // FUNCTION: MW2ATI 0x1002c500
@@ -1713,7 +1713,7 @@ MechS32 FUN_100519b0(MechS32 p_index, MechFloat* p_red, MechFloat* p_green, Mech
 	red = 0;
 	green = 0;
 	blue = 0;
-	pixels = FUN_10051dfe(p_index, &width, &height);
+	pixels = GetAnimFrameTexture(p_index, &width, &height);
 	if (!pixels) {
 		return 0;
 	}
@@ -1854,7 +1854,7 @@ MechS32 FUN_10051c07(MechS32 p_index, ProjectedVertex** p_points, MechS32 p_coun
 	}
 
 	p_index += 0x100;
-	texture = FUN_10051dfe(p_index, &width, &height, g_unk0x100ac924);
+	texture = GetAnimFrameTexture(p_index, &width, &height, g_unk0x100ac924);
 	if (!texture) {
 		return 0;
 	}
@@ -1897,7 +1897,7 @@ MechS32 FUN_10051c07(MechS32 p_index, ProjectedVertex** p_points, MechS32 p_coun
 
 // Returns the texture of animation p_index's current frame (A3D_LoadTexture), and its size.
 // FUNCTION: MW2MATROX 0x10051dfe
-A3DTexture* FUN_10051dfe(MechS32 p_index, MechS16* p_width, MechS16* p_height, MechU32 p_mode)
+A3DTexture* GetAnimFrameTexture(MechS32 p_index, MechS16* p_width, MechS16* p_height, MechU32 p_mode)
 {
 	A3DTexture* texture;
 	AnimFrame* frame;
@@ -1933,7 +1933,7 @@ MechS32 FUN_10051ea2(MechS32 p_index, ProjectedVertex** p_points, MechS32 p_coun
 	A3DPolyVertex* vertex;
 
 	p_index += 0x100;
-	texture = FUN_10051dfe(p_index, &width, &height, g_unk0x100ac928);
+	texture = GetAnimFrameTexture(p_index, &width, &height, g_unk0x100ac928);
 	if (!texture) {
 		return 0;
 	}
@@ -1972,7 +1972,7 @@ MechS32 FUN_10051ea2(MechS32 p_index, ProjectedVertex** p_points, MechS32 p_coun
 // ground's), clipped to the pane, perspective-corrected by the ATI edition's renderer, subdivided
 // for its perspective (FUN_100674c0's mode 2) in the 3Dfx edition. Returns 0.
 #ifdef MW2_S3
-// The S3 edition's: texel coordinates (FUN_10051dfe's size), the vertices placed at the pane's
+// The S3 edition's: texel coordinates (GetAnimFrameTexture's size), the vertices placed at the pane's
 // origin, and each w its point's depth over the nearest point's.
 // FUNCTION: MW2S3 0x1001e540
 MechS32 FUN_10051c07(MechS32 p_index, ProjectedVertex** p_points, MechS32 p_count)
@@ -1987,7 +1987,7 @@ MechS32 FUN_10051c07(MechS32 p_index, ProjectedVertex** p_points, MechS32 p_coun
 	MechFloat z;
 
 	p_index += 0x100;
-	pixels = FUN_10051dfe(p_index, &width, &height);
+	pixels = GetAnimFrameTexture(p_index, &width, &height);
 	nearest = (*p_points)->m_z;
 	vertex = g_a3dVertices;
 	for (i = 0; i < p_count; i++) {
@@ -2043,7 +2043,7 @@ MechS32 FUN_10051ea2(MechS32 p_index, ProjectedVertex** p_points, MechS32 p_coun
 	A3DVertex* vertex;
 
 	p_index += 0x100;
-	pixels = FUN_10051dfe(p_index, &width, &height);
+	pixels = GetAnimFrameTexture(p_index, &width, &height);
 	vertex = g_a3dVertices;
 	for (i = 0; i < p_count; i++) {
 		point = *p_points;
@@ -2095,7 +2095,7 @@ MechS32 FUN_10051c07(MechS32 p_index, ProjectedVertex** p_points, MechS32 p_coun
 	MechFloat w;
 
 	p_index += 0x100;
-	pixels = FUN_10051dfe(p_index, &width, &height);
+	pixels = GetAnimFrameTexture(p_index, &width, &height);
 	vertex = g_a3dVertices;
 	for (i = 0; i < p_count; i++) {
 		point = *p_points;
@@ -2164,7 +2164,7 @@ MechS32 FUN_10051ea2(MechS32 p_index, ProjectedVertex** p_points, MechS32 p_coun
 	MechFloat w;
 
 	p_index += 0x100;
-	pixels = FUN_10051dfe(p_index, &width, &height);
+	pixels = GetAnimFrameTexture(p_index, &width, &height);
 	vertex = g_a3dVertices;
 	for (i = 0; i < p_count; i++) {
 		point = *p_points;

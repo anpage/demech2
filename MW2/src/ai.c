@@ -51,7 +51,7 @@ extern MechS32 g_debugFirstLine;
 
 #ifdef MW2_BANKING_PLAYER_TYPE
 // The early Mercenaries build's, which only this unit calls.
-void FUN_10037d84(Player* p_player);
+void UpdateBanking(Player* p_player);
 void BankIntoTurn(Player* p_player);
 #endif
 #ifdef MW2_PILOT_SKILLS
@@ -811,7 +811,7 @@ void UpdateAI(Player* p_player)
 
 		SetTarget(p_player, p_player->m_ai.m_goal);
 #ifdef MW2_BANKING_PLAYER_TYPE
-		FUN_10037d84(p_player);
+		UpdateBanking(p_player);
 #endif
 	}
 }
@@ -1003,9 +1003,9 @@ void InitializeAI(Player* p_player)
 			p_player->m_piloting = 1;
 		}
 
-		p_player->m_unk0x184 = p_player->m_aiParams[5];
-		if (!p_player->m_unk0x184) {
-			p_player->m_unk0x184 = 0;
+		p_player->m_behaviorPreset = p_player->m_aiParams[5];
+		if (!p_player->m_behaviorPreset) {
+			p_player->m_behaviorPreset = 0;
 		}
 
 		p_player->m_pilotIndex = p_player->m_aiParams[6];
@@ -1022,7 +1022,7 @@ void InitializeAI(Player* p_player)
 	}
 }
 
-// Gives p_player's AI its pilot table entry's skills (a mech's: m_pilotIndex), and by m_unk0x184 three
+// Gives p_player's AI its pilot table entry's skills (a mech's: m_pilotIndex), and by m_behaviorPreset three
 // more settings; other players get the defaults: no group fire, a heat limit of 65 and a lock chance of
 // 25.
 // FUNCTION: MW2PREMERCS 0x10036d95
@@ -1044,7 +1044,7 @@ void InitializePilot(Player* p_player)
 		p_player->m_spreadTargets = 1;
 	}
 	else {
-		switch (p_player->m_unk0x184) {
+		switch (p_player->m_behaviorPreset) {
 		case 0:
 			p_player->m_spreadTargets = 1;
 			p_player->m_unk0x1b0 = 0;
@@ -1395,7 +1395,7 @@ void LogPlayerStatusLines(void)
 // The early Mercenaries build's: banks a player of type 8, a type GBL doesn't have, into its turn
 // (UpdateAI).
 // FUNCTION: MW2PREMERCS 0x10037d84
-void FUN_10037d84(Player* p_player)
+void UpdateBanking(Player* p_player)
 {
 	if (p_player->m_type == 8) {
 		BankIntoTurn(p_player);
@@ -1425,7 +1425,7 @@ void BankIntoTurn(Player* p_player)
 // Moves the height *p_y by p_player's throttle, to within 300 units of its own, and pitches it a
 // degree a call towards 45 degrees up or down the way it climbs.
 // FUNCTION: MW2PREMERCS 0x10037e3e
-void FUN_10037e3e(Player* p_player, MechScalar* p_y)
+void AdjustHeightByThrottle(Player* p_player, MechScalar* p_y)
 {
 	MechScalar y;
 	MechS32 step;
@@ -1448,7 +1448,7 @@ void FUN_10037e3e(Player* p_player, MechScalar* p_y)
 
 // Starts a missile trail ahead of p_player's object: from 1000 to 1300 units along its -z.
 // FUNCTION: MW2PREMERCS 0x10037f95
-void FUN_10037f95(Player* p_player)
+void StartPlayerMissileTrail(Player* p_player)
 {
 	MechScalar y2;
 	MechScalar x;

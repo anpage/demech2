@@ -68,8 +68,8 @@ extern "C"
 	MechS32 CullSceneShape(struct Shape* p_shape);
 	MechS32 CullShapeToFrustum(struct Shape* p_shape);
 	MechS32 CullHiddenShape(MechU16* p_flags);
-	MechS32 IsLodQualityHigh(undefined4 p_unk0x00);
-	void SetLodQualityHigh(undefined4 p_unk0x00, MechS32 p_enable);
+	MechS32 IsLodQualityHigh(undefined4 p_arg);
+	void SetLodQualityHigh(undefined4 p_arg, MechS32 p_enable);
 
 #ifdef __cplusplus
 }

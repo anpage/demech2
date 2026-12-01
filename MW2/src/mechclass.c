@@ -315,7 +315,7 @@ void FirstMech(struct Player* p_player)
 	mech->m_stateTime = 0;
 	mech->m_unk0x90 = 0;
 	mech->m_deltaHeat = 0;
-	mech->m_unk0xb4 = 0;
+	mech->m_weaponCycleBlocked = 0;
 	mech->m_autopilot = 0;
 	mech->m_velocityX = 0;
 	mech->m_velocityY = 0;
@@ -504,7 +504,7 @@ void UpdateMech(Mech* p_mech)
 	struct Shape* hitShape2;
 #endif
 	MechScalar accelY;
-	MechS32 savedUnk0xa4;
+	MechS32 savedCollisionTicks;
 	MechS32 sound;
 	MechScalar volume;
 	MechS32 sound2;
@@ -731,7 +731,7 @@ void UpdateMech(Mech* p_mech)
 			velX = mech->m_velocityX;
 			velY = mech->m_velocityY;
 			velZ = mech->m_velocityZ;
-			savedUnk0xa4 = mech->m_collisionTicks;
+			savedCollisionTicks = mech->m_collisionTicks;
 
 			if (MoveMechWithCollisions(mech, &hitShape2, &hitPlayer, dx, dy, dz, &posX2, &posY2, &posZ2)) {
 				if (hitShape2 != hitShape) {
@@ -745,7 +745,7 @@ void UpdateMech(Mech* p_mech)
 				velZ = mech->m_velocityZ = velZ * 2;
 			}
 
-			mech->m_collisionTicks = savedUnk0xa4;
+			mech->m_collisionTicks = savedCollisionTicks;
 			if (mech->m_powerState == 4) {
 				KnockMechOver(mech);
 				mech->m_player->m_onGround = 1;
@@ -1008,7 +1008,7 @@ void UpdateMech(Mech* p_mech)
 	MechScalar topSpeed2;
 	MechScalar c;
 	MechScalar volume2;
-	MechS32 savedUnk0xa4;
+	MechS32 savedCollisionTicks;
 	struct Shape* hitShape2;
 	MechScalar posZ2;
 	MechScalar damage;
@@ -1197,9 +1197,9 @@ void UpdateMech(Mech* p_mech)
 			velX = mech->m_velocityX;
 			velY = mech->m_velocityY;
 			velZ = mech->m_velocityZ;
-			savedUnk0xa4 = mech->m_collisionTicks;
+			savedCollisionTicks = mech->m_collisionTicks;
 #ifdef MW2_TOPPLING_MECHS
-			if (mech->m_unk0x112 & 4) {
+			if (mech->m_flags2 & 4) {
 				blocked = TRUE;
 			}
 #endif
@@ -1216,7 +1216,7 @@ void UpdateMech(Mech* p_mech)
 				velZ = mech->m_velocityZ = velZ * 2;
 			}
 
-			mech->m_collisionTicks = savedUnk0xa4;
+			mech->m_collisionTicks = savedCollisionTicks;
 			if (mech->m_powerState == 4) {
 				KnockMechOver(mech);
 				mech->m_player->m_onGround = 1;
@@ -1380,7 +1380,7 @@ void UpdateMech(Mech* p_mech)
 				posY = mech->m_height;
 			}
 			if (mech->m_player->m_type == 8) {
-				FUN_10037e3e(mech->m_player, &posY);
+				AdjustHeightByThrottle(mech->m_player, &posY);
 			}
 		}
 
@@ -1409,10 +1409,10 @@ void UpdateMech(Mech* p_mech)
 		);
 #endif
 #ifdef MW2_TOPPLING_MECHS
-		// A mech that has lost a leg (m_unk0x112 bit 2) topples: on the ground it pitches over at
+		// A mech that has lost a leg (m_flags2 bit 2) topples: on the ground it pitches over at
 		// m_fallRate degrees a second, accelerating, until its torso or its pitch object reaches the
 		// terrain, lowering its height as it goes; in the air it pitches back upright.
-		if ((mech->m_unk0x112 & 4) && mech->m_player->m_onGround && (!g_isNetworkGame || isLocal)) {
+		if ((mech->m_flags2 & 4) && mech->m_player->m_onGround && (!g_isNetworkGame || isLocal)) {
 			if (mech->m_torsoObj) {
 				bound = GetShapeBounds(GetObjShape(mech->m_torsoObj), &shapeX, &shapeY, &shapeZ);
 				GetObjPosition(mech->m_torsoObj, &shapeX, &shapeY, &shapeZ);
@@ -1482,7 +1482,7 @@ void UpdateMech(Mech* p_mech)
 			}
 		}
 		else if (
-			(mech->m_unk0x112 & 4) && !mech->m_player->m_onGround && mech->m_fallPitch && (!g_isNetworkGame || isLocal)
+			(mech->m_flags2 & 4) && !mech->m_player->m_onGround && mech->m_fallPitch && (!g_isNetworkGame || isLocal)
 		) {
 			MechScalar eyeX;
 			MechScalar eyeY;
@@ -1532,7 +1532,7 @@ void UpdateMech(Mech* p_mech)
 			MechScalar objX;
 
 			// A toppling mech aims from its eye's pitch, not its torso's alone.
-			if (mech->m_unk0x112 & 4) {
+			if (mech->m_flags2 & 4) {
 				GetObjWorldAngles(mech->m_player->m_eyeObj, &eyeAngleX, &eyeAngleY, &eyeAngleZ);
 				savedTorsoPitch = mech->m_torsoPitch.m_value;
 				mech->m_torsoPitch.m_value -= eyeAngleX;
@@ -1541,7 +1541,7 @@ void UpdateMech(Mech* p_mech)
 #endif
 			BuildAimRay(mech->m_player, &ray);
 #ifdef MW2_TOPPLING_MECHS
-			if (mech->m_unk0x112 & 4) {
+			if (mech->m_flags2 & 4) {
 				mech->m_torsoPitch.m_value = savedTorsoPitch;
 			}
 
@@ -2245,7 +2245,7 @@ void UpdateLocalMech(Mech* p_mech)
 		break;
 	case 2:
 		if (g_manualWeaponCycle) {
-			if (!mech->m_unk0xb4) {
+			if (!mech->m_weaponCycleBlocked) {
 				PlaySoundEffect(0xfd, 0x32, 0x40, 5, 0x32);
 				SelectNextWeapon(mech);
 			}
@@ -2253,7 +2253,7 @@ void UpdateLocalMech(Mech* p_mech)
 			g_manualWeaponCycle = 0;
 		}
 
-		if (mech->m_player->m_steering->m_weaponCycle && !mech->m_unk0xb4) {
+		if (mech->m_player->m_steering->m_weaponCycle && !mech->m_weaponCycleBlocked) {
 			PlaySoundEffect(0xfd, 0x32, 0x40, 5, 0x32);
 			g_manualWeaponCycle = 1;
 			SelectNextWeapon(mech);

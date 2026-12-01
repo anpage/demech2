@@ -168,7 +168,7 @@
 0x1002a860 ApplyPaletteResource palette.c pad 7
 0x1002b270 ProjectVertex queueface.c pad 6
 0x1002bc10 ProjectPolygon queueface.c pad 4
-0x1002c480 FUN_10051dfe animation.c pad 2
+0x1002c480 GetAnimFrameTexture animation.c pad 2
 0x1002cde0 UpdateEyepoint eyepoint.c pad 4
 0x1002d3d0 UpdateTrackView eyepoint.c pad 10
 0x1002d9f0 UpdateFreeEyeView eyepoint.c pad 7

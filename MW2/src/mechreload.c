@@ -149,7 +149,7 @@ MechS32 ReloadPlayerMech(MechS32 p_player, MechS32 p_force, undefined4 p_unk0x08
 	ResetMotion(mech->m_player);
 	FirstMech(mech->m_player);
 #ifdef MW2_RELOAD_RESETS_TORSO
-	mech->m_unk0x112 = 0;
+	mech->m_flags2 = 0;
 #endif
 
 	if (g_localPlayerId == p_player) {

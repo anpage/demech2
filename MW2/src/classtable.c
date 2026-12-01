@@ -138,7 +138,7 @@ MechS32 LoadBaseLevelShapes(Player* p_player)
 	return 1;
 }
 
-// Adds p_unk0x00 as level p_level of a class entry: level 0 starts a new entry, a later level
+// Adds p_resourceId as level p_level of a class entry: level 0 starts a new entry, a later level
 // goes to entry p_index. The unset levels above it take the same value. Returns the entry's
 // index, or -1.
 // FUNCTION: MW2 0x1001cf93
@@ -150,18 +150,18 @@ MechS32 LoadBaseLevelShapes(Player* p_player)
 // FUNCTION: MW2S3 0x10020450
 // FUNCTION: MW2POWERVR 0x100250f0
 MechS32 AddClassEntryLevel(
-	MechS32 p_unk0x00,
-	ClassEntryCoord p_unk0x04,
-	ClassEntryCoord p_unk0x08,
-	ClassEntryCoord p_unk0x0c,
-	MechS32 p_unk0x10,
+	MechS32 p_resourceId,
+	ClassEntryCoord p_x,
+	ClassEntryCoord p_y,
+	ClassEntryCoord p_z,
+	MechS32 p_parent,
 	MechS32 p_level,
 	MechS32 p_index,
 #ifdef MW2_CLASS_ENTRY_FLAGS
-	MechS16 p_unk0x1c,
+	MechS16 p_kind,
 	MechS32 p_flags
 #else
-	MechS16 p_unk0x1c
+	MechS16 p_kind
 #endif
 )
 {
@@ -178,19 +178,19 @@ MechS32 AddClassEntryLevel(
 		return -1;
 	}
 
-	if (p_unk0x10 == -1) {
-		p_unk0x10 = -2;
+	if (p_parent == -1) {
+		p_parent = -2;
 	}
 
 	if (p_level == 0) {
 		entry = &g_classTable[g_classEntryCount];
 		entry->m_owner = -2;
 		entry->m_loadedLevel = -1;
-		entry->m_parent = p_unk0x10;
-		entry->m_x = p_unk0x04;
-		entry->m_y = p_unk0x08;
-		entry->m_z = p_unk0x0c;
-		entry->m_resourceIds[p_level] = p_unk0x00;
+		entry->m_parent = p_parent;
+		entry->m_x = p_x;
+		entry->m_y = p_y;
+		entry->m_z = p_z;
+		entry->m_resourceIds[p_level] = p_resourceId;
 		entry->m_shape = NULL;
 		entry->m_obj = NULL;
 		entry->m_partId = 0;
@@ -209,13 +209,13 @@ MechS32 AddClassEntryLevel(
 		entry = &g_classTable[index];
 	}
 
-	entry->m_resourceIds[p_level] = p_unk0x00;
-	entry->m_kinds[p_level] = p_unk0x1c;
+	entry->m_resourceIds[p_level] = p_resourceId;
+	entry->m_kinds[p_level] = p_kind;
 	if (p_level < 5) {
 		for (i = p_level + 1; i < 5; i++) {
 			if (entry->m_resourceIds[i] == -1) {
-				entry->m_resourceIds[i] = p_unk0x00;
-				entry->m_kinds[i] = p_unk0x1c;
+				entry->m_resourceIds[i] = p_resourceId;
+				entry->m_kinds[i] = p_kind;
 			}
 		}
 	}
@@ -654,7 +654,7 @@ void ChoosePlayerDetailLevels(void)
 	MechS32 range2;
 	MechFloat ez;
 	MechFloat dz;
-	MechFloat unk0x18;
+	MechFloat pitch;
 	MechFloat ey;
 	MechFloat dy;
 	MechFloat ex;
@@ -697,7 +697,7 @@ void ChoosePlayerDetailLevels(void)
 			dx = player->m_position.m_x - ex;
 			dy = player->m_position.m_y - ey;
 			dz = player->m_position.m_z - ez;
-			GetBearingAndRange(dx, dy, dz, &heading, &length, &ground, &unk0x18);
+			GetBearingAndRange(dx, dy, dz, &heading, &length, &ground, &pitch);
 			entry->m_distance = length;
 			if (entry->m_distance < range0) {
 				entry->m_level = 0;
@@ -748,7 +748,7 @@ void ChoosePlayerDetailLevels(void)
 	MechS32 best;
 	MechScalar ez;
 	MechScalar dz;
-	MechScalar unk0x18;
+	MechScalar pitch;
 	MechScalar ey;
 	MechScalar dy;
 	MechS32 level;
@@ -838,7 +838,7 @@ void ChoosePlayerDetailLevels(void)
 			dx = player->m_position.m_x - ex;
 			dy = player->m_position.m_y - ey;
 			dz = player->m_position.m_z - ez;
-			GetBearingAndRange(dx, dy, dz, &heading, &length, &ground, &unk0x18);
+			GetBearingAndRange(dx, dy, dz, &heading, &length, &ground, &pitch);
 			entry->m_distance = length;
 			if ((MechS32) ground < best) {
 				best = ground;
@@ -885,7 +885,7 @@ void ChoosePlayerDetailLevels(void)
 	MechS32 range1;
 	MechS32 dz;
 	MechS32 best;
-	MechS32 unk0x18;
+	MechS32 pitch;
 	MechS32 range2;
 	MechS32 level;
 	MechS32 ex;
@@ -939,7 +939,7 @@ void ChoosePlayerDetailLevels(void)
 			dx = player->m_position.m_x - ex;
 			dy = player->m_position.m_y - ey;
 			dz = player->m_position.m_z - ez;
-			GetBearingAndRange(dx, dy, dz, &heading, &length, (MechU32*) &ground, &unk0x18);
+			GetBearingAndRange(dx, dy, dz, &heading, &length, (MechU32*) &ground, &pitch);
 			entry->m_distance = length;
 			if (ground < best) {
 				best = ground;

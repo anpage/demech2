@@ -139,7 +139,7 @@ MechS32 g_extendedScanCodeMap[0x59] = {
 // GLOBAL: MW2ATI 0x1017b970
 // GLOBAL: MW2S3 0x1005e660
 // GLOBAL: MW2POWERVR 0x101a6920
-const MechChar g_unk0x1009d150[] = "";
+const MechChar g_emptyKeyName[] = "";
 
 // GLOBAL: MW2 0x1009d54c
 // GLOBAL: MW2GBL 0x10098554
@@ -149,7 +149,7 @@ const MechChar g_unk0x1009d150[] = "";
 // GLOBAL: MW2ATI 0x1017bd6c
 // GLOBAL: MW2S3 0x1005ea5c
 // GLOBAL: MW2POWERVR 0x101a6d1c
-const MechChar g_unk0x1009d54c[] = "";
+const MechChar g_emptyKeyDescription[] = "";
 
 // clang-format off
 // The short name of each key, as INPUT.MAP writes it.
@@ -171,7 +171,7 @@ MechChar* g_keyShortNames[0x79] = {
 	"End", "DownArrow", "PageDown", "Insert", "Delete", "SYSREQ", "KeypadEnter", "LeftBackSlash", "*F11", "F12",
 	"GreySlash", "PA1", "F13", "F14", "F15", "GreyHome", "GreyUpArrow", "GreyPageUp", "GreyLeftArrow", "GreyRightArrow",
 	"GreyEnd", "GreyDownArrow", "GreyPageDown", "GreyInsert", "GreyDelete", "F21", "F22", "F23", "F24", "UNNAMED_1",
-	"EraseEOF", (MechChar*) g_unk0x1009d150, "CopyPlay", "RightCtrl", "", "CRSel", (MechChar*) g_unk0x1009d150, "EXSel", "UNAMED_2", "Clear",
+	"EraseEOF", (MechChar*) g_emptyKeyName, "CopyPlay", "RightCtrl", "", "CRSel", (MechChar*) g_emptyKeyName, "EXSel", "UNAMED_2", "Clear",
 	"Shift", "Control", "",
 };
 // clang-format on
@@ -201,8 +201,8 @@ MechChar* g_keyNames[0x79] = {
 	"Left Back Slash (\\) Key", "F11 Key", "F12 Key", "Grey Slash (/) Key", "PA1 Key", "F13 Key", "F14 Key", "F15 Key",
 	"Grey Home Key", "Grey Up Arrow Key", "Grey Page Up Key", "Grey Left Arrow Key", "Grey Right Arrow Key",
 	"Grey End Key", "Grey Down Arrow Key", "Grey Page Down Key", "Grey Insert Key", "Grey Delete Key", "F21 Key",
-	"F22 Key", "F23 Key", "F24 Key", "UNNAMED Key", "Erase EOF Key", (MechChar*) g_unk0x1009d54c, "Copy Play Key",
-	"Right Control Key", "Right Alt Key", "CR Sel Key", (MechChar*) g_unk0x1009d54c, "EX Sel Key", "UNAMED_2 Key", "Clear Key",
+	"F22 Key", "F23 Key", "F24 Key", "UNNAMED Key", "Erase EOF Key", (MechChar*) g_emptyKeyDescription, "Copy Play Key",
+	"Right Control Key", "Right Alt Key", "CR Sel Key", (MechChar*) g_emptyKeyDescription, "EX Sel Key", "UNAMED_2 Key", "Clear Key",
 	"Any Shift Key", "Any Control Key", "Any Alt Key",
 };
 // clang-format on
@@ -212,7 +212,7 @@ MechS32 FillKeyboardDeviceInfo(MechS32 p_index, InputDeviceInfo* p_info);
 MechS32 KeyboardOpenDevice(void);
 MechS32 KeyboardCloseDevice(void);
 MechS32 KeyboardCenterAxis(void);
-MechS32 KeyboardPoll(undefined4 p_unk0x00, undefined4 p_unk0x04, undefined4* p_keyStates);
+MechS32 KeyboardPoll(undefined4 p_driverData, undefined4 p_axes, undefined4* p_keyStates);
 MechS32 KeyboardReadKeyCode(MechS16* p_keyCode);
 MechS32 KeyboardFlushKeyCodes(void);
 void KeyboardQueueKeyCode(WPARAM p_virtualKey, LPARAM p_lParam);
@@ -320,7 +320,7 @@ MechS32 KeyboardCenterAxis(void)
 // FUNCTION: MW2ATI 0x10036f90
 // FUNCTION: MW2S3 0x1002a080
 // FUNCTION: MW2POWERVR 0x10031c90
-MechS32 KeyboardPoll(undefined4 p_unk0x00, undefined4 p_unk0x04, undefined4* p_keyStates)
+MechS32 KeyboardPoll(undefined4 p_driverData, undefined4 p_axes, undefined4* p_keyStates)
 {
 	MechS32 i;
 

@@ -21,18 +21,18 @@ extern "C"
 
 	MechS32 LoadBaseLevelShapes(struct Player* p_player);
 	MechS32 AddClassEntryLevel(
-		MechS32 p_unk0x00,
-		ClassEntryCoord p_unk0x04,
-		ClassEntryCoord p_unk0x08,
-		ClassEntryCoord p_unk0x0c,
-		MechS32 p_unk0x10,
+		MechS32 p_resourceId,
+		ClassEntryCoord p_x,
+		ClassEntryCoord p_y,
+		ClassEntryCoord p_z,
+		MechS32 p_parent,
 		MechS32 p_level,
 		MechS32 p_index,
 #ifdef MW2_CLASS_ENTRY_FLAGS
-		MechS16 p_unk0x1c,
+		MechS16 p_kind,
 		MechS32 p_flags
 #else
-	MechS16 p_unk0x1c
+	MechS16 p_kind
 #endif
 	);
 	void ResetClassTable(void);

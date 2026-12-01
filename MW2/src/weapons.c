@@ -674,7 +674,7 @@ MechS32 SpawnShot(Player* p_player, WeaponDef* p_def, WeaponSlot* p_slot)
 			shot->m_damage = p_def->m_damage;
 			shot->m_heat = p_def->m_shotHeat;
 			shot->m_flags = 1;
-			shot->m_unk0x3c = 0;
+			shot->m_updateKind = 0;
 			shot->m_target = p_slot->m_target;
 			shot->m_targetKind = p_slot->m_targetKind;
 			shot->m_shooter = p_player->m_index;
@@ -802,7 +802,7 @@ MechS32 SpawnShot(Player* p_player, WeaponDef* p_def, WeaponSlot* p_slot)
 			shot->m_damage = p_def->m_damage;
 			shot->m_heat = p_def->m_shotHeat;
 			shot->m_flags = 1;
-			shot->m_unk0x3c = 0;
+			shot->m_updateKind = 0;
 			shot->m_target = p_slot->m_target;
 			shot->m_targetKind = p_slot->m_targetKind;
 			shot->m_shooter = p_player->m_index;
@@ -924,7 +924,7 @@ MechS32 SpawnShot(Player* p_player, WeaponSlot* p_slot)
 			shot->m_damage = def->m_damage;
 			shot->m_heat = def->m_shotHeat;
 			shot->m_flags = 1;
-			shot->m_unk0x3c = 0;
+			shot->m_updateKind = 0;
 			shot->m_target = p_slot->m_target;
 			shot->m_targetKind = p_slot->m_targetKind;
 			shot->m_shooter = p_player->m_index;
@@ -1545,7 +1545,7 @@ void UpdateWeaponLock(Mech* p_mech)
 #ifdef MW2_WEAPON_FUNCTIONS
 	else if (
 		(p_mech->m_player->m_targetInfo.m_target & 0x200) &&
-		(g_players[p_mech->m_player->m_targetInfo.m_target & 0xff]->m_mech->m_unk0x112 & 1)
+		(g_players[p_mech->m_player->m_targetInfo.m_target & 0xff]->m_mech->m_flags2 & 1)
 	) {
 		p_mech->m_stateTime = 0;
 		p_mech->m_flags |= 0x40;
@@ -1760,7 +1760,7 @@ void GetEyeAimDirection(Player* p_player, MechScalar* p_x, MechScalar* p_y, Mech
 	GetObjWorldAngles(p_player->m_eyeObj, &x, &y, &z);
 	mech = p_player->m_mech;
 #ifdef MW2_EYE_AIM_ADDS_PITCH
-	if (mech->m_unk0x112 & 4) {
+	if (mech->m_flags2 & 4) {
 		x += mech->m_torsoPitch.m_value;
 	}
 	else {

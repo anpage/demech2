@@ -16,7 +16,7 @@ MW2MATROX g_pulseInset  # only DrawPulsingFrame uses it, which the original does
 MW2MATROX g_pulseColor  # only DrawPulsingFrame uses it, which the original doesn't have; no room between g_textMargins and g_localStar
 MW2MATROX g_pulseTime  # only DrawPulsingFrame uses it, which the original doesn't have; no room between g_textMargins and g_localStar
 MW2MATROX g_pulseStep  # only DrawPulsingFrame uses it, which the original doesn't have; no room between g_textMargins and g_localStar
-MW2MATROX g_cockpitGauges  # nothing uses it (MW2_UNRESOLVED_GAUGE_INDICES); no room between g_mapShadeRange and g_unk0x100ae424
+MW2MATROX g_cockpitGauges  # nothing uses it (MW2_UNRESOLVED_GAUGE_INDICES); no room between g_mapShadeRange and g_cockpitPointPtr
 MW2MATROX g_dorcsGif  # only UpdateDorcs uses it, which the original doesn't have; no room between g_dorcsTransition and g_topMessagePane
 MW2MATROX g_dorcsPalette  # only UpdateDorcs uses it, which the original doesn't have; no room between g_dorcsTransition and g_topMessagePane
 MW2MATROX g_dorcsGifState  # only UpdateDorcs uses it, which the original doesn't have; no room between g_dorcsTransition and g_topMessagePane
@@ -29,7 +29,7 @@ MW2MATROX g_dorcsSavedTarget  # uninitialized, and only UpdateDorcs uses it, whi
 MW2MATROX g_dorcsState  # uninitialized, and only UpdateDorcs and ShowDorcs use it, which the original doesn't have
 MW2MATROX g_sqrtTable  # uninitialized, and only InitSqrtTable uses it, which the original doesn't have (InitSinAtanTables' store at its address is one past g_sinTable)
 MW2MATROX g_sqrtTableData  # uninitialized, and only InitSqrtTable uses it, which the original doesn't have
-MW23DFX g_cockpitGauges  # nothing uses it (MW2_UNRESOLVED_GAUGE_INDICES); no room between g_mapShadeRange and g_unk0x100ae424
+MW23DFX g_cockpitGauges  # nothing uses it (MW2_UNRESOLVED_GAUGE_INDICES); no room between g_mapShadeRange and g_cockpitPointPtr
 MW23DFX g_pulseInset  # only DrawPulsingFrame uses it, which the original doesn't have; no room between g_textMargins and g_displayBrightness
 MW23DFX g_pulseColor  # only DrawPulsingFrame uses it, which the original doesn't have; no room between g_textMargins and g_displayBrightness
 MW23DFX g_pulseTime  # only DrawPulsingFrame uses it, which the original doesn't have; no room between g_textMargins and g_displayBrightness
@@ -52,7 +52,7 @@ MW23DFX g_dorcsBlack  # uninitialized, and only UpdateDorcs uses it, which the o
 MW23DFX g_dorcsGifTarget  # uninitialized, and only UpdateDorcs uses it, which the original doesn't have
 MW23DFX g_dorcsSavedTarget  # uninitialized, and only UpdateDorcs uses it, which the original doesn't have
 MW23DFX g_dorcsState  # uninitialized, and only UpdateDorcs and ShowDorcs use it, which the original doesn't have
-MW23DFX g_unk0x10109c40  # uninitialized, and nothing uses it; its place is unknown
+MW23DFX g_keywordNameBuffer  # uninitialized, and nothing uses it; its place is unknown
 MW23DFX g_viewTopScaled  # uninitialized, and nothing uses it; its place is unknown
 MW23DFX g_viewNear  # uninitialized, and nothing uses it; its place is unknown
 MW23DFX g_viewRightScaled  # uninitialized, and nothing uses it; its place is unknown
@@ -65,7 +65,7 @@ MW23DFX g_viewProjectScaleY16  # uninitialized, and nothing uses it; its place i
 MW23DFX g_viewFar  # uninitialized, and nothing uses it; its place is unknown
 MW23DFX g_sqrtTable  # uninitialized, and only InitSqrtTable uses it, which the original doesn't have (InitSinAtanTables' store at 0x1015e6e0 is one past g_sinTable)
 MW23DFX g_sqrtTableData  # uninitialized, and only InitSqrtTable uses it, which the original doesn't have
-MW2ATI g_cockpitGauges  # nothing uses it (MW2_UNRESOLVED_GAUGE_INDICES); no room between g_mapShadeRange and g_unk0x100ae424
+MW2ATI g_cockpitGauges  # nothing uses it (MW2_UNRESOLVED_GAUGE_INDICES); no room between g_mapShadeRange and g_cockpitPointPtr
 MW2ATI g_pulseInset  # only DrawPulsingFrame uses it, which the original doesn't have; no room between g_textMargins and g_displayBrightness
 MW2ATI g_pulseColor  # only DrawPulsingFrame uses it, which the original doesn't have; no room between g_textMargins and g_displayBrightness
 MW2ATI g_pulseTime  # only DrawPulsingFrame uses it, which the original doesn't have; no room between g_textMargins and g_displayBrightness
@@ -106,7 +106,7 @@ MW2S3 g_pulseInset  # only DrawPulsingFrame uses it, which the original doesn't 
 MW2S3 g_pulseColor  # only DrawPulsingFrame uses it, which the original doesn't have; no room between g_textMargins and g_debugOutputMode
 MW2S3 g_pulseTime  # only DrawPulsingFrame uses it, which the original doesn't have; no room between g_textMargins and g_debugOutputMode
 MW2S3 g_pulseStep  # only DrawPulsingFrame uses it, which the original doesn't have; no room between g_textMargins and g_debugOutputMode
-MW2S3 g_cockpitGauges  # nothing uses it (MW2_UNRESOLVED_GAUGE_INDICES); no room between g_mapShadeRange and g_unk0x100ae424
+MW2S3 g_cockpitGauges  # nothing uses it (MW2_UNRESOLVED_GAUGE_INDICES); no room between g_mapShadeRange and g_cockpitPointPtr
 MW2S3 g_rayBoxEntryBehind  # nothing uses it (MW2_NO_RAY_BOX_ENTRY_BEHIND); no room between g_preloadCels and g_forceMissionSuccess
 MW2S3 g_dorcsGif  # only UpdateDorcs uses it, which the original doesn't have; no room between g_dorcsTransition and g_gdiWindowDc
 MW2S3 g_dorcsPalette  # only UpdateDorcs uses it, which the original doesn't have; no room between g_dorcsTransition and g_gdiWindowDc
@@ -134,7 +134,7 @@ MW2S3 g_gifIndex  # uninitialized, and only gifsave.c's functions use it, which 
 MW2S3 g_imageLeft  # uninitialized, and only gifsave.c's functions use it, which the original doesn't have; probably in the 0x13c bytes at 0x1007f018 that nothing refers to, where its place is unknown
 MW2S3 g_relPixY  # uninitialized, and only gifsave.c's functions use it, which the original doesn't have; probably in the 0x13c bytes at 0x1007f018 that nothing refers to, where its place is unknown
 MW2S3 g_relPixX  # uninitialized, and only gifsave.c's functions use it, which the original doesn't have; probably in the 0x13c bytes at 0x1007f018 that nothing refers to, where its place is unknown
-MW2POWERVR g_cockpitGauges  # nothing uses it (MW2_UNRESOLVED_GAUGE_INDICES); no room between g_mapShadeRange and g_unk0x100ae424
+MW2POWERVR g_cockpitGauges  # nothing uses it (MW2_UNRESOLVED_GAUGE_INDICES); no room between g_mapShadeRange and g_cockpitPointPtr
 MW2POWERVR g_pulseInset  # only DrawPulsingFrame uses it, which the original doesn't have; no room between g_textMargins and g_displayBrightness
 MW2POWERVR g_pulseColor  # only DrawPulsingFrame uses it, which the original doesn't have; no room between g_textMargins and g_displayBrightness
 MW2POWERVR g_pulseTime  # only DrawPulsingFrame uses it, which the original doesn't have; no room between g_textMargins and g_displayBrightness
