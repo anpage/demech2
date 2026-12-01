@@ -7,10 +7,10 @@
 # The targets the list covers, those without findings included (a new one is added by --write):
 # targets: MW2SHELL MW2 MW2GBL MW2PREMERCS MW2MATROX MW23DFX MW2ATI MW2S3 MW2POWERVR NETMECHW MECH2
 
-MW2GBL g_unk0x100a9474  # not yet checked
-MW2GBL g_unk0x100ba68c  # not yet checked
-MW2PREMERCS g_unk0x100a9474  # not yet checked
-MW2PREMERCS g_unk0x100ba68c  # not yet checked
+MW2GBL g_unk0x100a9474  # nothing uses it; no room between g_bwdNames and g_mechViewStatic
+MW2GBL g_unk0x100ba68c  # nothing uses it; one of the two zero words at 0x100af648, before g_streamsFromFiles, may be it
+MW2PREMERCS g_unk0x100a9474  # nothing uses it; no room between g_bwdNames and g_gameDir
+MW2PREMERCS g_unk0x100ba68c  # nothing uses it; the zero word at 0x100bfa7c, before the aligned g_scenarios, may be it or padding
 MW2MATROX g_unk0x100a9474  # nothing uses it; no room between g_bwdNames and g_debugSlot
 MW2MATROX g_pulseInset  # only DrawPulsingFrame uses it, which the original doesn't have; no room between g_textMargins and g_localStar
 MW2MATROX g_pulseColor  # only DrawPulsingFrame uses it, which the original doesn't have; no room between g_textMargins and g_localStar
@@ -29,84 +29,43 @@ MW2MATROX g_dorcsSavedTarget  # uninitialized, and only UpdateDorcs uses it, whi
 MW2MATROX g_dorcsState  # uninitialized, and only UpdateDorcs and ShowDorcs use it, which the original doesn't have
 MW2MATROX g_sqrtTable  # uninitialized, and only InitSqrtTable uses it, which the original doesn't have (InitSinAtanTables' store at its address is one past g_sinTable)
 MW2MATROX g_sqrtTableData  # uninitialized, and only InitSqrtTable uses it, which the original doesn't have
-MW23DFX g_artResolutionSizes  # not yet checked
-MW23DFX g_cockpitGauges  # not yet checked
-MW23DFX g_smallMapBearingLabel  # not yet checked
-MW23DFX g_largeMapBearingLabel  # not yet checked
-MW23DFX g_pulseInset  # not yet checked
-MW23DFX g_pulseColor  # not yet checked
-MW23DFX g_pulseTime  # not yet checked
-MW23DFX g_pulseStep  # not yet checked
-MW23DFX g_unk0x100ba574  # not yet checked
-MW23DFX g_rayBoxEntryBehind  # not yet checked
-MW23DFX g_aiMessageNames  # not yet checked
-MW23DFX g_aiTransitionNames  # not yet checked
-MW23DFX g_aiTargetTypeNames  # not yet checked
-MW23DFX g_playerTypeNames  # not yet checked
-MW23DFX g_invalidTargetLogCount  # not yet checked
-MW23DFX g_aiStateFns  # not yet checked
-MW23DFX g_unk0x100a2bf4  # not yet checked
-MW23DFX g_unk0x100ba694  # not yet checked
-MW23DFX g_unk0x100adeec  # not yet checked
+MW23DFX g_cockpitGauges  # nothing uses it (MW2_UNRESOLVED_GAUGE_INDICES); no room between g_mapShadeRange and g_unk0x100ae424
+MW23DFX g_pulseInset  # only DrawPulsingFrame uses it, which the original doesn't have; no room between g_textMargins and g_displayBrightness
+MW23DFX g_pulseColor  # only DrawPulsingFrame uses it, which the original doesn't have; no room between g_textMargins and g_displayBrightness
+MW23DFX g_pulseTime  # only DrawPulsingFrame uses it, which the original doesn't have; no room between g_textMargins and g_displayBrightness
+MW23DFX g_pulseStep  # only DrawPulsingFrame uses it, which the original doesn't have; no room between g_textMargins and g_displayBrightness
+MW23DFX g_rayBoxEntryBehind  # nothing uses it (MW2_NO_RAY_BOX_ENTRY_BEHIND); no room before g_sceneShapes, which follows a string
 MW23DFX g_lumaTables  # nothing uses it; no room between g_animSetIsSequence and g_unk0x100aa1d0
-MW23DFX g_unk0x100a96ec  # not yet checked
-MW23DFX g_unk0x100a9774  # not yet checked
-MW23DFX g_unk0x100a97cc  # not yet checked
-MW23DFX g_unk0x100a97f4  # not yet checked
-MW23DFX g_sampleTag  # not yet checked
-MW23DFX g_unk0x100a94a0  # not yet checked
-MW23DFX g_unk0x100a94bc  # not yet checked
-MW23DFX g_eyePositionShown  # not yet checked
-MW23DFX g_spinnerArrows  # not yet checked
-MW23DFX g_unk0x100a9474  # not yet checked
-MW23DFX g_unk0x100ba68c  # not yet checked
-MW23DFX g_disengageItem  # not yet checked
-MW23DFX g_disengageControl  # not yet checked
-MW23DFX g_dorcsPreviousDrawCallback  # not yet checked
-MW23DFX g_dorcsPoint  # not yet checked
-MW23DFX g_dorcsRectFrom  # not yet checked
-MW23DFX g_dorcsRectTo  # not yet checked
-MW23DFX g_dorcsRect  # not yet checked
-MW23DFX g_dorcsTransitionState  # not yet checked
-MW23DFX g_dorcsTransitionDef  # not yet checked
-MW23DFX g_dorcsTransition  # not yet checked
-MW23DFX g_dorcsGif  # not yet checked
-MW23DFX g_dorcsPalette  # not yet checked
-MW23DFX g_dorcsGifState  # not yet checked
-MW23DFX g_dorcsGifLoaded  # not yet checked
-MW23DFX g_dorcsTime  # not yet checked
-MW23DFX g_dorcsReverse  # not yet checked
-MW23DFX g_areYouSureText  # not yet checked
-MW23DFX g_mediumText  # not yet checked
-MW23DFX g_offLowMediumHighChoices  # not yet checked
-MW23DFX g_gameCtrlItem  # not yet checked
-MW23DFX g_autoThermOverrideItem  # not yet checked
-MW23DFX g_overrideShutdownControl  # not yet checked
-MW23DFX g_affineText  # not yet checked
-MW23DFX g_perspectiveText  # not yet checked
-MW23DFX g_affinePerspectiveChoices  # not yet checked
-MW23DFX g_bettyMessageItem  # not yet checked
-MW23DFX g_soundFileEntries  # not yet checked
-MW23DFX g_soundFileTable  # not yet checked
-MW23DFX g_dorcsBlack  # not yet checked
-MW23DFX g_dorcsGifTarget  # not yet checked
-MW23DFX g_dorcsSavedTarget  # not yet checked
-MW23DFX g_dorcsState  # not yet checked
-MW23DFX g_unk0x10109c40  # not yet checked
-MW23DFX g_viewTopScaled  # not yet checked
-MW23DFX g_viewNear  # not yet checked
-MW23DFX g_viewRightScaled  # not yet checked
-MW23DFX g_viewLeftScaled  # not yet checked
-MW23DFX g_viewBottomScaled  # not yet checked
-MW23DFX g_viewShiftX  # not yet checked
-MW23DFX g_viewShiftY  # not yet checked
-MW23DFX g_viewProjectScaleX16  # not yet checked
-MW23DFX g_viewProjectScaleY16  # not yet checked
-MW23DFX g_viewFar  # not yet checked
-MW23DFX g_outlineRemap  # not yet checked
-MW23DFX g_animFiles  # not yet checked
-MW23DFX g_sqrtTable  # not yet checked
-MW23DFX g_sqrtTableData  # not yet checked
+MW23DFX g_unk0x100a96ec  # nothing uses it; no room between g_slotSpeech and the string "cannot do this"
+MW23DFX g_unk0x100a9774  # nothing uses it; no room between g_lancemateSpeech and the string "Formation change to"
+MW23DFX g_unk0x100a97cc  # nothing uses it; no room between g_formationSpeech and the string "disengaged"
+MW23DFX g_unk0x100a97f4  # nothing uses it; no room between g_engageSpeech and the string "Heat level critical"
+MW23DFX g_unk0x100a9474  # nothing uses it; no room between g_bwdNames and g_gameDir
+MW23DFX g_unk0x100ba68c  # nothing uses it; no room between g_subShapeCollisionType and g_scenarios
+MW23DFX g_dorcsGif  # only UpdateDorcs uses it, which the original doesn't have; no room between g_dorcsTransition and g_dorcsPageTitle
+MW23DFX g_dorcsPalette  # only UpdateDorcs uses it, which the original doesn't have; no room between g_dorcsTransition and g_dorcsPageTitle
+MW23DFX g_dorcsGifState  # only UpdateDorcs uses it, which the original doesn't have; no room between g_dorcsTransition and g_dorcsPageTitle
+MW23DFX g_dorcsGifLoaded  # only UpdateDorcs uses it, which the original doesn't have; no room between g_dorcsTransition and g_dorcsPageTitle
+MW23DFX g_dorcsTime  # only UpdateDorcs uses it, which the original doesn't have; no room between g_dorcsTransition and g_dorcsPageTitle
+MW23DFX g_dorcsReverse  # only UpdateDorcs uses it, which the original doesn't have; no room between g_dorcsTransition and g_dorcsPageTitle
+MW23DFX g_dorcsBlack  # uninitialized, and only UpdateDorcs uses it, which the original doesn't have
+MW23DFX g_dorcsGifTarget  # uninitialized, and only UpdateDorcs uses it, which the original doesn't have
+MW23DFX g_dorcsSavedTarget  # uninitialized, and only UpdateDorcs uses it, which the original doesn't have
+MW23DFX g_dorcsState  # uninitialized, and only UpdateDorcs and ShowDorcs use it, which the original doesn't have
+MW23DFX g_unk0x10109c40  # uninitialized, and nothing uses it; its place is unknown
+MW23DFX g_viewTopScaled  # uninitialized, and nothing uses it; its place is unknown
+MW23DFX g_viewNear  # uninitialized, and nothing uses it; its place is unknown
+MW23DFX g_viewRightScaled  # uninitialized, and nothing uses it; its place is unknown
+MW23DFX g_viewLeftScaled  # uninitialized, and nothing uses it; its place is unknown
+MW23DFX g_viewBottomScaled  # uninitialized, and nothing uses it; its place is unknown
+MW23DFX g_viewShiftX  # uninitialized, and nothing uses it; its place is unknown
+MW23DFX g_viewShiftY  # uninitialized, and nothing uses it; its place is unknown
+MW23DFX g_viewProjectScaleX16  # uninitialized, and nothing uses it; its place is unknown
+MW23DFX g_viewProjectScaleY16  # uninitialized, and nothing uses it; its place is unknown
+MW23DFX g_viewFar  # uninitialized, and nothing uses it; its place is unknown
+MW23DFX g_outlineRemap  # uninitialized, and nothing uses it; its place is unknown
+MW23DFX g_sqrtTable  # uninitialized, and only InitSqrtTable uses it, which the original doesn't have (InitSinAtanTables' store at 0x1015e6e0 is one past g_sinTable)
+MW23DFX g_sqrtTableData  # uninitialized, and only InitSqrtTable uses it, which the original doesn't have
 MW2ATI g_cockpitGauges  # nothing uses it (MW2_UNRESOLVED_GAUGE_INDICES); no room between g_mapShadeRange and g_unk0x100ae424
 MW2ATI g_pulseInset  # only DrawPulsingFrame uses it, which the original doesn't have; no room between g_textMargins and g_displayBrightness
 MW2ATI g_pulseColor  # only DrawPulsingFrame uses it, which the original doesn't have; no room between g_textMargins and g_displayBrightness
