@@ -444,6 +444,7 @@ undefined4 g_cockpitPanelLightUpTimes[c_panelCount] = {0x16a, 0xb5,  0xb5,  0x21
 // GLOBAL: MW23DFX 0x1024cce8
 // GLOBAL: MW2ATI 0x10181068
 // GLOBAL: MW2S3 0x10076a38
+// GLOBAL: MW2POWERVR 0x101abf98
 undefined4 g_cockpitPanelLightUpTimes[c_panelCount] = {0x16a, 0xb5,  0xb5,  0x21f, 0x23d, 0x25b, 0x279, 0x297, 0x32e,
 													   0x310, 0x2f2, 0x2d4, 0x2b5, 0xb5,  0xb5,  0xb5,  0xb5,  0xb5,
 													   0xb5,  0xb5,  0xb5,  0xb5,  0xb5,  0x0,   0x0,   0x0};
@@ -457,6 +458,7 @@ undefined4 g_cockpitPanelLightUpTimes[c_panelCount] = {0x16a, 0xb5,  0xb5,  0x21
 // GLOBAL: MW23DFX 0x1024cd50
 // GLOBAL: MW2ATI 0x101810d0
 // GLOBAL: MW2S3 0x10076aa0
+// GLOBAL: MW2POWERVR 0x101ac000
 MechS32 g_lastWarningPowerState = 0;
 
 // GLOBAL: MW2 0x100ae3f4
@@ -466,6 +468,7 @@ MechS32 g_lastWarningPowerState = 0;
 // GLOBAL: MW23DFX 0x1024cd54
 // GLOBAL: MW2ATI 0x101810d4
 // GLOBAL: MW2S3 0x10076aa4
+// GLOBAL: MW2POWERVR 0x101ac004
 MechS32 g_lockedTonePlayed = 0;
 
 // GLOBAL: MW2 0x100ae3f8
@@ -475,6 +478,7 @@ MechS32 g_lockedTonePlayed = 0;
 // GLOBAL: MW23DFX 0x1024cd58
 // GLOBAL: MW2ATI 0x101810d8
 // GLOBAL: MW2S3 0x10076aa8
+// GLOBAL: MW2POWERVR 0x101ac008
 MechS32 g_lockingTonePlayed = 0;
 
 // GLOBAL: MW2 0x100ae3fc
@@ -484,6 +488,7 @@ MechS32 g_lockingTonePlayed = 0;
 // GLOBAL: MW23DFX 0x1024cd5c
 // GLOBAL: MW2ATI 0x101810dc
 // GLOBAL: MW2S3 0x10076aac
+// GLOBAL: MW2POWERVR 0x101ac00c
 MechS32 g_hitFadeCount = 0;
 
 // The local player's heading and torso twist, in whole degrees (UpdateCockpit).
@@ -527,6 +532,7 @@ CockpitPanel* g_cockpitPanels[c_panelCount];
 // GLOBAL: MW23DFX 0x101de870
 // GLOBAL: MW2ATI 0x10112530
 // GLOBAL: MW2S3 0x10084310
+// GLOBAL: MW2POWERVR 0x1013d1f0
 MechS32 g_cockpitPanelEnabled[c_panelCount];
 
 // GLOBAL: MW2 0x100c3358

@@ -43,6 +43,7 @@
 // GLOBAL: MW23DFX 0x1024c5c0
 // GLOBAL: MW2ATI 0x10180940
 // GLOBAL: MW2S3 0x10073ff0
+// GLOBAL: MW2POWERVR 0x101ab7e8
 MechS32 g_outlinePartSections[16] = {1, 3, 3, 2, 2, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 0};
 
 // The Matrox edition keeps the full armor values as floats.
@@ -170,6 +171,7 @@ Point g_outlinePartOffsets[8][16];
 // GLOBAL: MW23DFX 0x1024c780
 // GLOBAL: MW2ATI 0x10180b00
 // GLOBAL: MW2S3 0x100741b0
+// GLOBAL: MW2POWERVR 0x101ab9a8
 Point g_outlinePartOffsets[16] = {0};
 #endif
 

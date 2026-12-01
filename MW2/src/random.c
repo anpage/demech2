@@ -15,6 +15,7 @@
 // GLOBAL: MW23DFX 0x10259914
 // GLOBAL: MW2ATI 0x1018dc14
 // GLOBAL: MW2S3 0x10072eb4
+// GLOBAL: MW2POWERVR 0x101b8eb0
 MechS32 g_randomIndex = 0;
 
 // GLOBAL: MW2 0x100ae750
@@ -24,6 +25,7 @@ MechS32 g_randomIndex = 0;
 // GLOBAL: MW23DFX 0x10259918
 // GLOBAL: MW2ATI 0x1018dc18
 // GLOBAL: MW2S3 0x10072eb8
+// GLOBAL: MW2POWERVR 0x101b8eb4
 MechS32 g_normalRandomIndex = 0;
 
 // A second pair of indices, so a second stream of callers doesn't disturb the first.
@@ -35,6 +37,7 @@ MechS32 g_normalRandomIndex = 0;
 // GLOBAL: MW23DFX 0x1025991c
 // GLOBAL: MW2ATI 0x1018dc1c
 // GLOBAL: MW2S3 0x10072ebc
+// GLOBAL: MW2POWERVR 0x101b8eb8
 MechS32 g_randomIndex2 = 0;
 
 // GLOBAL: MW2 0x100ae758
@@ -44,6 +47,7 @@ MechS32 g_randomIndex2 = 0;
 // GLOBAL: MW23DFX 0x10259920
 // GLOBAL: MW2ATI 0x1018dc20
 // GLOBAL: MW2S3 0x10072ec0
+// GLOBAL: MW2POWERVR 0x101b8ebc
 MechS32 g_normalRandomIndex2 = 0;
 
 // GLOBAL: MW2 0x100c2d20

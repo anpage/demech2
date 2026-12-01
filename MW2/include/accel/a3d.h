@@ -17,7 +17,7 @@
 // is matrox/a3d.c (0x1005a5f0-0x10067500, between damagepanel.c's and keyboard.c's objects),
 // optimized code compiled with /Ox /G5 /Op; the 3Dfx edition's is 3dfx/a3d.c, over Glide; the ATI
 // edition's is ati/a3d.c, over ATI's 3D CIF; the S3 edition's is s3/a3d.c, over S3's toolkit; the
-// PowerVR edition's is powervr/a3d.c, over SGL.
+// PowerVR edition's is powervr/a3d.c, with a3dsgl.c, over SGL.
 
 // A vertex of the textured polygons A3D_GroundSkyPolyPlot draws, in doubles: the screen position, the depth
 // and the projection scale over it, the color (0-255 per component) and the texture coordinates
@@ -315,7 +315,7 @@ extern "C"
 #endif
 
 #ifdef MW2_POWERVR
-	// The PowerVR edition's renderer, over VideoLogic's SGL (powervr/a3d.c): the game's objects are
+	// The PowerVR edition's renderer, over VideoLogic's SGL (powervr/a3d.c and a3dsgl.c): the game's objects are
 	// SGL lists and meshes of a scene graph, which a view (a viewport, a camera and a list) renders.
 	// The client code compiles the ATI edition's calls for it where its own aren't known yet.
 

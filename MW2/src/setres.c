@@ -28,6 +28,7 @@
 // GLOBAL: MW23DFX 0x10249298
 // GLOBAL: MW2ATI 0x1017d298
 // GLOBAL: MW2S3 0x10077058
+// GLOBAL: MW2POWERVR 0x101a82f0
 MechChar g_artResolutionSuffixes[4][2] = {"", "6", "k", ""};
 
 // The largest coordinates of the three resolutions the art comes in.
@@ -35,6 +36,7 @@ MechChar g_artResolutionSuffixes[4][2] = {"", "6", "k", ""};
 // GLOBAL: MW2GBL 0x100b69a0
 // GLOBAL: MW2PREMERCS 0x100ae218
 // GLOBAL: MW2MATROX 0x100bca50
+// GLOBAL: MW23DFX 0x102492a0
 // GLOBAL: MW2ATI 0x1017d2a0
 // GLOBAL: MW2S3 0x10077060
 // GLOBAL: MW2POWERVR 0x101a82f8

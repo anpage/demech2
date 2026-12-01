@@ -74,6 +74,7 @@ MechS32 g_animInitialized = -2;
 // GLOBAL: MW23DFX 0x1024e484
 // GLOBAL: MW2ATI 0x10182794
 // GLOBAL: MW2S3 0x100650ac
+// GLOBAL: MW2POWERVR 0x101ad7d0
 MechS32 g_lumaResourceId = 0;
 
 // GLOBAL: MW2 0x100ad290
@@ -133,6 +134,7 @@ MechS32 g_unk0x100aa1d0 = 0;
 // GLOBAL: MW23DFX 0x1024e498
 // GLOBAL: MW2ATI 0x101827b0
 // GLOBAL: MW2S3 0x100650c8
+// GLOBAL: MW2POWERVR 0x101ad7e8
 MechS32 g_preloadCels[] = {
 #ifdef MW2_PRJ_CEL_IDS
 	// The Matrox edition's resource file numbers the cels differently.

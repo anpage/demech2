@@ -204,6 +204,7 @@ MechS32 g_stateCount = 0;
 // GLOBAL: MW23DFX 0x1024ffe4
 // GLOBAL: MW2ATI 0x101842f4
 // GLOBAL: MW2S3 0x10075aac
+// GLOBAL: MW2POWERVR 0x101af35c
 MechS32 g_messagesReceived = 0;
 
 // GLOBAL: MW2 0x100a1778
@@ -213,6 +214,7 @@ MechS32 g_messagesReceived = 0;
 // GLOBAL: MW23DFX 0x1024ffe8
 // GLOBAL: MW2ATI 0x101842f8
 // GLOBAL: MW2S3 0x10075ab0
+// GLOBAL: MW2POWERVR 0x101af360
 MechS32 g_unrecognizedMessages = 0;
 
 // GLOBAL: MW2 0x100a177c

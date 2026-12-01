@@ -180,6 +180,7 @@ CockpitGaugeFn g_cockpitGauges[10] = {
 // GLOBAL: MW23DFX 0x10244cd0
 // GLOBAL: MW2ATI 0x10178b10
 // GLOBAL: MW2S3 0x10161630
+// GLOBAL: MW2POWERVR 0x101a3690
 PANE g_cockpitGaugePanes[5];
 #else
 // GLOBAL: MW2 0x100a5a68

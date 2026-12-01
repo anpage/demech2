@@ -23,6 +23,7 @@
 // GLOBAL: MW23DFX 0x1024e410
 // GLOBAL: MW2ATI 0x10182720
 // GLOBAL: MW2S3 0x100771ac
+// GLOBAL: MW2POWERVR 0x101ad704
 MechS32 g_backgroundColor = 0;
 
 // The sky's color (DrawSkyAndGround; the ground's is g_groundColor).
@@ -65,6 +66,7 @@ MechS32 g_horizonMapColor = 0xea;
 // GLOBAL: MW23DFX 0x1024e424
 // GLOBAL: MW2ATI 0x10182734
 // GLOBAL: MW2S3 0x100771c0
+// GLOBAL: MW2POWERVR 0x101ad718
 MechS32 g_unk0x100a5558 = -1;
 
 // Set by the world stream (BwdExecuteStream): GetFaceColor brightens damaged shapes instead of

@@ -262,6 +262,7 @@ MechScalar* g_eyeHeightOffset = NULL;
 // GLOBAL: MW23DFX 0x1024e690
 // GLOBAL: MW2ATI 0x101829a0
 // GLOBAL: MW2S3 0x100765f4
+// GLOBAL: MW2POWERVR 0x101ada08
 MechS32* g_eyeTwist = NULL;
 
 // The drop camera (UpdateDropView): its vertical speed, acceleration and start clock.
