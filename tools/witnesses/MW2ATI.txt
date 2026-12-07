@@ -66,13 +66,11 @@
 0x10011950 SetGridObject gridobject.c pad 1
 0x100123a0 CollectAIRules ai.c pad 5
 0x100124e0 FindAIName ai.c pad 13
-0x10012520 FirstAI ai.c pad 13
+0x10012520 FirstAI ai.c early int~g_monoEnabled 0
 0x100126b0 LogPlayerStatusLines ai.c pad 14
 0x10012b30 ChooseTeamLeader ai.c pad 20
-0x10012bb0 LogPlayerSkillLines ai.c pad 1
 0x10012c30 RetargetGoals ai.c pad 11
 0x10013150 AiMessageDist ai.c pad 25
-0x10013230 LogAIStatus ai.c pad 1
 0x10013800 FindAttacker ai.c pad 1
 0x10013ee0 NextTarget ai.c pad 2
 0x10014220 HasAIState ai.c pad 14
@@ -82,7 +80,7 @@
 0x10014720 OrderPlayers ai.c pad 13
 0x10014820 OrderStarSlot ai.c pad 8
 0x100149b0 AssignStarObjective ai.c pad 4 early int~g_localPlayerId 10
-0x10015400 SweepTorso ai.c pad 5
+0x10015400 SweepTorso ai.c early int~g_currentClock 0
 0x10015820 BlowOffChunk debris.c pad 8
 0x10015b00 UpdateDebrisPiece debris.c pad 7
 0x10015eb0 FindDebrisPiece debris.c pad 9

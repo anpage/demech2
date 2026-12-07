@@ -449,6 +449,7 @@
 0x1006ce5b SkipCdTracks cdaudio.c rename position=zqad status=zqae track=zqaf
 0x1006cf7f PlayCdTrack cdaudio.c rename position=zqad status=zqaf tracks=zqae
 0x1006d1ee GetCdAudioTracks cdaudio.c rename count=zqaf parms=zqad track=zqae
+0x1006d91f UpdateMech mechclass.c pad 2 early int~g_slideSlope 9 mid inputmap.h 33 rename a=zqbi accelX=zqal accelY=zqat accelZ=zqaw angle=zqa1 b=zqby c=zqan damage=zqch drag=zqay dragX=zqag dragZ=zqax dx=zqam dy=zqau dz=zqa7 heading=zqaj height=zqad hitPlayer=zqaf hitShape=zqah hitShape2=zqbk impact=zqak isLocal=zqa5 length=zqa6 mech=zqa9 objX=zqac objY=zqaq objZ=zqbm pitch=zqbf posX=zqbw posX2=zqbz posY=zqbx posY2=zqcf posZ=zqae posZ2=zqao ray=zqar rayLength=zqab savedCollisionTicks=zqcg slope=zqaa sound=zqbl sound2=zqap speed=zqav targetX=zqa8 targetZ=zqaz topSpeed=zqai topSpeed2=zqbj velX=zqbg velY=zqbh velZ=zqa4 volume=zqa0 volume2=zqcw
 0x1006eb4f LateUpdateMech mechclass.c rename active=zqao cosine=zqaf degrees=zqaa delta=zqac dx=zqaj dy=zqal dz=zqam heading=zqab isLocal=zqae jumping=zqag mech=zqak previousDegrees=zqap speed=zqai text=zqas throttle=zqad turn=zqah turnRate=zqan x=zqa3 y=zqbo z=zqck
 0x1006fdea UpdateLocalMech mechclass.c rename dx=zqad dy=zqaf dz=zqag mech=zqae text=zqah
 0x1007024c CreateMech mechclass.c rename buffer=zqad i=zqae mech=zqag size=zqaf
@@ -505,7 +506,7 @@
 0x10077418 ChooseTeamLeader ai.c pad 10 rename count=zqag i=zqae leader=zqad member=zqai members=zqaf newLeader=zqah
 0x100774ce RetargetGoals ai.c pad 11 rename i=zqad player=zqae
 0x10077732 LogPlayerSkillLines ai.c early int~g_playerCount 3 rename color=zqag i=zqaf line=zqae player=zqad
-0x1007780c LogStarMissionLines ai.c pad 2 rename activity=zqan color=zqak i=zqaj line=zqag marker=zqaf mission=zqam objective=zqae prefix=zqal priority=zqad secondsLeft=zqah typeName=zqai
+0x1007780c LogStarMissionLines ai.c early int~g_debugLastLine 2 rename activity=zqan color=zqak i=zqaj line=zqag marker=zqaf mission=zqam objective=zqae prefix=zqal priority=zqad secondsLeft=zqah typeName=zqai
 0x10077d57 AiMessageProx ai.c rename limit=zqag nearest=zqae nearestTarget=zqah result=zqaf target=zqad
 0x10077e4e AiMessageDist ai.c pad 7 rename farthest=zqae farthestTarget=zqah limit=zqag result=zqaf target=zqad
 0x10078075 FindNearestTarget ai.c pad 12 rename blocker=zqai closer=zqan count=zqam i=zqah member=zqag members=zqal mission=zqae nearest=zqaj objective=zqak target=zqad type=zqaf

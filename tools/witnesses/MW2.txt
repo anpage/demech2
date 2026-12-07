@@ -105,6 +105,7 @@
 0x1001632c DodgeShot maneuvers.c pad 5 rename bearing=zqaj heading=zqab hit=zqaa id=zqai index=zqae j=zqa3 kind=zqag maxAngle=zqad pitch=zqaf range=zqam ray=zqac side=zqas step=zqbo sx=zqan sy=zqap target=zqah x=zqak y=zqal z=zqao
 0x100166b1 ChooseFlankPlace maneuvers.c rename angle=zqad found=zqag i=zqae leader=zqah place=zqaf
 0x100168f0 FixedSqrt16 fixedsqrt.c pad 14 rename high=zqad low=zqaj n=zqai previous=zqaf root=zqah square=zqag steps=zqae
+0x10016edf UpdateMech mechclass.c pad 13 mid inputmap.h 33 rename a=zqbi accelX=zqal accelY=zqat accelZ=zqaw angle=zqa1 b=zqby c=zqan damage=zqch drag=zqay dragX=zqag dragZ=zqax dx=zqam dy=zqau dz=zqa7 heading=zqaj height=zqad hitPlayer=zqaf hitShape=zqah hitShape2=zqbk impact=zqak isLocal=zqa5 length=zqa6 mech=zqa9 objX=zqac objY=zqaq objZ=zqbm pitch=zqbf posX=zqbw posX2=zqbz posY=zqbx posY2=zqcf posZ=zqae posZ2=zqao ray=zqar rayLength=zqab savedCollisionTicks=zqcg slope=zqaa sound=zqbl sound2=zqap speed=zqav targetX=zqa8 targetZ=zqaz topSpeed=zqai topSpeed2=zqbj velX=zqbg velY=zqbh velZ=zqa4 volume=zqa0 volume2=zqcw
 0x100180cd LateUpdateMech mechclass.c pad 1 rename active=zqao cosine=zqaf degrees=zqaa delta=zqac dx=zqaj dy=zqal dz=zqam heading=zqab isLocal=zqae jumping=zqag mech=zqak previousDegrees=zqap speed=zqai text=zqas throttle=zqad turn=zqah turnRate=zqan x=zqa3 y=zqbo z=zqck
 0x10019368 UpdateLocalMech mechclass.c rename dx=zqad dy=zqaf dz=zqag mech=zqae text=zqah
 0x100197ca CreateMech mechclass.c rename buffer=zqad i=zqae mech=zqag size=zqaf
@@ -324,21 +325,23 @@
 0x10051251 RunAIRules ai.c rename arg=zqag i=zqah posted=zqaf rule=zqae target=zqad valid=zqai
 0x1005141c CollectAIRules ai.c rename count=zqal found=zqak i=zqag j=zqaj pos=zqai rule=zqae ruleCount=zqad script=zqah skip=zqaf
 0x100519b3 TargetAttacker ai.c rename best=zqag nearest=zqae other=zqaf target=zqad
+0x10051b6e LogPlayerStatusLines ai.c pad 64 early struct~StarMission~g_objectiveTable[16] 16 mid types.h 97 rename behavior=zqap color=zqaj i=zqai input=zqal invalidLine=zqan line=zqag objective=zqah player=zqaf saved=zqae secondsLeft=zqak sensor=zqao steering=zqam target=zqad
 0x100520d7 GetPointDistance ai.c rename distance=zqae unused=zqad
 0x1005212a ChooseTeamLeader ai.c pad 6 rename count=zqag i=zqae leader=zqad member=zqai members=zqaf newLeader=zqah
 0x100521e0 RetargetGoals ai.c pad 11 rename i=zqad player=zqae
 0x10052445 AiMessageProx ai.c pad 2 rename limit=zqag nearest=zqae nearestTarget=zqah result=zqaf target=zqad
 0x1005253c LogPlayerSkillLines ai.c early int~g_playerCount 13 rename color=zqag i=zqaf line=zqae player=zqad
 0x10052617 AiMessageDist ai.c pad 7 rename farthest=zqae farthestTarget=zqah limit=zqag result=zqaf target=zqad
-0x1005276a LogStarMissionLines ai.c pad 4 rename activity=zqan color=zqak i=zqaj line=zqag marker=zqaf mission=zqam objective=zqae prefix=zqal priority=zqad secondsLeft=zqah typeName=zqai
+0x1005276a LogStarMissionLines ai.c pad 4 early int~g_debugObjective 0 rename activity=zqan color=zqak i=zqaj line=zqag marker=zqaf mission=zqam objective=zqae prefix=zqal priority=zqad secondsLeft=zqah typeName=zqai
 0x10052d8b FindNearestTarget ai.c rename blocker=zqai closer=zqan count=zqam i=zqah member=zqag members=zqal mission=zqae nearest=zqaj objective=zqak target=zqad type=zqaf
+0x10053072 LogAIStatus ai.c pad 11
 0x100535e3 FindAttacker ai.c rename i=zqae index=zqad players=zqaf
 0x1005398f SteerToTarget ai.c rename degrees=zqaf delta=zqad scaled=zqae
 0x10053be9 EnterAIState ai.c rename goalName=zqaf goalType=zqaj gt=zqag line=zqae logged=zqah mech=zqai nav=zqad navName=zqat targetType=zqak
 0x10054043 NextTarget ai.c rename home=zqaf index=zqae result=zqad
 0x10054384 IsTargetDone ai.c rename flags=zqah index=zqad mask=zqae result=zqaf type=zqag
 0x100545ea HasAIState ai.c rename i=zqad j=zqaf script=zqae
-0x10054778 ReleaseNavPoints ai.c pad 30
+0x10054778 ReleaseNavPoints ai.c early int~g_debugFirstLine 0
 0x10054851 PlacePatrolNavs ai.c pad 1 rename found=zqaj index=zqad nav=zqal owner=zqag player=zqak range=zqae x=zqaf y=zqah z=zqai
 0x10054a93 PlaceFormationNav ai.c rename heading=zqae nav=zqag x=zqad z=zqaf
 0x10054b50 RecordAttack ai.c rename line=zqae player=zqad

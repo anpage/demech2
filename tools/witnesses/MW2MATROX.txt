@@ -450,9 +450,10 @@
 0x10081269 ChooseTeamLeader ai.c rename count=zqak i=zqaj leader=zqai member=zqal members=zqan newLeader=zqam
 0x1008159c LogPlayerSkillLines ai.c pad 12 rename color=zqai i=zqaj line=zqal player=zqak
 0x10081676 AiMessageProx ai.c pad 2 rename limit=zqal nearest=zqam nearestTarget=zqak result=zqaj target=zqai
-0x10081777 LogStarMissionLines ai.c pad 7 rename activity=zqap color=zqai i=zqac line=zqak marker=zqao mission=zqaj objective=zqaa prefix=zqam priority=zqal secondsLeft=zqab typeName=zqan
+0x10081777 LogStarMissionLines ai.c early int~g_debugObjective 3 rename activity=zqap color=zqai i=zqac line=zqak marker=zqao mission=zqaj objective=zqaa prefix=zqam priority=zqal secondsLeft=zqab typeName=zqan
 0x10081ce3 AiMessageDist ai.c pad 2 rename farthest=zqam farthestTarget=zqak limit=zqal result=zqaj target=zqai
 0x10081f24 FindNearestTarget ai.c rename blocker=zqak closer=zqam count=zqaa i=zqap member=zqan members=zqac mission=zqab nearest=zqaj objective=zqao target=zqai type=zqal
+0x10082215 LogAIStatus ai.c pad 6
 0x10082431 AiStateMove ai.c rename heading=zqai range=zqaj
 0x10082e40 EnterAIState ai.c rename goalName=zqan goalType=zqaj gt=zqay line=zqap logged=zqak mech=zqam nav=zqai navName=zqao targetType=zqal
 0x100835ea IsTargetDone ai.c rename flags=zqai index=zqam mask=zqal result=zqaj type=zqak

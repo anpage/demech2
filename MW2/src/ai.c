@@ -1,8 +1,5 @@
 #include "ai.h"
 
-#ifndef MW2_PREMERCS
-#include "ainames.h"
-#endif
 #include "aiweapons.h"
 #include "clock.h"
 #include "debugbreak.h"
@@ -96,6 +93,12 @@ MechS16 AiMessageFalse(Player* p_player, MechS16 p_target, MechS16 p_arg);
 MechS16 FUN_100531d1(Player* p_player, MechS16 p_target, MechS16 p_arg);
 MechS16 FUN_100531e4(Player* p_player, MechS16 p_target, MechS16 p_arg);
 MechS16 AiMessageDestroy(Player* p_player, MechU16 p_target, MechS16 p_arg);
+
+// The AI log's names (ainames.c), declared here, after the handlers' declarations, which the
+// operand order of LogPlayerStatusLines shows.
+#ifndef MW2_PREMERCS
+#include "ainames.h"
+#endif
 
 #if defined(MW2_PILOT_SKILLS)
 // The early Mercenaries build's pilot table: a mech's AI takes its maneuver table, its range, whether

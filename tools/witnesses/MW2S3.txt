@@ -58,9 +58,8 @@
 0x10017820 RecordAttack ai.c pad 11
 0x10017930 FindStarSlotPlayer ai.c pad 2
 0x100179a0 OrderPlayers ai.c pad 1
-0x10017aa0 OrderStarSlot ai.c pad 28
+0x10017aa0 OrderStarSlot ai.c early int~g_localPlayerId 0
 0x10017c30 AssignStarObjective ai.c pad 10
-0x10018680 SweepTorso ai.c pad 11
 0x10018f00 InitializeManeuvers maneuvers.c pad 14
 0x100190e0 ChooseManeuver maneuvers.c pad 2
 0x10019e80 ManeuverAdfa maneuvers.c pad 2

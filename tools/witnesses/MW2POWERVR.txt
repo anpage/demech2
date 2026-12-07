@@ -63,12 +63,11 @@
 0x100104c0 IsPointInFaceYZ collision.c pad 24
 0x100112e0 CollectAIRules ai.c pad 5
 0x10011420 FindAIName ai.c pad 13
-0x10011460 FirstAI ai.c pad 13
+0x10011460 FirstAI ai.c early int~g_monoEnabled 0
 0x100115f0 LogPlayerStatusLines ai.c pad 14
 0x10011af0 LogPlayerSkillLines ai.c pad 11 early int~g_playerCount 6
 0x10011b70 RetargetGoals ai.c pad 11
 0x10012090 AiMessageDist ai.c pad 25
-0x10012170 LogAIStatus ai.c pad 1
 0x100121d0 FindNearestTarget ai.c pad 13
 0x10012740 FindAttacker ai.c pad 1
 0x10012e20 NextTarget ai.c pad 2
@@ -78,7 +77,7 @@
 0x10013660 OrderPlayers ai.c pad 13
 0x10013760 OrderStarSlot ai.c pad 8
 0x100138f0 AssignStarObjective ai.c pad 4 early int~g_localPlayerId 10
-0x10014340 SweepTorso ai.c pad 5
+0x10014340 SweepTorso ai.c early int~g_currentClock 0
 0x10014760 BlowOffChunk debris.c pad 8
 0x10014df0 FindDebrisPiece debris.c pad 9
 0x10014e20 DamageChunksInRadius debris.c pad 7
