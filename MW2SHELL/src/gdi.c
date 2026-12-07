@@ -42,36 +42,46 @@ typedef struct GdiLogPalette {
 DECOMP_SIZE_ASSERT(GdiLogPalette, 0x404)
 
 // GLOBAL: MW2SHELL 0x10066df8
+// GLOBAL: MW2SHELLGBL 0x100762b8
 HDC g_gdiWindowDc = NULL;
 
 // GLOBAL: MW2SHELL 0x10066dfc
+// GLOBAL: MW2SHELLGBL 0x100762bc
 HPALETTE g_gdiPalette = NULL;
 
 // The DIB's color table as RGB, loaded with SetDIBColorTable once the DIB section exists.
 // GLOBAL: MW2SHELL 0x10066e00
+// GLOBAL: MW2SHELLGBL 0x100762c0
 RGBQUAD g_gdiColorTable[0x100] = {0};
 
 // Closed by GdiEnd, never opened: nothing says what it held.
 // GLOBAL: MW2SHELL 0x10067200
+// GLOBAL: MW2SHELLGBL 0x100766c0
 HANDLE g_unk0x10067200 = NULL;
 
 // GLOBAL: MW2SHELL 0x10067204
+// GLOBAL: MW2SHELLGBL 0x100766c4
 HDC g_gdiMemoryDc = NULL;
 
 // GLOBAL: MW2SHELL 0x10067208
+// GLOBAL: MW2SHELLGBL 0x100766c8
 HBITMAP g_gdiDibSection = NULL;
 
 // Only cleared (GdiEnd); nothing reads it.
 // GLOBAL: MW2SHELL 0x1006720c
+// GLOBAL: MW2SHELLGBL 0x100766cc
 undefined4 g_unk0x1006720c = 0;
 
 // GLOBAL: MW2SHELL 0x10067210
+// GLOBAL: MW2SHELLGBL 0x100766d0
 MechS32 g_gdiInitialized = FALSE;
 
 // GLOBAL: MW2SHELL 0x10067218
+// GLOBAL: MW2SHELLGBL 0x100766d8
 GdiLogPalette g_gdiLogPalette = {0x300, 0x100};
 
 // GLOBAL: MW2SHELL 0x10067620
+// GLOBAL: MW2SHELLGBL 0x10076ae0
 DisplayBackend g_gdiBackend = {
 	c_displayBackendGdi,
 	c_windowModeWindowed,
@@ -86,11 +96,13 @@ DisplayBackend g_gdiBackend = {
 };
 
 // GLOBAL: MW2SHELL 0x10067648
+// GLOBAL: MW2SHELLGBL 0x10076b08
 RefreshMode g_gdiRefreshMode =
 	{5, c_displayBackendGdi, 1, 0, GdiBegin, GdiEnd, GdiBlitFlip, GdiBitBltRect, GdiStretchBlit};
 
 // The p_allColors of the last GdiSetPalette.
 // GLOBAL: MW2SHELL 0x1006766c
+// GLOBAL: MW2SHELLGBL 0x10076b2c
 MechS32 g_gdiAllColors = TRUE;
 
 // Not a function: refreshmode.c calls it as one (see there), and the linker binds the calls here.
@@ -98,19 +110,24 @@ MechS32 g_gdiAllColors = TRUE;
 undefined4 PauseTimer;
 
 // GLOBAL: MW2SHELL 0x100965f4
+// GLOBAL: MW2SHELLGBL 0x100a3c54
 MechS32 g_gdiResult;
 
 // GLOBAL: MW2SHELL 0x100965f8
+// GLOBAL: MW2SHELLGBL 0x100a3c58
 HGDIOBJ g_gdiOldBitmap;
 
 // The number of static colors at each end of the system palette.
 // GLOBAL: MW2SHELL 0x100965fc
+// GLOBAL: MW2SHELLGBL 0x100a3c5c
 MechS32 g_gdiStaticColorCount;
 
 // GLOBAL: MW2SHELL 0x10096600
+// GLOBAL: MW2SHELLGBL 0x100a3c60
 HPALETTE g_gdiOldPalette;
 
 // FUNCTION: MW2SHELL 0x10030b90
+// FUNCTION: MW2SHELLGBL 0x10042540
 MechS32 GdiBegin(WINDOW* p_buffer, MechS32 p_width, MechS32 p_height)
 {
 	MechU16* colors;
@@ -167,6 +184,7 @@ MechS32 GdiBegin(WINDOW* p_buffer, MechS32 p_width, MechS32 p_height)
 }
 
 // FUNCTION: MW2SHELL 0x10030d31
+// FUNCTION: MW2SHELLGBL 0x100426dd
 MechS32 GdiEnd()
 {
 	g_gdiInitialized = FALSE;
@@ -201,6 +219,7 @@ MechS32 GdiEnd()
 
 // Creates the DIB section on the first call, then only reloads its color table.
 // FUNCTION: MW2SHELL 0x10030e3a
+// FUNCTION: MW2SHELLGBL 0x100427e6
 MechS32 GdiUpdateDibSection()
 {
 	if (g_gdiDibSection != NULL) {
@@ -228,6 +247,7 @@ MechS32 GdiUpdateDibSection()
 }
 
 // FUNCTION: MW2SHELL 0x10030ef9
+// FUNCTION: MW2SHELLGBL 0x100428a5
 MechS32 GdiBlitFlip()
 {
 	g_gdiResult = BitBlt(g_gdiWindowDc, 0, 0, g_refreshModeWidth, g_refreshModeHeight, g_gdiMemoryDc, 0, 0, SRCCOPY);
@@ -239,6 +259,7 @@ MechS32 GdiBlitFlip()
 }
 
 // FUNCTION: MW2SHELL 0x10030f77
+// FUNCTION: MW2SHELLGBL 0x10042923
 MechS32 GdiBitBltRect(MechS32 p_left, MechS32 p_top, MechS32 p_right, MechS32 p_bottom)
 {
 	g_gdiResult = BitBlt(
@@ -262,6 +283,7 @@ MechS32 GdiBitBltRect(MechS32 p_left, MechS32 p_top, MechS32 p_right, MechS32 p_
 // GdiBitBltRect for a window with its menu bar shown: the client area starts one menu height
 // lower.
 // FUNCTION: MW2SHELL 0x10031001
+// FUNCTION: MW2SHELLGBL 0x100429ad
 MechS32 GdiBitBltRectWithMenu(MechS32 p_left, MechS32 p_top, MechS32 p_right, MechS32 p_bottom)
 {
 	g_gdiResult = BitBlt(
@@ -283,6 +305,7 @@ MechS32 GdiBitBltRectWithMenu(MechS32 p_left, MechS32 p_top, MechS32 p_right, Me
 }
 
 // FUNCTION: MW2SHELL 0x10031095
+// FUNCTION: MW2SHELLGBL 0x10042a41
 MechS32 GdiStretchBlit(MechS32 p_left, MechS32 p_top, MechS32 p_right, MechS32 p_bottom)
 {
 	g_gdiResult = StretchBlt(
@@ -305,6 +328,7 @@ MechS32 GdiStretchBlit(MechS32 p_left, MechS32 p_top, MechS32 p_right, MechS32 p
 // Blits unscaled into the middle of the window, a square of side p_right - p_left + 1 at
 // (160, 140); p_bottom is ignored.
 // FUNCTION: MW2SHELL 0x10031106
+// FUNCTION: MW2SHELLGBL 0x10042ab2
 MechS32 GdiBlitCentered(MechS32 p_left, MechS32 p_top, MechS32 p_right, MechS32 p_bottom)
 {
 	g_gdiResult = BitBlt(
@@ -377,6 +401,7 @@ MechS32 GdiRealizePalette(MechS32 p_first, MechS32 p_count, PaletteColor* p_pale
 // On an 8-bit display, copies the system palette's static colors into both ends of the logical
 // palette and the DIB color table.
 // FUNCTION: MW2SHELL 0x10031424
+// FUNCTION: MW2SHELLGBL 0x10042db4
 void GdiLoadStaticColors()
 {
 	MechS32 i;
@@ -411,6 +436,7 @@ void GdiLoadStaticColors()
 }
 
 // FUNCTION: MW2SHELL 0x10031591
+// FUNCTION: MW2SHELLGBL 0x10042f20
 MechS32 GdiSetPalette(MechS32 p_first, MechS32 p_count, PaletteColor* p_palette, MechS32 p_allColors)
 {
 	MechS32 result;
@@ -438,6 +464,7 @@ MechS32 GdiSetPalette(MechS32 p_first, MechS32 p_count, PaletteColor* p_palette,
 }
 
 // FUNCTION: MW2SHELL 0x1003162c
+// FUNCTION: MW2SHELLGBL 0x10042fbb
 MechS32 GdiSetPaletteWithBrightness(PaletteColor* p_palette)
 {
 	MechS32 i;
@@ -456,6 +483,7 @@ MechS32 GdiSetPaletteWithBrightness(PaletteColor* p_palette)
 // Fades from the current palette to p_palette in p_steps / 2 steps, one blit each. p_palette is
 // overwritten with the intermediate colors.
 // FUNCTION: MW2SHELL 0x100316c9
+// FUNCTION: MW2SHELLGBL 0x10043058
 MechS32 GdiBlendPalettes(PaletteColor* p_palette, MechS32 p_steps)
 {
 	MechS32 i;
@@ -491,6 +519,7 @@ MechS32 GdiBlendPalettes(PaletteColor* p_palette, MechS32 p_steps)
 }
 
 // FUNCTION: MW2SHELL 0x10031948
+// FUNCTION: MW2SHELLGBL 0x100432d7
 MechS32 GdiAcquireFramebuffer()
 {
 	g_refreshModeBuffer->m_buffer = g_dibBits;

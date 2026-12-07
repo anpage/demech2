@@ -1,0 +1,3 @@
+# Ported from mw2shell-ascii.csv by tools/port_annotations.py.
+address,type,x-text
+0x1005e590,string,

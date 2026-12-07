@@ -18,17 +18,21 @@ DECOMP_SIZE_ASSERT(TextGlyph, 0x3e)
 // Color remap tables for Font text. The first colors a link word, from its "\A" escape to the
 // next space.
 // GLOBAL: MW2SHELL 0x10074658
+// GLOBAL: MW2SHELLGBL 0x1006c318
 undefined g_linkColorMap[256] = {0xff, 1};
 
 // Two more color maps like g_linkColorMap, mapping color 1 to 5 and to 8. InitTextColorMaps
 // builds them and nothing reads them, so nothing says what they were for.
 // GLOBAL: MW2SHELL 0x10074758
+// GLOBAL: MW2SHELLGBL 0x1006c418
 undefined g_unk0x10074758[256] = {0xff, 5};
 
 // GLOBAL: MW2SHELL 0x10074858
+// GLOBAL: MW2SHELLGBL 0x1006c518
 undefined g_unk0x10074858[256] = {0xff, 8};
 
 // FUNCTION: MW2SHELL 0x10047370
+// FUNCTION: MW2SHELLGBL 0x1002c100
 void InitTextColorMaps()
 {
 	MechS32 i;
@@ -44,12 +48,14 @@ void InitTextColorMaps()
 }
 
 // FUNCTION: MW2SHELL 0x10047404
+// FUNCTION: MW2SHELLGBL 0x1002c194
 void TextGlyph::SetTyped(undefined4 p_typed)
 {
 	m_typed = p_typed;
 }
 
 // FUNCTION: MW2SHELL 0x10047425
+// FUNCTION: MW2SHELLGBL 0x1002c1b5
 void TextGlyph::Draw()
 {
 	if (m_text != NULL && strlen(m_text) != 0) {
@@ -64,6 +70,7 @@ void TextGlyph::Draw()
 }
 
 // FUNCTION: MW2SHELL 0x100474ab
+// FUNCTION: MW2SHELLGBL 0x1002c236
 void TextGlyph::DrawAllChars()
 {
 	MechS32 textIndex;
@@ -77,6 +84,7 @@ void TextGlyph::DrawAllChars()
 
 // Draws the next character of the text, or handles the escape sequence starting at it.
 // FUNCTION: MW2SHELL 0x100474f0
+// FUNCTION: MW2SHELLGBL 0x1002c27b
 MechU8 TextGlyph::DrawNextChar()
 {
 	MechS32 i;
@@ -166,6 +174,7 @@ MechU8 TextGlyph::DrawNextChar()
 }
 
 // FUNCTION: MW2SHELL 0x1004795e
+// FUNCTION: MW2SHELLGBL 0x1002c6df
 MechU8 TextGlyph::TypeStep()
 {
 	if (m_done == 1) {
@@ -222,6 +231,7 @@ TextGlyph::TextGlyph(MechChar* p_text, MechS32 p_left, MechS32 p_top, undefined*
 
 // Restores the background under the text and rewinds it.
 // FUNCTION: MW2SHELL 0x10047b03
+// FUNCTION: MW2SHELLGBL 0x1002c87e
 void TextGlyph::Shutdown()
 {
 	m_done = 0;

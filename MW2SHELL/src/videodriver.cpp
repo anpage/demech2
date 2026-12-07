@@ -28,24 +28,29 @@ struct VideoFontHeader {
 
 // Set while RedrawGlyphs runs: text outside the dirty rectangle is skipped.
 // GLOBAL: MW2SHELL 0x1005c2a0
+// GLOBAL: MW2SHELLGBL 0x1006f4a8
 MechS32 g_redrawingGlyphs = 0;
 
 // Set by LoadPalette: DrawShell loads the new palette between two flips of a black one.
 // GLOBAL: MW2SHELL 0x1005c2a4
+// GLOBAL: MW2SHELLGBL 0x1006f4ac
 MechS32 g_clearPaletteOnDraw = 0;
 
 // The black palette of ClearPalette, and LoadBackground's picture palette.
 // GLOBAL: MW2SHELL 0x10079698
+// GLOBAL: MW2SHELLGBL 0x1009f870
 PaletteColor g_tempPalette[0x100];
 
 // The text colors when a glyph has none: each color maps to itself, but 0 is transparent.
 // GLOBAL: MW2SHELL 0x10079998
+// GLOBAL: MW2SHELLGBL 0x1009fb70
 MechU8 g_defaultColorMap[0x100];
 
 // 0 once the framebuffer can be drawn to; -1 while the window is inactive.
 #define ACQUIRE_FRAMEBUFFER() (g_windowActive ? g_currentDisplayBackend->m_acquireFramebuffer() : -1)
 
 // FUNCTION: MW2SHELL 0x10005e70
+// FUNCTION: MW2SHELLGBL 0x100396a0
 void QuitWithVDriverError(MechS32 p_code)
 {
 	ShutdownRefreshMode();
@@ -60,6 +65,7 @@ void QuitWithVDriverError(MechS32 p_code)
 }
 
 // FUNCTION: MW2SHELL 0x10005eea
+// FUNCTION: MW2SHELLGBL 0x1003971a
 void ClearPalette()
 {
 	memset(g_tempPalette, 0, sizeof(g_tempPalette));
@@ -67,6 +73,7 @@ void ClearPalette()
 }
 
 // FUNCTION: MW2SHELL 0x10005f21
+// FUNCTION: MW2SHELLGBL 0x10039757
 VideoDriver::VideoDriver()
 {
 	MechS32 i;
@@ -115,6 +122,7 @@ VideoDriver::VideoDriver()
 }
 
 // FUNCTION: MW2SHELL 0x10006202
+// FUNCTION: MW2SHELLGBL 0x10039a38
 VideoDriver::~VideoDriver()
 {
 	delete m_overlayGlyphs;
@@ -124,6 +132,7 @@ VideoDriver::~VideoDriver()
 }
 
 // FUNCTION: MW2SHELL 0x100062a0
+// FUNCTION: MW2SHELLGBL 0x10039ad6
 void VideoDriver::ExpandRect(MechS32 p_left, MechS32 p_top, MechS32 p_right, MechS32 p_bottom)
 {
 	if (p_left < m_dirtyView.m_x0) {
@@ -141,6 +150,7 @@ void VideoDriver::ExpandRect(MechS32 p_left, MechS32 p_top, MechS32 p_right, Mec
 }
 
 // FUNCTION: MW2SHELL 0x10006330
+// FUNCTION: MW2SHELLGBL 0x10039b66
 void VideoDriver::ExpandRectBySize(MechS32 p_left, MechS32 p_top, MechS32 p_width, MechS32 p_height)
 {
 	MechS32 right = p_left + p_width - 1;
@@ -161,6 +171,7 @@ void VideoDriver::ExpandRectBySize(MechS32 p_left, MechS32 p_top, MechS32 p_widt
 }
 
 // FUNCTION: MW2SHELL 0x100063d4
+// FUNCTION: MW2SHELLGBL 0x10039c0a
 MechS32 VideoDriver::IntersectsRect(MechS32 p_left, MechS32 p_top, MechS32 p_right, MechS32 p_bottom)
 {
 	if (p_left > m_dirtyView.m_x1 || p_right < m_dirtyView.m_x0 || p_top > m_dirtyView.m_y1 ||
@@ -173,6 +184,7 @@ MechS32 VideoDriver::IntersectsRect(MechS32 p_left, MechS32 p_top, MechS32 p_rig
 }
 
 // FUNCTION: MW2SHELL 0x10006445
+// FUNCTION: MW2SHELLGBL 0x10039c7b
 MechS32 VideoDriver::IntersectsRectBySize(MechS32 p_left, MechS32 p_top, MechS32 p_width, MechS32 p_height)
 {
 	MechS32 right = p_left + p_width - 1;
@@ -188,6 +200,7 @@ MechS32 VideoDriver::IntersectsRectBySize(MechS32 p_left, MechS32 p_top, MechS32
 }
 
 // FUNCTION: MW2SHELL 0x100064ca
+// FUNCTION: MW2SHELLGBL 0x10039d00
 void VideoDriver::UpdatePalette()
 {
 	g_currentDisplayBackend->m_setPalette(0, 0x100, m_palette, m_allColors);
@@ -196,6 +209,7 @@ void VideoDriver::UpdatePalette()
 // Presents the frame: reloads the palette if it changed (redrawing the whole screen), otherwise
 // blits the dirty rectangle, then empties it.
 // FUNCTION: MW2SHELL 0x10006502
+// FUNCTION: MW2SHELLGBL 0x10039d38
 void VideoDriver::DrawShell()
 {
 	if (m_screenView.m_x0 > m_dirtyView.m_x0) {
@@ -261,6 +275,7 @@ void VideoDriver::DrawShell()
 // DrawShell for movie frames: the dirty rectangle is stretched to the screen, or drawn unscaled
 // at (160, 140) with g_littleMovies.
 // FUNCTION: MW2SHELL 0x10006842
+// FUNCTION: MW2SHELLGBL 0x1003a08d
 void VideoDriver::DrawFmv()
 {
 	if (m_paletteChanged) {
@@ -294,12 +309,14 @@ void VideoDriver::DrawFmv()
 }
 
 // FUNCTION: MW2SHELL 0x10006a04
+// FUNCTION: MW2SHELLGBL 0x1003a25d
 void VideoDriver::GetPalette(PaletteColor* p_palette)
 {
 	memcpy(p_palette, m_palette, sizeof(m_palette));
 }
 
 // FUNCTION: MW2SHELL 0x10006a2f
+// FUNCTION: MW2SHELLGBL 0x1003a28f
 void VideoDriver::SetPalette(PaletteColor* p_palette, undefined4 p_allColors)
 {
 	memcpy(m_palette, p_palette, sizeof(m_palette));
@@ -308,12 +325,14 @@ void VideoDriver::SetPalette(PaletteColor* p_palette, undefined4 p_allColors)
 }
 
 // FUNCTION: MW2SHELL 0x10006a6d
+// FUNCTION: MW2SHELLGBL 0x1003a2d4
 void VideoDriver::LoadPicturePalette(undefined* p_data, MechS32 p_size, PaletteColor* p_palette)
 {
 	VFX_PCX_palette(p_data, p_size, p_palette);
 }
 
 // FUNCTION: MW2SHELL 0x10006a99
+// FUNCTION: MW2SHELLGBL 0x1003a300
 void VideoDriver::ReadPictureSize(MechS32* p_maxX, MechS32* p_maxY, undefined* p_data, MechS32 p_size, MechS32 p_type)
 {
 	if (p_size) {
@@ -334,6 +353,7 @@ void VideoDriver::ReadPictureSize(MechS32* p_maxX, MechS32* p_maxY, undefined* p
 
 // Loads a picture, with its palette, and draws it to the screen and the background.
 // FUNCTION: MW2SHELL 0x10006b21
+// FUNCTION: MW2SHELLGBL 0x1003a388
 void VideoDriver::ShowPicture(
 	undefined* p_picture,
 	MechS32 p_pictureLength,
@@ -362,6 +382,7 @@ void VideoDriver::ShowPicture(
 }
 
 // FUNCTION: MW2SHELL 0x10006c50
+// FUNCTION: MW2SHELLGBL 0x1003a4b7
 void VideoDriver::LoadBackground(TMPackDataBase* p_database, MechS32 p_id)
 {
 	MechS32 size;
@@ -392,6 +413,7 @@ void VideoDriver::LoadBackground(TMPackDataBase* p_database, MechS32 p_id)
 }
 
 // FUNCTION: MW2SHELL 0x10006da9
+// FUNCTION: MW2SHELLGBL 0x1003a625
 void VideoDriver::DrawPicture(undefined* p_data, MechS32 p_type, PANE* p_view)
 {
 	switch (p_type) {
@@ -408,6 +430,7 @@ void VideoDriver::DrawPicture(undefined* p_data, MechS32 p_type, PANE* p_view)
 }
 
 // FUNCTION: MW2SHELL 0x10006e51
+// FUNCTION: MW2SHELLGBL 0x1003a6cd
 void VideoDriver::DrawLine(MechS32 p_left, MechS32 p_top, MechS32 p_right, MechS32 p_bottom, MechS32 p_color)
 {
 	if (ACQUIRE_FRAMEBUFFER() == 0) {
@@ -419,6 +442,7 @@ void VideoDriver::DrawLine(MechS32 p_left, MechS32 p_top, MechS32 p_right, MechS
 
 // Draws a block of pixels (a video's frame) to the screen.
 // FUNCTION: MW2SHELL 0x10006ed4
+// FUNCTION: MW2SHELLGBL 0x1003a750
 void VideoDriver::DrawPixels(undefined* p_pixels, MechS32 p_left, MechS32 p_top, MechS32 p_width, MechS32 p_height)
 {
 	PANE view;
@@ -440,6 +464,7 @@ void VideoDriver::DrawPixels(undefined* p_pixels, MechS32 p_left, MechS32 p_top,
 
 // DrawPixels, skipped unless the block meets the dirty rectangle.
 // FUNCTION: MW2SHELL 0x10006f87
+// FUNCTION: MW2SHELLGBL 0x1003a803
 void VideoDriver::DrawPixelsClipped(
 	undefined* p_pixels,
 	MechS32 p_left,
@@ -471,6 +496,7 @@ void VideoDriver::DrawPixelsClipped(
 
 // The same as DrawPixels. Unused: a duplicate keeps its placeholder rather than a second name.
 // FUNCTION: MW2SHELL 0x1000705f
+// FUNCTION: MW2SHELLGBL 0x1003a8db
 void VideoDriver::FUN_1000705f(undefined* p_pixels, MechS32 p_left, MechS32 p_top, MechS32 p_width, MechS32 p_height)
 {
 	PANE view;
@@ -491,6 +517,7 @@ void VideoDriver::FUN_1000705f(undefined* p_pixels, MechS32 p_left, MechS32 p_to
 }
 
 // FUNCTION: MW2SHELL 0x10007112
+// FUNCTION: MW2SHELLGBL 0x1003a98e
 void VideoDriver::ReadPixels(undefined* p_pixels, MechS32 p_left, MechS32 p_top, MechS32 p_width, MechS32 p_height)
 {
 	PANE view;
@@ -509,6 +536,7 @@ void VideoDriver::ReadPixels(undefined* p_pixels, MechS32 p_left, MechS32 p_top,
 }
 
 // FUNCTION: MW2SHELL 0x100071ad
+// FUNCTION: MW2SHELLGBL 0x1003aa29
 void VideoDriver::RestoreBackground(MechS32 p_left, MechS32 p_top, MechS32 p_width, MechS32 p_height)
 {
 	PANE view;
@@ -527,18 +555,21 @@ void VideoDriver::RestoreBackground(MechS32 p_left, MechS32 p_top, MechS32 p_wid
 }
 
 // FUNCTION: MW2SHELL 0x1000725d
+// FUNCTION: MW2SHELLGBL 0x1003aad9
 void VideoDriver::CopyScreenToBackground()
 {
 	VFX_pane_copy(&m_screenView, 0, 0, &m_backView, 0, 0, -1);
 }
 
 // FUNCTION: MW2SHELL 0x10007293
+// FUNCTION: MW2SHELLGBL 0x1003ab0f
 void VideoDriver::CopyBackgroundToScreen()
 {
 	VFX_pane_copy(&m_backView, 0, 0, &m_screenView, 0, 0, -1);
 }
 
 // FUNCTION: MW2SHELL 0x100072c9
+// FUNCTION: MW2SHELLGBL 0x1003ab45
 void VideoDriver::LoadPalette(MechS32 p_id)
 {
 	MechS32 size;
@@ -563,6 +594,7 @@ void VideoDriver::LoadPalette(MechS32 p_id)
 
 // Draws frame p_frame of an SHP animation to the screen.
 // FUNCTION: MW2SHELL 0x100073b3
+// FUNCTION: MW2SHELLGBL 0x1003ac2f
 void VideoDriver::DrawShpFrame(
 	void* p_shp,
 	undefined4 p_frame,
@@ -581,6 +613,7 @@ void VideoDriver::DrawShpFrame(
 
 // DrawShpFrame, skipped unless the frame meets the dirty rectangle.
 // FUNCTION: MW2SHELL 0x10007430
+// FUNCTION: MW2SHELLGBL 0x1003acac
 void VideoDriver::DrawShpFrameClipped(
 	void* p_shp,
 	undefined4 p_frame,
@@ -602,6 +635,7 @@ void VideoDriver::DrawShpFrameClipped(
 }
 
 // FUNCTION: MW2SHELL 0x100074d2
+// FUNCTION: MW2SHELLGBL 0x1003ad4e
 MechS32 VideoDriver::DrawString(MechS32 p_left, MechS32 p_top, void* p_font, MechChar* p_text, undefined* p_colorMap)
 {
 	MechChar* cursor;
@@ -639,6 +673,7 @@ MechS32 VideoDriver::DrawString(MechS32 p_left, MechS32 p_top, void* p_font, Mec
 }
 
 // FUNCTION: MW2SHELL 0x10007603
+// FUNCTION: MW2SHELLGBL 0x1003ae7f
 MechS32 VideoDriver::DrawChar(MechS32 p_left, MechS32 p_top, void* p_font, MechChar p_char, undefined* p_colorMap)
 {
 	MechS32 width;
@@ -663,6 +698,7 @@ MechS32 VideoDriver::DrawChar(MechS32 p_left, MechS32 p_top, void* p_font, MechC
 }
 
 // FUNCTION: MW2SHELL 0x100076e8
+// FUNCTION: MW2SHELLGBL 0x1003af64
 void VideoDriver::AddGlyph(TextGlyph* p_item, MechS32 p_overlay)
 {
 	if (p_overlay) {
@@ -674,6 +710,7 @@ void VideoDriver::AddGlyph(TextGlyph* p_item, MechS32 p_overlay)
 }
 
 // FUNCTION: MW2SHELL 0x1000772d
+// FUNCTION: MW2SHELLGBL 0x1003afa9
 void VideoDriver::RemoveGlyph(TextGlyph* p_item)
 {
 	m_overlayGlyphs->Remove(p_item);
@@ -681,6 +718,7 @@ void VideoDriver::RemoveGlyph(TextGlyph* p_item)
 }
 
 // FUNCTION: MW2SHELL 0x10007763
+// FUNCTION: MW2SHELLGBL 0x1003afdf
 void VideoDriver::RedrawGlyphs(MechS32 p_overlay)
 {
 	g_redrawingGlyphs = 1;
@@ -696,6 +734,7 @@ void VideoDriver::RedrawGlyphs(MechS32 p_overlay)
 }
 
 // FUNCTION: MW2SHELL 0x100077b4
+// FUNCTION: MW2SHELLGBL 0x1003b030
 void VideoDriver::ClearGlyphs(MechU8 p_delete)
 {
 	m_overlayGlyphs->Clear(p_delete);
@@ -703,6 +742,7 @@ void VideoDriver::ClearGlyphs(MechU8 p_delete)
 }
 
 // FUNCTION: MW2SHELL 0x100077ea
+// FUNCTION: MW2SHELLGBL 0x1003b066
 void VideoDriver::ActivateFramebuffer()
 {
 	if (ACQUIRE_FRAMEBUFFER() == 0) {

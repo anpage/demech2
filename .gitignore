@@ -24,6 +24,7 @@ MW2PROGRESS.*
 
 # By convention we put the retail binaries into the project root.
 MW2SHELL.DLL
+MW2SHELL_GBL.DLL
 MW2.DLL
 MECH2.EXE
 NETMECHW.DLL

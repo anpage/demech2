@@ -570,23 +570,34 @@ MechChar* g_creditLines[0x21f] = {
 };
 
 // GLOBAL: MW2SHELL 0x1007262c
+// GLOBAL: MW2SHELLGBL 0x1006362c
 LoopingMovie* g_creditsMovie = NULL;
 
+// Ghost Bear's Legacy's has 12 bytes before fopen's "rb".
+#ifdef MW2SHELL_GBL
+// GLOBAL: MW2SHELLGBL 0x10065fe8
+MechChar g_creditsMovieName[] = "amwlogo1";
+#else
 // GLOBAL: MW2SHELL 0x10074648
 MechChar g_creditsMovieName[0x10] = "amwlogo1";
+#endif
 
 // The first line still on screen.
 // GLOBAL: MW2SHELL 0x10094b80
+// GLOBAL: MW2SHELLGBL 0x10091588
 MechS32 g_creditsFirstLine;
 
 // GLOBAL: MW2SHELL 0x10094b88
+// GLOBAL: MW2SHELLGBL 0x10091590
 undefined g_creditsTitleColors[0x100];
 
 // The screen position of line 0, a pixel higher each frame.
 // GLOBAL: MW2SHELL 0x10094c88
+// GLOBAL: MW2SHELLGBL 0x10091690
 MechS32 g_creditsScrollTop;
 
 // FUNCTION: MW2SHELL 0x10046e80
+// FUNCTION: MW2SHELLGBL 0x1000e550
 void DrawCredits()
 {
 	MechS32 i;

@@ -24,6 +24,7 @@ void operator delete(void*);
 #include <windows.h>
 
 // FUNCTION: MW2SHELL 0x1003e2f0
+// FUNCTION: MW2SHELLGBL 0x10047020
 MechS32 ComparePilotRecords(const PilotRecord** p_first, const PilotRecord** p_second)
 {
 	const PilotRecord** firstParam = p_first;
@@ -56,6 +57,7 @@ MechS32 ComparePilotRecords(const PilotRecord** p_first, const PilotRecord** p_s
 void HallOfHonorCallback(MechS32 p_active);
 
 // GLOBAL: MW2SHELL 0x1006aeac
+// GLOBAL: MW2SHELLGBL 0x1007a804
 LoopingMovie* g_hallOfHonorMovie = NULL;
 
 // GLOBAL: MW2SHELL 0x10090670
@@ -128,6 +130,7 @@ void DrawHallOfHonor()
 }
 
 // FUNCTION: MW2SHELL 0x1003e86b
+// FUNCTION: MW2SHELLGBL 0x1004752f
 void HallOfHonorCallback(MechS32 p_active)
 {
 	if (p_active && g_hallOfHonorMovie != NULL) {

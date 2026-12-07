@@ -22,24 +22,31 @@
 #include <windows.h>
 
 // GLOBAL: MW2SHELL 0x100641a8
+// GLOBAL: MW2SHELLGBL 0x10060068
 FmvSlot g_fmvSlots[32] = {0};
 
 // GLOBAL: MW2SHELL 0x10064b28
+// GLOBAL: MW2SHELLGBL 0x100609e8
 undefined4 g_videoOnDataDrive = 0;
 
 // GLOBAL: MW2SHELL 0x10064b2c
+// GLOBAL: MW2SHELLGBL 0x100609ec
 MechS32 g_fullscreenVideoMsg = c_msgScreenFrame;
 
 // GLOBAL: MW2SHELL 0x10064b30
+// GLOBAL: MW2SHELLGBL 0x100609f0
 MechS32 g_fullscreenVideoWParam = c_msgScreenFrame;
 
 // GLOBAL: MW2SHELL 0x1007cdd0
+// GLOBAL: MW2SHELLGBL 0x1007e1d0
 MechChar g_videoPath[0x20];
 
 // GLOBAL: MW2SHELL 0x1007cdf0
+// GLOBAL: MW2SHELLGBL 0x1007e1f0
 MechChar g_shpPath[0x20];
 
 // FUNCTION: MW2SHELL 0x10015d30
+// FUNCTION: MW2SHELLGBL 0x100017a0
 MechChar* GetPathToVideo(const MechChar* p_name)
 {
 	if (g_videoOnDataDrive && g_dataDrivePath[0]) {
@@ -54,6 +61,7 @@ MechChar* GetPathToVideo(const MechChar* p_name)
 }
 
 // FUNCTION: MW2SHELL 0x10015da1
+// FUNCTION: MW2SHELLGBL 0x10001811
 MechChar* GetPathToShp(const MechChar* p_name)
 {
 	if (g_videoOnDataDrive && g_dataDrivePath[0]) {
@@ -70,6 +78,7 @@ MechChar* GetPathToShp(const MechChar* p_name)
 // Looks for the video on the hard disk, then on the data drive; a video found there keeps
 // g_videoOnDataDrive set for the next GetPathToVideo.
 // FUNCTION: MW2SHELL 0x10015e12
+// FUNCTION: MW2SHELLGBL 0x10001882
 BOOL CheckVideoExists(const MechChar* p_name)
 {
 	if (GetFileAttributes(GetPathToVideo(p_name)) == 0xffffffff) {
@@ -114,6 +123,7 @@ void FullscreenVideoCallback(TMPackDataBase*, MechS32*, MechU8*, char**, MechS32
 }
 
 // FUNCTION: MW2SHELL 0x10015f58
+// FUNCTION: MW2SHELLGBL 0x10001a10
 MechS32 BeginFullscreenVideo(const char* p_name, MechS32 p_msg, MechS32 p_wParam)
 {
 	MechS32 result;
@@ -151,6 +161,7 @@ DECOMP_SIZE_ASSERT(LoopingMovie, 0x18)
 // Opens the movie p_name (retrying once, after setting g_videoOnDataDrive) and draws its first
 // frame at (p_left, p_top). Without a framebuffer it closes the movie again.
 // FUNCTION: MW2SHELL 0x1001603a
+// FUNCTION: MW2SHELLGBL 0x10001b62
 LoopingMovie::LoopingMovie(MechChar* p_name, MechS32 p_left, MechS32 p_top)
 {
 	MechS32 result;
@@ -189,6 +200,7 @@ LoopingMovie::LoopingMovie(MechChar* p_name, MechS32 p_left, MechS32 p_top)
 }
 
 // FUNCTION: MW2SHELL 0x100161a8
+// FUNCTION: MW2SHELLGBL 0x10001cd0
 LoopingMovie::~LoopingMovie()
 {
 	if (m_smack == NULL) {
@@ -201,6 +213,7 @@ LoopingMovie::~LoopingMovie()
 // Moves the movie: restores the background under the old rectangle and draws the current
 // frame at the new position.
 // FUNCTION: MW2SHELL 0x100161dd
+// FUNCTION: MW2SHELLGBL 0x10001d05
 void LoopingMovie::MoveTo(MechS32 p_left, MechS32 p_top)
 {
 	MechS32 result;
@@ -267,6 +280,7 @@ void LoopingMovie::Update()
 }
 
 // FUNCTION: MW2SHELL 0x100163ff
+// FUNCTION: MW2SHELLGBL 0x10001eec
 MechS32 IsVideoFrameDue(FmvSlot* p_video, MechU32 p_time)
 {
 	if (p_time >= p_video->m_nextFrameTime) {
@@ -280,6 +294,7 @@ MechS32 IsVideoFrameDue(FmvSlot* p_video, MechU32 p_time)
 
 // The largest sound chunk streamed so far.
 // GLOBAL: MW2SHELL 0x10064b34
+// GLOBAL: MW2SHELLGBL 0x100609f4
 MechS32 g_largestSoundChunk = 0;
 
 // Streams the next chunk of a video's sound track to its sound object once it wants one.
@@ -507,6 +522,7 @@ void UpdateVideos()
 }
 
 // FUNCTION: MW2SHELL 0x10016b11
+// FUNCTION: MW2SHELLGBL 0x100025d1
 MechS32 IsVideoPlaying(MechS32 p_index)
 {
 	if (p_index >= 0 && p_index < 0x20 && (g_fmvSlots[p_index].m_flags & 0x80000000) &&
@@ -520,6 +536,7 @@ MechS32 IsVideoPlaying(MechS32 p_index)
 
 // Whether any video plays Smacker's sound (flag 0x2000). Unused.
 // FUNCTION: MW2SHELL 0x10016b78
+// FUNCTION: MW2SHELLGBL 0x10002638
 MechS32 IsVideoSoundPlaying()
 {
 	MechS32 i;
@@ -534,6 +551,7 @@ MechS32 IsVideoSoundPlaying()
 }
 
 // FUNCTION: MW2SHELL 0x10016be7
+// FUNCTION: MW2SHELLGBL 0x100026a7
 MechS32 IsFullscreenVideoPlaying()
 {
 	if ((g_fmvSlots[0].m_flags & 0x80000000) && (g_fmvSlots[0].m_flags & 0x1000)) {
@@ -546,6 +564,7 @@ MechS32 IsFullscreenVideoPlaying()
 // Pauses the full-screen video when the shell loses the focus: steps back a frame and keeps the
 // screen as the background.
 // FUNCTION: MW2SHELL 0x10016c1d
+// FUNCTION: MW2SHELLGBL 0x100026dd
 void PauseFullscreenVideo()
 {
 	g_fmvSlots[0].m_frame--;
@@ -555,6 +574,7 @@ void PauseFullscreenVideo()
 // Resumes the full-screen video when the shell gets the focus back: restores the screen and
 // redraws the frame PauseFullscreenVideo stepped back to.
 // FUNCTION: MW2SHELL 0x10016c3e
+// FUNCTION: MW2SHELLGBL 0x100026fe
 void ResumeFullscreenVideo()
 {
 	MechS32 result;
@@ -579,6 +599,7 @@ void ResumeFullscreenVideo()
 // The first statement reloads and stores the flags instead of and-ing them in place: an unsigned
 // operation on a signed field does that, which is why the mask is cast.
 // FUNCTION: MW2SHELL 0x10016cc0
+// FUNCTION: MW2SHELLGBL 0x10002780
 void SetVideoFlags(MechS32 p_index, MechS32 p_mask, MechS32 p_value)
 {
 	if (p_index >= 0 && p_index < 0x20) {
@@ -589,6 +610,7 @@ void SetVideoFlags(MechS32 p_index, MechS32 p_mask, MechS32 p_value)
 
 // Shows a video opened hidden (flag 0x20), redrawing it.
 // FUNCTION: MW2SHELL 0x10016d27
+// FUNCTION: MW2SHELLGBL 0x100027e7
 void ShowVideo(MechS32 p_index)
 {
 	if (p_index >= 0 && p_index < 0x20 && (g_fmvSlots[p_index].m_flags & 0x20)) {
@@ -631,6 +653,7 @@ void CloseVideo(MechS32 p_index)
 }
 
 // FUNCTION: MW2SHELL 0x10016f45
+// FUNCTION: MW2SHELLGBL 0x10002a0d
 void CloseAllVideos()
 {
 	MechS32 i;
@@ -641,6 +664,7 @@ void CloseAllVideos()
 }
 
 // FUNCTION: MW2SHELL 0x10016f82
+// FUNCTION: MW2SHELLGBL 0x10002a4a
 void MoveVideo(MechS32 p_index, MechS32 p_left, MechS32 p_top)
 {
 	if (p_index >= 0 && p_index < 0x20 && (g_fmvSlots[p_index].m_flags & 0x80000000)) {
@@ -743,6 +767,7 @@ BOOL LoadVideoFile(FmvSlot* p_slot, const MechChar* p_name)
 
 // Loads the SHP animation p_name into the slot.
 // FUNCTION: MW2SHELL 0x10017376
+// FUNCTION: MW2SHELLGBL 0x10002e3e
 BOOL LoadShpFile(FmvSlot* p_slot, const MechChar* p_name)
 {
 	MechS32 size;
@@ -772,6 +797,7 @@ BOOL LoadShpFile(FmvSlot* p_slot, const MechChar* p_name)
 // Plays the video or SHP animation p_name in slot p_index at (p_left, p_top), p_fps frames a
 // second (10 for 0), replacing what the slot played. Returns the slot, or -1.
 // FUNCTION: MW2SHELL 0x10017460
+// FUNCTION: MW2SHELLGBL 0x10002f28
 MechS32 PlayVideo(
 	MechS32 p_index,
 	const char* p_name,
@@ -824,6 +850,7 @@ MechS32 PlayVideo(
 
 // Plays a video in the first free slot.
 // FUNCTION: MW2SHELL 0x100175e2
+// FUNCTION: MW2SHELLGBL 0x100030aa
 MechS32 PlayVideoInFreeSlot(MechChar* p_name, MechS32 p_left, MechS32 p_top, MechU32 p_flags, MechU32 p_fps)
 {
 	MechS32 i;
@@ -838,6 +865,7 @@ MechS32 PlayVideoInFreeSlot(MechChar* p_name, MechS32 p_left, MechS32 p_top, Mec
 }
 
 // FUNCTION: MW2SHELL 0x10017656
+// FUNCTION: MW2SHELLGBL 0x1000311e
 MechS32 GetVideoFrame(MechS32 p_index)
 {
 	if (p_index >= 0 && p_index < 0x20) {
@@ -849,6 +877,7 @@ MechS32 GetVideoFrame(MechS32 p_index)
 }
 
 // FUNCTION: MW2SHELL 0x10017698
+// FUNCTION: MW2SHELLGBL 0x100031af
 void SetVideoFrame(MechS32 p_index, MechS32 p_frame)
 {
 	if (p_index >= 0 && p_index < 0x20) {

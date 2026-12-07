@@ -37,19 +37,24 @@ MechS32 DdrawPaletteFade(PaletteColor* p_palette, MechS32 p_steps);
 MechS32 DdrawLockBuffer();
 
 // GLOBAL: MW2SHELL 0x10063208
+// GLOBAL: MW2SHELLGBL 0x1007add8
 LPDIRECTDRAW g_ddraw = NULL;
 
 // GLOBAL: MW2SHELL 0x1006320c
+// GLOBAL: MW2SHELLGBL 0x1007addc
 LPDIRECTDRAWSURFACE g_ddrawPrimary = NULL;
 
 // GLOBAL: MW2SHELL 0x10063210
+// GLOBAL: MW2SHELLGBL 0x1007ade0
 LPDIRECTDRAWSURFACE g_ddrawBack = NULL;
 
 // GLOBAL: MW2SHELL 0x10063214
+// GLOBAL: MW2SHELLGBL 0x1007ade4
 LPDIRECTDRAWSURFACE g_ddrawBuffer = NULL;
 
 // The second back buffer of the 320x200 mode, which stretches the frame into it and flips.
 // GLOBAL: MW2SHELL 0x10063218
+// GLOBAL: MW2SHELLGBL 0x1007ade8
 LPDIRECTDRAWSURFACE g_ddrawStretch = NULL;
 
 // Never accessed: there is nothing to name it after.
@@ -57,13 +62,16 @@ LPDIRECTDRAWSURFACE g_ddrawStretch = NULL;
 undefined4 g_unk0x1006321c = 0;
 
 // GLOBAL: MW2SHELL 0x10063220
+// GLOBAL: MW2SHELLGBL 0x1007adf0
 LPDIRECTDRAWPALETTE g_ddrawPalette = NULL;
 
 // TRUE while g_ddrawBuffer is locked for drawing.
 // GLOBAL: MW2SHELL 0x10063224
+// GLOBAL: MW2SHELLGBL 0x1007adf4
 MechS32 g_ddrawLocked = FALSE;
 
 // GLOBAL: MW2SHELL 0x10063228
+// GLOBAL: MW2SHELLGBL 0x1007adf8
 MechS32 g_ddrawInitialized = FALSE;
 
 // GLOBAL: MW2SHELL 0x10063230
@@ -138,24 +146,31 @@ RefreshMode g_ddrawSystemMemoryRefreshMode = {
 };
 
 // GLOBAL: MW2SHELL 0x10096870
+// GLOBAL: MW2SHELLGBL 0x100a3630
 RECT g_ddrawScreenRect;
 
 // GLOBAL: MW2SHELL 0x10096880
+// GLOBAL: MW2SHELLGBL 0x100a3640
 HRESULT g_ddrawResult;
 
 // GLOBAL: MW2SHELL 0x10096890
+// GLOBAL: MW2SHELLGBL 0x100a3650
 DDBLTFX g_ddrawBltFx;
 
 // GLOBAL: MW2SHELL 0x10096900
+// GLOBAL: MW2SHELLGBL 0x100a36c0
 DDSURFACEDESC g_ddrawPrimaryDesc;
 
 // GLOBAL: MW2SHELL 0x10096970
+// GLOBAL: MW2SHELLGBL 0x100a3730
 DDSURFACEDESC g_ddrawBackDesc;
 
 // GLOBAL: MW2SHELL 0x100969dc
+// GLOBAL: MW2SHELLGBL 0x100a379c
 DDSCAPS g_ddrawCaps;
 
 // GLOBAL: MW2SHELL 0x100969e0
+// GLOBAL: MW2SHELLGBL 0x100a37a0
 DDSURFACEDESC g_ddrawBufferDesc;
 
 // Releases the pending lock on g_ddrawBuffer.
@@ -188,6 +203,7 @@ __inline static HRESULT DdrawRestore()
 }
 
 // FUNCTION: MW2SHELL 0x100114f0
+// FUNCTION: MW2SHELLGBL 0x100481a0
 void DdrawStop()
 {
 	g_ddrawInitialized = FALSE;
@@ -205,6 +221,7 @@ void DdrawStop()
 }
 
 // FUNCTION: MW2SHELL 0x10011580
+// FUNCTION: MW2SHELLGBL 0x10048230
 void DdrawDestroySurfaces()
 {
 	g_refreshModeBuffer->m_buffer = NULL;
@@ -442,6 +459,7 @@ MechS32 DdrawInit(WINDOW* p_buffer, MechS32 p_width, MechS32 p_height)
 }
 
 // FUNCTION: MW2SHELL 0x10011e5c
+// FUNCTION: MW2SHELLGBL 0x10048b1c
 MechS32 DdrawFlip()
 {
 	g_ddrawResult = DdrawUnlock();
@@ -463,6 +481,7 @@ MechS32 DdrawFlip()
 }
 
 // FUNCTION: MW2SHELL 0x10011fdf
+// FUNCTION: MW2SHELLGBL 0x10048c9f
 MechS32 DdrawBlit()
 {
 	g_ddrawResult = DdrawUnlock();
@@ -484,6 +503,7 @@ MechS32 DdrawBlit()
 }
 
 // FUNCTION: MW2SHELL 0x1001216c
+// FUNCTION: MW2SHELLGBL 0x10048e2c
 MechS32 DdrawBlitFlip()
 {
 	g_ddrawResult = DdrawUnlock();
@@ -510,6 +530,7 @@ MechS32 DdrawBlitFlip()
 }
 
 // FUNCTION: MW2SHELL 0x10012337
+// FUNCTION: MW2SHELLGBL 0x10048ff7
 MechS32 DdrawStretchBlit(MechS32 p_left, MechS32 p_top, MechS32 p_right, MechS32 p_bottom)
 {
 	RECT rect;
@@ -537,6 +558,7 @@ MechS32 DdrawStretchBlit(MechS32 p_left, MechS32 p_top, MechS32 p_right, MechS32
 }
 
 // FUNCTION: MW2SHELL 0x100124e7
+// FUNCTION: MW2SHELLGBL 0x100491a7
 MechS32 DdrawStretchBlit320(MechS32 p_left, MechS32 p_top, MechS32 p_right, MechS32 p_bottom)
 {
 	RECT rect;
@@ -569,6 +591,7 @@ MechS32 DdrawStretchBlit320(MechS32 p_left, MechS32 p_top, MechS32 p_right, Mech
 }
 
 // FUNCTION: MW2SHELL 0x100126d9
+// FUNCTION: MW2SHELLGBL 0x10049399
 MechS32 DdrawBlitRect(MechS32 p_left, MechS32 p_top, MechS32 p_right, MechS32 p_bottom)
 {
 	RECT rect;
@@ -613,6 +636,7 @@ MechS32 DdrawBlitRect(MechS32 p_left, MechS32 p_top, MechS32 p_right, MechS32 p_
 }
 
 // FUNCTION: MW2SHELL 0x10012936
+// FUNCTION: MW2SHELLGBL 0x100495f6
 MechS32 DdrawFill(MechS32 p_left, MechS32 p_top, MechS32 p_right, MechS32 p_bottom, MechU32 p_color)
 {
 	RECT rect;
@@ -645,6 +669,7 @@ MechS32 DdrawFill(MechS32 p_left, MechS32 p_top, MechS32 p_right, MechS32 p_bott
 // The original also compares i < p_count as `cmp [i], ...` and adds p_first + i with i loaded
 // first.
 // FUNCTION: MW2SHELL 0x10012add
+// FUNCTION: MW2SHELLGBL 0x1004979d
 MechS32 DdrawWritePaletteEntries(MechS32 p_first, MechS32 p_count, PaletteColor* p_palette, MechS32 p_allColors)
 {
 	MechS32 i;
@@ -695,6 +720,7 @@ MechS32 DdrawWritePaletteEntries(MechS32 p_first, MechS32 p_count, PaletteColor*
 }
 
 // FUNCTION: MW2SHELL 0x10012db7
+// FUNCTION: MW2SHELLGBL 0x10049a77
 MechS32 DdrawWritePaletteGamma(PaletteColor* p_palette)
 {
 	MechS32 i;
@@ -743,6 +769,7 @@ MechS32 DdrawWritePaletteGamma(PaletteColor* p_palette)
 
 // Fades the palette from g_paletteColors to p_palette in p_steps steps, a step every 16 ms.
 // FUNCTION: MW2SHELL 0x10013068
+// FUNCTION: MW2SHELLGBL 0x10049d28
 MechS32 DdrawPaletteFade(PaletteColor* p_palette, MechS32 p_steps)
 {
 	PALETTEENTRY entries[0x100];
@@ -808,6 +835,7 @@ MechS32 DdrawPaletteFade(PaletteColor* p_palette, MechS32 p_steps)
 
 // Locks g_ddrawBuffer and points the output buffer at it.
 // FUNCTION: MW2SHELL 0x10013551
+// FUNCTION: MW2SHELLGBL 0x1004a211
 MechS32 DdrawLockBuffer()
 {
 	if (!g_ddrawLocked) {

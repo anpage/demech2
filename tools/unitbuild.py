@@ -23,9 +23,11 @@ import targets as manifest  # noqa: E402
 
 MANIFEST = manifest.load()  # targets.toml
 
-# The simulators' edition macros (vc40/targets.cmake, vc22/targets.cmake define them), in the order
-# the editions were built.
-EDITION_MACROS = tuple(dict.fromkeys(m for name in manifest.simulators(MANIFEST, built=True) for m in MANIFEST[name]["macros"]))
+# The edition macros (CMakeLists.txt, vc40/targets.cmake, vc22/targets.cmake define them): the
+# simulators', in the order the editions were built, then the other components' (the shell's).
+SIMULATOR_MACROS = tuple(dict.fromkeys(m for name in manifest.simulators(MANIFEST, built=True) for m in MANIFEST[name]["macros"]))
+EDITION_MACROS = SIMULATOR_MACROS + tuple(dict.fromkeys(
+    m for t in MANIFEST.values() if t["component"] != "simulator" for m in t["macros"] if m not in SIMULATOR_MACROS))
 
 
 def edition_features(root=ROOT):

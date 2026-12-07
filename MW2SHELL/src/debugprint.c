@@ -9,9 +9,11 @@
 #include <windows.h>
 
 // GLOBAL: MW2SHELL 0x10096760
+// GLOBAL: MW2SHELLGBL 0x100a45a0
 MechChar g_debugPrintBuffer[0x100];
 
 // FUNCTION: MW2SHELL 0x10015c90
+// FUNCTION: MW2SHELLGBL 0x10001000
 void ShowMessage(const MechChar* p_format, ...)
 {
 	va_list args;
@@ -24,6 +26,7 @@ void ShowMessage(const MechChar* p_format, ...)
 }
 
 // FUNCTION: MW2SHELL 0x10015ce8
+// FUNCTION: MW2SHELLGBL 0x10001058
 void DebugPrint(const MechChar* p_format, ...)
 {
 	va_list args;

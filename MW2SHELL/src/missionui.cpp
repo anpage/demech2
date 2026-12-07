@@ -107,10 +107,12 @@ MechS32 g_briefingVideo = 0;
 
 // The formation names of the enemy's star...
 // GLOBAL: MW2SHELL 0x1006a2a0
+// GLOBAL: MW2SHELLGBL 0x10067ac0
 TextGlyph* g_enemyFormationName = NULL;
 
 // ...and of the player's.
 // GLOBAL: MW2SHELL 0x1006a2a4
+// GLOBAL: MW2SHELLGBL 0x10067ac4
 TextGlyph* g_playerFormationName = NULL;
 
 // GLOBAL: MW2SHELL 0x1006a2a8
@@ -130,6 +132,7 @@ MechS32 g_briefingTipsShown = 0;
 
 // The text colors: each color maps to itself, but 0 is transparent and 1 is drawn in 0x22.
 // GLOBAL: MW2SHELL 0x10090058
+// GLOBAL: MW2SHELLGBL 0x10091698
 MechU8 g_briefingTextColors[0x100];
 
 // The player's clan and the rival clan, indices into g_clanNames and g_clanVideos. They are
@@ -143,6 +146,7 @@ TextGlyph* g_briefingLines[3];
 
 // The formations of the player's star and the enemy's, indices into g_formations.
 // GLOBAL: MW2SHELL 0x1009016c
+// GLOBAL: MW2SHELLGBL 0x100917ac
 MechS32 g_playerFormation;
 
 // GLOBAL: MW2SHELL 0x10090158
@@ -153,6 +157,7 @@ MechS32 g_briefingRival;
 WPARAM g_briefingMessage;
 
 // GLOBAL: MW2SHELL 0x10090178
+// GLOBAL: MW2SHELLGBL 0x100917b8
 MechS32 g_enemyFormation;
 
 // The briefing text line being built.
@@ -267,6 +272,7 @@ void ShowMechName(MechNameTag* p_tag, MechS32 p_type, MechS32 p_left, MechS32 p_
 
 // Shows the formation names of both stars.
 // FUNCTION: MW2SHELL 0x10038093
+// FUNCTION: MW2SHELLGBL 0x10021ca1
 void ShowFormationNames()
 {
 	POINT* pos;

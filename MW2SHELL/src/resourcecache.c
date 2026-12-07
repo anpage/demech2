@@ -25,23 +25,29 @@ typedef struct ResourceCacheEntry {
 void FreeCacheEntry(ResourceCacheEntry* p_entry);
 
 // GLOBAL: MW2SHELL 0x10063a54
+// GLOBAL: MW2SHELLGBL 0x1006da30
 ResourceCacheEntry** g_cacheTable = NULL;
 
 // The number of the next dump DumpResourceCache writes.
 // GLOBAL: MW2SHELL 0x10063a58
+// GLOBAL: MW2SHELLGBL 0x1006da34
 MechS32 g_cacheDumpNumber = 0;
 
 // The number of entries.
 // GLOBAL: MW2SHELL 0x10096860
+// GLOBAL: MW2SHELLGBL 0x100a3d04
 MechS32 g_cacheEntryCount;
 
 // GLOBAL: MW2SHELL 0x10096864
+// GLOBAL: MW2SHELLGBL 0x100a3d08
 ResourceCacheEntry* g_purgeListHead;
 
 // GLOBAL: MW2SHELL 0x10096868
+// GLOBAL: MW2SHELLGBL 0x100a3d0c
 ResourceCacheEntry* g_purgeListTail;
 
 // FUNCTION: MW2SHELL 0x10013690
+// FUNCTION: MW2SHELLGBL 0x1002e1e0
 void UnlockCacheEntry(ResourceCacheEntry* p_entry)
 {
 	if (p_entry->m_lock == 0) {
@@ -61,6 +67,7 @@ void UnlockCacheEntry(ResourceCacheEntry* p_entry)
 }
 
 // FUNCTION: MW2SHELL 0x10013703
+// FUNCTION: MW2SHELLGBL 0x1002e253
 void LockCacheEntry(ResourceCacheEntry* p_entry)
 {
 	if (p_entry->m_lock == 1) {
@@ -85,12 +92,14 @@ void LockCacheEntry(ResourceCacheEntry* p_entry)
 }
 
 // FUNCTION: MW2SHELL 0x100137aa
+// FUNCTION: MW2SHELLGBL 0x1002e2fc
 void AllocateCacheTable(void)
 {
 	g_cacheTable = (ResourceCacheEntry**) calloc(0x3f1, 4);
 }
 
 // FUNCTION: MW2SHELL 0x100137c9
+// FUNCTION: MW2SHELLGBL 0x1002e31b
 void RebuildPurgeList(void)
 {
 	MechS32 i;
@@ -109,6 +118,7 @@ void RebuildPurgeList(void)
 }
 
 // FUNCTION: MW2SHELL 0x1001385c
+// FUNCTION: MW2SHELLGBL 0x1002e3ae
 void ShutdownResourceCache(void)
 {
 	MechS32 i;
@@ -132,6 +142,7 @@ void ShutdownResourceCache(void)
 }
 
 // FUNCTION: MW2SHELL 0x10013907
+// FUNCTION: MW2SHELLGBL 0x1002e459
 void InitializeResourceCache(void)
 {
 	g_cacheEntryCount = 0;
@@ -142,11 +153,13 @@ void InitializeResourceCache(void)
 
 // Empty and never called: there is nothing to name it after.
 // FUNCTION: MW2SHELL 0x10013935
+// FUNCTION: MW2SHELLGBL 0x1002e487
 void FUN_10013935(void)
 {
 }
 
 // FUNCTION: MW2SHELL 0x10013940
+// FUNCTION: MW2SHELLGBL 0x1002e492
 ResourceCacheEntry* FindCacheEntry(MechS32 p_id, char* p_type)
 {
 	MechS32 bucket;
@@ -167,6 +180,7 @@ ResourceCacheEntry* FindCacheEntry(MechS32 p_id, char* p_type)
 }
 
 // FUNCTION: MW2SHELL 0x100139e7
+// FUNCTION: MW2SHELLGBL 0x1002e539
 void FreeCacheEntry(ResourceCacheEntry* p_entry)
 {
 	MechS32 bucket;
@@ -206,6 +220,7 @@ void FreeCacheEntry(ResourceCacheEntry* p_entry)
 
 // Writes the cache to dbugcch<n>.log: every entry by bucket, then the purge list.
 // FUNCTION: MW2SHELL 0x10013b11
+// FUNCTION: MW2SHELLGBL 0x1002e663
 void DumpResourceCache(void)
 {
 	MechChar name[100];
@@ -236,11 +251,13 @@ void DumpResourceCache(void)
 
 // Empty and never called: there is nothing to name it after.
 // FUNCTION: MW2SHELL 0x10013c6e
+// FUNCTION: MW2SHELLGBL 0x1002e7c0
 void FUN_10013c6e(void)
 {
 }
 
 // FUNCTION: MW2SHELL 0x10013c79
+// FUNCTION: MW2SHELLGBL 0x1002e7cb
 void UnlockCachedResource(MechS32 p_id, char* p_type)
 {
 	ResourceCacheEntry* entry = FindCacheEntry(p_id, p_type);
@@ -255,6 +272,7 @@ void UnlockCachedResource(MechS32 p_id, char* p_type)
 // purging the least recently used entries to make room. p_unk0x0c is ignored (the name tables
 // pass 1), so nothing gives it a name.
 // FUNCTION: MW2SHELL 0x10013cb5
+// FUNCTION: MW2SHELLGBL 0x1002e807
 void* LoadCachedResource(MechS32 p_handle, MechS32 p_id, char* p_type, MechS32 p_unk0x0c)
 {
 	ResourceCacheEntry* entry;
@@ -324,6 +342,7 @@ void* LoadCachedResource(MechS32 p_handle, MechS32 p_id, char* p_type, MechS32 p
 }
 
 // FUNCTION: MW2SHELL 0x10013ef4
+// FUNCTION: MW2SHELLGBL 0x1002ea46
 void FreeCachedResource(MechS32 p_id, char* p_type)
 {
 	ResourceCacheEntry* entry = FindCacheEntry(p_id, p_type);
@@ -336,12 +355,14 @@ void FreeCachedResource(MechS32 p_id, char* p_type)
 
 // Empty and never called: there is nothing to name it after.
 // FUNCTION: MW2SHELL 0x10013f30
+// FUNCTION: MW2SHELLGBL 0x1002ea82
 void FUN_10013f30(void)
 {
 }
 
 // Returns its argument. Never called, and the body gives no name.
 // FUNCTION: MW2SHELL 0x10013f3b
+// FUNCTION: MW2SHELLGBL 0x1002ea8d
 undefined4 FUN_10013f3b(undefined4 p_value)
 {
 	return p_value;
@@ -350,12 +371,14 @@ undefined4 FUN_10013f3b(undefined4 p_value)
 // LoadCachedResource from archive handle 0. Never called; it keeps its placeholder because what
 // handle 0 stands for here isn't known.
 // FUNCTION: MW2SHELL 0x10013f4e
+// FUNCTION: MW2SHELLGBL 0x1002eaa0
 void* FUN_10013f4e(MechS32 p_id, char* p_type)
 {
 	return LoadCachedResource(0, p_id, p_type, 0);
 }
 
 // FUNCTION: MW2SHELL 0x10013f72
+// FUNCTION: MW2SHELLGBL 0x1002eac4
 MechS32 PurgeOldestCacheEntry(void)
 {
 	if (g_purgeListHead != NULL) {
@@ -368,6 +391,7 @@ MechS32 PurgeOldestCacheEntry(void)
 
 // Zeroed, with calloc.
 // FUNCTION: MW2SHELL 0x10013fa9
+// FUNCTION: MW2SHELLGBL 0x1002eafb
 void* AllocateMemory(undefined4 p_size)
 {
 	return calloc(p_size, 1);
@@ -428,6 +452,7 @@ void* FillMemoryFast(void* p_destination, MechS32 p_value, MechU32 p_size)
 
 // Unused.
 // FUNCTION: MW2SHELL 0x10014029
+// FUNCTION: MW2SHELLGBL 0x1002eb61
 void FreeMemory(void* p_buffer)
 {
 	free(p_buffer);

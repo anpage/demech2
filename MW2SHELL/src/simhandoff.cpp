@@ -13,7 +13,7 @@
 #include <string.h>
 #include <windows.h>
 
-DECOMP_SIZE_ASSERT(SimHandoffState, 0x218)
+DECOMP_SIZE_ASSERT(SimHandoffState, 0x118 + 2 * sizeof(CustomStar))
 
 // The mission's name, from its BWD file (ShellApplyMissionUiInfo), passed to the simulator as
 // "-b=".
@@ -21,6 +21,7 @@ DECOMP_SIZE_ASSERT(SimHandoffState, 0x218)
 MechChar g_missionName[0x10] = "xxxxxxxx.xxx";
 
 // GLOBAL: MW2SHELL 0x10090288
+// GLOBAL: MW2SHELLGBL 0x100919d0
 SimHandoffState g_simHandoff;
 
 // Reads the shell's state back from mw2prm.cfg after a mission. With p_fromSim, posts the saved

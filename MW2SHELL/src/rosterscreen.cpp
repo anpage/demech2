@@ -39,13 +39,16 @@
 
 // DrawPilotRoster's p_campaign.
 // GLOBAL: MW2SHELL 0x1007cc98
+// GLOBAL: MW2SHELLGBL 0x100a32d0
 MechS32 g_rosterCampaign;
 
 // GLOBAL: MW2SHELL 0x1007cca0
+// GLOBAL: MW2SHELLGBL 0x100a32d8
 MechChar g_rosterFieldText[0x100];
 
 // The campaign's ten slots of g_pilotRoster.
 // GLOBAL: MW2SHELL 0x1007cda8
+// GLOBAL: MW2SHELLGBL 0x100a33d8
 PilotRecord* g_rosterPilots[10];
 
 // FUNCTION: MW2SHELL 0x10014b60
@@ -96,6 +99,7 @@ void ClearPilot(PilotRecord* p_pilot)
 }
 
 // FUNCTION: MW2SHELL 0x10014d3e
+// FUNCTION: MW2SHELLGBL 0x1004c708
 void SetActivePilot(PilotRecord* p_pilot)
 {
 	MechS32 i;
@@ -108,6 +112,7 @@ void SetActivePilot(PilotRecord* p_pilot)
 
 // Draws the tab's data, a string, in the text font. Unused.
 // FUNCTION: MW2SHELL 0x10014d8a
+// FUNCTION: MW2SHELLGBL 0x1004c754
 TextGlyph* DrawRosterText(ScreenField* p_tab)
 {
 	MechChar* text = (MechChar*) p_tab->m_data;
@@ -117,6 +122,7 @@ TextGlyph* DrawRosterText(ScreenField* p_tab)
 
 // Draws the tab's data, a string, in the button font.
 // FUNCTION: MW2SHELL 0x10014dc4
+// FUNCTION: MW2SHELLGBL 0x1004c78e
 TextGlyph* DrawRosterLabel(ScreenField* p_tab)
 {
 	MechChar* text = (MechChar*) p_tab->m_data;
@@ -139,6 +145,7 @@ TextGlyph* DrawMissionListEntry(ScreenField* p_tab)
 // The pilot record callbacks below open with a test of p_tab that does nothing.
 
 // FUNCTION: MW2SHELL 0x10014e83
+// FUNCTION: MW2SHELLGBL 0x1004c885
 TextGlyph* DrawPilotCallsign(ScreenField* p_tab)
 {
 	if (p_tab) {
@@ -149,6 +156,7 @@ TextGlyph* DrawPilotCallsign(ScreenField* p_tab)
 }
 
 // FUNCTION: MW2SHELL 0x10014ed7
+// FUNCTION: MW2SHELLGBL 0x1004c8d9
 TextGlyph* DrawPilotRank(ScreenField* p_tab)
 {
 	if (p_tab) {
@@ -159,6 +167,7 @@ TextGlyph* DrawPilotRank(ScreenField* p_tab)
 }
 
 // FUNCTION: MW2SHELL 0x10014f32
+// FUNCTION: MW2SHELLGBL 0x1004c934
 TextGlyph* DrawPilotHonor(ScreenField* p_tab)
 {
 	if (p_tab) {
@@ -169,6 +178,7 @@ TextGlyph* DrawPilotHonor(ScreenField* p_tab)
 }
 
 // FUNCTION: MW2SHELL 0x10014f86
+// FUNCTION: MW2SHELLGBL 0x1004c988
 TextGlyph* DrawPilotMission(ScreenField* p_tab)
 {
 	if (p_tab) {
@@ -180,6 +190,7 @@ TextGlyph* DrawPilotMission(ScreenField* p_tab)
 
 // The mission list's click callback.
 // FUNCTION: MW2SHELL 0x10014fee
+// FUNCTION: MW2SHELLGBL 0x1004c9f0
 void ClickMissionListEntry(ScreenField* p_tab)
 {
 	if (p_tab) {
@@ -234,10 +245,12 @@ ScreenField g_missionListFields[] = {
 
 // Database item 0x51, started when the roster opens.
 // GLOBAL: MW2SHELL 0x1006411c
+// GLOBAL: MW2SHELLGBL 0x1007c27c
 AudioSample* g_rosterSound = NULL;
 
 // Set while the mission list shows instead of the pilot's record.
 // GLOBAL: MW2SHELL 0x10064120
+// GLOBAL: MW2SHELLGBL 0x1007c280
 MechS32 g_missionListShown = 0;
 
 // Set once each clan's quick tips have been shown.
@@ -510,6 +523,7 @@ done:
 // The quick tips dialog of the pilot roster: whether the quick tips show, and a checkbox for
 // g_showDialog.
 // FUNCTION: MW2SHELL 0x10015a6c
+// FUNCTION: MW2SHELLGBL 0x1004d5e1
 BOOL CALLBACK QuickTipsDialogProc(HWND p_hDlg, UINT p_msg, WPARAM p_wParam, LPARAM)
 {
 	UINT command;

@@ -15,6 +15,7 @@ DECOMP_SIZE_ASSERT(TokenStream, 0x14)
 // Reads up to 100 more tokens from the file. Returns c_tokenEndOfFile when the file is already
 // at its end.
 // FUNCTION: MW2SHELL 0x10039280
+// FUNCTION: MW2SHELLGBL 0x1004a960
 MechS32 ReadTokens(TokenStream* p_stream)
 {
 	MechChar token[500];
@@ -39,6 +40,7 @@ MechS32 ReadTokens(TokenStream* p_stream)
 }
 
 // FUNCTION: MW2SHELL 0x10039334
+// FUNCTION: MW2SHELLGBL 0x1004aa0f
 TokenStream* CreateTokenStream(FILE* p_file)
 {
 	TokenStream* stream;
@@ -70,6 +72,7 @@ TokenStream* CreateTokenStream(FILE* p_file)
 }
 
 // FUNCTION: MW2SHELL 0x10039428
+// FUNCTION: MW2SHELLGBL 0x1004ab03
 void SkipBlanks(FILE* p_file)
 {
 	MechChar c;
@@ -85,6 +88,7 @@ void SkipBlanks(FILE* p_file)
 }
 
 // FUNCTION: MW2SHELL 0x1003949e
+// FUNCTION: MW2SHELLGBL 0x1004ab79
 MechS32 ReadFileToken(FILE* p_file, MechChar* p_token)
 {
 	MechS32 last;
@@ -142,6 +146,7 @@ MechS32 ReadFileToken(FILE* p_file, MechChar* p_token)
 
 // Refills the stream once every token has been handed out.
 // FUNCTION: MW2SHELL 0x100396c2
+// FUNCTION: MW2SHELLGBL 0x1004ad92
 MechS32 RefillTokens(TokenStream* p_stream)
 {
 	MechS32 result;
@@ -208,6 +213,7 @@ MechS32 TakeToken(TokenStream* p_stream, MechChar* p_key, MechChar* p_value)
 }
 
 // FUNCTION: MW2SHELL 0x1003994b
+// FUNCTION: MW2SHELLGBL 0x1004afe0
 void AddToken(TokenStream* p_stream, MechChar* p_token)
 {
 	MechChar** tokens;
@@ -233,6 +239,7 @@ void AddToken(TokenStream* p_stream, MechChar* p_token)
 
 // Skips the tokens up to the next line end.
 // FUNCTION: MW2SHELL 0x100399fd
+// FUNCTION: MW2SHELLGBL 0x1004b092
 void SkipLine(TokenStream* p_stream)
 {
 	MechChar value[512];
@@ -252,6 +259,7 @@ void SkipLine(TokenStream* p_stream)
 
 // Joins the tokens up to the next line end into p_line, each followed by a space.
 // FUNCTION: MW2SHELL 0x10039a6b
+// FUNCTION: MW2SHELLGBL 0x1004b100
 void ReadLine(TokenStream* p_stream, MechChar* p_line)
 {
 	MechChar value[512];

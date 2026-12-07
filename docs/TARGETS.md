@@ -13,6 +13,7 @@ In `targets.toml`'s order, which is also the order of a shared function's annota
 | Target | Binary | Component | Edition | Compiler | Sources |
 | --- | --- | --- | --- | --- | --- |
 | `MW2SHELL` | `MW2SHELL.DLL` | shell | 1.1 patch | VC++ 4.1 | `MW2SHELL/`, `common/` |
+| `MW2SHELLGBL` | `MW2SHELL_GBL.DLL` | shell | Ghost Bear's Legacy | VC++ 4.1 | `MW2SHELL/`, `common/` |
 | `MW2` | `MW2.DLL` | simulator | retail / 1.1 patch | VC++ 4.1 | `MW2/`, `common/` |
 | `MW2GBL` | `MW2_GBL.DLL` | simulator | Ghost Bear's Legacy | VC++ 4.1 | `MW2/`, `common/` |
 | `MW2PREMERCS` | `MW2_PREMERCS.DLL` | simulator | Early Mercenaries (unused) | VC++ 4.1 | `MW2/`, `common/` |
@@ -25,6 +26,7 @@ In `targets.toml`'s order, which is also the order of a shared function's annota
 | `MECH2` | `MECH2.EXE` | launcher | retail | VC++ 2.2 | `MECH2/` |
 
 - **MW2SHELL** (`MW2SHELL.DLL`): MechWarrior 2's shell (FMV, menus, settings, metagame), from the freely downloadable 1.1 patch, built with VC++ 4.1 at `/Od`. A mixture of C and C++.
+- **MW2SHELLGBL** (`MW2SHELL_GBL.DLL`): The shell of the expansion Ghost Bear's Legacy: the `MW2SHELL.DLL` of its discs (linked 1996-06-21 by LINK 3.10), built with VC++ 4.1 at `/Od`, without `/Oi`. It builds the shell's sources (`MW2SHELL/`) with `MW2SHELL_GBL` defined: what the two games share is in `MW2SHELL/src`, what only one has in `MW2SHELL/src/31cc` or `MW2SHELL/src/gbl`.
 - **MW2** (`MW2.DLL`): MechWarrior 2's simulator (in-mission gameplay), from the freely downloadable 1.1 patch, built with VC++ 4.1 at `/Od`. Probably all C.
 - **MW2GBL** (`MW2_GBL.DLL`): The simulator of the expansion Ghost Bear's Legacy: the `MW2.DLL` of its freely downloadable 1.1 patch (`GBLPATCH.EXE`, linked 1996-10-18), built with VC++ 4.1 at `/Od`, without `/Oi`. It builds the simulator's sources (`MW2/`) with `MW2_GBL` defined.
 - **MW2PREMERCS** (`MW2_PREMERCS.DLL`): An unused, early transitional build between Ghost Bear's Legacy and Mercenaries: almost certainly an early build of Mercenaries' simulator, left by accident as `MW2.DLL` in the `/MERCS` folder of the Mercenaries discs, where nothing loads it (Mercenaries runs `MERCSW.DLL`, linked 1996-09-16). It was linked 1996-07-08 from a tree its debug directory names `\mercs\mw2.dll` (its PDB `C:\mw2win\Mw2___Wi\mw2.pdb`). It is Ghost Bear's Legacy's code (its titles, its CD driver) with Mercenaries' first files (`mercs.hud`, `MW2CAR.CFG`), built with VC++ 4.1 at `/Od`, without `/Oi`. It builds the simulator's sources (`MW2/`) with `MW2_PREMERCS` defined.
@@ -46,6 +48,7 @@ day in the file's PE header, in UTC; a disc's file date is local time, and can b
 | Binary | Size | SHA-256 | Linked | Availability | Where it comes from |
 | --- | --- | --- | --- | --- | --- |
 | `MW2SHELL.DLL` | 545,792 bytes | `1078ccb07fd45388bfd525719a8206ce7a01d6536776d30a5655ccb928900879` | 1996-10-09 | public | The [1.1 patch](https://archive.org/details/mw2patch) |
+| `MW2SHELL_GBL.DLL` | 573,440 bytes | `57b5eda5e1aef0dacab537b670589283696a3184b93808be2b69c48c50bf7cb6` | 1996-06-21 | retail | The `MW2SHELL.DLL` of Ghost Bear's Legacy's [Windows 95 & MS-DOS](http://redump.org/disc/95676/) disc (the Alt 2 entry) and of its [Pentium Processor Edition](http://redump.org/disc/25205/) |
 | `MW2.DLL` | 827,392 bytes | `6212d542f8f915a594b278ab189f20a27e522e7c08ac57ce68bf47f45b17bbb5` | 1996-09-20 | public | The [1.1 patch](https://archive.org/details/mw2patch); the same file is on the [Windows 95 & MS-DOS + NetMech](http://redump.org/disc/25243/) disc and the [SoftKey](http://redump.org/disc/41925/) release |
 | `MW2_GBL.DLL` | 806,400 bytes | `284f3c6abef28eb421fc7da97f52c6223bd1a956409c6cb041ebe2e95d847cb8` | 1996-10-18 | public | The `MW2.DLL` of Ghost Bear's Legacy's [1.1 patch](https://archive.org/details/GBLPATCH), and the same file as the `MW2.DLL` of the [Windows 95 & MS-DOS](http://redump.org/disc/95676/) disc (the Alt 2 entry) |
 | `MW2_PREMERCS.DLL` | 882,176 bytes | `ab73bc22275a0d6fb48ff41172421148a4cfcb7d1c140928e42de2b069f00fdb` | 1996-07-08 | retail | Left unused as `/MERCS/MW2.DLL` on the Mercenaries disc, and the same file on Mercenaries 1.05 and the Enhanced Direct 3D disc, and in the BattlePack, Ghost Bear's Legacy BattlePack and Titanium releases |
@@ -65,6 +68,7 @@ binaries are written to the build tree's root or the subdirectory given.
 | Target | Compiler | Language | `cl` flags | CRT | Link | Rebuilt as | Identity macros |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `MW2SHELL` | VC++ 4.1 | C++ (C files: no `/GX`) | `/Od /Oi /G5 /Ob1 /GX` | `/MT` (static) | `/DLL` (comparison build adds `/DEBUG /OPT:REF /INCREMENTAL:no`) | `MW2SHELL.dll` | none |
+| `MW2SHELLGBL` | VC++ 4.1 | C++ (C files: no `/GX`) | `/Od /G5 /Ob1 /GX` | `/MT` (static) | `/DLL` (comparison build adds `/DEBUG /OPT:REF /INCREMENTAL:no`) | `MW2SHELL_GBL.dll` | `MW2SHELL_GBL` |
 | `MW2` | VC++ 4.1 | C | `/Od /Oi /G5` | `/MTd` (static debug, predefines `_DEBUG`) | `/DLL /DEBUG /INCREMENTAL:no` | `MW2.dll` | none |
 | `MW2GBL` | VC++ 4.1 | C | `/Od /G5` | `/MTd` (static debug, predefines `_DEBUG`) | `/DLL /DEBUG /OPT:REF /INCREMENTAL:no` (the original: no `/DEBUG`) | `MW2_GBL.dll` | `MW2_GBL` |
 | `MW2PREMERCS` | VC++ 4.1 | C | `/Od /G5` | `/MTd` (static debug, predefines `_DEBUG`) | `/DLL /DEBUG /INCREMENTAL:no` | `MW2_PREMERCS.dll` | `MW2_PREMERCS` |
@@ -84,6 +88,7 @@ functions in the original.
 | Target | `--total` | The game code is everything |
 | --- | --- | --- |
 | `MW2SHELL` | 798 | below the import thunks at `0x100492a2`: Ghidra's 770 functions and the 28 VFX routines it makes no functions of (VFXREND's 25 primitives, which only its table calls, `mul_F30`, `VFX_polygon_clip_XY_and_render` and `VFX_pixel_fade`); every `/Od` prologue there starts one |
+| `MW2SHELLGBL` | 820 | below the import thunks at `0x1004d802`: Ghidra's 792 functions and the 28 VFX routines it makes no functions of (VFXREND's 25 primitives, which only its table calls, `mul_F30`, `VFX_polygon_clip_XY_and_render` and `VFX_pixel_fade`); every `/Od` prologue there starts one |
 | `MW2` | 1560 | before the import thunks at `0x100802f2`, which precede the CRT: Ghidra's 1534 functions and the 26 VFX routines it makes no functions of; every `/Od` prologue there starts one |
 | `MW2GBL` | 1568 | before the import thunks at `0x10080e42`, which precede the CRT: Ghidra's 1541 functions, `GameTickTimerCallback` and the 26 VFX routines it makes no functions of; every `/Od` prologue there starts one |
 | `MW2PREMERCS` | 1667 | before the import thunks at `0x1008aa62`, which precede the CRT: Ghidra's 1640 functions, `GameTickTimerCallback` and the 26 VFX routines it makes no functions of; every `/Od` prologue there starts one |
@@ -104,6 +109,8 @@ with the targets you have:
 targets:
   MW2SHELL:
     path: path/to/MW2SHELL.DLL
+  MW2SHELLGBL:
+    path: path/to/MW2SHELL_GBL.DLL
   MW2:
     path: path/to/MW2.DLL
   MW2GBL:

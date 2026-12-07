@@ -10,6 +10,7 @@
 DECOMP_SIZE_ASSERT(PopupPicture, 0x35c)
 
 // FUNCTION: MW2SHELL 0x10045d60
+// FUNCTION: MW2SHELLGBL 0x1002aad0
 PopupPicture::PopupPicture(
 	undefined* p_data,
 	MechS32 p_size,
@@ -55,6 +56,7 @@ PopupPicture::PopupPicture(
 }
 
 // FUNCTION: MW2SHELL 0x10045f19
+// FUNCTION: MW2SHELLGBL 0x1002ac89
 PopupPicture::~PopupPicture()
 {
 	Hide();
@@ -66,6 +68,7 @@ PopupPicture::~PopupPicture()
 }
 
 // FUNCTION: MW2SHELL 0x10045f69
+// FUNCTION: MW2SHELLGBL 0x1002acd9
 void PopupPicture::Show()
 {
 	if (m_sample && !m_sample->IsPlaying()) {
@@ -79,6 +82,7 @@ void PopupPicture::Show()
 }
 
 // FUNCTION: MW2SHELL 0x1004601c
+// FUNCTION: MW2SHELLGBL 0x1002ad8c
 void PopupPicture::Hide()
 {
 	VFX_pane_copy(&m_savedView, 0, 0, &m_screenView, 0, 0, -1);

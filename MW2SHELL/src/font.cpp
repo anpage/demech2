@@ -8,6 +8,7 @@
 DECOMP_SIZE_ASSERT(Font, 0x414)
 
 // FUNCTION: MW2SHELL 0x10005340
+// FUNCTION: MW2SHELLGBL 0x10023200
 Font::Font(void* p_data, VideoDriver* p_videoDriver)
 {
 	m_videoDriver = p_videoDriver;
@@ -18,12 +19,14 @@ Font::Font(void* p_data, VideoDriver* p_videoDriver)
 
 // Nothing in the shell deletes a Font, so the destructor has no callers.
 // FUNCTION: MW2SHELL 0x10005394
+// FUNCTION: MW2SHELLGBL 0x10023254
 Font::~Font()
 {
 	HeapFree(g_primaryHeap, HEAP_NO_SERIALIZE, m_data);
 }
 
 // FUNCTION: MW2SHELL 0x100053be
+// FUNCTION: MW2SHELLGBL 0x1002327e
 MechS32 Font::GetTextWidth(MechChar* p_text)
 {
 	MechS32 width;
@@ -41,6 +44,7 @@ MechS32 Font::GetTextWidth(MechChar* p_text)
 }
 
 // FUNCTION: MW2SHELL 0x10005424
+// FUNCTION: MW2SHELLGBL 0x100232e4
 MechS32 Font::GetCharacterWidth(MechS32 p_char)
 {
 	return VFX_character_width(m_data, p_char);
@@ -48,6 +52,7 @@ MechS32 Font::GetCharacterWidth(MechS32 p_char)
 
 // Draws p_text and keeps its glyph among the glyphs drawn under the videos.
 // FUNCTION: MW2SHELL 0x1000544e
+// FUNCTION: MW2SHELLGBL 0x1002330e
 TextGlyph* Font::AddText(MechS32 p_left, MechS32 p_top, MechChar* p_text, undefined* p_colors)
 {
 	TextGlyph* glyph;
@@ -64,6 +69,7 @@ TextGlyph* Font::AddText(MechS32 p_left, MechS32 p_top, MechChar* p_text, undefi
 
 // Draws p_text and keeps its glyph among the glyphs drawn over the videos.
 // FUNCTION: MW2SHELL 0x10005522
+// FUNCTION: MW2SHELLGBL 0x100233e2
 TextGlyph* Font::AddOverlayText(MechS32 p_left, MechS32 p_top, MechChar* p_text, undefined* p_colors)
 {
 	TextGlyph* glyph;
@@ -80,6 +86,7 @@ TextGlyph* Font::AddOverlayText(MechS32 p_left, MechS32 p_top, MechChar* p_text,
 
 // Like AddText, but starts typing the text out (TextGlyph::TypeStep) instead of drawing it whole.
 // FUNCTION: MW2SHELL 0x100055f6
+// FUNCTION: MW2SHELLGBL 0x100234b6
 TextGlyph* Font::AddTypedText(MechS32 p_left, MechS32 p_top, MechChar* p_text, undefined* p_colors)
 {
 	TextGlyph* glyph;
@@ -91,12 +98,14 @@ TextGlyph* Font::AddTypedText(MechS32 p_left, MechS32 p_top, MechChar* p_text, u
 }
 
 // FUNCTION: MW2SHELL 0x100056b9
+// FUNCTION: MW2SHELLGBL 0x10023579
 MechS32 Font::DrawString(MechS32 p_left, MechS32 p_top, MechChar* p_text, undefined* p_colors)
 {
 	return m_videoDriver->DrawString(p_left, p_top, m_data, p_text, p_colors);
 }
 
 // FUNCTION: MW2SHELL 0x100056f5
+// FUNCTION: MW2SHELLGBL 0x100235b5
 MechS32 Font::DrawChar(MechS32 p_left, MechS32 p_top, MechS32 p_char, undefined* p_colors)
 {
 	return m_videoDriver->DrawChar(p_left, p_top, m_data, p_char, p_colors);
@@ -104,6 +113,7 @@ MechS32 Font::DrawChar(MechS32 p_left, MechS32 p_top, MechS32 p_char, undefined*
 
 // Text entry: m_typedRight holds the right edge of each typed character, m_typedCount their count.
 // FUNCTION: MW2SHELL 0x10005731
+// FUNCTION: MW2SHELLGBL 0x100235f1
 void Font::TypeKey(MechS32 p_left, MechS32 p_top, MechS32 p_key, undefined* p_colors)
 {
 	MechS32 width;
@@ -162,6 +172,7 @@ void Font::TypeKey(MechS32 p_left, MechS32 p_top, MechS32 p_key, undefined* p_co
 }
 
 // FUNCTION: MW2SHELL 0x10005913
+// FUNCTION: MW2SHELLGBL 0x100237d3
 void Font::ResetTyping()
 {
 	MechS32 i;

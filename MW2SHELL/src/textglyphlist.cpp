@@ -8,12 +8,14 @@
 DECOMP_SIZE_ASSERT(TextGlyphList, 0x04)
 
 // FUNCTION: MW2SHELL 0x1003e100
+// FUNCTION: MW2SHELLGBL 0x10025c80
 TextGlyphList::TextGlyphList()
 {
 	CreateCollection(&m_items, 25, NULL, 4, NULL);
 }
 
 // FUNCTION: MW2SHELL 0x1003e12d
+// FUNCTION: MW2SHELLGBL 0x10025cad
 TextGlyphList::~TextGlyphList()
 {
 	HeapFree(g_primaryHeap, HEAP_NO_SERIALIZE, m_items->m_items);
@@ -21,12 +23,14 @@ TextGlyphList::~TextGlyphList()
 }
 
 // FUNCTION: MW2SHELL 0x1003e171
+// FUNCTION: MW2SHELLGBL 0x10025cf1
 void TextGlyphList::Add(TextGlyph* p_item)
 {
 	ExpandCollection(m_items, p_item);
 }
 
 // FUNCTION: MW2SHELL 0x1003e19b
+// FUNCTION: MW2SHELLGBL 0x10025d1b
 void TextGlyphList::Remove(TextGlyph* p_item)
 {
 	MechS32 index;
@@ -38,6 +42,7 @@ void TextGlyphList::Remove(TextGlyph* p_item)
 }
 
 // FUNCTION: MW2SHELL 0x1003e1e6
+// FUNCTION: MW2SHELLGBL 0x10025d66
 void TextGlyphList::Clear(MechU8 p_delete)
 {
 	TextGlyph* item;
@@ -56,6 +61,7 @@ void TextGlyphList::Clear(MechU8 p_delete)
 }
 
 // FUNCTION: MW2SHELL 0x1003e286
+// FUNCTION: MW2SHELLGBL 0x10025e06
 void TextGlyphList::DrawAll()
 {
 	MechS32 i;

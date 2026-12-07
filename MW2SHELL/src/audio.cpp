@@ -21,6 +21,7 @@ DECOMP_SIZE_ASSERT(AudioSubsystem, 0x15)
 DECOMP_SIZE_ASSERT(AudioSample, 0x2c)
 
 // FUNCTION: MW2SHELL 0x1003ceb0
+// FUNCTION: MW2SHELLGBL 0x10043c10
 AudioSubsystem::AudioSubsystem()
 {
 	m_currentMidiSequence = NULL;
@@ -43,6 +44,7 @@ AudioSubsystem::AudioSubsystem()
 }
 
 // FUNCTION: MW2SHELL 0x1003cf5d
+// FUNCTION: MW2SHELLGBL 0x10043cbd
 AudioSubsystem::~AudioSubsystem()
 {
 	if (m_milesStarted == 1) {
@@ -51,6 +53,7 @@ AudioSubsystem::~AudioSubsystem()
 }
 
 // FUNCTION: MW2SHELL 0x1003cf89
+// FUNCTION: MW2SHELLGBL 0x10043ce9
 HDIGDRIVER AudioSubsystem::GetDigitalDriver()
 {
 	PCMWAVEFORMAT format;
@@ -78,6 +81,7 @@ HDIGDRIVER AudioSubsystem::GetDigitalDriver()
 }
 
 // FUNCTION: MW2SHELL 0x1003d032
+// FUNCTION: MW2SHELLGBL 0x10043d92
 void AudioSubsystem::CloseDigitalDriver()
 {
 	if (m_digitalDriver) {
@@ -88,6 +92,7 @@ void AudioSubsystem::CloseDigitalDriver()
 }
 
 // FUNCTION: MW2SHELL 0x1003d06c
+// FUNCTION: MW2SHELLGBL 0x10043dcc
 undefined AudioSubsystem::IsAnySamplePlaying()
 {
 	if (!m_digitalDriver) {
@@ -102,6 +107,7 @@ undefined AudioSubsystem::IsAnySamplePlaying()
 }
 
 // FUNCTION: MW2SHELL 0x1003d0b4
+// FUNCTION: MW2SHELLGBL 0x10043e14
 undefined AudioSubsystem::IsAnySequencePlaying()
 {
 	if (!m_midiDriver) {
@@ -116,6 +122,7 @@ undefined AudioSubsystem::IsAnySequencePlaying()
 }
 
 // FUNCTION: MW2SHELL 0x1003d0fc
+// FUNCTION: MW2SHELLGBL 0x10043e5c
 void AudioSubsystem::ApplyMidiVolume()
 {
 	if (m_currentMidiSequence) {
@@ -124,18 +131,21 @@ void AudioSubsystem::ApplyMidiVolume()
 }
 
 // FUNCTION: MW2SHELL 0x1003d12a
+// FUNCTION: MW2SHELLGBL 0x10043e8a
 MechS32 AudioSubsystem::GetMidiVolume()
 {
 	return g_soundConfig.m_midiVolume;
 }
 
 // FUNCTION: MW2SHELL 0x1003d145
+// FUNCTION: MW2SHELLGBL 0x10043ea5
 MechS32 AudioSubsystem::GetEffectsVolume()
 {
 	return g_soundConfig.m_effectsVolume;
 }
 
 // FUNCTION: MW2SHELL 0x1003d160
+// FUNCTION: MW2SHELLGBL 0x10043ec0
 void AudioSubsystem::StopMidiSequence()
 {
 	if (m_currentMidiSequence) {
@@ -145,6 +155,7 @@ void AudioSubsystem::StopMidiSequence()
 }
 
 // FUNCTION: MW2SHELL 0x1003d198
+// FUNCTION: MW2SHELLGBL 0x10043ef8
 MidiSequence::MidiSequence(AudioSubsystem* p_subsystem, void* p_data, undefined4 p_size)
 {
 	MechS32 sequenceNum;
@@ -174,6 +185,7 @@ MidiSequence::MidiSequence(AudioSubsystem* p_subsystem, void* p_data, undefined4
 }
 
 // FUNCTION: MW2SHELL 0x1003d25c
+// FUNCTION: MW2SHELLGBL 0x10043fbc
 void MidiSequence::SetLoopCount(MechS32 p_loopCount)
 {
 	m_loopCount = p_loopCount;
@@ -183,6 +195,7 @@ void MidiSequence::SetLoopCount(MechS32 p_loopCount)
 }
 
 // FUNCTION: MW2SHELL 0x1003d29e
+// FUNCTION: MW2SHELLGBL 0x10043ffe
 MidiSequence::~MidiSequence()
 {
 	if (m_sequence) {
@@ -194,6 +207,7 @@ MidiSequence::~MidiSequence()
 }
 
 // FUNCTION: MW2SHELL 0x1003d2f7
+// FUNCTION: MW2SHELLGBL 0x10044057
 void MidiSequence::Start()
 {
 	if (m_sequence) {
@@ -204,6 +218,7 @@ void MidiSequence::Start()
 }
 
 // FUNCTION: MW2SHELL 0x1003d341
+// FUNCTION: MW2SHELLGBL 0x100440a1
 void MidiSequence::Stop()
 {
 	if (m_sequence) {
@@ -212,6 +227,7 @@ void MidiSequence::Stop()
 }
 
 // FUNCTION: MW2SHELL 0x1003d371
+// FUNCTION: MW2SHELLGBL 0x100440d1
 void MidiSequence::SetVolume(MechS32 p_volume)
 {
 	m_volume = p_volume;
@@ -221,18 +237,21 @@ void MidiSequence::SetVolume(MechS32 p_volume)
 }
 
 // FUNCTION: MW2SHELL 0x1003d3d4
+// FUNCTION: MW2SHELLGBL 0x10044134
 undefined MidiSequence::IsAnySequencePlaying()
 {
 	return m_subsystem->IsAnySequencePlaying();
 }
 
 // FUNCTION: MW2SHELL 0x1003d3f4
+// FUNCTION: MW2SHELLGBL 0x10044154
 void MidiSequence::ApplyCurrentVolume()
 {
 	SetVolume(m_volume);
 }
 
 // FUNCTION: MW2SHELL 0x1003d419
+// FUNCTION: MW2SHELLGBL 0x10044179
 AudioSample::AudioSample(AudioSubsystem* p_subsystem, void* p_data, undefined4 p_size)
 {
 	m_subsystem = p_subsystem;
@@ -261,6 +280,7 @@ AudioSample::AudioSample(AudioSubsystem* p_subsystem, void* p_data, undefined4 p
 }
 
 // FUNCTION: MW2SHELL 0x1003d50f
+// FUNCTION: MW2SHELLGBL 0x1004426f
 AudioSample::~AudioSample()
 {
 	if (m_sample) {
@@ -271,6 +291,7 @@ AudioSample::~AudioSample()
 }
 
 // FUNCTION: MW2SHELL 0x1003d561
+// FUNCTION: MW2SHELLGBL 0x100442c1
 void AudioSample::SetFade(MechS32 p_initFadeRate, MechS32 p_maxFade, MechS32 p_startVolume, MechS32 p_endVolume)
 {
 	if (!m_sample) {
@@ -285,6 +306,7 @@ void AudioSample::SetFade(MechS32 p_initFadeRate, MechS32 p_maxFade, MechS32 p_s
 }
 
 // FUNCTION: MW2SHELL 0x1003d5ca
+// FUNCTION: MW2SHELLGBL 0x1004432a
 void AudioSample::DoFade()
 {
 	if (!m_sample) {
@@ -318,6 +340,7 @@ void AudioSample::DoFade()
 }
 
 // FUNCTION: MW2SHELL 0x1003d67f
+// FUNCTION: MW2SHELLGBL 0x100443df
 void AudioSample::EnableLoop()
 {
 	if (m_sample) {
@@ -327,6 +350,7 @@ void AudioSample::EnableLoop()
 }
 
 // FUNCTION: MW2SHELL 0x1003d6bb
+// FUNCTION: MW2SHELLGBL 0x1004441b
 void AudioSample::Start()
 {
 	if (m_sample) {
@@ -337,6 +361,7 @@ void AudioSample::Start()
 }
 
 // FUNCTION: MW2SHELL 0x1003d709
+// FUNCTION: MW2SHELLGBL 0x10044469
 void AudioSample::PlayAndWait()
 {
 	if (m_sample) {
@@ -347,6 +372,7 @@ void AudioSample::PlayAndWait()
 }
 
 // FUNCTION: MW2SHELL 0x1003d74e
+// FUNCTION: MW2SHELLGBL 0x100444ae
 void AudioSample::Stop()
 {
 	if (m_sample) {
@@ -355,6 +381,7 @@ void AudioSample::Stop()
 }
 
 // FUNCTION: MW2SHELL 0x1003d77e
+// FUNCTION: MW2SHELLGBL 0x100444de
 undefined AudioSample::IsPlaying()
 {
 	if (m_sample && AIL_sample_status(m_sample) == SMP_PLAYING) {
@@ -365,6 +392,7 @@ undefined AudioSample::IsPlaying()
 }
 
 // FUNCTION: MW2SHELL 0x1003d7c0
+// FUNCTION: MW2SHELLGBL 0x10044520
 void AudioSample::SetVolume(MechS32 p_volume)
 {
 	if (m_sample) {
@@ -383,6 +411,7 @@ void AudioSample::SetVolume(MechS32 p_volume)
 }
 
 // FUNCTION: MW2SHELL 0x1003d842
+// FUNCTION: MW2SHELLGBL 0x100445a2
 void AudioSample::SetLoopCount(MechS32 p_loopCount)
 {
 	m_loopCount = p_loopCount;
@@ -394,6 +423,7 @@ void AudioSample::SetLoopCount(MechS32 p_loopCount)
 // Allocates a Miles sample for streaming stereo or mono, 16-bit (p_wide) or 8-bit samples, with two buffers of at least
 // p_size samples. Without a digital driver, a sample or the buffers, it stays silent.
 // FUNCTION: MW2SHELL 0x1003d884
+// FUNCTION: MW2SHELLGBL 0x100445e4
 VideoSound::VideoSound(AudioSubsystem* p_subsystem, MechS32 p_stereo, MechS32 p_wide, MechS32 p_size)
 {
 	MechS32 minimum;
@@ -460,6 +490,7 @@ VideoSound::VideoSound(AudioSubsystem* p_subsystem, MechS32 p_stereo, MechS32 p_
 }
 
 // FUNCTION: MW2SHELL 0x1003da54
+// FUNCTION: MW2SHELLGBL 0x100447b4
 VideoSound::~VideoSound()
 {
 	if (m_sample != NULL) {
@@ -475,6 +506,7 @@ VideoSound::~VideoSound()
 }
 
 // FUNCTION: MW2SHELL 0x1003dad5
+// FUNCTION: MW2SHELLGBL 0x10044835
 undefined4 VideoSound::IsBufferReady()
 {
 	if (m_sample) {
@@ -490,6 +522,7 @@ undefined4 VideoSound::IsBufferReady()
 }
 
 // FUNCTION: MW2SHELL 0x1003db31
+// FUNCTION: MW2SHELLGBL 0x10044891
 void* VideoSound::GetReadyBuffer()
 {
 	if (m_sample) {
@@ -505,6 +538,7 @@ void* VideoSound::GetReadyBuffer()
 }
 
 // FUNCTION: MW2SHELL 0x1003db95
+// FUNCTION: MW2SHELLGBL 0x100448f5
 void VideoSound::LoadBuffer(void* p_buffer, MechU32 p_size)
 {
 	// The two adjacent buffer fields are selected by Miles' ready-buffer index.

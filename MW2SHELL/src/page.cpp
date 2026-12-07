@@ -19,25 +19,31 @@ DECOMP_SIZE_ASSERT(Page::Link, 0x14)
 
 // Set by a \A escape and never read.
 // GLOBAL: MW2SHELL 0x10071180
+// GLOBAL: MW2SHELLGBL 0x1006b740
 MechU8 g_pageLinkRead = FALSE;
 
 // A \B or \G escape was read: the next ReadToken passes it on to the glyph as a word.
 // GLOBAL: MW2SHELL 0x10071184
+// GLOBAL: MW2SHELLGBL 0x1006b744
 MechU8 g_pageBackUpPending = FALSE;
 
 // GLOBAL: MW2SHELL 0x10071188
+// GLOBAL: MW2SHELLGBL 0x1006b748
 MechU8 g_pageGoToPending = FALSE;
 
 // Layout's word, line and scratch buffers.
 // GLOBAL: MW2SHELL 0x10093a78
+// GLOBAL: MW2SHELLGBL 0x10094368
 MechChar g_pageWord[0x400];
 
 // GLOBAL: MW2SHELL 0x10093e78
+// GLOBAL: MW2SHELLGBL 0x10094768
 MechChar g_pageLine[0x400];
 
 // 0x400 bytes: the Matrox edition's shell has g_pageWord right after them (1.1 has 0x58 more
 // bytes before the next object's data).
 // GLOBAL: MW2SHELL 0x10094278
+// GLOBAL: MW2SHELLGBL 0x10094b68
 MechChar g_pageTemp[0x400];
 
 // Records the area of the link word just placed. Layout does this in three places.
@@ -113,6 +119,7 @@ Page::Page(
 
 // Returns the number of spaces skipped.
 // FUNCTION: MW2SHELL 0x10044a44
+// FUNCTION: MW2SHELLGBL 0x1002af7e
 MechS32 Page::SkipSpaces(MechChar* p_text, MechS32* p_pos, MechS32 p_end)
 {
 	MechS32 count;
@@ -128,6 +135,7 @@ MechS32 Page::SkipSpaces(MechChar* p_text, MechS32* p_pos, MechS32 p_end)
 
 // Reads the next word or escape code at *p_pos into p_word and returns its c_token kind.
 // FUNCTION: MW2SHELL 0x10044a96
+// FUNCTION: MW2SHELLGBL 0x1002afd0
 MechS32 Page::ReadToken(
 	MechChar* p_text,
 	MechChar* p_word,
@@ -258,6 +266,7 @@ nextChar:
 // Moves down a line and turns p_line into a glyph, then starts the next line with p_word.
 // Returns the width of the new line.
 // FUNCTION: MW2SHELL 0x10044f3b
+// FUNCTION: MW2SHELLGBL 0x1002b45a
 MechS32 Page::FlushLine(MechChar* p_line, MechChar* p_word)
 {
 	m_top += m_lineHeight;
@@ -277,6 +286,7 @@ MechS32 Page::FlushLine(MechChar* p_line, MechChar* p_word)
 
 // Returns the width p_word adds, measuring it unless p_width gives it.
 // FUNCTION: MW2SHELL 0x10045005
+// FUNCTION: MW2SHELLGBL 0x1002b4f4
 MechS32 Page::AppendWord(MechChar* p_line, MechChar* p_word, MechS32 p_width)
 {
 	strcat(p_line, p_word);
@@ -290,6 +300,7 @@ MechS32 Page::AppendWord(MechChar* p_line, MechChar* p_word, MechS32 p_width)
 // Lays out p_text until the page is full or a \S code. Returns where the next page starts, or
 // NULL at the end of the text.
 // FUNCTION: MW2SHELL 0x1004506f
+// FUNCTION: MW2SHELLGBL 0x1002b53d
 MechChar* Page::Layout(MechChar* p_text)
 {
 	MechS32 offset;
@@ -427,6 +438,7 @@ MechChar* Page::Layout(MechChar* p_text)
 }
 
 // FUNCTION: MW2SHELL 0x10045844
+// FUNCTION: MW2SHELLGBL 0x1002bc15
 void Page::AddGlyph(MechChar* p_text, MechS32 p_left, MechS32 p_top)
 {
 	TextGlyph* glyph;
@@ -436,6 +448,7 @@ void Page::AddGlyph(MechChar* p_text, MechS32 p_left, MechS32 p_top)
 }
 
 // FUNCTION: MW2SHELL 0x100458ff
+// FUNCTION: MW2SHELLGBL 0x1002bcd0
 void Page::Show()
 {
 	TextGlyph* glyph;
@@ -477,6 +490,7 @@ void Page::Restart()
 
 // Advances the first glyph that is still typing; once all are done, stops the sound.
 // FUNCTION: MW2SHELL 0x10045a2b
+// FUNCTION: MW2SHELLGBL 0x1002be09
 void Page::TypeStep()
 {
 	TextGlyph* glyph;
@@ -496,6 +510,7 @@ void Page::TypeStep()
 }
 
 // FUNCTION: MW2SHELL 0x10045ab0
+// FUNCTION: MW2SHELLGBL 0x1002be8e
 void Page::Hide()
 {
 	TextGlyph* glyph;
@@ -516,6 +531,7 @@ void Page::Hide()
 }
 
 // FUNCTION: MW2SHELL 0x10045b38
+// FUNCTION: MW2SHELLGBL 0x1002bf16
 void Page::SetBanner(undefined* p_data, MechS32 p_size)
 {
 	m_banner = new PopupPicture(p_data, p_size, m_videoDriver, 0, 0, m_sample);

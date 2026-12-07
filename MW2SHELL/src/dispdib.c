@@ -33,30 +33,39 @@ enum DispDibDrawFlags {
 };
 
 // GLOBAL: MW2SHELL 0x10066b18
+// GLOBAL: MW2SHELLGBL 0x1006dc30
 HWND g_dispDibWindow = NULL;
 
 // GLOBAL: MW2SHELL 0x10066b1c
+// GLOBAL: MW2SHELLGBL 0x1006dc34
 HDC g_dispDibWindowDc = NULL;
 
 // GLOBAL: MW2SHELL 0x10066b20
+// GLOBAL: MW2SHELLGBL 0x1006dc38
 HDC g_dispDibDc = NULL;
 
 // GLOBAL: MW2SHELL 0x10066b24
+// GLOBAL: MW2SHELLGBL 0x1006dc3c
 HDC g_dispDibStretchDc = NULL;
 
 // GLOBAL: MW2SHELL 0x10066b28
+// GLOBAL: MW2SHELLGBL 0x1006dc40
 HBITMAP g_dispDibBitmap = NULL;
 
 // GLOBAL: MW2SHELL 0x10066b2c
+// GLOBAL: MW2SHELLGBL 0x1006dc44
 HBITMAP g_dispDibStretchBitmap = NULL;
 
 // GLOBAL: MW2SHELL 0x10066b30
+// GLOBAL: MW2SHELLGBL 0x1006dc48
 undefined* g_dispDibStretchBits = NULL;
 
 // GLOBAL: MW2SHELL 0x10066b34
+// GLOBAL: MW2SHELLGBL 0x1006dc4c
 MechS32 g_dispDibInitialized = FALSE;
 
 // GLOBAL: MW2SHELL 0x10066b38
+// GLOBAL: MW2SHELLGBL 0x1006dc50
 DisplayBackend g_dispDibBackend = {
 	c_displayBackendDisplayDib,
 	c_windowModeFullscreen,
@@ -71,10 +80,12 @@ DisplayBackend g_dispDibBackend = {
 };
 
 // GLOBAL: MW2SHELL 0x10066b60
+// GLOBAL: MW2SHELLGBL 0x1006dc78
 RefreshMode g_dispDibRefreshMode =
 	{4, c_displayBackendDisplayDib, 1, 0, DispDibBegin, DispDibEnd, DispDibFlip, DispDibBlitRect, DispDibStretchBlit};
 
 // GLOBAL: MW2SHELL 0x1009675c
+// GLOBAL: MW2SHELLGBL 0x100a3d00
 MechU32 g_dispDibResult;
 
 // Empty and never called: there is nothing to name it after.
@@ -85,6 +96,7 @@ void FUN_1002ee30()
 }
 
 // FUNCTION: MW2SHELL 0x1002ee40
+// FUNCTION: MW2SHELLGBL 0x100302a0
 MechS32 DispDibBegin(WINDOW* p_buffer, MechS32 p_width, MechS32 p_height)
 {
 	if (p_width != 320 || p_height != 200) {
@@ -186,6 +198,7 @@ MechS32 DispDibBegin(WINDOW* p_buffer, MechS32 p_width, MechS32 p_height)
 }
 
 // FUNCTION: MW2SHELL 0x1002f1fb
+// FUNCTION: MW2SHELLGBL 0x1003065b
 MechS32 DispDibEnd()
 {
 	MechS32 result;
@@ -214,6 +227,7 @@ MechS32 DispDibEnd()
 }
 
 // FUNCTION: MW2SHELL 0x1002f2f5
+// FUNCTION: MW2SHELLGBL 0x10030755
 MechS32 DispDibFlip()
 {
 	g_dispDibResult = DisplayDibWindowDraw(g_dispDibWindow, c_dispDibDrawFlags, g_dibBits, g_refreshModePixelCount);
@@ -227,6 +241,7 @@ MechS32 DispDibFlip()
 
 // DisplayDib can't draw part of the screen: the rectangle is ignored and the whole frame drawn.
 // FUNCTION: MW2SHELL 0x1002f395
+// FUNCTION: MW2SHELLGBL 0x100307f5
 MechS32 DispDibBlitRect(MechS32 p_left, MechS32 p_top, MechS32 p_right, MechS32 p_bottom)
 {
 	g_dispDibResult = DisplayDibWindowDraw(g_dispDibWindow, c_dispDibDrawFlags, g_dibBits, g_refreshModePixelCount);
@@ -239,6 +254,7 @@ MechS32 DispDibBlitRect(MechS32 p_left, MechS32 p_top, MechS32 p_right, MechS32 
 }
 
 // FUNCTION: MW2SHELL 0x1002f435
+// FUNCTION: MW2SHELLGBL 0x10030895
 MechS32 DispDibStretchBlit(MechS32 p_left, MechS32 p_top, MechS32 p_right, MechS32 p_bottom)
 {
 	g_dispDibResult = StretchBlt(
@@ -270,6 +286,7 @@ MechS32 DispDibStretchBlit(MechS32 p_left, MechS32 p_top, MechS32 p_right, MechS
 }
 
 // FUNCTION: MW2SHELL 0x1002f544
+// FUNCTION: MW2SHELLGBL 0x100309a4
 MechS32 DispDibAcquireFramebuffer()
 {
 	g_refreshModeBuffer->m_buffer = g_dibBits;
@@ -277,6 +294,7 @@ MechS32 DispDibAcquireFramebuffer()
 }
 
 // FUNCTION: MW2SHELL 0x1002f563
+// FUNCTION: MW2SHELLGBL 0x100309c3
 MechS32 DispDibSetPalette(MechS32 p_first, MechS32 p_count, PaletteColor* p_palette, MechS32 p_allColors)
 {
 	MechS32 i;
@@ -306,6 +324,7 @@ MechS32 DispDibSetPalette(MechS32 p_first, MechS32 p_count, PaletteColor* p_pale
 }
 
 // FUNCTION: MW2SHELL 0x1002f6fd
+// FUNCTION: MW2SHELLGBL 0x10030b5d
 MechS32 DispDibSetPaletteWithBrightness(PaletteColor* p_palette)
 {
 	MechS32 i;
@@ -333,6 +352,7 @@ MechS32 DispDibSetPaletteWithBrightness(PaletteColor* p_palette)
 
 // Fades from the current palette to p_palette in p_steps steps of 16 ms, at 8 bits per component.
 // FUNCTION: MW2SHELL 0x1002f859
+// FUNCTION: MW2SHELLGBL 0x10030cb9
 MechS32 DispDibBlendPalettes(PaletteColor* p_palette, MechS32 p_steps)
 {
 	MechS32 i;

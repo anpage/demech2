@@ -48,6 +48,32 @@ typedef char MechChar;
 #define MECH_PTR_TO_S32(p_pointer) ((MechS32) (MECH_INTPTR) (p_pointer))
 #define MECH_S32_TO_PTR(p_value) ((void*) (MECH_INTPTR) (p_value))
 
+/* The shell's editions. The build defines MW2SHELL_GBL for Ghost Bear's Legacy's shell (linked
+   1996-06-21), which is 31st Century Combat's 1.1 shell sixteen weeks earlier with the expansion's
+   screens; nothing for the 1.1 shell. As for the simulator below, the code tests features, named
+   for what they do, and the identity where a whole screen is one game's. */
+#ifdef MW2SHELL_GBL
+/* A mech carries up to 14 weapons (MekVariant::m_weapons), where 31st Century Combat's has 10 */
+#define MW2SHELL_VARIANT_WEAPONS 14
+/* A star's mech has room for a 44-byte pilot name (StarMech::m_pilot), where 31st Century Combat's has 16 */
+#define MW2SHELL_STAR_PILOT_SIZE 0x2c
+/* The mech bay offers 29 chassis (g_chassisCount), where 31st Century Combat's offers 15 */
+#define MW2SHELL_CHASSIS_COUNT 29
+/* VFX as released (unaligned fills and runs, word-wise character copies), where the 1.1 shell's is
+   modified; the assembly gets it from cmake/editions.cmake */
+#define MW2_VFX_STOCK
+/* VFXA's VFX_lookaside_write, which sets one lookaside entry (cmake/editions.cmake) */
+#define MW2_VFX_LOOKASIDE_WRITE
+/* VFX3D's VFX_flat_polygon fills its spans with the destination aligned, as the 1.1 shell's modified
+   VFX does (cmake/editions.cmake) */
+#define MW2_VFX3D_ALIGNED_FILL
+#endif
+#ifndef MW2SHELL_VARIANT_WEAPONS
+#define MW2SHELL_VARIANT_WEAPONS 10
+#define MW2SHELL_STAR_PILOT_SIZE 0x10
+#define MW2SHELL_CHASSIS_COUNT 15
+#endif
+
 /* The simulator's editions and their features. The build defines an edition's identity: nothing
    for 1.1, MW2_ACCEL for the accelerated (3D-card) editions, which share the Matrox edition's
    changes to 1.1, and with it MW2_MATROX (the Matrox Mystique edition), MW2_3DFX (the 3Dfx

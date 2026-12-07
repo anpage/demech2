@@ -17,3 +17,8 @@ MW2S3 order 0x1001b090  # SetMidiVolume: the original keeps AIL_set_sequence_vol
 MW2POWERVR order 0x1002c820  # StopMidiSequences: the original keeps AIL_sequence_status in a register, the build AIL_release_sequence_handle (the witness's padding gives the original's)
 MW2POWERVR order 0x1002c890  # PauseMidiSequences: the original keeps AIL_sequence_status in a register, the build AIL_stop_sequence
 MW2POWERVR order 0x1002c8e0  # ResumeMidiSequences: the original keeps AIL_sequence_status in a register, the build AIL_resume_sequence
+
+# Ghost Bear's Legacy's shell, built from the 1.1 shell's code where its own isn't decompiled yet:
+# its joystick probe (JoystickOpenDevice) and palette code (GdiRealizePalette) are earlier versions.
+MW2SHELLGBL extra winmm.dll!joyGetPos  # the original's JoystickOpenDevice (0x10024eba) differs from 1.1's, which the build compiles
+MW2SHELLGBL extra gdi32.dll!SetSystemPaletteUse  # the original's GdiRealizePalette (0x10042b1d) differs from 1.1's, which the build compiles
