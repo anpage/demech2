@@ -989,3 +989,22 @@ void CloseMenuFunction()
 		g_menuFunction(FALSE);
 	}
 }
+
+#ifdef MW2SHELL_CHEAT_CALLSIGNS
+// Decodes the cheat callsigns in place.
+// FUNCTION: MW2SHELLGBL 0x10046f61
+void DecodeCheatCallsigns()
+{
+	MechS32 j;
+	MechS32 i;
+	MechS32 length;
+
+	for (i = 0; i < 8; i++) {
+		length = strlen(g_cheatCallsigns[i]);
+		for (j = 0; j < length; j++) {
+			g_cheatCallsigns[i][j] ^= 7;
+			g_cheatCallsigns[i][j] = toupper(g_cheatCallsigns[i][j]);
+		}
+	}
+}
+#endif

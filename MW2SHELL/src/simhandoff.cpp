@@ -24,6 +24,24 @@ MechChar g_missionName[0x10] = "xxxxxxxx.xxx";
 // GLOBAL: MW2SHELLGBL 0x100919d0
 SimHandoffState g_simHandoff;
 
+#ifdef MW2SHELL_CHEAT_CALLSIGNS
+// Set by the third cheat callsign; WriteSimHandoff reads it.
+// GLOBAL: MW2SHELLGBL 0x10067d10
+MechS32 g_unk0x10067d10 = 0;
+
+// FUNCTION: MW2SHELLGBL 0x10022f40
+void FUN_10022f40()
+{
+	g_unk0x10067d10 = 1;
+}
+
+// FUNCTION: MW2SHELLGBL 0x10022f5a
+void FUN_10022f5a()
+{
+	g_unk0x10067d10 = 0;
+}
+#endif
+
 // Reads the shell's state back from mw2prm.cfg after a mission. With p_fromSim, posts the saved
 // message to the shell window; otherwise it returns to the campaign's start (2, no pilot, no
 // scenario).

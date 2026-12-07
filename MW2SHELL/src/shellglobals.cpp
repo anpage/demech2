@@ -215,5 +215,14 @@ SoundConfig g_soundConfig = {0x10000, 0x10000, 0x10000, 0x10000, 0xf, 1, 1, 1, 1
 // GLOBAL: MW2SHELLGBL 0x1006bc88
 DifficultyConfig g_difficultyConfig = {0, 0, 1, 1, 1, 1, {0, 0, 0, 1}};
 
+#ifdef MW2SHELL_CHEAT_CALLSIGNS
+// The callsigns that cheat, each character XORed with 7 until DecodeCheatCallsigns runs. Nothing
+// reads the ninth entry.
+// GLOBAL: MW2SHELLGBL 0x1006bca0
+MechChar* g_cheatCallsigns[9] =
+	{"CHHJTCF", "KHQBDUFAS", "UQPNICHP", "NJJHUSFK", "SHKLBNI", "PNCHP", "KNSSKB@R^", "SOBPFSDOBU"};
+#endif
+
 // GLOBAL: MW2SHELL 0x100946d0
+// GLOBAL: MW2SHELLGBL 0x10094fc0
 PilotRecord g_pilotRoster[20];

@@ -18,4 +18,8 @@ void HideFields(ScreenField* p_tabs);
 ScreenField* FindFieldAt(ScreenField* p_tabs, MechS32 p_x, MechS32 p_y);
 void DrawMechBay(TMPackDataBase* p_database, MechS32 p_campaign, WPARAM p_wParam);
 
+#ifdef MW2SHELL_CHEAT_CALLSIGNS
+void SwitchCheat(MechS32 p_cheat, MechS32 p_on);
+#endif
+
 #endif // MECHBAY_H

@@ -52,6 +52,7 @@ MechChar g_rosterFieldText[0x100];
 PilotRecord* g_rosterPilots[10];
 
 // FUNCTION: MW2SHELL 0x10014b60
+// FUNCTION: MW2SHELLGBL 0x1004c4a0
 void ShowPilotCallsigns()
 {
 	PilotRecord* pilot;
@@ -73,6 +74,7 @@ void ShowPilotCallsigns()
 }
 
 // FUNCTION: MW2SHELL 0x10014c1e
+// FUNCTION: MW2SHELLGBL 0x1004c567
 void HidePilotCallsigns()
 {
 	PilotRecord* pilot;
@@ -88,10 +90,27 @@ void HidePilotCallsigns()
 }
 
 // FUNCTION: MW2SHELL 0x10014caa
+// FUNCTION: MW2SHELLGBL 0x1004c5fc
 void ClearPilot(PilotRecord* p_pilot)
 {
 	p_pilot->m_inUse = 0;
+#ifdef MW2SHELL_PILOT_STAR
+	p_pilot->m_active = 0;
+	p_pilot->m_mission = 0;
+	p_pilot->m_rank = 0;
+	p_pilot->m_honor = 0;
+	p_pilot->m_kills = 0;
+	p_pilot->m_hits = 0;
+	p_pilot->m_shotsFired = 0;
+	p_pilot->m_unk0x24 = 0;
+	p_pilot->m_unk0x48 = 0;
+	p_pilot->m_unk0x50 = 0;
+	p_pilot->m_unk0x1fc = 0;
 	strcpy(p_pilot->m_callsign, "");
+	strcpy(p_pilot->m_baseCallsign, "");
+#else
+	strcpy(p_pilot->m_callsign, "");
+#endif
 	if (p_pilot->m_glyph) {
 		delete p_pilot->m_glyph;
 		p_pilot->m_glyph = NULL;

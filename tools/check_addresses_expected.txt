@@ -249,7 +249,6 @@ MW2SHELLGBL g_starSizeLine  # not yet checked
 MW2SHELLGBL g_tonnageLine  # not yet checked
 MW2SHELLGBL g_starMassLine  # not yet checked
 MW2SHELLGBL g_starTipShown  # not yet checked
-MW2SHELLGBL g_variant  # not yet checked
 MW2SHELLGBL g_engines  # not yet checked
 MW2SHELLGBL g_weapons  # not yet checked
 MW2SHELLGBL g_mechChassis  # not yet checked
@@ -532,7 +531,6 @@ MW2SHELLGBL g_briefingMessage  # not yet checked
 MW2SHELLGBL g_briefingLines  # not yet checked
 MW2SHELLGBL g_readyRoomMessage  # not yet checked
 MW2SHELLGBL g_readyRoomMenu  # not yet checked
-MW2SHELLGBL g_pilotRoster  # not yet checked
 MW2SHELLGBL g_pilotBeforeMission  # not yet checked
 MW2SHELLGBL g_debriefText  # not yet checked
 MW2SHELLGBL g_missionResults  # not yet checked

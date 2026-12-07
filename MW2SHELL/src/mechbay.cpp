@@ -206,6 +206,15 @@ MechS32 PlayVideo(
 	MechU32 p_unk0x14
 );
 
+#ifdef MW2SHELL_CHEAT_CALLSIGNS
+// The two cheats a callsign switches on (SwitchCheat's 0x80 and 0x81).
+// GLOBAL: MW2SHELLGBL 0x1006f4c0
+MechS32 g_unk0x1006f4c0 = 0;
+
+// GLOBAL: MW2SHELLGBL 0x1006f4c4
+MechS32 g_unk0x1006f4c4 = 0;
+#endif
+
 // GLOBAL: MW2SHELL 0x1005c438
 // GLOBAL: MW2SHELLGBL 0x1006f648
 Equipment g_equipment[23] = {
@@ -249,6 +258,7 @@ InternalStructure g_internalStructure[19] = {
 };
 
 // GLOBAL: MW2SHELL 0x1005c640
+// GLOBAL: MW2SHELLGBL 0x1006f850
 MekVariant g_variant = {0};
 
 // The variant LoadMekFile replaced.
@@ -515,6 +525,25 @@ MechChar g_mekPath[0x20];
 // GLOBAL: MW2SHELL 0x1007cc80
 // GLOBAL: MW2SHELLGBL 0x100a2f08
 MechS32 g_selectedVariant;
+
+#ifdef MW2SHELL_CHEAT_CALLSIGNS
+// FUNCTION: MW2SHELLGBL 0x1003b0d0
+void SwitchCheat(MechS32 p_cheat, MechS32 p_on)
+{
+	switch (p_cheat) {
+	case 0x80:
+		g_unk0x1006f4c0 = p_on;
+		break;
+	case 0x81:
+		g_unk0x1006f4c4 = p_on;
+		break;
+	default:
+		fprintf(stdout, "SWITCH CHEAT error unknown cheat\n");
+		fflush(stdout);
+		break;
+	}
+}
+#endif
 
 // FUNCTION: MW2SHELL 0x10007850
 // FUNCTION: MW2SHELLGBL 0x1003b158

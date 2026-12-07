@@ -57,6 +57,12 @@ typedef char MechChar;
 #define MW2SHELL_VARIANT_WEAPONS 14
 /* A star's mech has room for a 44-byte pilot name (StarMech::m_pilot), where 31st Century Combat's has 16 */
 #define MW2SHELL_STAR_PILOT_SIZE 0x2c
+/* A pilot's record keeps the callsign as typed, three counters, the pilot's star and one more word, and
+   is 0x204 bytes (PilotRecord), where 31st Century Combat's is 0x3c */
+#define MW2SHELL_PILOT_STAR
+/* Callsigns that cheat: a table of eight, XORed with 7 until ShellMain decodes them, which the roster,
+   the briefing and the debriefing compare a pilot's callsign with (g_cheatCallsigns, SwitchCheat) */
+#define MW2SHELL_CHEAT_CALLSIGNS
 /* The mech bay offers 29 chassis (g_chassisCount), where 31st Century Combat's offers 15 */
 #define MW2SHELL_CHASSIS_COUNT 29
 /* VFX as released (unaligned fills and runs, word-wise character copies), where the 1.1 shell's is
