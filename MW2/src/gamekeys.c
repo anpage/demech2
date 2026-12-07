@@ -85,6 +85,17 @@ MechS32 g_speechFlushTime = 0;
 // GLOBAL: MW2POWERVR 0x101af8ec
 MechS32 g_overrideShutdown = 0;
 
+// A word every edition has here, which nothing refers to.
+// GLOBAL: MW2 0x100aa29c
+// GLOBAL: MW2GBL 0x1009daec
+// GLOBAL: MW2PREMERCS 0x100b5814
+// GLOBAL: MW2MATROX 0x100a7cc4
+// GLOBAL: MW23DFX 0x10250518
+// GLOBAL: MW2ATI 0x10184828
+// GLOBAL: MW2S3 0x10062638
+// GLOBAL: MW2POWERVR 0x101af8f0
+undefined4 g_unk0x100aa29c = 0;
+
 // Set by game key 0x11.
 // GLOBAL: MW2 0x100aa2a0
 // GLOBAL: MW2GBL 0x1009daf0
@@ -136,6 +147,17 @@ MechS32 g_missionTimerStopped = 0;
 // GLOBAL: MW2S3 0x1006264c
 // GLOBAL: MW2POWERVR 0x101af904
 MechS32 g_timeCompressionCheat = 0;
+
+// A word every edition has here, which nothing refers to.
+// GLOBAL: MW2 0x100aa2b4
+// GLOBAL: MW2GBL 0x1009db04
+// GLOBAL: MW2PREMERCS 0x100b582c
+// GLOBAL: MW2MATROX 0x100a7cdc
+// GLOBAL: MW23DFX 0x10250530
+// GLOBAL: MW2ATI 0x10184840
+// GLOBAL: MW2S3 0x10062650
+// GLOBAL: MW2POWERVR 0x101af908
+undefined4 g_unk0x100aa2b4 = 0;
 
 // The length of the chat message being typed (HandleChatKey).
 // GLOBAL: MW2 0x100aa2b8
@@ -933,9 +955,9 @@ void HandleGameKeys(MechS32 p_unk0x00, MechS32 p_unk0x04, MechU16 p_key)
 				SetInfrared(0, 0);
 				ReloadPlayerMech(g_localPlayerId, 0, 0, 0);
 				SetViewMode(c_viewCockpit);
-				g_sinkPilotTiltReset = 1;
-				g_sinkPilotPanReset = 1;
-				g_sinkZoomFactorReset = 1;
+				g_viewSinks.m_pilotTiltReset = 1;
+				g_viewSinks.m_pilotPanReset = 1;
+				g_viewSinks.m_zoomFactorReset = 1;
 				g_speechLocked = 0;
 				g_speechFlushTime = 0;
 				g_statusMessage = 0;
@@ -1061,9 +1083,9 @@ void RunGameKey(MechS32 p_key)
 			if (GetViewMode() || IsSatelliteView()) {
 				LeaveSatelliteView();
 				SetViewMode(c_viewCockpit);
-				g_sinkPilotTiltReset = 1;
-				g_sinkPilotPanReset = 1;
-				g_sinkZoomFactorReset = 1;
+				g_viewSinks.m_pilotTiltReset = 1;
+				g_viewSinks.m_pilotPanReset = 1;
+				g_viewSinks.m_zoomFactorReset = 1;
 			}
 			else {
 				SetViewMode(c_viewTrack);
@@ -1093,7 +1115,7 @@ void RunGameKey(MechS32 p_key)
 		g_jettisonAmmoRequested = 1;
 		break;
 	case GAME_KEY_ACTION(0x17):
-		g_sinkZoomFactorReset = 1;
+		g_viewSinks.m_zoomFactorReset = 1;
 		break;
 	case GAME_KEY_ACTION(0x1a):
 	case GAME_KEY_ACTION(0x1b):
@@ -1354,10 +1376,10 @@ void RunGameKey(MechS32 p_key)
 	case 0x1:
 		g_localSteering.m_torsoTiltReset = 1;
 		g_localSteering.m_torsoPanReset = 1;
-		g_sinkPilotTiltReset = 1;
-		g_sinkPilotPanReset = 1;
-		g_sinkEyepointTiltReset = 1;
-		g_sinkEyepointPanReset = 1;
+		g_viewSinks.m_pilotTiltReset = 1;
+		g_viewSinks.m_pilotPanReset = 1;
+		g_viewSinks.m_eyepointTiltReset = 1;
+		g_viewSinks.m_eyepointPanReset = 1;
 		break;
 	case GAME_KEY_ACTION(0x58):
 		g_pauseRequested = 1;

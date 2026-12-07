@@ -55,17 +55,6 @@ MechS32 g_forceMissionSuccess = 0;
 // GLOBAL: MW2POWERVR 0x101aa2f4
 MechS32 g_missionResultAnnounced = 0;
 
-// The tag of the mission result EndTheMission2 writes.
-// GLOBAL: MW2 0x100a37bc
-// GLOBAL: MW2GBL 0x100ad858
-// GLOBAL: MW2PREMERCS 0x100b0a40
-// GLOBAL: MW2MATROX 0x100a4f48
-// GLOBAL: MW23DFX 0x1024b1d0
-// GLOBAL: MW2ATI 0x1017f620
-// GLOBAL: MW2S3 0x100652d8
-// GLOBAL: MW2POWERVR 0x101aa364
-MechU32 g_missionResultTag = 0x4d32574d;
-
 // GLOBAL: MW2 0x10138710
 // GLOBAL: MW2GBL 0x100f69d0
 // GLOBAL: MW2PREMERCS 0x101d6b60
@@ -1168,10 +1157,11 @@ MechS32 EndTheMission2(void)
 	count = 0;
 	mission = &g_objectiveTable[g_localStar];
 	memset(&result, 0, sizeof(result));
+	// The tag is a literal: the originals have it among this function's strings.
 #ifdef MW2_STRUCT_COPY_MEMCPY
-	memcpy(&result.m_tag, &g_missionResultTag, sizeof(result.m_tag));
+	memcpy(&result.m_tag, "MW2M", sizeof(result.m_tag));
 #else
-	result.m_tag = g_missionResultTag;
+	result.m_tag = *(MechU32*) "MW2M";
 #endif
 	result.m_startTime = mission->m_startTime;
 	result.m_endTime = mission->m_endTime;

@@ -158,6 +158,7 @@ set(mw2gbl_sources
   "${DEMECH2_SOURCE_DIR}/MW2/src/menu.c"
   "${DEMECH2_SOURCE_DIR}/MW2/src/camerashake.c"
   "${DEMECH2_SOURCE_DIR}/MW2/src/faceshade.c"
+  "${DEMECH2_SOURCE_DIR}/MW2/src/ainames.c"
   "${DEMECH2_SOURCE_DIR}/MW2/src/ai.c"
   "${DEMECH2_SOURCE_DIR}/MW2/src/poolsizes.c"
   "${DEMECH2_SOURCE_DIR}/MW2/src/fixedtrig.c"

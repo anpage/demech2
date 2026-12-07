@@ -49,6 +49,9 @@ PlayerSteering g_localSteering = {0};
 PlayerSteering g_localSteering = {0};
 #endif
 
+DECOMP_SIZE_ASSERT(ViewSinks, 0x40)
+DECOMP_SIZE_ASSERT(MenuSinks, 0x10)
+
 // The outputs of INPUT.MAP's sinks past the steering. pilot_tilt and pilot_pan are the cockpit
 // view's look offsets, zoom_factor the view scale (16.16, reset to 1 by FirstEyepoint), and the
 // glance sinks look aside while one is held.
@@ -57,623 +60,28 @@ PlayerSteering g_localSteering = {0};
 // GLOBAL: MW23DFX 0x10159e10
 // GLOBAL: MW2ATI 0x1008de10
 // GLOBAL: MW2S3 0x100ab530
-MechScalar g_sinkPilotTilt;
-#elif defined(MW2_POWERVR)
-// GLOBAL: MW2POWERVR 0x101b0698
-MechScalar g_sinkPilotTilt = 0;
+ViewSinks g_viewSinks;
 #else
 // GLOBAL: MW2 0x100b2548
 // GLOBAL: MW2GBL 0x100a5848
 // GLOBAL: MW2PREMERCS 0x100b6588
-MechS32 g_sinkPilotTilt = 0;
+// GLOBAL: MW2POWERVR 0x101b0698
+ViewSinks g_viewSinks = {0};
 #endif
 
-#if defined(MW2_ACCEL) && !defined(MW2_POWERVR)
-// GLOBAL: MW2MATROX 0x1012f484
-// GLOBAL: MW23DFX 0x10159e14
-// GLOBAL: MW2ATI 0x1008de14
-// GLOBAL: MW2S3 0x100ab534
-MechScalar g_sinkPilotPan;
-#elif defined(MW2_POWERVR)
-// GLOBAL: MW2POWERVR 0x101b069c
-MechScalar g_sinkPilotPan = 0;
-#else
-// GLOBAL: MW2 0x100b254c
-// GLOBAL: MW2GBL 0x100a584c
-// GLOBAL: MW2PREMERCS 0x100b658c
-MechS32 g_sinkPilotPan = 0;
-#endif
-
-#if defined(MW2_ACCEL) && !defined(MW2_POWERVR)
-// GLOBAL: MW2MATROX 0x1012f488
-// GLOBAL: MW23DFX 0x10159e18
-// GLOBAL: MW2ATI 0x1008de18
-// GLOBAL: MW2S3 0x100ab538
-MechScalar g_sinkEyepointTilt;
-#elif defined(MW2_POWERVR)
-// GLOBAL: MW2POWERVR 0x101b06a0
-MechScalar g_sinkEyepointTilt = 0;
-#else
-// GLOBAL: MW2 0x100b2550
-// GLOBAL: MW2GBL 0x100a5850
-// GLOBAL: MW2PREMERCS 0x100b6590
-MechS32 g_sinkEyepointTilt = 0;
-#endif
-
-#if defined(MW2_ACCEL) && !defined(MW2_POWERVR)
-// GLOBAL: MW2MATROX 0x1012f48c
-// GLOBAL: MW23DFX 0x10159e1c
-// GLOBAL: MW2ATI 0x1008de1c
-// GLOBAL: MW2S3 0x100ab53c
-MechScalar g_sinkEyepointPanDelta;
-#elif defined(MW2_POWERVR)
-// GLOBAL: MW2POWERVR 0x101b06a4
-MechScalar g_sinkEyepointPanDelta = 0;
-#else
-// GLOBAL: MW2 0x100b2554
-// GLOBAL: MW2GBL 0x100a5854
-// GLOBAL: MW2PREMERCS 0x100b6594
-MechS32 g_sinkEyepointPanDelta = 0;
-#endif
-
-#if defined(MW2_ACCEL) && !defined(MW2_POWERVR)
-// GLOBAL: MW2MATROX 0x1012f490
-// GLOBAL: MW23DFX 0x10159e20
-// GLOBAL: MW2ATI 0x1008de20
-// GLOBAL: MW2S3 0x100ab540
-MechScalar g_sinkEyepointSlideDelta;
-#elif defined(MW2_POWERVR)
-// GLOBAL: MW2POWERVR 0x101b06a8
-MechScalar g_sinkEyepointSlideDelta = 0;
-#else
-// GLOBAL: MW2 0x100b2558
-// GLOBAL: MW2GBL 0x100a5858
-// GLOBAL: MW2PREMERCS 0x100b6598
-MechS32 g_sinkEyepointSlideDelta = 0;
-#endif
-
-#if defined(MW2_ACCEL) && !defined(MW2_POWERVR)
-// GLOBAL: MW2MATROX 0x1012f494
-// GLOBAL: MW23DFX 0x10159e24
-// GLOBAL: MW2ATI 0x1008de24
-// GLOBAL: MW2S3 0x100ab544
-MechScalar g_sinkTrackDistanceDelta;
-#elif defined(MW2_POWERVR)
-// GLOBAL: MW2POWERVR 0x101b06ac
-MechScalar g_sinkTrackDistanceDelta = 0;
-#else
-// GLOBAL: MW2 0x100b255c
-// GLOBAL: MW2GBL 0x100a585c
-// GLOBAL: MW2PREMERCS 0x100b659c
-MechS32 g_sinkTrackDistanceDelta = 0;
-#endif
-
-#if defined(MW2_ACCEL) && !defined(MW2_POWERVR)
-// GLOBAL: MW2MATROX 0x1012f498
-// GLOBAL: MW23DFX 0x10159e28
-// GLOBAL: MW2ATI 0x1008de28
-// GLOBAL: MW2S3 0x100ab548
-MechScalar g_sinkTrackHeightDelta;
-#elif defined(MW2_POWERVR)
-// GLOBAL: MW2POWERVR 0x101b06b0
-MechScalar g_sinkTrackHeightDelta = 0;
-#else
-// GLOBAL: MW2 0x100b2560
-// GLOBAL: MW2GBL 0x100a5860
-// GLOBAL: MW2PREMERCS 0x100b65a0
-MechS32 g_sinkTrackHeightDelta = 0;
-#endif
-
-#if defined(MW2_ACCEL) && !defined(MW2_POWERVR)
-// GLOBAL: MW2MATROX 0x1012f49c
-// GLOBAL: MW23DFX 0x10159e2c
-// GLOBAL: MW2ATI 0x1008de2c
-// GLOBAL: MW2S3 0x100ab54c
-MechScalar g_sinkZoomFactor;
-#elif defined(MW2_POWERVR)
-// GLOBAL: MW2POWERVR 0x101b06b4
-MechScalar g_sinkZoomFactor = 0;
-#else
-// GLOBAL: MW2 0x100b2564
-// GLOBAL: MW2GBL 0x100a5864
-// GLOBAL: MW2PREMERCS 0x100b65a4
-MechS32 g_sinkZoomFactor = 0;
-#endif
-
-#if defined(MW2_ACCEL) && !defined(MW2_POWERVR)
-// GLOBAL: MW2MATROX 0x1012f4a0
-// GLOBAL: MW23DFX 0x10159e30
-// GLOBAL: MW2ATI 0x1008de30
-// GLOBAL: MW2S3 0x100ab550
-MechS8 g_sinkPilotTiltPlus;
-#elif defined(MW2_POWERVR)
-// GLOBAL: MW2POWERVR 0x101b06b8
-MechS8 g_sinkPilotTiltPlus = 0;
-#else
-// GLOBAL: MW2 0x100b2568
-// GLOBAL: MW2GBL 0x100a5868
-// GLOBAL: MW2PREMERCS 0x100b65a8
-MechS8 g_sinkPilotTiltPlus = 0;
-#endif
-
-#if defined(MW2_ACCEL) && !defined(MW2_POWERVR)
-// GLOBAL: MW2MATROX 0x1012f4a1
-// GLOBAL: MW23DFX 0x10159e31
-// GLOBAL: MW2ATI 0x1008de31
-// GLOBAL: MW2S3 0x100ab551
-MechS8 g_sinkPilotTiltMinus;
-#elif defined(MW2_POWERVR)
-// GLOBAL: MW2POWERVR 0x101b06b9
-MechS8 g_sinkPilotTiltMinus = 0;
-#else
-// GLOBAL: MW2 0x100b2569
-// GLOBAL: MW2GBL 0x100a5869
-// GLOBAL: MW2PREMERCS 0x100b65a9
-MechS8 g_sinkPilotTiltMinus = 0;
-#endif
-
-#if defined(MW2_ACCEL) && !defined(MW2_POWERVR)
-// GLOBAL: MW2MATROX 0x1012f4a2
-// GLOBAL: MW23DFX 0x10159e32
-// GLOBAL: MW2ATI 0x1008de32
-// GLOBAL: MW2S3 0x100ab552
-MechS8 g_sinkPilotTiltReset;
-#elif defined(MW2_POWERVR)
-// GLOBAL: MW2POWERVR 0x101b06ba
-MechS8 g_sinkPilotTiltReset = 0;
-#else
-// GLOBAL: MW2 0x100b256a
-// GLOBAL: MW2GBL 0x100a586a
-// GLOBAL: MW2PREMERCS 0x100b65aa
-MechS8 g_sinkPilotTiltReset = 0;
-#endif
-
-#if defined(MW2_ACCEL) && !defined(MW2_POWERVR)
-// GLOBAL: MW2MATROX 0x1012f4a3
-// GLOBAL: MW23DFX 0x10159e33
-// GLOBAL: MW2ATI 0x1008de33
-// GLOBAL: MW2S3 0x100ab553
-MechS8 g_sinkPilotPanPlus;
-#elif defined(MW2_POWERVR)
-// GLOBAL: MW2POWERVR 0x101b06bb
-MechS8 g_sinkPilotPanPlus = 0;
-#else
-// GLOBAL: MW2 0x100b256b
-// GLOBAL: MW2GBL 0x100a586b
-// GLOBAL: MW2PREMERCS 0x100b65ab
-MechS8 g_sinkPilotPanPlus = 0;
-#endif
-
-#if defined(MW2_ACCEL) && !defined(MW2_POWERVR)
-// GLOBAL: MW2MATROX 0x1012f4a4
-// GLOBAL: MW23DFX 0x10159e34
-// GLOBAL: MW2ATI 0x1008de34
-// GLOBAL: MW2S3 0x100ab554
-MechS8 g_sinkPilotPanMinus;
-#elif defined(MW2_POWERVR)
-// GLOBAL: MW2POWERVR 0x101b06bc
-MechS8 g_sinkPilotPanMinus = 0;
-#else
-// GLOBAL: MW2 0x100b256c
-// GLOBAL: MW2GBL 0x100a586c
-// GLOBAL: MW2PREMERCS 0x100b65ac
-MechS8 g_sinkPilotPanMinus = 0;
-#endif
-
-#if defined(MW2_ACCEL) && !defined(MW2_POWERVR)
-// GLOBAL: MW2MATROX 0x1012f4a5
-// GLOBAL: MW23DFX 0x10159e35
-// GLOBAL: MW2ATI 0x1008de35
-// GLOBAL: MW2S3 0x100ab555
-MechS8 g_sinkPilotPanReset;
-#elif defined(MW2_POWERVR)
-// GLOBAL: MW2POWERVR 0x101b06bd
-MechS8 g_sinkPilotPanReset = 0;
-#else
-// GLOBAL: MW2 0x100b256d
-// GLOBAL: MW2GBL 0x100a586d
-// GLOBAL: MW2PREMERCS 0x100b65ad
-MechS8 g_sinkPilotPanReset = 0;
-#endif
-
-#if defined(MW2_ACCEL) && !defined(MW2_POWERVR)
-// GLOBAL: MW2MATROX 0x1012f4a6
-// GLOBAL: MW23DFX 0x10159e36
-// GLOBAL: MW2ATI 0x1008de36
-// GLOBAL: MW2S3 0x100ab556
-volatile MechS8 g_sinkGlanceLeft;
-#elif defined(MW2_POWERVR)
-// GLOBAL: MW2POWERVR 0x101b06be
-volatile MechS8 g_sinkGlanceLeft = 0;
-#else
-// GLOBAL: MW2 0x100b256e
-// GLOBAL: MW2GBL 0x100a586e
-// GLOBAL: MW2PREMERCS 0x100b65ae
-volatile MechS8 g_sinkGlanceLeft = 0;
-#endif
-
-#if defined(MW2_ACCEL) && !defined(MW2_POWERVR)
-// GLOBAL: MW2MATROX 0x1012f4a7
-// GLOBAL: MW23DFX 0x10159e37
-// GLOBAL: MW2ATI 0x1008de37
-// GLOBAL: MW2S3 0x100ab557
-volatile MechS8 g_sinkGlanceRight;
-#elif defined(MW2_POWERVR)
-// GLOBAL: MW2POWERVR 0x101b06bf
-volatile MechS8 g_sinkGlanceRight = 0;
-#else
-// GLOBAL: MW2 0x100b256f
-// GLOBAL: MW2GBL 0x100a586f
-// GLOBAL: MW2PREMERCS 0x100b65af
-volatile MechS8 g_sinkGlanceRight = 0;
-#endif
-
-#if defined(MW2_ACCEL) && !defined(MW2_POWERVR)
-// GLOBAL: MW2MATROX 0x1012f4a8
-// GLOBAL: MW23DFX 0x10159e38
-// GLOBAL: MW2ATI 0x1008de38
-// GLOBAL: MW2S3 0x100ab558
-volatile MechS8 g_sinkGlanceUp;
-#elif defined(MW2_POWERVR)
-// GLOBAL: MW2POWERVR 0x101b06c0
-volatile MechS8 g_sinkGlanceUp = 0;
-#else
-// GLOBAL: MW2 0x100b2570
-// GLOBAL: MW2GBL 0x100a5870
-// GLOBAL: MW2PREMERCS 0x100b65b0
-volatile MechS8 g_sinkGlanceUp = 0;
-#endif
-
-#if defined(MW2_ACCEL) && !defined(MW2_POWERVR)
-// GLOBAL: MW2MATROX 0x1012f4a9
-// GLOBAL: MW23DFX 0x10159e39
-// GLOBAL: MW2ATI 0x1008de39
-// GLOBAL: MW2S3 0x100ab559
-volatile MechS8 g_sinkGlanceDown;
-#elif defined(MW2_POWERVR)
-// GLOBAL: MW2POWERVR 0x101b06c1
-volatile MechS8 g_sinkGlanceDown = 0;
-#else
-// GLOBAL: MW2 0x100b2571
-// GLOBAL: MW2GBL 0x100a5871
-// GLOBAL: MW2PREMERCS 0x100b65b1
-volatile MechS8 g_sinkGlanceDown = 0;
-#endif
-
-#if defined(MW2_ACCEL) && !defined(MW2_POWERVR)
-// GLOBAL: MW2MATROX 0x1012f4aa
-// GLOBAL: MW23DFX 0x10159e3a
-// GLOBAL: MW2ATI 0x1008de3a
-// GLOBAL: MW2S3 0x100ab55a
-MechS8 g_sinkEyepointTiltPlus;
-#elif defined(MW2_POWERVR)
-// GLOBAL: MW2POWERVR 0x101b06c2
-MechS8 g_sinkEyepointTiltPlus = 0;
-#else
-// GLOBAL: MW2 0x100b2572
-// GLOBAL: MW2GBL 0x100a5872
-// GLOBAL: MW2PREMERCS 0x100b65b2
-MechS8 g_sinkEyepointTiltPlus = 0;
-#endif
-
-#if defined(MW2_ACCEL) && !defined(MW2_POWERVR)
-// GLOBAL: MW2MATROX 0x1012f4ab
-// GLOBAL: MW23DFX 0x10159e3b
-// GLOBAL: MW2ATI 0x1008de3b
-// GLOBAL: MW2S3 0x100ab55b
-MechS8 g_sinkEyepointTiltMinus;
-#elif defined(MW2_POWERVR)
-// GLOBAL: MW2POWERVR 0x101b06c3
-MechS8 g_sinkEyepointTiltMinus = 0;
-#else
-// GLOBAL: MW2 0x100b2573
-// GLOBAL: MW2GBL 0x100a5873
-// GLOBAL: MW2PREMERCS 0x100b65b3
-MechS8 g_sinkEyepointTiltMinus = 0;
-#endif
-
-#if defined(MW2_ACCEL) && !defined(MW2_POWERVR)
-// GLOBAL: MW2MATROX 0x1012f4ac
-// GLOBAL: MW23DFX 0x10159e3c
-// GLOBAL: MW2ATI 0x1008de3c
-// GLOBAL: MW2S3 0x100ab55c
-MechS8 g_sinkEyepointTiltReset;
-#elif defined(MW2_POWERVR)
-// GLOBAL: MW2POWERVR 0x101b06c4
-MechS8 g_sinkEyepointTiltReset = 0;
-#else
-// GLOBAL: MW2 0x100b2574
-// GLOBAL: MW2GBL 0x100a5874
-// GLOBAL: MW2PREMERCS 0x100b65b4
-MechS8 g_sinkEyepointTiltReset = 0;
-#endif
-
-#if defined(MW2_ACCEL) && !defined(MW2_POWERVR)
-// GLOBAL: MW2MATROX 0x1012f4ad
-// GLOBAL: MW23DFX 0x10159e3d
-// GLOBAL: MW2ATI 0x1008de3d
-// GLOBAL: MW2S3 0x100ab55d
-MechS8 g_sinkEyepointPanPlus;
-#elif defined(MW2_POWERVR)
-// GLOBAL: MW2POWERVR 0x101b06c5
-MechS8 g_sinkEyepointPanPlus = 0;
-#else
-// GLOBAL: MW2 0x100b2575
-// GLOBAL: MW2GBL 0x100a5875
-// GLOBAL: MW2PREMERCS 0x100b65b5
-MechS8 g_sinkEyepointPanPlus = 0;
-#endif
-
-#if defined(MW2_ACCEL) && !defined(MW2_POWERVR)
-// GLOBAL: MW2MATROX 0x1012f4ae
-// GLOBAL: MW23DFX 0x10159e3e
-// GLOBAL: MW2ATI 0x1008de3e
-// GLOBAL: MW2S3 0x100ab55e
-MechS8 g_sinkEyepointPanMinus;
-#elif defined(MW2_POWERVR)
-// GLOBAL: MW2POWERVR 0x101b06c6
-MechS8 g_sinkEyepointPanMinus = 0;
-#else
-// GLOBAL: MW2 0x100b2576
-// GLOBAL: MW2GBL 0x100a5876
-// GLOBAL: MW2PREMERCS 0x100b65b6
-MechS8 g_sinkEyepointPanMinus = 0;
-#endif
-
-#if defined(MW2_ACCEL) && !defined(MW2_POWERVR)
-// GLOBAL: MW2MATROX 0x1012f4af
-// GLOBAL: MW23DFX 0x10159e3f
-// GLOBAL: MW2ATI 0x1008de3f
-// GLOBAL: MW2S3 0x100ab55f
-MechS8 g_sinkEyepointPanReset;
-#elif defined(MW2_POWERVR)
-// GLOBAL: MW2POWERVR 0x101b06c7
-MechS8 g_sinkEyepointPanReset = 0;
-#else
-// GLOBAL: MW2 0x100b2577
-// GLOBAL: MW2GBL 0x100a5877
-// GLOBAL: MW2PREMERCS 0x100b65b7
-MechS8 g_sinkEyepointPanReset = 0;
-#endif
-
-#if defined(MW2_ACCEL) && !defined(MW2_POWERVR)
-// GLOBAL: MW2MATROX 0x1012f4b0
-// GLOBAL: MW23DFX 0x10159e40
-// GLOBAL: MW2ATI 0x1008de40
-// GLOBAL: MW2S3 0x100ab560
-MechS8 g_sinkEyepointSlidePlus;
-#elif defined(MW2_POWERVR)
-// GLOBAL: MW2POWERVR 0x101b06c8
-MechS8 g_sinkEyepointSlidePlus = 0;
-#else
-// GLOBAL: MW2 0x100b2578
-// GLOBAL: MW2GBL 0x100a5878
-// GLOBAL: MW2PREMERCS 0x100b65b8
-MechS8 g_sinkEyepointSlidePlus = 0;
-#endif
-
-#if defined(MW2_ACCEL) && !defined(MW2_POWERVR)
-// GLOBAL: MW2MATROX 0x1012f4b1
-// GLOBAL: MW23DFX 0x10159e41
-// GLOBAL: MW2ATI 0x1008de41
-// GLOBAL: MW2S3 0x100ab561
-MechS8 g_sinkEyepointSlideMinus;
-#elif defined(MW2_POWERVR)
-// GLOBAL: MW2POWERVR 0x101b06c9
-MechS8 g_sinkEyepointSlideMinus = 0;
-#else
-// GLOBAL: MW2 0x100b2579
-// GLOBAL: MW2GBL 0x100a5879
-// GLOBAL: MW2PREMERCS 0x100b65b9
-MechS8 g_sinkEyepointSlideMinus = 0;
-#endif
-
-#if defined(MW2_ACCEL) && !defined(MW2_POWERVR)
-// GLOBAL: MW2MATROX 0x1012f4b2
-// GLOBAL: MW23DFX 0x10159e42
-// GLOBAL: MW2ATI 0x1008de42
-// GLOBAL: MW2S3 0x100ab562
-MechS8 g_sinkTrackDistancePlus;
-#elif defined(MW2_POWERVR)
-// GLOBAL: MW2POWERVR 0x101b06ca
-MechS8 g_sinkTrackDistancePlus = 0;
-#else
-// GLOBAL: MW2 0x100b257a
-// GLOBAL: MW2GBL 0x100a587a
-// GLOBAL: MW2PREMERCS 0x100b65ba
-MechS8 g_sinkTrackDistancePlus = 0;
-#endif
-
-#if defined(MW2_ACCEL) && !defined(MW2_POWERVR)
-// GLOBAL: MW2MATROX 0x1012f4b3
-// GLOBAL: MW23DFX 0x10159e43
-// GLOBAL: MW2ATI 0x1008de43
-// GLOBAL: MW2S3 0x100ab563
-MechS8 g_sinkTrackDistanceMinus;
-#elif defined(MW2_POWERVR)
-// GLOBAL: MW2POWERVR 0x101b06cb
-MechS8 g_sinkTrackDistanceMinus = 0;
-#else
-// GLOBAL: MW2 0x100b257b
-// GLOBAL: MW2GBL 0x100a587b
-// GLOBAL: MW2PREMERCS 0x100b65bb
-MechS8 g_sinkTrackDistanceMinus = 0;
-#endif
-
-#if defined(MW2_ACCEL) && !defined(MW2_POWERVR)
-// GLOBAL: MW2MATROX 0x1012f4b4
-// GLOBAL: MW23DFX 0x10159e44
-// GLOBAL: MW2ATI 0x1008de44
-// GLOBAL: MW2S3 0x100ab564
-MechS8 g_sinkTrackHeightPlus;
-#elif defined(MW2_POWERVR)
-// GLOBAL: MW2POWERVR 0x101b06cc
-MechS8 g_sinkTrackHeightPlus = 0;
-#else
-// GLOBAL: MW2 0x100b257c
-// GLOBAL: MW2GBL 0x100a587c
-// GLOBAL: MW2PREMERCS 0x100b65bc
-MechS8 g_sinkTrackHeightPlus = 0;
-#endif
-
-#if defined(MW2_ACCEL) && !defined(MW2_POWERVR)
-// GLOBAL: MW2MATROX 0x1012f4b5
-// GLOBAL: MW23DFX 0x10159e45
-// GLOBAL: MW2ATI 0x1008de45
-// GLOBAL: MW2S3 0x100ab565
-MechS8 g_sinkTrackHeightMinus;
-#elif defined(MW2_POWERVR)
-// GLOBAL: MW2POWERVR 0x101b06cd
-MechS8 g_sinkTrackHeightMinus = 0;
-#else
-// GLOBAL: MW2 0x100b257d
-// GLOBAL: MW2GBL 0x100a587d
-// GLOBAL: MW2PREMERCS 0x100b65bd
-MechS8 g_sinkTrackHeightMinus = 0;
-#endif
-
-#if defined(MW2_ACCEL) && !defined(MW2_POWERVR)
-// GLOBAL: MW2MATROX 0x1012f4b6
-// GLOBAL: MW23DFX 0x10159e46
-// GLOBAL: MW2ATI 0x1008de46
-// GLOBAL: MW2S3 0x100ab566
-MechS8 g_sinkZoomFactorPlus;
-#elif defined(MW2_POWERVR)
-// GLOBAL: MW2POWERVR 0x101b06ce
-MechS8 g_sinkZoomFactorPlus = 0;
-#else
-// GLOBAL: MW2 0x100b257e
-// GLOBAL: MW2GBL 0x100a587e
-// GLOBAL: MW2PREMERCS 0x100b65be
-MechS8 g_sinkZoomFactorPlus = 0;
-#endif
-
-#if defined(MW2_ACCEL) && !defined(MW2_POWERVR)
-// GLOBAL: MW2MATROX 0x1012f4b7
-// GLOBAL: MW23DFX 0x10159e47
-// GLOBAL: MW2ATI 0x1008de47
-// GLOBAL: MW2S3 0x100ab567
-MechS8 g_sinkZoomFactorMinus;
-#elif defined(MW2_POWERVR)
-// GLOBAL: MW2POWERVR 0x101b06cf
-MechS8 g_sinkZoomFactorMinus = 0;
-#else
-// GLOBAL: MW2 0x100b257f
-// GLOBAL: MW2GBL 0x100a587f
-// GLOBAL: MW2PREMERCS 0x100b65bf
-MechS8 g_sinkZoomFactorMinus = 0;
-#endif
-
-#if defined(MW2_ACCEL) && !defined(MW2_POWERVR)
-// GLOBAL: MW2MATROX 0x1012f4b8
-// GLOBAL: MW23DFX 0x10159e48
-// GLOBAL: MW2ATI 0x1008de48
-// GLOBAL: MW2S3 0x100ab568
-MechS8 g_sinkZoomFactorReset;
-#elif defined(MW2_POWERVR)
-// GLOBAL: MW2POWERVR 0x101b06d0
-MechS8 g_sinkZoomFactorReset = 0;
-#else
-// GLOBAL: MW2 0x100b2580
-// GLOBAL: MW2GBL 0x100a5880
-// GLOBAL: MW2PREMERCS 0x100b65c0
-MechS8 g_sinkZoomFactorReset = 0;
-#endif
-
+// The menu's sinks: the item and value axes and their keys.
 #if defined(MW2_ACCEL) && !defined(MW2_POWERVR)
 // GLOBAL: MW2MATROX 0x1012f470
 // GLOBAL: MW23DFX 0x10159e00
 // GLOBAL: MW2ATI 0x1008de00
 // GLOBAL: MW2S3 0x100ab5c0
-MechScalar g_sinkMenuItem;
-#elif defined(MW2_POWERVR)
-// GLOBAL: MW2POWERVR 0x101b06d8
-MechScalar g_sinkMenuItem = 0;
+MenuSinks g_menuSinks;
 #else
 // GLOBAL: MW2 0x100b2588
 // GLOBAL: MW2GBL 0x100a5888
 // GLOBAL: MW2PREMERCS 0x100b65c8
-MechScalar g_sinkMenuItem = 0;
-#endif
-
-#if defined(MW2_ACCEL) && !defined(MW2_POWERVR)
-// GLOBAL: MW2MATROX 0x1012f474
-// GLOBAL: MW23DFX 0x10159e04
-// GLOBAL: MW2ATI 0x1008de04
-// GLOBAL: MW2S3 0x100ab5c4
-MechScalar g_sinkMenuValue;
-#elif defined(MW2_POWERVR)
-// GLOBAL: MW2POWERVR 0x101b06dc
-MechScalar g_sinkMenuValue = 0;
-#else
-// GLOBAL: MW2 0x100b258c
-// GLOBAL: MW2GBL 0x100a588c
-// GLOBAL: MW2PREMERCS 0x100b65cc
-MechScalar g_sinkMenuValue = 0;
-#endif
-
-#if defined(MW2_ACCEL) && !defined(MW2_POWERVR)
-// GLOBAL: MW2MATROX 0x1012f47a
-// GLOBAL: MW23DFX 0x10159e0a
-// GLOBAL: MW2ATI 0x1008de0a
-// GLOBAL: MW2S3 0x100ab5ca
-MechS8 g_sinkMenuItemReset;
-#elif defined(MW2_POWERVR)
-// GLOBAL: MW2POWERVR 0x101b06e2
-MechS8 g_sinkMenuItemReset = 0;
-#else
-// GLOBAL: MW2 0x100b2592
-// GLOBAL: MW2GBL 0x100a5892
-// GLOBAL: MW2PREMERCS 0x100b65d2
-MechS8 g_sinkMenuItemReset = 0;
-#endif
-
-#if defined(MW2_ACCEL) && !defined(MW2_POWERVR)
-// GLOBAL: MW2MATROX 0x1012f47d
-// GLOBAL: MW23DFX 0x10159e0d
-// GLOBAL: MW2ATI 0x1008de0d
-// GLOBAL: MW2S3 0x100ab5cd
-MechS8 g_sinkMenuValueReset;
-#elif defined(MW2_POWERVR)
-// GLOBAL: MW2POWERVR 0x101b06e5
-MechS8 g_sinkMenuValueReset = 0;
-#else
-// GLOBAL: MW2 0x100b2595
-// GLOBAL: MW2GBL 0x100a5895
-// GLOBAL: MW2PREMERCS 0x100b65d5
-MechS8 g_sinkMenuValueReset = 0;
-#endif
-
-#if defined(MW2_ACCEL) && !defined(MW2_POWERVR)
-// GLOBAL: MW2MATROX 0x1012f47e
-// GLOBAL: MW23DFX 0x10159e0e
-// GLOBAL: MW2ATI 0x1008de0e
-// GLOBAL: MW2S3 0x100ab5ce
-MechS8 g_sinkMenuEnter;
-#elif defined(MW2_POWERVR)
-// GLOBAL: MW2POWERVR 0x101b06e6
-MechS8 g_sinkMenuEnter = 0;
-#else
-// GLOBAL: MW2 0x100b2596
-// GLOBAL: MW2GBL 0x100a5896
-// GLOBAL: MW2PREMERCS 0x100b65d6
-MechS8 g_sinkMenuEnter = 0;
-#endif
-
-#if defined(MW2_ACCEL) && !defined(MW2_POWERVR)
-// GLOBAL: MW2MATROX 0x1012f47f
-// GLOBAL: MW23DFX 0x10159e0f
-// GLOBAL: MW2ATI 0x1008de0f
-// GLOBAL: MW2S3 0x100ab5cf
-MechS8 g_sinkMenuAbort;
-#elif defined(MW2_POWERVR)
-// GLOBAL: MW2POWERVR 0x101b06e7
-MechS8 g_sinkMenuAbort = 0;
-#else
-// GLOBAL: MW2 0x100b2597
-// GLOBAL: MW2GBL 0x100a5897
-// GLOBAL: MW2PREMERCS 0x100b65d7
-MechS8 g_sinkMenuAbort = 0;
+// GLOBAL: MW2POWERVR 0x101b06d8
+MenuSinks g_menuSinks = {0};
 #endif
 
 // GLOBAL: MW2 0x100b2598
@@ -855,45 +263,45 @@ InputSink g_inputSinks[] = {
 	{"reset_gamething", &g_localSteering.m_resetGamething, 2, 0, 0, 0, 0, 0},
 	{"self_destruct", &g_localSteering.m_selfDestruct, 2, 0, 0, 0, 0, 0},
 	{"autopilot", &g_localSteering.m_autopilot, 2, 0, 0, 0, 0, 0},
-	{"pilot_tilt", &g_sinkPilotTilt, 0, 0, -60, 60, 5, 0},
-	{"pilot_tilt_plus", &g_sinkPilotTiltPlus, 1, 0, 0, 0, 0, 0},
-	{"pilot_tilt_minus", &g_sinkPilotTiltMinus, 1, 0, 0, 0, 0, 0},
-	{"pilot_tilt_reset", &g_sinkPilotTiltReset, 1, 0, 0, 0, 0, 0},
-	{"pilot_pan", &g_sinkPilotPan, 0, 0, -70, 70, 5, 0},
-	{"pilot_pan_plus", &g_sinkPilotPanPlus, 1, 0, 0, 0, 0, 0},
-	{"pilot_pan_minus", &g_sinkPilotPanMinus, 1, 0, 0, 0, 0, 0},
-	{"pilot_pan_reset", &g_sinkPilotPanReset, 1, 0, 0, 0, 0, 0},
-	{"glance_left", (void*) &g_sinkGlanceLeft, 1, 0, 0, 0, 0, 0},
-	{"glance_right", (void*) &g_sinkGlanceRight, 1, 0, 0, 0, 0, 0},
-	{"glance_up", (void*) &g_sinkGlanceUp, 1, 0, 0, 0, 0, 0},
-	{"glance_down", (void*) &g_sinkGlanceDown, 1, 0, 0, 0, 0, 0},
-	{"eyepoint_tilt", &g_sinkEyepointTilt, 0, 0, -16, 16, 4, 0},
-	{"eyepoint_tilt_plus", &g_sinkEyepointTiltPlus, 1, 0, 0, 0, 0, 0},
-	{"eyepoint_tilt_minus", &g_sinkEyepointTiltMinus, 1, 0, 0, 0, 0, 0},
-	{"eyepoint_tilt_reset", &g_sinkEyepointTiltReset, 1, 0, 0, 0, 0, 0},
-	{"eyepoint_pan_delta", &g_sinkEyepointPanDelta, 0, 0, -72, 72, 4, 0},
-	{"eyepoint_pan_plus", &g_sinkEyepointPanPlus, 1, 0, 0, 0, 0, 0},
-	{"eyepoint_pan_minus", &g_sinkEyepointPanMinus, 1, 0, 0, 0, 0, 0},
-	{"eyepoint_pan_reset", &g_sinkEyepointPanReset, 1, 0, 0, 0, 0, 0},
-	{"eyepoint_slide_delta", &g_sinkEyepointSlideDelta, 0, 0, -3600, 3600, 6, 0},
-	{"eyepoint_slide_plus", &g_sinkEyepointSlidePlus, 1, 0, 0, 0, 0, 0},
-	{"eyepoint_slide_minus", &g_sinkEyepointSlideMinus, 1, 0, 0, 0, 0, 0},
-	{"track_distance_delta", &g_sinkTrackDistanceDelta, 0, 0, -3600, 3600, 6, 0},
-	{"track_distance_plus", &g_sinkTrackDistancePlus, 1, 0, 0, 0, 0, 0},
-	{"track_distance_minus", &g_sinkTrackDistanceMinus, 1, 0, 0, 0, 0, 0},
-	{"track_height_delta", &g_sinkTrackHeightDelta, 0, 0, -3600, 3600, 6, 0},
-	{"track_height_plus", &g_sinkTrackHeightPlus, 1, 0, 0, 0, 0, 0},
-	{"track_height_minus", &g_sinkTrackHeightMinus, 1, 0, 0, 0, 0, 0},
-	{"zoom_factor", &g_sinkZoomFactor, 0, 1, 1, 4, 6, 0},
-	{"zoom_factor_plus", &g_sinkZoomFactorPlus, 1, 0, 0, 0, 0, 0},
-	{"zoom_factor_minus", &g_sinkZoomFactorMinus, 1, 0, 0, 0, 0, 0},
-	{"zoom_factor_reset", &g_sinkZoomFactorReset, 1, 0, 0, 0, 0, 0},
-	{"menu_item", &g_sinkMenuItem, 0, 0, -1, 1, 4, 0},
-	{"menu_item_reset", &g_sinkMenuItemReset, 1, 0, 0, 0, 0, 0},
-	{"menu_value", &g_sinkMenuValue, 0, 0, -1, 1, 4, 0},
-	{"menu_value_reset", &g_sinkMenuValueReset, 1, 0, 0, 0, 0, 0},
-	{"menu_enter", &g_sinkMenuEnter, 2, 0, 0, 0, 0, 0},
-	{"menu_abort", &g_sinkMenuAbort, 2, 0, 0, 0, 0, 0},
+	{"pilot_tilt", &g_viewSinks.m_pilotTilt, 0, 0, -60, 60, 5, 0},
+	{"pilot_tilt_plus", &g_viewSinks.m_pilotTiltPlus, 1, 0, 0, 0, 0, 0},
+	{"pilot_tilt_minus", &g_viewSinks.m_pilotTiltMinus, 1, 0, 0, 0, 0, 0},
+	{"pilot_tilt_reset", &g_viewSinks.m_pilotTiltReset, 1, 0, 0, 0, 0, 0},
+	{"pilot_pan", &g_viewSinks.m_pilotPan, 0, 0, -70, 70, 5, 0},
+	{"pilot_pan_plus", &g_viewSinks.m_pilotPanPlus, 1, 0, 0, 0, 0, 0},
+	{"pilot_pan_minus", &g_viewSinks.m_pilotPanMinus, 1, 0, 0, 0, 0, 0},
+	{"pilot_pan_reset", &g_viewSinks.m_pilotPanReset, 1, 0, 0, 0, 0, 0},
+	{"glance_left", (void*) &g_viewSinks.m_glanceLeft, 1, 0, 0, 0, 0, 0},
+	{"glance_right", (void*) &g_viewSinks.m_glanceRight, 1, 0, 0, 0, 0, 0},
+	{"glance_up", (void*) &g_viewSinks.m_glanceUp, 1, 0, 0, 0, 0, 0},
+	{"glance_down", (void*) &g_viewSinks.m_glanceDown, 1, 0, 0, 0, 0, 0},
+	{"eyepoint_tilt", &g_viewSinks.m_eyepointTilt, 0, 0, -16, 16, 4, 0},
+	{"eyepoint_tilt_plus", &g_viewSinks.m_eyepointTiltPlus, 1, 0, 0, 0, 0, 0},
+	{"eyepoint_tilt_minus", &g_viewSinks.m_eyepointTiltMinus, 1, 0, 0, 0, 0, 0},
+	{"eyepoint_tilt_reset", &g_viewSinks.m_eyepointTiltReset, 1, 0, 0, 0, 0, 0},
+	{"eyepoint_pan_delta", &g_viewSinks.m_eyepointPanDelta, 0, 0, -72, 72, 4, 0},
+	{"eyepoint_pan_plus", &g_viewSinks.m_eyepointPanPlus, 1, 0, 0, 0, 0, 0},
+	{"eyepoint_pan_minus", &g_viewSinks.m_eyepointPanMinus, 1, 0, 0, 0, 0, 0},
+	{"eyepoint_pan_reset", &g_viewSinks.m_eyepointPanReset, 1, 0, 0, 0, 0, 0},
+	{"eyepoint_slide_delta", &g_viewSinks.m_eyepointSlideDelta, 0, 0, -3600, 3600, 6, 0},
+	{"eyepoint_slide_plus", &g_viewSinks.m_eyepointSlidePlus, 1, 0, 0, 0, 0, 0},
+	{"eyepoint_slide_minus", &g_viewSinks.m_eyepointSlideMinus, 1, 0, 0, 0, 0, 0},
+	{"track_distance_delta", &g_viewSinks.m_trackDistanceDelta, 0, 0, -3600, 3600, 6, 0},
+	{"track_distance_plus", &g_viewSinks.m_trackDistancePlus, 1, 0, 0, 0, 0, 0},
+	{"track_distance_minus", &g_viewSinks.m_trackDistanceMinus, 1, 0, 0, 0, 0, 0},
+	{"track_height_delta", &g_viewSinks.m_trackHeightDelta, 0, 0, -3600, 3600, 6, 0},
+	{"track_height_plus", &g_viewSinks.m_trackHeightPlus, 1, 0, 0, 0, 0, 0},
+	{"track_height_minus", &g_viewSinks.m_trackHeightMinus, 1, 0, 0, 0, 0, 0},
+	{"zoom_factor", &g_viewSinks.m_zoomFactor, 0, 1, 1, 4, 6, 0},
+	{"zoom_factor_plus", &g_viewSinks.m_zoomFactorPlus, 1, 0, 0, 0, 0, 0},
+	{"zoom_factor_minus", &g_viewSinks.m_zoomFactorMinus, 1, 0, 0, 0, 0, 0},
+	{"zoom_factor_reset", &g_viewSinks.m_zoomFactorReset, 1, 0, 0, 0, 0, 0},
+	{"menu_item", &g_menuSinks.m_item, 0, 0, -1, 1, 4, 0},
+	{"menu_item_reset", &g_menuSinks.m_itemReset, 1, 0, 0, 0, 0, 0},
+	{"menu_value", &g_menuSinks.m_value, 0, 0, -1, 1, 4, 0},
+	{"menu_value_reset", &g_menuSinks.m_valueReset, 1, 0, 0, 0, 0, 0},
+	{"menu_enter", &g_menuSinks.m_enter, 2, 0, 0, 0, 0, 0},
+	{"menu_abort", &g_menuSinks.m_abort, 2, 0, 0, 0, 0, 0},
 };
 
 // The GAMEKEY.MAP action names.

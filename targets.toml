@@ -35,6 +35,8 @@
 #   code-end     (the editions tools/edition.py works on) where its search for functions stops: the
 #                end of the game code, or of what follows the import thunks ahead of a linked library
 #   import-thunks (optimized editions) where the game code ends, for tools/edition.py
+#   baseline     (the /Od editions tools/edition.py works on) the target whose original it pairs the
+#                edition's functions with, when not the first simulator
 #   vfx-data     (targets that link the VFX objects) the original addresses of VFXA's, VFX3D's and
 #                VFXREND's data, for tools/vfx_names.py
 

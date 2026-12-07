@@ -1,5 +1,8 @@
 #include "ai.h"
 
+#ifndef MW2_PREMERCS
+#include "ainames.h"
+#endif
 #include "aiweapons.h"
 #include "clock.h"
 #include "debugbreak.h"
@@ -16,10 +19,9 @@
 #include "network.h"
 #include "objective.h"
 #ifdef MW2_PREMERCS
-// The early Mercenaries build declares the objective log's range here, ahead of the globals
-// declared below, which the operand order of LogStarMissionLines' comparisons shows.
-extern MechS32 g_debugLastLine;
-extern MechS32 g_debugFirstLine;
+// The early Mercenaries build declares the AI log's globals here, the objective log's range first,
+// ahead of the headers below, which the operand order of LogStarMissionLines' comparisons shows.
+#include "ainames.h"
 #endif
 #include "overlay.h"
 #include "players.h"
@@ -34,6 +36,9 @@ extern MechS32 g_debugFirstLine;
 #include "object.h"
 #include "premercs/tracers.h"
 #include "transform.h"
+#endif
+#ifdef MW2_PILOT_SKILLS
+#include "premercs/aiflags.h"
 #endif
 #ifdef MW2_PILOT_TABLE
 #include "weapons.h"
@@ -77,12 +82,6 @@ DECOMP_SIZE_ASSERT(Player, 0x1aa)
 #endif
 DECOMP_SIZE_ASSERT(PlayerTargetInfo, 0x28)
 
-// A name for a value, for the AI's log.
-struct AiName {
-	const MechChar* m_name; // 0x00
-	MechS32 m_value;        // 0x04
-};
-
 // For each script slot, the script (by resource index) for a player that leads its team
 // ([1] == 0) or follows ([1] == 1).
 typedef MechS16 AiScriptTable[16][2];
@@ -98,311 +97,84 @@ MechS16 FUN_100531d1(Player* p_player, MechS16 p_target, MechS16 p_arg);
 MechS16 FUN_100531e4(Player* p_player, MechS16 p_target, MechS16 p_arg);
 MechS16 AiMessageDestroy(Player* p_player, MechU16 p_target, MechS16 p_arg);
 
-// GLOBAL: MW2 0x100a88f0
-// GLOBAL: MW2GBL 0x100b5d38
-// GLOBAL: MW2PREMERCS 0x100b0dc0
-// GLOBAL: MW2MATROX 0x100bb008
-// GLOBAL: MW23DFX 0x1024b448
-// GLOBAL: MW2ATI 0x1017f7c8
-// GLOBAL: MW2S3 0x100641b0
-// GLOBAL: MW2POWERVR 0x101aa598
-MechS32 g_debugStar = -1;
+#if defined(MW2_PILOT_SKILLS)
+// The early Mercenaries build's pilot table: a mech's AI takes its maneuver table, its range, whether
+// it fires its weapons as one group, its heat limit (a percentage of 65), its lock chance, whether it
+// aims at a mech's feet and whether it leads its target from the entry its m_pilotIndex names.
+typedef struct PilotEntry {
+	ManeuverTable* m_maneuverTable; // 0x00
+	MechS32 m_range;                // 0x04 — Player::m_range
+	MechS32 m_groupFire;            // 0x08
+	MechS32 m_heat;                 // 0x0c — percent of 65
+	MechS32 m_lockChance;           // 0x10
+	MechS32 m_aimAtFeet;            // 0x14
+	MechS32 m_leadsTarget;          // 0x18
+} PilotEntry;
 
-// GLOBAL: MW2 0x100a88f4
-// GLOBAL: MW2GBL 0x100b5d3c
-// GLOBAL: MW2PREMERCS 0x100b0dc4
-// GLOBAL: MW2MATROX 0x100bb00c
-// GLOBAL: MW23DFX 0x1024b44c
-// GLOBAL: MW2ATI 0x1017f7cc
-// GLOBAL: MW2S3 0x100641b4
-// GLOBAL: MW2POWERVR 0x101aa59c
-MechS32 g_debugObjective = 0;
+// The pilot table's entries.
+typedef struct PilotGroup {
+	MechS32 m_count;       // 0x00
+	PilotEntry* m_entries; // 0x04
+} PilotGroup;
 
-// GLOBAL: MW2 0x100a88f8
-// GLOBAL: MW2GBL 0x100b5d40
-// GLOBAL: MW2PREMERCS 0x100b0dc8
-// GLOBAL: MW2MATROX 0x100bb010
-// GLOBAL: MW23DFX 0x1024b450
-// GLOBAL: MW2ATI 0x1017f7d0
-// GLOBAL: MW2S3 0x100641b8
-// GLOBAL: MW2POWERVR 0x101aa5a0
-MechS32 g_debugLastLine = -1;
-
-// GLOBAL: MW2 0x100a88fc
-// GLOBAL: MW2GBL 0x100b5d44
-// GLOBAL: MW2PREMERCS 0x100b0dcc
-// GLOBAL: MW2MATROX 0x100bb014
-// GLOBAL: MW23DFX 0x1024b454
-// GLOBAL: MW2ATI 0x1017f7d4
-// GLOBAL: MW2S3 0x100641bc
-// GLOBAL: MW2POWERVR 0x101aa5a4
-MechS32 g_debugFirstLine = -1;
-
-// GLOBAL: MW2 0x100a8900
-// GLOBAL: MW2GBL 0x100b5d48
-// GLOBAL: MW2PREMERCS 0x100b0dd0
-// GLOBAL: MW2MATROX 0x100bb018
-// GLOBAL: MW23DFX 0x1024b458
-// GLOBAL: MW2ATI 0x1017f7d8
-// GLOBAL: MW2S3 0x100641c0
-// GLOBAL: MW2POWERVR 0x101aa5a8
-MechS32 g_debugListedStar = -1;
-
-// GLOBAL: MW2 0x100a8908
-// GLOBAL: MW2GBL 0x100b5d50
-// GLOBAL: MW2PREMERCS 0x100b0dd8
-// GLOBAL: MW2MATROX 0x100bb020
-// GLOBAL: MW23DFX 0x1024b4a8
-// GLOBAL: MW2ATI 0x1017f828
-// GLOBAL: MW2S3 0x100641c8
-// GLOBAL: MW2POWERVR 0x101aa5f8
-AiName g_aiMessageNames[8] = {
-	{"NO_MESSAGE", c_aiMessageNone},
-	{"M_PROX", c_aiMessageProx},
-	{"M_DIST", c_aiMessageDist},
-	{"M_REACH", c_aiMessageReach},
-	{"M_TRUE", c_aiMessageTrue},
-	{"M_FALSE", c_aiMessageFalse},
-	{"M_DESTROY", c_aiMessageDestroy},
-	{"M_TGTABLE", c_aiMessageTargetable},
+// GLOBAL: MW2PREMERCS 0x100b1420
+PilotEntry g_pilotEntries[9] = {
+	{NULL, 0, 0, 75, 25, 0, 0},
+	{&g_maneuverTables[9], 20000, 0, 75, 25, 0, 0},
+	{&g_maneuverTables[10], 20000, 1, 100, 15, 0, 0},
+	{&g_maneuverTables[11], 15000, 2, 75, 25, 1, 0},
+	{&g_maneuverTables[12], 15000, 2, 75, 60, 0, 0},
+	{&g_maneuverTables[13], 25000, 0, 75, 100, 0, 0},
+	{&g_maneuverTables[14], 15000, 0, 80, 85, 0, 1},
+	{&g_maneuverTables[15], 25000, 0, 75, 25, 0, 0},
+	{&g_maneuverTables[16], 30000, 0, 75, 35, 0, 1},
 };
 
-// GLOBAL: MW2 0x100a8948
-// GLOBAL: MW2GBL 0x100b5d90
-// GLOBAL: MW2PREMERCS 0x100b0e18
-// GLOBAL: MW2MATROX 0x100bb060
-// GLOBAL: MW23DFX 0x1024b528
-// GLOBAL: MW2ATI 0x1017f8a8
-// GLOBAL: MW2S3 0x10064208
-// GLOBAL: MW2POWERVR 0x101aa678
-AiName g_aiTransitionNames[6] = {
-	{"T_NULL", c_aiTransitionNull},
-	{"T_CLEAR_STACK", c_aiTransitionClearStack},
-	{"T_PUSH", c_aiTransitionPush},
-	{"T_POP", c_aiTransitionPop},
-	{"T_NOTIFY", c_aiTransitionNotify},
-	{"T_EVALUATE", c_aiTransitionEvaluate},
+// GLOBAL: MW2PREMERCS 0x100b1520
+PilotGroup g_pilotGroup = {8, g_pilotEntries};
+#elif defined(MW2_PILOT_TABLE)
+// GBL's pilot table: an AI player whose gunnery is above 6 takes its skills, its maneuver table and
+// its range from an entry, gunnery 7 the first; with m_groupFire it fires its weapons as one group.
+typedef struct PilotEntry {
+	ManeuverTable* m_maneuverTable; // 0x00
+	MechS32 m_gunnery;              // 0x04
+	MechS32 m_piloting;             // 0x08
+	MechS32 m_range;                // 0x0c — Player::m_range
+	MechS32 m_unk0x10;              // 0x10 — -1 in every entry; InitializeAI tests it and does nothing
+	MechS32 m_groupFire;            // 0x14
+} PilotEntry;
+
+// The pilot table's groups of entries, a hundred gunnery values each.
+typedef struct PilotGroup {
+	MechS32 m_count;       // 0x00
+	PilotEntry* m_entries; // 0x04
+} PilotGroup;
+
+// GLOBAL: MW2GBL 0x100b6380
+PilotEntry g_pilotEntries[4] = {
+	{&g_maneuverTables[9], 1, 1, 0, -1, 0},
+	{&g_maneuverTables[10], 1, 1, 25000, -1, 0},
+	{&g_maneuverTables[11], 1, 1, 5000, -1, 1},
+	{&g_maneuverTables[12], 1, 1, 20000, -1, 0},
 };
 
-// GLOBAL: MW2 0x100a8978
-// GLOBAL: MW2GBL 0x100b5dc0
-// GLOBAL: MW2PREMERCS 0x100b0e48
-// GLOBAL: MW2MATROX 0x100bb090
-// GLOBAL: MW23DFX 0x1024b5c8
-// GLOBAL: MW2ATI 0x1017f948
-// GLOBAL: MW2S3 0x10064238
-// GLOBAL: MW2POWERVR 0x101aa718
-AiName g_aiStateNames[14] = {
-	{"nothing", -1},
-	{"idle", c_aiStateIdle},
-	{"avoid", c_aiStateAvoid},
-	{"target", c_aiStateTarget},
-	{"attack", c_aiStateAttack},
-	{"flee", c_aiStateFlee},
-	{"follow", c_aiStateFollow},
-	{"recon", c_aiStateRecon},
-	{"patrol", c_aiStatePatrol},
-	{"godirect", c_aiStateGoDirect},
-	{"rest", c_aiStateRest},
-	{"shutdown", c_aiStateShutdown},
-	{"dead", c_aiStateDead},
-	{NULL, 0},
-};
+// GLOBAL: MW2GBL 0x100b63e0
+PilotGroup g_pilotGroups[1] = {{4, g_pilotEntries}};
 
-// GLOBAL: MW2 0x100a89e8
-// GLOBAL: MW2GBL 0x100b5e30
-// GLOBAL: MW2PREMERCS 0x100b0eb8
-// GLOBAL: MW2MATROX 0x100bb100
-// GLOBAL: MW23DFX 0x1024b670
-// GLOBAL: MW2ATI 0x1017f9f0
-// GLOBAL: MW2S3 0x100642a8
-// GLOBAL: MW2POWERVR 0x101aa7c0
-AiName g_aiStateShortNames[14] = {
-	{"nil", -1},
-	{"idl", c_aiStateIdle},
-	{"avd", c_aiStateAvoid},
-	{"tgt", c_aiStateTarget},
-	{"atk", c_aiStateAttack},
-	{"fle", c_aiStateFlee},
-	{"fol", c_aiStateFollow},
-	{"rec", c_aiStateRecon},
-	{"ptl", c_aiStatePatrol},
-	{"god", c_aiStateGoDirect},
-	{"res", c_aiStateRest},
-	{"shu", c_aiStateShutdown},
-	{"ded", c_aiStateDead},
-	{NULL, 0},
-};
+// GBL defines the AI's flags here, ahead of the scripts.
+// GLOBAL: MW2GBL 0x100b63e8
+MechS32 g_lairdoCheat = 0;
 
-// GLOBAL: MW2 0x100a8a58
-// GLOBAL: MW2GBL 0x100b5ea0
-// GLOBAL: MW2PREMERCS 0x100b0f28
-// GLOBAL: MW2MATROX 0x100bb170
-// GLOBAL: MW23DFX 0x1024b740
-// GLOBAL: MW2ATI 0x1017fac0
-// GLOBAL: MW2S3 0x10064318
-// GLOBAL: MW2POWERVR 0x101aa890
-AiName g_aiSymbolicTargetNames[7] = {
-	{"agp_user", c_aiTargetUser},
-	{"agp_myleader", c_aiTargetMyLeader},
-	{"agp_me", c_aiTargetMe},
-	{"agp_home", c_aiTargetHome},
-	{"agp_rbanchor", c_aiTargetRbAnchor},
-	{"agp_friendly", c_aiTargetFriendly},
-	{"agp_enemy", c_aiTargetEnemy},
-};
+// GLOBAL: MW2GBL 0x100b63ec
+MechS32 g_aiSpreadTargets = 1;
 
-// GLOBAL: MW2 0x100a8a90
-// GLOBAL: MW2GBL 0x100b5ed8
-// GLOBAL: MW2PREMERCS 0x100b0f60
-// GLOBAL: MW2MATROX 0x100bb1a8
-// GLOBAL: MW23DFX 0x1024b788
-// GLOBAL: MW2ATI 0x1017fb08
-// GLOBAL: MW2S3 0x10064350
-// GLOBAL: MW2POWERVR 0x101aa8d8
-AiName g_aiTargetTypeNames[3] = {
-	{"nv", c_aiTargetNav},
-	{"gp", c_aiTargetPlayer},
-	{"gt", c_aiTargetThing},
-};
+// A word nothing refers to.
+// GLOBAL: MW2GBL 0x100b63f0
+undefined4 g_unk0x100b63f0 = 0;
 
-// GLOBAL: MW2 0x100a8aa8
-// GLOBAL: MW2GBL 0x100b5ef0
-// GLOBAL: MW2PREMERCS 0x100b0f78
-// GLOBAL: MW2MATROX 0x100bb1c0
-// GLOBAL: MW23DFX 0x1024b7b0
-// GLOBAL: MW2ATI 0x1017fb30
-// GLOBAL: MW2S3 0x10064368
-// GLOBAL: MW2POWERVR 0x101aa900
-AiName g_aiTargetTypeLetters[3] = {
-	{"n", c_aiTargetNav},
-	{"p", c_aiTargetPlayer},
-	{"t", c_aiTargetThing},
-};
-
-// GLOBAL: MW2 0x100a8ac0
-// GLOBAL: MW2GBL 0x100b5f08
-// GLOBAL: MW2PREMERCS 0x100b0f90
-// GLOBAL: MW2MATROX 0x100bb1d8
-// GLOBAL: MW23DFX 0x1024b7d8
-// GLOBAL: MW2ATI 0x1017fb58
-// GLOBAL: MW2S3 0x10064380
-// GLOBAL: MW2POWERVR 0x101aa928
-AiName g_shapeKindNames[3] = {
-	{"p", 0x100},
-	{"t", 0x200},
-	{"r", 0x800},
-};
-
-// GLOBAL: MW2 0x100a8ad8
-// GLOBAL: MW2GBL 0x100b5f20
-// GLOBAL: MW2PREMERCS 0x100b0fa8
-// GLOBAL: MW2MATROX 0x100bb1f0
-// GLOBAL: MW23DFX 0x1024b860
-// GLOBAL: MW2ATI 0x1017fbe0
-// GLOBAL: MW2S3 0x10064398
-// GLOBAL: MW2POWERVR 0x101aa9b0
-AiName g_playerTypeNames[9] = {
-	{"GP_NULL", 0},
-	{"GP_MW2MECH", 1},
-	{"GP_MW2TRUCK", 2},
-	{"GP_MW2ARTILLERY", 3},
-	{"GP_MW2TANK", 4},
-	{"GP_MW2HELICOPTER", 5},
-	{"GP_MW2WANDERER", 6},
-	{"GP_MW2DOOR", 7},
-	{NULL, 0},
-};
-
-// GLOBAL: MW2 0x100a8b20
-// GLOBAL: MW2GBL 0x100b5f68
-// GLOBAL: MW2PREMERCS 0x100b0ff0
-// GLOBAL: MW2MATROX 0x100bb238
-// GLOBAL: MW23DFX 0x1024b8c8
-// GLOBAL: MW2ATI 0x1017fc48
-// GLOBAL: MW2S3 0x100643e0
-// GLOBAL: MW2POWERVR 0x101aaa18
-AiName g_powerStateNames[8] = {
-	{"of", 0},
-	{"su", 1},
-	{"nm", 2},
-	{"sd", 3},
-	{"dd", 4},
-	{"ej", 5},
-	{"co", 6},
-	{"ds", 7},
-};
-
-// GLOBAL: MW2 0x100a8b60
-// GLOBAL: MW2GBL 0x100b5fa8
-// GLOBAL: MW2PREMERCS 0x100b1030
-// GLOBAL: MW2MATROX 0x100bb278
-// GLOBAL: MW23DFX 0x1024b948
-// GLOBAL: MW2ATI 0x1017fcc8
-// GLOBAL: MW2S3 0x10064420
-// GLOBAL: MW2POWERVR 0x101aaa98
-AiName g_objectiveTypeNames[15] = {
-	{"non", 0},
-	{"ann", 1},
-	{"des", 2},
-	{"def", 4},
-	{"rec", 8},
-	{"beg", 0x10},
-	{"ret", 0x20},
-	{"sur", 0x40},
-	{"end", 0x80},
-	{"got", 0x100},
-	{"wai", 0x200},
-	{"sle", 0x400},
-	{"shu", 0x800},
-	{"xpl", 0x1000},
-	{"lev", 0x2000},
-};
-
-// The maneuvers' names in the AI log, the first for none.
-#ifdef MW2_PONG_MANEUVER
-#define AI_BEHAVIOR_NAME_COUNT 15
-#else
-#define AI_BEHAVIOR_NAME_COUNT 14
+// GLOBAL: MW2GBL 0x100b63f4
+MechS32 g_localStarAssigned = 0;
 #endif
-
-// GLOBAL: MW2 0x100a8bd8
-// GLOBAL: MW2GBL 0x100b6020
-// GLOBAL: MW2PREMERCS 0x100b10a8
-// GLOBAL: MW2MATROX 0x100bb2f0
-// GLOBAL: MW23DFX 0x1024ba30
-// GLOBAL: MW2ATI 0x1017fdb0
-// GLOBAL: MW2S3 0x10064498
-// GLOBAL: MW2POWERVR 0x101aab80
-AiName g_aiBehaviorNames[AI_BEHAVIOR_NAME_COUNT] = {
-	{"      ", -1},
-	{"stupid", 0},
-	{"behind", 1},
-	{"achick", 2},
-	{"asrp  ", 3},
-	{"ajmpin", 4},
-	{"adfa  ", 5},
-	{"kama  ", 6},
-	{"wchick", 7},
-	{"wbackp", 8},
-	{"wpeek ", 9},
-	{"avoid ", 10},
-	{"sprint", 11},
-	{"circle", 12},
-#ifdef MW2_PONG_MANEUVER
-	{"pong  ", 13},
-#endif
-};
-
-// GLOBAL: MW2 0x100a8c48
-// GLOBAL: MW2GBL 0x100b6090
-// GLOBAL: MW2PREMERCS 0x100b1120
-// GLOBAL: MW2MATROX 0x100bb360
-// GLOBAL: MW23DFX 0x1024baa0
-// GLOBAL: MW2ATI 0x1017fe20
-// GLOBAL: MW2S3 0x10064508
-// GLOBAL: MW2POWERVR 0x101aabf0
-MechS16 g_invalidTargetLogCount = 0;
 
 // GLOBAL: MW2 0x100a8f38
 // GLOBAL: MW2GBL 0x100b63f8
@@ -565,74 +337,8 @@ MechS16 g_helicopterScripts[15][2] = {
 	{8, 4},
 };
 
-#if defined(MW2_PILOT_SKILLS)
-// The early Mercenaries build's pilot table: a mech's AI takes its maneuver table, its range, whether
-// it fires its weapons as one group, its heat limit (a percentage of 65), its lock chance, whether it
-// aims at a mech's feet and whether it leads its target from the entry its m_pilotIndex names.
-typedef struct PilotEntry {
-	ManeuverTable* m_maneuverTable; // 0x00
-	MechS32 m_range;                // 0x04 — Player::m_range
-	MechS32 m_groupFire;            // 0x08
-	MechS32 m_heat;                 // 0x0c — percent of 65
-	MechS32 m_lockChance;           // 0x10
-	MechS32 m_aimAtFeet;            // 0x14
-	MechS32 m_leadsTarget;          // 0x18
-} PilotEntry;
-
-// The pilot table's entries.
-typedef struct PilotGroup {
-	MechS32 m_count;       // 0x00
-	PilotEntry* m_entries; // 0x04
-} PilotGroup;
-
-// GLOBAL: MW2PREMERCS 0x100b1420
-PilotEntry g_pilotEntries[9] = {
-	{NULL, 0, 0, 75, 25, 0, 0},
-	{&g_maneuverTables[9], 20000, 0, 75, 25, 0, 0},
-	{&g_maneuverTables[10], 20000, 1, 100, 15, 0, 0},
-	{&g_maneuverTables[11], 15000, 2, 75, 25, 1, 0},
-	{&g_maneuverTables[12], 15000, 2, 75, 60, 0, 0},
-	{&g_maneuverTables[13], 25000, 0, 75, 100, 0, 0},
-	{&g_maneuverTables[14], 15000, 0, 80, 85, 0, 1},
-	{&g_maneuverTables[15], 25000, 0, 75, 25, 0, 0},
-	{&g_maneuverTables[16], 30000, 0, 75, 35, 0, 1},
-};
-
-// GLOBAL: MW2PREMERCS 0x100b1520
-PilotGroup g_pilotGroup = {8, g_pilotEntries};
-#elif defined(MW2_PILOT_TABLE)
-// GBL's pilot table: an AI player whose gunnery is above 6 takes its skills, its maneuver table and
-// its range from an entry, gunnery 7 the first; with m_groupFire it fires its weapons as one group.
-typedef struct PilotEntry {
-	ManeuverTable* m_maneuverTable; // 0x00
-	MechS32 m_gunnery;              // 0x04
-	MechS32 m_piloting;             // 0x08
-	MechS32 m_range;                // 0x0c — Player::m_range
-	MechS32 m_unk0x10;              // 0x10 — -1 in every entry; InitializeAI tests it and does nothing
-	MechS32 m_groupFire;            // 0x14
-} PilotEntry;
-
-// The pilot table's groups of entries, a hundred gunnery values each.
-typedef struct PilotGroup {
-	MechS32 m_count;       // 0x00
-	PilotEntry* m_entries; // 0x04
-} PilotGroup;
-
-// GLOBAL: MW2GBL 0x100b6380
-PilotEntry g_pilotEntries[4] = {
-	{&g_maneuverTables[9], 1, 1, 0, -1, 0},
-	{&g_maneuverTables[10], 1, 1, 25000, -1, 0},
-	{&g_maneuverTables[11], 1, 1, 5000, -1, 1},
-	{&g_maneuverTables[12], 1, 1, 20000, -1, 0},
-};
-
-// GLOBAL: MW2GBL 0x100b63e0
-PilotGroup g_pilotGroups[1] = {{4, g_pilotEntries}};
-#endif
-
+#if !defined(MW2_PILOT_TABLE)
 // GLOBAL: MW2 0x100a90b4
-// GLOBAL: MW2GBL 0x100b63e8
-// GLOBAL: MW2PREMERCS 0x100b1414
 // GLOBAL: MW2MATROX 0x100bb7cc
 // GLOBAL: MW23DFX 0x1024bc24
 // GLOBAL: MW2ATI 0x1017ffa4
@@ -640,30 +346,31 @@ PilotGroup g_pilotGroups[1] = {{4, g_pilotEntries}};
 // GLOBAL: MW2POWERVR 0x101aad74
 MechS32 g_lairdoCheat = 0;
 
-#ifdef MW2_RESOLVE_NEAREST_FLAG
-// Nothing refers to it in the early Mercenaries build (Player::m_spreadTargets replaced it).
-// GLOBAL: MW2PREMERCS 0x100b1418
-MechS32 g_aiSpreadTargets = 0;
-#else
 // GLOBAL: MW2 0x100a90b8
-// GLOBAL: MW2GBL 0x100b63ec
 // GLOBAL: MW2MATROX 0x100bb7d0
 // GLOBAL: MW23DFX 0x1024bc28
 // GLOBAL: MW2ATI 0x1017ffa8
 // GLOBAL: MW2S3 0x10064978
 // GLOBAL: MW2POWERVR 0x101aad78
 MechS32 g_aiSpreadTargets = 1;
-#endif
+
+// A word nothing refers to.
+// GLOBAL: MW2 0x100a90bc
+// GLOBAL: MW2MATROX 0x100bb7d4
+// GLOBAL: MW23DFX 0x1024bc2c
+// GLOBAL: MW2ATI 0x1017ffac
+// GLOBAL: MW2S3 0x1006497c
+// GLOBAL: MW2POWERVR 0x101aad7c
+undefined4 g_unk0x100a90bc = 0;
 
 // GLOBAL: MW2 0x100a90c0
-// GLOBAL: MW2GBL 0x100b63f4
-// GLOBAL: MW2PREMERCS 0x100b141c
 // GLOBAL: MW2MATROX 0x100bb7d8
 // GLOBAL: MW23DFX 0x1024bc30
 // GLOBAL: MW2ATI 0x1017ffb0
 // GLOBAL: MW2S3 0x10064980
 // GLOBAL: MW2POWERVR 0x101aad80
 MechS32 g_localStarAssigned = 0;
+#endif
 
 // GLOBAL: MW2 0x100a90c8
 // GLOBAL: MW2GBL 0x100b6578
@@ -724,6 +431,17 @@ AiTransitionFn g_aiTransitionFns[5] = {
 	AiTransitionPop,
 	AiTransitionNotify,
 };
+
+// A word every edition has here, which nothing refers to.
+// GLOBAL: MW2 0x100a9134
+// GLOBAL: MW2GBL 0x100b65e4
+// GLOBAL: MW2PREMERCS 0x100b1714
+// GLOBAL: MW2MATROX 0x100bb84c
+// GLOBAL: MW23DFX 0x1024bca4
+// GLOBAL: MW2ATI 0x10180024
+// GLOBAL: MW2S3 0x100649f4
+// GLOBAL: MW2POWERVR 0x101aadf4
+undefined4 g_unk0x100a9134 = 0;
 
 // GLOBAL: MW2 0x100e9e10
 // GLOBAL: MW2GBL 0x100bbc00

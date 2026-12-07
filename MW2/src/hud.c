@@ -153,7 +153,7 @@ Point g_hudGaugePositions[6] = {{0x73, 0x10}, {8, 0x4a}, {4, 0x28}, {4, 0x4a}, {
 // GLOBAL: MW2ATI 0x101814a0
 // GLOBAL: MW2S3 0x100605a0
 // GLOBAL: MW2POWERVR 0x101ac4d0
-undefined4 g_showHud = 1;
+MechS32 g_showHud = 1;
 
 // GLOBAL: MW2 0x100a5f1c
 // GLOBAL: MW2GBL 0x100b697c

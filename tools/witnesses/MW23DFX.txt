@@ -1,6 +1,7 @@
 # MW23DFX: witnesses that a function differs from the original only by compiler entropy.
 # address, function, unit, then the recipe: `pad N` symbols declared ahead of the unit, `early DECL M`
-# one global redeclared after them (spaces as ~) and M more symbols, and/or `rename old=new ...` of
+# one global redeclared after them (spaces as ~) and M more symbols, `mid HEADER K` symbols declared
+# after the unit's `#include "HEADER"`, and/or `rename old=new ...` of
 # the function's locals (`old@K`: inside the function's K-th brace block). Found by
 # tools/witness.py, checked by tools/certify.py.
 
@@ -8,7 +9,6 @@
 0x10001630 LerpPaneRect recttransition.c pad 6
 0x10002080 LoadFramePrj anim2d.c pad 22
 0x100022f0 DrawAnim2d anim2d.c pad 21
-0x10002a20 SelectFastestRefreshMode refreshmode.c pad 7
 0x10002aa0 ToggleFullScreen refreshmode.c pad 1
 0x10003010 DrawTimedOverlays timedoverlays.c pad 3
 0x10003420 SwitchCockpitView cockpit.c pad 28
@@ -40,8 +40,9 @@
 0x10009400 SimWindowProc simmain.c pad 11
 0x100098f0 CollapseWhitespace objective.c pad 21
 0x10009990 DoFirstObjtv objective.c pad 5
-0x10009d60 AnnounceObjective objective.c pad 7
-0x10009f50 AnnounceMissionResult objective.c pad 9
+0x10009d60 AnnounceObjective objective.c pad 8
+0x10009f50 AnnounceMissionResult objective.c pad 10
+0x1000a080 TestObjectiveCondition objective.c pad 1
 0x1000ad60 GetTeamHomeTarget objective.c pad 11
 0x1000b1d0 ClipRayToGround ray.c pad 2
 0x1000b230 ClipRaySlab ray.c pad 1
@@ -64,19 +65,27 @@
 0x10010650 TestShapeRay collision.c pad 15
 0x10010830 IntersectRayFace collision.c pad 13
 0x100110d0 IsPointInFaceYZ collision.c pad 24
-0x100125d0 ChooseTeamLeader ai.c pad 17
-0x10012650 LogPlayerSkillLines ai.c pad 17
-0x100126d0 RetargetGoals ai.c pad 8
-0x10012730 LogStarMissionLines ai.c pad 82
-0x10012bf0 AiMessageDist ai.c pad 23
-0x10012cd0 IsTargetDetectable ai.c pad 2
-0x10013680 LeaveAIState ai.c pad 2
-0x10013a50 NextTarget ai.c pad 3
-0x10013d90 HasAIState ai.c pad 11
-0x10013e90 ReleaseNavPoints ai.c pad 8
-0x10014390 OrderStarSlot ai.c pad 2
-0x10014520 AssignStarObjective ai.c pad 16
-0x10014ff0 SweepTorso ai.c pad 24
+0x10011e40 CollectAIRules ai.c pad 5
+0x10011f80 FindAIName ai.c pad 13
+0x10011fc0 FirstAI ai.c pad 13
+0x10012150 LogPlayerStatusLines ai.c pad 14
+0x100125d0 ChooseTeamLeader ai.c pad 20
+0x10012650 LogPlayerSkillLines ai.c pad 1
+0x100126d0 RetargetGoals ai.c pad 11
+0x10012730 LogStarMissionLines ai.c early int~g_debugObjective 8
+0x10012bf0 AiMessageDist ai.c pad 25
+0x10012cd0 IsTargetDetectable ai.c pad 18
+0x10012d80 LogAIStatus ai.c pad 1
+0x10013370 FindAttacker ai.c pad 1
+0x10013a50 NextTarget ai.c pad 2
+0x10013d90 HasAIState ai.c pad 14
+0x10013e90 ReleaseNavPoints ai.c pad 11
+0x10013f00 PlacePatrolNavs ai.c pad 2
+0x10014220 FindStarSlotPlayer ai.c pad 5 early int~g_playerCount 13
+0x10014290 OrderPlayers ai.c pad 13
+0x10014390 OrderStarSlot ai.c pad 8
+0x10014520 AssignStarObjective ai.c pad 4 early int~g_localPlayerId 10
+0x10014ff0 SweepTorso ai.c pad 5
 0x10015410 BlowOffChunk debris.c pad 8
 0x100156f0 UpdateDebrisPiece debris.c pad 7
 0x10015aa0 FindDebrisPiece debris.c pad 9
@@ -87,15 +96,16 @@
 0x100176a0 GetTextWidth statuspanels.c pad 4
 0x10017b80 DrawObjectivesPanel statuspanels.c pad 7
 0x10017e10 DrawNetworkPanel statuspanels.c early int~g_chatRecipient 12
-0x100188e0 ShutdownAllPlayers players.c pad 5
-0x10018970 CreateSimPlayer players.c pad 11
+0x100188e0 ShutdownAllPlayers players.c pad 37
+0x10018970 CreateSimPlayer players.c pad 9
 0x10018bb0 SetTeamFormationByName team.c pad 6
 0x10018cd0 SetPlayerSlot team.c pad 14
 0x10018d00 SetTeamLeader team.c pad 8
 0x10018dd0 PlaceTeam team.c pad 31
 0x10018ec0 GetTeamSlotPosition team.c pad 12
 0x100190b0 OnSameSide team.c pad 1
-0x100190d0 FirstMech mechclass.c pad 4
+0x100190d0 FirstMech mechclass.c pad 5
+0x1001adf0 UpdateLocalMech mechclass.c pad 1
 0x1001b620 DrawDamageOutline damagepanel.c pad 4
 0x1001bf90 FireJumpJetEffects fadepal.c pad 18
 0x1001c350 DrawHeatBar bargauges.c pad 17
@@ -177,10 +187,10 @@
 0x1002c830 RotateTexturePoint animation.c pad 1
 0x1002d330 FUN_100519b0 animation.c pad 1
 0x1002d920 StartCameraShakeKey camerashake.c pad 5
+0x1002db70 FirstEyepoint eyepoint.c pad 1
 0x1002dc90 UpdateEyepoint eyepoint.c pad 4
-0x1002e0f0 GetPlayerEyeView eyepoint.c pad 10
-0x1002e280 UpdateTrackView eyepoint.c pad 3
-0x1002e8a0 UpdateFreeEyeView eyepoint.c pad 2
+0x1002e0f0 GetPlayerEyeView eyepoint.c pad 11
+0x1002e280 UpdateTrackView eyepoint.c pad 2
 0x1002ebc0 RotatePoint transform.c pad 2
 0x1002f4a0 ScaleVectorToLength transform.c pad 1
 0x1002f560 SelectEyepoint view.c pad 5 early float~g_viewProjectScaleY 9
@@ -200,26 +210,26 @@
 0x10032fa0 StopMidiSequences midi.c pad 20
 0x10033010 PauseMidiSequences midi.c pad 2
 0x10033150 PlayMidiSequence midi.c pad 15
-0x10033840 GetPlayerSlotFromNetId network.c pad 1
 0x10034000 SendStateMsg network.c pad 1 rename i=zqak mech=zqaj player=zqal section=zqam steering=zqan thing=zqai
 0x100344e0 SendChatMsg network.c pad 1 rename i=zqaj p_text=zqal p_to=zqak size=zqai
-0x10034730 ReceiveStateMsg network.c pad 1 rename damage1=zqam damage2=zqaj i=zqan levels=zqak mech=zqal msg=zqaa p_msg=zqad p_slot=zqae player=zqao section=zqap text=zqab text2=zqac thing=zqai
+0x10034730 ReceiveStateMsg network.c pad 5 rename damage1=zqam damage2=zqaj i=zqan levels=zqak mech=zqal msg=zqaa p_msg=zqad p_slot=zqae player=zqao section=zqap text=zqab text2=zqac thing=zqai
 0x100350e0 SendWeaponsMsg network.c rename i=zqaj mech=zqai player=zqak
 0x100351b0 ReceiveWeaponsMsg network.c rename bit=zqai i=zqak mech=zqaj msg=zqal p_msg=zqan p_slot=zqao player=zqam
+0x10035250 SendCollisionMsg network.c pad 1
 0x10035550 ReceiveGoMsg network.c early int~g_localPlayerId 3
 0x10035610 SendThingsMsg network.c rename bits=zqai count=zqal i=zqaj out=zqak
 0x100356d0 ReceiveThingsMsg network.c rename bits=zqai count=zqal i=zqaj in=zqak msgCount=zqam p_msg=zqan p_slot=zqao
 0x100357f0 ReceiveSuccessMsg network.c pad 8
-0x10035870 CountPlayersCallback network.c pad 8
-0x10035a40 StartExternalIO network.c rename desc=zqal guid=zqai p_netLaunch=zqam result=zqak unk0x04=zqaj
+0x10035a40 StartExternalIO network.c pad 6 rename desc=zqal guid=zqai p_netLaunch=zqam result=zqak unk0x04=zqaj
 0x10036150 MousePoll mouse.c pad 10
 0x10037310 HandleChatKey gamekeys.c pad 23
-0x100374e0 HandleGameKeys gamekeys.c pad 10
-0x10038de0 FindInputDevice inputmap.c pad 4
+0x100374e0 HandleGameKeys gamekeys.c pad 23
+0x10038de0 FindInputDevice inputmap.c pad 1
 0x10039140 GetOrCreateInputAxis inputmap.c pad 25
 0x10039440 AddAnalogBinding inputmap.c pad 25
 0x100396e0 CheckInputConditions inputmap.c pad 4
-0x10039ac0 LoadInputMap inputmap.c pad 24
+0x10039ac0 LoadInputMap inputmap.c pad 21
+0x1003a3f0 ReportInputDeviceError inputmap.c early int~g_windowMode 0
 0x1003a5e0 NetReceive netio.c pad 5
 0x1003a690 FillJoystickDeviceInfo joystick.c pad 17
 0x1003adc0 JoystickCloseDevice joystick.c pad 10
@@ -240,10 +250,9 @@
 0x10040060 FlushEventLists missionsetup.c pad 10
 0x10040a10 SaveSndCfg config.c pad 25
 0x10040f60 GetKeywordName bwd.c pad 5
-0x10042d40 LoadStarTable resource.c pad 2
 0x10042e80 FreeMissionTables resource.c pad 8
-0x10043130 GetTrianglePlane resource.c pad 9
-0x100431f0 GetPointNormalPlane resource.c pad 11
+0x10043130 GetTrianglePlane resource.c pad 6
+0x100431f0 GetPointNormalPlane resource.c pad 3
 0x10044220 JettisonAmmo weapons.c pad 4
 0x10044440 FireWeaponGroup weapons.c pad 19
 0x10044560 UpdateWeaponLock weapons.c pad 109
@@ -266,8 +275,8 @@
 0x10064480 PrepareCommandPointPage lancemenu.c pad 2
 0x100646f0 GetSlotGoalName lancemenu.c pad 2
 0x10064fa0 RunMenuTextBox menucontrols.c pad 15
-0x10065470 ToggleMenu menu.c pad 1
-0x100654b0 FreeMenus menu.c pad 22
-0x10065580 LayoutMenu menu.c pad 4
+0x10065470 ToggleMenu menu.c pad 2
+0x100654b0 FreeMenus menu.c pad 23
+0x10065580 LayoutMenu menu.c pad 5
 0x100657f0 LoadMenuResources menu.c pad 5
-0x10065910 DeactivateMenu menu.c pad 6
+0x10065910 DeactivateMenu menu.c pad 7

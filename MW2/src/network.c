@@ -187,6 +187,17 @@ MechS16 g_clockSynced = 0;
 // GLOBAL: MW2POWERVR 0x101af350
 MechS16 g_launchedByShell = 0;
 
+// A word every edition has here, which nothing refers to.
+// GLOBAL: MW2 0x100a176c
+// GLOBAL: MW2GBL 0x100b29bc
+// GLOBAL: MW2PREMERCS 0x100b5304
+// GLOBAL: MW2MATROX 0x100a211c
+// GLOBAL: MW23DFX 0x1024ffdc
+// GLOBAL: MW2ATI 0x101842ec
+// GLOBAL: MW2S3 0x10075aa4
+// GLOBAL: MW2POWERVR 0x101af354
+undefined4 g_unk0x100a176c = 0;
+
 // GLOBAL: MW2 0x100a1770
 // GLOBAL: MW2GBL 0x100b29c0
 // GLOBAL: MW2PREMERCS 0x100b5308
@@ -236,6 +247,17 @@ MechS32 g_successSent = 0;
 // GLOBAL: MW2S3 0x10075ab8
 // GLOBAL: MW2POWERVR 0x101af368
 MechS16 g_gameStarted = 0;
+
+// A word every edition has here, which nothing refers to.
+// GLOBAL: MW2 0x100a1784
+// GLOBAL: MW2GBL 0x100b29d4
+// GLOBAL: MW2PREMERCS 0x100b531c
+// GLOBAL: MW2MATROX 0x100a2134
+// GLOBAL: MW23DFX 0x1024fff4
+// GLOBAL: MW2ATI 0x10184304
+// GLOBAL: MW2S3 0x10075abc
+// GLOBAL: MW2POWERVR 0x101af36c
+undefined4 g_unk0x100a1784 = 0;
 
 // GLOBAL: MW2 0x100a1788
 // GLOBAL: MW2GBL 0x100b29d8

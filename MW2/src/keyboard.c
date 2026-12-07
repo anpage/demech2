@@ -86,46 +86,8 @@ MechS16 g_keyCodes[c_keyCodeBufferSize];
 // GLOBAL: MW2POWERVR 0x10084400
 undefined4 g_keyStates[4];
 
-// clang-format off
-// The key code for each virtual key; 0 falls back to MapVirtualKey.
-// GLOBAL: MW2 0x100a6308
-// GLOBAL: MW2GBL 0x100a08c8
-// GLOBAL: MW2PREMERCS 0x100b6148
-// GLOBAL: MW2MATROX 0x100ad4d8
-// GLOBAL: MW23DFX 0x10250d78
-// GLOBAL: MW2ATI 0x10185088
-// GLOBAL: MW2S3 0x10066688
-// GLOBAL: MW2POWERVR 0x101b0228
-MechS16 g_keyCodeMap[256] = {
-	0,     0,     0,     0,     0,     0,     0,     0,     0x08,  0x09,  0,     0,     0,     0x0d,  0,     0,
-	0,     0,     0,     0x1ff, 0,     0,     0,     0,     0,     0,     0,     0x1b,  0,     0,     0,     0,
-	0x20,  0xc4,  0xc5,  0xc3,  0xc2,  0xc9,  0xc6,  0xc8,  0xc7,  0,     0,     0,     0,     0xc0,  0xc1,  0,
-	0x30,  0x31,  0x32,  0x33,  0x34,  0x35,  0x36,  0x37,  0x38,  0x39,  0,     0,     0,     0,     0,     0,
-	0,     0x61,  0x62,  0x63,  0x64,  0x65,  0x66,  0x67,  0x68,  0x69,  0x6a,  0x6b,  0x6c,  0x6d,  0x6e,  0x6f,
-	0x70,  0x71,  0x72,  0x73,  0x74,  0x75,  0x76,  0x77,  0x78,  0x79,  0x7a,  0,     0,     0,     0,     0,
-	0xc0,  0xc3,  0xc7,  0xc5,  0xc9,  0,     0xc8,  0xc2,  0xc6,  0xc4,  0xcb,  0xcd,  0,     0xcc,  0x2e,  0xca,
-	0xb1,  0xb2,  0xb3,  0xb4,  0xb5,  0xb6,  0xb7,  0xb8,  0xb9,  0xba,  0xbb,  0xbc,
-};
 // clang-format on
 
-// clang-format off
-// The key state index of the extended (0xe0-prefixed) scan codes.
-// GLOBAL: MW2 0x100a6508
-// GLOBAL: MW2GBL 0x100a0ac8
-// GLOBAL: MW2PREMERCS 0x100b6348
-// GLOBAL: MW2MATROX 0x100ad6d8
-// GLOBAL: MW23DFX 0x10250f78
-// GLOBAL: MW2ATI 0x10185288
-// GLOBAL: MW2S3 0x10066888
-// GLOBAL: MW2POWERVR 0x101b0428
-MechS32 g_extendedScanCodeMap[0x59] = {
-	0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
-	0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0x55,  0x70,  0,     0,
-	0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
-	0,     0,     0,     0,     0,     0x59,  0,     0,     0x71,  0,     0,     0,     0,     0,     0,     0,
-	0,     0,     0,     0,     0,     0x45,  0,     0x5e,  0x5f,  0x60,  0,     0x61,  0,     0x62,  0,     0x63,
-	0x64,  0x65,  0x66,  0x67,  0,     0,     0,     0x57,  0x58,
-};
 // clang-format on
 
 // Two entries of each key-name table share an empty name that precedes the table's strings in
@@ -204,6 +166,46 @@ MechChar* g_keyNames[0x79] = {
 	"F22 Key", "F23 Key", "F24 Key", "UNNAMED Key", "Erase EOF Key", (MechChar*) g_emptyKeyDescription, "Copy Play Key",
 	"Right Control Key", "Right Alt Key", "CR Sel Key", (MechChar*) g_emptyKeyDescription, "EX Sel Key", "UNAMED_2 Key", "Clear Key",
 	"Any Shift Key", "Any Control Key", "Any Alt Key",
+};
+
+// clang-format off
+// The key code for each virtual key; 0 falls back to MapVirtualKey.
+// GLOBAL: MW2 0x100a6308
+// GLOBAL: MW2GBL 0x100a08c8
+// GLOBAL: MW2PREMERCS 0x100b6148
+// GLOBAL: MW2MATROX 0x100ad4d8
+// GLOBAL: MW23DFX 0x10250d78
+// GLOBAL: MW2ATI 0x10185088
+// GLOBAL: MW2S3 0x10066688
+// GLOBAL: MW2POWERVR 0x101b0228
+MechS16 g_keyCodeMap[256] = {
+	0,     0,     0,     0,     0,     0,     0,     0,     0x08,  0x09,  0,     0,     0,     0x0d,  0,     0,
+	0,     0,     0,     0x1ff, 0,     0,     0,     0,     0,     0,     0,     0x1b,  0,     0,     0,     0,
+	0x20,  0xc4,  0xc5,  0xc3,  0xc2,  0xc9,  0xc6,  0xc8,  0xc7,  0,     0,     0,     0,     0xc0,  0xc1,  0,
+	0x30,  0x31,  0x32,  0x33,  0x34,  0x35,  0x36,  0x37,  0x38,  0x39,  0,     0,     0,     0,     0,     0,
+	0,     0x61,  0x62,  0x63,  0x64,  0x65,  0x66,  0x67,  0x68,  0x69,  0x6a,  0x6b,  0x6c,  0x6d,  0x6e,  0x6f,
+	0x70,  0x71,  0x72,  0x73,  0x74,  0x75,  0x76,  0x77,  0x78,  0x79,  0x7a,  0,     0,     0,     0,     0,
+	0xc0,  0xc3,  0xc7,  0xc5,  0xc9,  0,     0xc8,  0xc2,  0xc6,  0xc4,  0xcb,  0xcd,  0,     0xcc,  0x2e,  0xca,
+	0xb1,  0xb2,  0xb3,  0xb4,  0xb5,  0xb6,  0xb7,  0xb8,  0xb9,  0xba,  0xbb,  0xbc,
+};
+
+// clang-format off
+// The key state index of the extended (0xe0-prefixed) scan codes.
+// GLOBAL: MW2 0x100a6508
+// GLOBAL: MW2GBL 0x100a0ac8
+// GLOBAL: MW2PREMERCS 0x100b6348
+// GLOBAL: MW2MATROX 0x100ad6d8
+// GLOBAL: MW23DFX 0x10250f78
+// GLOBAL: MW2ATI 0x10185288
+// GLOBAL: MW2S3 0x10066888
+// GLOBAL: MW2POWERVR 0x101b0428
+MechS32 g_extendedScanCodeMap[0x59] = {
+	0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
+	0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0x55,  0x70,  0,     0,
+	0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
+	0,     0,     0,     0,     0,     0x59,  0,     0,     0x71,  0,     0,     0,     0,     0,     0,     0,
+	0,     0,     0,     0,     0,     0x45,  0,     0x5e,  0x5f,  0x60,  0,     0x61,  0,     0x62,  0,     0x63,
+	0x64,  0x65,  0x66,  0x67,  0,     0,     0,     0x57,  0x58,
 };
 // clang-format on
 

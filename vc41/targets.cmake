@@ -54,6 +54,7 @@ function(demech2_add_mw2s3)
     "${DEMECH2_SOURCE_DIR}/MW2/src/render.c"
     "${DEMECH2_SOURCE_DIR}/MW2/src/clock.c"
     "${DEMECH2_SOURCE_DIR}/MW2/src/bargauges.c"
+    "${DEMECH2_SOURCE_DIR}/MW2/src/ainames.c"
     "${DEMECH2_SOURCE_DIR}/MW2/src/ai.c"
     "${DEMECH2_SOURCE_DIR}/MW2/src/poolsizes.c"
     "${DEMECH2_SOURCE_DIR}/MW2/src/maneuvers.c"

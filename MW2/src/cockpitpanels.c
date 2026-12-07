@@ -361,6 +361,10 @@ RectTransition* g_cockpitPanelTransitions[c_panelCount] = {
 	NULL,
 	NULL
 };
+
+// A word nothing refers to.
+// GLOBAL: MW2PREMERCS 0x100b2620
+undefined4 g_unk0x100b2620 = 0;
 #elif defined(MW2_FOURTEEN_WEAPON_SLOTS)
 RectTransition* g_cockpitPanelTransitions[c_panelCount] = {
 	NULL, NULL, &g_mechViewTransition, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL,

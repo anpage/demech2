@@ -101,6 +101,7 @@ set(mw2_sources
   "${DEMECH2_SOURCE_DIR}/MW2/src/mw2prj.c"
   "${DEMECH2_SOURCE_DIR}/MW2/src/debugprint.c"
   "${DEMECH2_SOURCE_DIR}/MW2/src/mechviewpanel.c"
+  "${DEMECH2_SOURCE_DIR}/MW2/src/ainames.c"
   "${DEMECH2_SOURCE_DIR}/MW2/src/ai.c"
   "${DEMECH2_SOURCE_DIR}/MW2/src/poolsizes.c"
   "${DEMECH2_SOURCE_DIR}/MW2/src/screenscale.c"

@@ -372,7 +372,7 @@ WrappedRamp g_trackHeading;
 MechScalar g_trackMinHeight;
 #endif
 
-// The cockpit view's tilt, eased toward g_sinkPilotTilt.
+// The cockpit view's tilt, eased toward g_viewSinks.m_pilotTilt.
 // GLOBAL: MW2 0x10176f80
 // GLOBAL: MW2GBL 0x100bf0c0
 // GLOBAL: MW2PREMERCS 0x10159bd0
@@ -403,7 +403,7 @@ ScalarRamp g_trackOffsetY;
 // GLOBAL: MW2POWERVR 0x10089590
 SavedView g_savedViews[5];
 
-// The cockpit view's pan, eased toward g_sinkPilotPan.
+// The cockpit view's pan, eased toward g_viewSinks.m_pilotPan.
 // GLOBAL: MW2 0x10177030
 // GLOBAL: MW2GBL 0x100bf170
 // GLOBAL: MW2PREMERCS 0x10159c80
@@ -457,7 +457,7 @@ void FirstEyepoint(void)
 	StartScalarRamp(&g_pilotTilt, 0, 0, 0.2);
 	StartWrappedRamp(&g_trackHeading, 0, 0, 0.2, FIXED_CONST(360));
 	StartWrappedRamp(&g_trackPitch, 0, 0, 0.2, FIXED_CONST(360));
-	g_sinkZoomFactor = FIXED_CONST(1);
+	g_viewSinks.m_zoomFactor = FIXED_CONST(1);
 	for (i = 0; i < 5; i++) {
 		g_savedViews[i].m_x = g_savedViews[i].m_y = g_savedViews[i].m_z = 0;
 		g_savedViews[i].m_heading = g_savedViews[i].m_pitch = g_savedViews[i].m_roll = 0;
@@ -494,7 +494,7 @@ void UpdateEyepoint(void)
 	MechScalar pitch;
 	MechScalar pan;
 
-	g_normalFov = g_sinkZoomFactor;
+	g_normalFov = g_viewSinks.m_zoomFactor;
 	ApplyCameraFov(0);
 	g_inCockpitView = g_cockpitEyeSteady = 0;
 	if (!g_playerCount) {
@@ -520,18 +520,18 @@ void UpdateEyepoint(void)
 		break;
 	case c_viewTrack:
 #ifdef MW2_FLOAT_SCALARS
-		speed = g_deltaTime * g_sinkTrackDistanceDelta / 0xb5;
-		strafe = g_deltaTime * g_sinkTrackHeightDelta / 0xb5;
-		turn = g_sinkEyepointTilt;
-		pan = g_deltaTime * g_sinkEyepointPanDelta / 0xb5;
+		speed = g_deltaTime * g_viewSinks.m_trackDistanceDelta / 0xb5;
+		strafe = g_deltaTime * g_viewSinks.m_trackHeightDelta / 0xb5;
+		turn = g_viewSinks.m_eyepointTilt;
+		pan = g_deltaTime * g_viewSinks.m_eyepointPanDelta / 0xb5;
 		if (g_localMechLost && !g_spectating) {
 			pan = g_deltaTime * 0.25f;
 		}
 #else
-		speed = MulDiv64(g_sinkTrackDistanceDelta, g_deltaTime, 0xb5) >> 16;
-		strafe = MulDiv64(g_sinkTrackHeightDelta, g_deltaTime, 0xb5) >> 16;
-		turn = g_sinkEyepointTilt;
-		pan = MulDiv64(g_sinkEyepointPanDelta, g_deltaTime, 0xb5);
+		speed = MulDiv64(g_viewSinks.m_trackDistanceDelta, g_deltaTime, 0xb5) >> 16;
+		strafe = MulDiv64(g_viewSinks.m_trackHeightDelta, g_deltaTime, 0xb5) >> 16;
+		turn = g_viewSinks.m_eyepointTilt;
+		pan = MulDiv64(g_viewSinks.m_eyepointPanDelta, g_deltaTime, 0xb5);
 		if (g_localMechLost && !g_spectating) {
 			pan = g_deltaTime << 14;
 		}
@@ -548,28 +548,28 @@ void UpdateEyepoint(void)
 		break;
 	default:
 #ifdef MW2_FLOAT_SCALARS
-		climb = g_deltaTime * g_sinkTrackHeightDelta / 0xb5 * 2;
-		speed = g_deltaTime * g_sinkTrackDistanceDelta / 0xb5 * 2;
-		strafe = g_deltaTime * g_sinkEyepointSlideDelta / 0xb5;
-		turn = g_deltaTime * g_sinkEyepointPanDelta / 0xb5;
-		if (g_sinkEyepointTilt > 1e-07f) {
+		climb = g_deltaTime * g_viewSinks.m_trackHeightDelta / 0xb5 * 2;
+		speed = g_deltaTime * g_viewSinks.m_trackDistanceDelta / 0xb5 * 2;
+		strafe = g_deltaTime * g_viewSinks.m_eyepointSlideDelta / 0xb5;
+		turn = g_deltaTime * g_viewSinks.m_eyepointPanDelta / 0xb5;
+		if (g_viewSinks.m_eyepointTilt > 1e-07f) {
 			pitch = g_deltaTime * 45.0f / 0xb5;
 		}
-		else if (FIXED_IS_NEGATIVE(g_sinkEyepointTilt)) {
+		else if (FIXED_IS_NEGATIVE(g_viewSinks.m_eyepointTilt)) {
 			pitch = g_deltaTime * -45.0f / 0xb5;
 		}
 		else {
 			pitch = 0;
 		}
 #else
-		climb = MulDiv64(g_sinkTrackHeightDelta, g_deltaTime, 0xb5) >> 15;
-		speed = MulDiv64(g_sinkTrackDistanceDelta, g_deltaTime, 0xb5) >> 15;
-		strafe = MulDiv64(g_sinkEyepointSlideDelta, g_deltaTime, 0xb5) >> 16;
-		turn = MulDiv64(g_sinkEyepointPanDelta, g_deltaTime, 0xb5);
-		if (g_sinkEyepointTilt > 0) {
+		climb = MulDiv64(g_viewSinks.m_trackHeightDelta, g_deltaTime, 0xb5) >> 15;
+		speed = MulDiv64(g_viewSinks.m_trackDistanceDelta, g_deltaTime, 0xb5) >> 15;
+		strafe = MulDiv64(g_viewSinks.m_eyepointSlideDelta, g_deltaTime, 0xb5) >> 16;
+		turn = MulDiv64(g_viewSinks.m_eyepointPanDelta, g_deltaTime, 0xb5);
+		if (g_viewSinks.m_eyepointTilt > 0) {
 			pitch = g_deltaTime * 0x2d0000 / 0xb5;
 		}
-		else if (g_sinkEyepointTilt < 0) {
+		else if (g_viewSinks.m_eyepointTilt < 0) {
 			pitch = g_deltaTime * -0x2d0000 / 0xb5;
 		}
 		else {
@@ -577,7 +577,7 @@ void UpdateEyepoint(void)
 		}
 #endif
 
-		g_sinkEyepointTiltReset = 1;
+		g_viewSinks.m_eyepointTiltReset = 1;
 		UpdateFreeEyeView(climb, speed, strafe, turn, pitch);
 		break;
 	}
@@ -1148,24 +1148,25 @@ void UpdateCockpitView(void)
 
 	g_inCockpitView = 1;
 	g_cockpitEyeSteady = 0;
-	if (g_sinkGlanceLeft) {
-		g_sinkPilotPan = FIXED_CONST(-70);
+	if (g_viewSinks.m_glanceLeft) {
+		g_viewSinks.m_pilotPan = FIXED_CONST(-70);
 	}
-	else if (g_sinkGlanceRight) {
-		g_sinkPilotPan = FIXED_CONST(70);
+	else if (g_viewSinks.m_glanceRight) {
+		g_viewSinks.m_pilotPan = FIXED_CONST(70);
 	}
-	else if (g_sinkGlanceUp) {
-		g_sinkPilotTilt = FIXED_CONST(-50);
+	else if (g_viewSinks.m_glanceUp) {
+		g_viewSinks.m_pilotTilt = FIXED_CONST(-50);
 	}
-	else if (g_sinkGlanceDown) {
-		g_sinkPilotTilt = FIXED_CONST(40);
+	else if (g_viewSinks.m_glanceDown) {
+		g_viewSinks.m_pilotTilt = FIXED_CONST(40);
 	}
 	else if (!g_glanceReleased) {
-		g_sinkPilotPan = 0;
-		g_sinkPilotTilt = 0;
+		g_viewSinks.m_pilotPan = 0;
+		g_viewSinks.m_pilotTilt = 0;
 	}
 
-	if (!g_sinkGlanceRight && !g_sinkGlanceLeft && !g_sinkGlanceUp && !g_sinkGlanceDown) {
+	if (!g_viewSinks.m_glanceRight && !g_viewSinks.m_glanceLeft && !g_viewSinks.m_glanceUp &&
+		!g_viewSinks.m_glanceDown) {
 		g_glanceReleased = 1;
 	}
 	else {
@@ -1209,9 +1210,9 @@ void GetCockpitEyeView(
 	tilt = 0;
 	GetPlayerEyeView(p_pitch, p_heading, p_roll, p_x, p_y, p_z);
 	if (!g_localMechLost) {
-		g_pilotPan.m_target = g_sinkPilotPan;
+		g_pilotPan.m_target = g_viewSinks.m_pilotPan;
 		pan = UpdateScalarRamp(&g_pilotPan);
-		g_pilotTilt.m_target = g_sinkPilotTilt;
+		g_pilotTilt.m_target = g_viewSinks.m_pilotTilt;
 		tilt = UpdateScalarRamp(&g_pilotTilt);
 		*p_heading += pan;
 		*p_pitch += tilt;
