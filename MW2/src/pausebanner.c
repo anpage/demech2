@@ -61,6 +61,27 @@ MechS32 g_debugSlot = -1;
 // GLOBAL: MW2POWERVR 0x101af748
 MechS32 g_debugSection = -1;
 
+// A word every edition has here, which nothing refers to.
+// GLOBAL: MW2 0x100a15d8
+// GLOBAL: MW2GBL 0x1009d978
+// GLOBAL: MW2PREMERCS 0x100b56a0
+// GLOBAL: MW2MATROX 0x100a6230
+// GLOBAL: MW23DFX 0x102503a8
+// GLOBAL: MW2ATI 0x101846b8
+// GLOBAL: MW2S3 0x100624c8
+// GLOBAL: MW2POWERVR 0x101af74c
+undefined4 g_unk0x100a15d8 = 0;
+
+// GLOBAL: MW2 0x100a15dc
+// GLOBAL: MW2GBL 0x1009d97c
+// GLOBAL: MW2PREMERCS 0x100b56a4
+// GLOBAL: MW2MATROX 0x100a6234
+// GLOBAL: MW23DFX 0x102503ac
+// GLOBAL: MW2ATI 0x101846bc
+// GLOBAL: MW2S3 0x100624cc
+// GLOBAL: MW2POWERVR 0x101af750
+undefined4 g_unk0x100a15dc = 0;
+
 // The banner's rectangle, in 16.16 fractions of the screen until the first draw scales it.
 // GLOBAL: MW2 0x100a15e0
 // GLOBAL: MW2GBL 0x1009d980

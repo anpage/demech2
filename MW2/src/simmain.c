@@ -176,6 +176,17 @@ MechS32 g_localPlayerId = 0;
 // GLOBAL: MW2POWERVR 0x101a9e28
 MechS32 g_remoteWaitTime = 0;
 
+// A word every edition has here, which nothing refers to.
+// GLOBAL: MW2 0x100acb30
+// GLOBAL: MW2GBL 0x100a4560
+// GLOBAL: MW2PREMERCS 0x100b04f8
+// GLOBAL: MW2MATROX 0x100be4d8
+// GLOBAL: MW23DFX 0x1024ac78
+// GLOBAL: MW2ATI 0x1017f0b0
+// GLOBAL: MW2S3 0x10065cf8
+// GLOBAL: MW2POWERVR 0x101a9e2c
+undefined4 g_unk0x100b04f8 = 0;
+
 // Set when the local player starts on the autopilot (FirstMech).
 // GLOBAL: MW2 0x100acb34
 // GLOBAL: MW2GBL 0x100a4564
@@ -186,6 +197,84 @@ MechS32 g_remoteWaitTime = 0;
 // GLOBAL: MW2S3 0x10065cfc
 // GLOBAL: MW2POWERVR 0x101a9e30
 MechS32 g_startOnAutopilot = 0;
+
+// A word every edition has here, which nothing refers to.
+// GLOBAL: MW2 0x100acb38
+// GLOBAL: MW2GBL 0x100a4568
+// GLOBAL: MW2PREMERCS 0x100b0500
+// GLOBAL: MW2MATROX 0x100be4e0
+// GLOBAL: MW23DFX 0x1024ac80
+// GLOBAL: MW2ATI 0x1017f0b8
+// GLOBAL: MW2S3 0x10065d00
+// GLOBAL: MW2POWERVR 0x101a9e34
+undefined4 g_unk0x100b0500 = 0;
+
+// GLOBAL: MW2 0x100acb3c
+// GLOBAL: MW2GBL 0x100a456c
+// GLOBAL: MW2PREMERCS 0x100b0504
+// GLOBAL: MW2MATROX 0x100be4e4
+// GLOBAL: MW23DFX 0x1024ac84
+// GLOBAL: MW2ATI 0x1017f0bc
+// GLOBAL: MW2S3 0x10065d04
+// GLOBAL: MW2POWERVR 0x101a9e38
+undefined4 g_unk0x100b0504 = 0;
+
+// GLOBAL: MW2 0x100acb40
+// GLOBAL: MW2GBL 0x100a4570
+// GLOBAL: MW2PREMERCS 0x100b0508
+// GLOBAL: MW2MATROX 0x100be4e8
+// GLOBAL: MW23DFX 0x1024ac88
+// GLOBAL: MW2ATI 0x1017f0c0
+// GLOBAL: MW2S3 0x10065d08
+// GLOBAL: MW2POWERVR 0x101a9e3c
+undefined4 g_unk0x100b0508 = 0;
+
+// GLOBAL: MW2 0x100acb44
+// GLOBAL: MW2GBL 0x100a4574
+// GLOBAL: MW2PREMERCS 0x100b050c
+// GLOBAL: MW2MATROX 0x100be4ec
+// GLOBAL: MW23DFX 0x1024ac8c
+// GLOBAL: MW2ATI 0x1017f0c4
+// GLOBAL: MW2S3 0x10065d0c
+// GLOBAL: MW2POWERVR 0x101a9e40
+undefined4 g_unk0x100b050c = 0;
+
+// GLOBAL: MW2 0x100acb48
+// GLOBAL: MW2GBL 0x100a4578
+// GLOBAL: MW2PREMERCS 0x100b0510
+// GLOBAL: MW2MATROX 0x100be4f0
+// GLOBAL: MW23DFX 0x1024ac90
+// GLOBAL: MW2ATI 0x1017f0c8
+// GLOBAL: MW2S3 0x10065d10
+// GLOBAL: MW2POWERVR 0x101a9e44
+undefined4 g_unk0x100b0510 = 0;
+
+#ifndef MW2_POWERVR
+// The PowerVR edition has five.
+// GLOBAL: MW2 0x100acb4c
+// GLOBAL: MW2GBL 0x100a457c
+// GLOBAL: MW2PREMERCS 0x100b0514
+// GLOBAL: MW2MATROX 0x100be4f4
+// GLOBAL: MW23DFX 0x1024ac94
+// GLOBAL: MW2ATI 0x1017f0cc
+// GLOBAL: MW2S3 0x10065d14
+undefined4 g_unk0x100b0514 = 0;
+#endif
+
+// The game's name, which nothing refers to (SimMain's message boxes have a literal of their own).
+#if defined(MW2_GBL) || defined(MW2_PREMERCS)
+// GLOBAL: MW2GBL 0x100a4580
+// GLOBAL: MW2PREMERCS 0x100b0518
+MechChar g_unk0x100b0518[] = "Ghost Bear's Legacy";
+#else
+// GLOBAL: MW2 0x100acb50
+// GLOBAL: MW2MATROX 0x100be4f8
+// GLOBAL: MW23DFX 0x1024ac98
+// GLOBAL: MW2ATI 0x1017f0d0
+// GLOBAL: MW2S3 0x10065d18
+// GLOBAL: MW2POWERVR 0x101a9e48
+MechChar g_unk0x100b0518[] = "MECHWARRIOR 2";
+#endif
 
 #ifdef MW2_MATROX
 // The Matrox edition's: the window SimMain was given (the shell's), next to the renderer's.

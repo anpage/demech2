@@ -12,7 +12,8 @@
 0x1001bfe7 UpdateRectTransitionByAxis recttransition.c rename active=zqaf def=zqae firstAxis=zqaj from=zqag out=zqak secondAxis=zqai state=zqah t=zqad to=zqal
 0x1001c7cb DispDibSetPalette dispdib.c pad 1
 0x1001d128 DrawAnim2d anim2d.c rename anim=zqae frame=zqad shown=zqaf
-0x1001d630 InitRefreshMode refreshmode.c pad 13 rename backend=zqaf mode=zqag rect=zqad screenHeight=zqah screenWidth=zqae unused=zqai
+0x1001d630 InitRefreshMode refreshmode.c mid refreshmode.h 7 rename backend=zqaf mode=zqag rect=zqad screenHeight=zqah screenWidth=zqae unused=zqai
+0x1001db81 SelectFastestRefreshMode refreshmode.c pad 5
 0x1001dc6f ToggleFullScreen refreshmode.c pad 13 rename backend=zqae i=zqaf mode=zqad
 0x1001e120 LayoutMessageBoxes timedoverlays.c rename dx=zqag dy=zqaf font=zqai fontHeight=zqad height=zqam i=zqaj overlay=zqak shape=zqal sign=zqae target=zqah
 0x1001e294 ShowInGameMessage timedoverlays.c rename done=zqaf i=zqag latest=zqah lowestPriority=zqad overlay=zqae result=zqaj slot=zqai
@@ -85,17 +86,16 @@
 0x10027240 FindSoundFile missionaudio.c rename added=zqae entry=zqad slot=zqaf
 0x100274a6 ReadSoundFile missionaudio.c rename name=zqad path=zqae
 0x100275a0 SimMain simmain.c rename flags=zqaf hasPalette=zqaj i=zqah missionName=zqag msg=zqal palette=zqak quitLatched=zqad result=zqai seed=zqae
-0x1002828a SimWindowProc simmain.c pad 10
 0x10028b02 DoFirstObjtv objective.c rename found=zqad heading=zqah nav=zqag x=zqai y=zqae z=zqaf
 0x10028c4a GetObjectiveTargetState objective.c rename index=zqad kind=zqae player=zqaf thing=zqag
 0x10028d06 HasTeamReachedTarget objective.c rename index=zqad kind=zqae nav=zqai player=zqag reached=zqaf thing=zqah
-0x10028e5b IsTeamNearTarget objective.c pad 8 rename index=zqae kind=zqaf leader=zqad nav=zqam radius=zqal target=zqag thing=zqah x=zqai y=zqaj z=zqak
+0x10028e5b IsTeamNearTarget objective.c pad 9 rename index=zqae kind=zqaf leader=zqad nav=zqam radius=zqal target=zqag thing=zqah x=zqai y=zqaj z=zqak
 0x100290c1 AnnounceObjective objective.c rename line=zqae objective=zqad text=zqaf
-0x10029211 ChooseNetworkWinner objective.c rename best=zqae deathmatch=zqam i=zqah listed=zqao mission=zqaj objective=zqad player=zqai score=zqal secondary=zqan team=zqaf victim=zqak winner=zqag
-0x10029578 TestObjectiveCondition objective.c pad 1 rename kind=zqah objective=zqad other=zqaf star=zqae state=zqag
-0x10029664 ObjectiveConditionsHold objective.c pad 1 rename all=zqad holds=zqah i=zqag objective=zqae result=zqaf
-0x10029792 UpdateObjective objective.c pad 8 early int~g_localStar 13 rename alive=zqaj done=zqad expired=zqaf failTarget=zqam i=zqag j=zqap lost=zqal objective=zqae reset=zqan restartTarget=zqaa restarted=zqao state=zqai succeedTarget=zqab untouched=zqah won=zqak
-0x1002a69d UpdateObjectives objective.c pad 3 rename current=zqaf failed=zqai i=zqae mission=zqag star=zqad success=zqah
+0x10029211 ChooseNetworkWinner objective.c pad 1 rename best=zqae deathmatch=zqam i=zqah listed=zqao mission=zqaj objective=zqad player=zqai score=zqal secondary=zqan team=zqaf victim=zqak winner=zqag
+0x10029578 TestObjectiveCondition objective.c pad 2 rename kind=zqah objective=zqad other=zqaf star=zqae state=zqag
+0x10029664 ObjectiveConditionsHold objective.c pad 2 rename all=zqad holds=zqah i=zqag objective=zqae result=zqaf
+0x10029792 UpdateObjective objective.c pad 74 rename alive=zqaj done=zqad expired=zqaf failTarget=zqam i=zqag j=zqap lost=zqal objective=zqae reset=zqan restartTarget=zqaa restarted=zqao state=zqai succeedTarget=zqab untouched=zqah won=zqak
+0x1002a69d UpdateObjectives objective.c pad 4 rename current=zqaf failed=zqai i=zqae mission=zqag star=zqad success=zqah
 0x1002aa40 EndTheMission2 objective.c rename count=zqad file=zqah i=zqae mission=zqaf result=zqag
 0x1002aca3 RestartStarMission objective.c rename i=zqae mission=zqaf objective=zqad
 0x1002ad70 GetTeamHomeTarget objective.c rename i=zqad mission=zqae
@@ -164,38 +164,39 @@
 0x10036960 DrawMechViewShutdown mechviewpanel.c rename frame=zqad savedSlot=zqaf savedTarget=zqag transition=zqae
 0x100371fc RunAIRules ai.c rename arg=zqag i=zqah posted=zqaf rule=zqae target=zqad valid=zqai
 0x100373c7 CollectAIRules ai.c pad 1 rename count=zqal found=zqak i=zqag j=zqaj pos=zqai rule=zqae ruleCount=zqad script=zqah skip=zqaf
-0x10037619 FindAIName ai.c pad 4
-0x100376af LogPlayerStatusLines ai.c pad 11 rename behavior=zqaa color=zqaj fireMark=zqap i=zqai input=zqal invalidLine=zqan line=zqag objective=zqah player=zqaf saved=zqae secondsLeft=zqak sensor=zqao steering=zqam target=zqad
+0x10037619 FindAIName ai.c pad 1
+0x100376af LogPlayerStatusLines ai.c pad 32 rename behavior=zqaa color=zqaj fireMark=zqap i=zqai input=zqal invalidLine=zqan line=zqag objective=zqah player=zqaf saved=zqae secondsLeft=zqak sensor=zqao steering=zqam target=zqad
 0x10037c53 TargetAttacker ai.c rename best=zqag nearest=zqae other=zqaf target=zqad
 0x10037da7 BankIntoTurn ai.c rename roll=zqae scale=zqad sign=zqaf
 0x10037e3e AdjustHeightByThrottle ai.c rename delta=zqaf step=zqae y=zqad
 0x10037f95 StartPlayerMissileTrail ai.c rename matrix=zqae x=zqaf x2=zqag y=zqah y2=zqaj z=zqai z2=zqad
-0x10038035 LogPlayerSkillLines ai.c rename color=zqag i=zqaf line=zqae player=zqad
+0x10038035 LogPlayerSkillLines ai.c pad 2 rename color=zqag i=zqaf line=zqae player=zqad
 0x1003810f GetPointDistance ai.c rename distance=zqae unused=zqad
-0x10038162 ChooseTeamLeader ai.c pad 5 rename count=zqag i=zqae leader=zqad member=zqai members=zqaf newLeader=zqah
-0x10038218 LogStarMissionLines ai.c pad 10 mid shots.h 7 rename activity=zqan color=zqak i=zqaj line=zqag marker=zqaf mission=zqam objective=zqae prefix=zqal priority=zqad secondsLeft=zqah typeName=zqai
-0x10038765 RetargetGoals ai.c rename i=zqad player=zqae
-0x100389af AiMessageProx ai.c pad 5 rename limit=zqag nearest=zqae nearestTarget=zqah result=zqaf target=zqad
-0x10038b2b AiMessageDist ai.c pad 5 rename farthest=zqae farthestTarget=zqah limit=zqag result=zqaf target=zqad
+0x10038162 ChooseTeamLeader ai.c pad 3 rename count=zqag i=zqae leader=zqad member=zqai members=zqaf newLeader=zqah
+0x10038218 LogStarMissionLines ai.c pad 9 mid shots.h 6 rename activity=zqan color=zqak i=zqaj line=zqag marker=zqaf mission=zqam objective=zqae prefix=zqal priority=zqad secondsLeft=zqah typeName=zqai
+0x10038765 RetargetGoals ai.c pad 2 rename i=zqad player=zqae
+0x100389af AiMessageProx ai.c pad 2 rename limit=zqag nearest=zqae nearestTarget=zqah result=zqaf target=zqad
+0x10038b2b AiMessageDist ai.c pad 7 rename farthest=zqae farthestTarget=zqah limit=zqag result=zqaf target=zqad
 0x10038d52 FindNearestTarget ai.c pad 4 rename blocker=zqai closer=zqan count=zqam i=zqah member=zqag members=zqal mission=zqae nearest=zqaj objective=zqak target=zqad type=zqaf
 0x1003953a FindAttacker ai.c rename i=zqae index=zqad players=zqaf
 0x100398e8 SteerToTarget ai.c rename degrees=zqaf delta=zqad scaled=zqae
 0x10039b2b EnterAIState ai.c rename goalName=zqaf goalType=zqaj gt=zqag line=zqae logged=zqah mech=zqai nav=zqad navName=zqat targetType=zqak
-0x10039f5e NextTarget ai.c rename home=zqaf index=zqae result=zqad
+0x10039f5e NextTarget ai.c pad 1 rename home=zqaf index=zqae result=zqad
 0x1003a24a GetTargetBearing ai.c rename delta=zqad local=zqae
 0x1003a2f8 IsTargetDone ai.c rename flags=zqah index=zqad mask=zqae result=zqaf type=zqag
 0x1003a55e HasAIState ai.c rename i=zqad j=zqaf script=zqae
-0x1003a6ec ReleaseNavPoints ai.c pad 1
+0x1003a6ec ReleaseNavPoints ai.c pad 4
 0x1003a7c4 PlacePatrolNavs ai.c rename found=zqaj index=zqad nav=zqal owner=zqag player=zqak range=zqae x=zqaf y=zqah z=zqai
 0x1003aa06 PlaceFormationNav ai.c rename heading=zqae nav=zqag x=zqad z=zqaf
 0x1003aac3 RecordAttack ai.c pad 1 rename line=zqae player=zqad
-0x1003ac40 FindStarSlotPlayer ai.c pad 1 rename i=zqaf local=zqad player=zqae
+0x1003ac40 FindStarSlotPlayer ai.c pad 9 early int~g_playerCount 1 rename i=zqaf local=zqad player=zqae
 0x1003acfb OrderPlayers ai.c rename player=zqae skipped=zqad target=zqaf
-0x1003ae9d OrderStarSlot ai.c pad 13 rename index=zqaf local=zqad speech=zqae target=zqag
-0x1003b114 AssignStarObjective ai.c rename bit=zqaj count=zqam flags=zqad i=zqai leader=zqan member=zqae members=zqal mission=zqaf objective=zqak state=zqah target=zqao type=zqag
+0x1003ae9d OrderStarSlot ai.c pad 3 rename index=zqaf local=zqad speech=zqae target=zqag
+0x1003b114 AssignStarObjective ai.c pad 12 rename bit=zqaj count=zqam flags=zqad i=zqai leader=zqan member=zqae members=zqal mission=zqaf objective=zqak state=zqah target=zqao type=zqag
+0x1003b3f6 SetAIScript ai.c pad 3
 0x1003b62c GetTeamMembers ai.c rename count=zqag i=zqaf mask=zqah player=zqae team=zqad
-0x1003b73f AssignStarTarget ai.c pad 4 rename chosen=zqad count=zqaj diff=zqai i=zqag leader=zqak member=zqae members=zqah mission=zqap nearest=zqal objective=zqan required=zqaa result=zqam slot=zqaf team=zqao
-0x1003bacf LeadStar ai.c early int~g_localPlayerId 13 rename count=zqaa flags=zqad i=zqal j=zqam leader=zqab members=zqap mission=zqah objective=zqae objectiveIndex=zqao player=zqag remaining=zqan state=zqai target=zqak targets=zqac team=zqaf type=zqaj
+0x1003b73f AssignStarTarget ai.c pad 1 rename chosen=zqad count=zqaj diff=zqai i=zqag leader=zqak member=zqae members=zqah mission=zqap nearest=zqal objective=zqan required=zqaa result=zqam slot=zqaf team=zqao
+0x1003bacf LeadStar ai.c pad 6 rename count=zqaa flags=zqad i=zqal j=zqam leader=zqab members=zqap mission=zqah objective=zqae objectiveIndex=zqao player=zqag remaining=zqan state=zqai target=zqak targets=zqac team=zqaf type=zqaj
 0x1003c1b1 SweepTorso ai.c pad 13
 0x1003c2e0 CanSeeTarget lineofsight.c rename bearing=zqaf hit=zqag ray=zqah surface=zqad target=zqae
 0x1003c467 IsGroundLevelToward lineofsight.c pad 6 rename distance=zqag height=zqai i=zqaj length=zqah level=zqae pitch=zqaf stepX=zqal stepY=zqam stepZ=zqan steps=zqad yaw=zqak
@@ -232,8 +233,8 @@
 0x1004216e PlaceTeam team.c pad 10 rename heading=zqah i=zqaj leader=zqaf player=zqag result=zqad x=zqai z=zqae
 0x100422ae GetTeamSlotPosition team.c pad 3 rename leader=zqae matrix=zqaf obj=zqag slot=zqad team=zqai y=zqah
 0x1004241f AssignTeamSlots team.c rename i=zqaf leader=zqah player=zqae slot=zqag team=zqad
-0x10042610 FirstMech mechclass.c pad 13 rename divisor=zqad front=zqag i=zqah mech=zqae rear=zqaf section=zqai
-0x10042ced UpdateMech mechclass.c early struct~DifficultyCfg*~g_difficulty 2 rename a=zqbi accelX=zqal accelY=zqat accelZ=zqaw angle=zqba b=zqby blocked=zqcr bound=zqb6 c=zqan damage=zqch drag=zqbe dragX=zqag dragZ=zqax dx=zqam dy=zqau dz=zqa7 eyeAngleX=zqbc eyeAngleY=zqbd eyeAngleZ=zqca eyeX=zqbt eyeY=zqbp eyeZ=zqbq fallPitch=zqbb fallRate=zqb0 fromX=zqcx fromY=zqb1 fromZ=zqbs ground=zqai heading=zqaj height=zqad hitPlayer=zqaf hitShape=zqah hitShape2=zqbk impact=zqak isLocal=zqa5 landMatrix=zqb3 landPitchStep=zqbr length=zqa6 matrix=zqc7 mech=zqb5 moveX=zqc2 moveY=zqb8 moveZ=zqb9 objX=zqce objY=zqcl objZ=zqb2 oldFallPitch=zqcv pitch=zqcb pitchStep=zqay posX=zqbw posX2=zqbz posY=zqbx posY2=zqcf posZ=zqae posZ2=zqao ray=zqb7 rayLength=zqdn savedCollisionTicks=zqcg savedTorsoPitch=zqcd shapeX=zqbu shapeY=zqaz shapeZ=zqbf slope=zqaa sound=zqbl sound2=zqap speed=zqav targetX=zqa8 targetZ=zqbv toX=zqb4 toY=zqcq toZ=zqcc topSpeed=zqa9 topSpeed2=zqbj velX=zqbg velY=zqbh velZ=zqa4 volume=zqa0 volume2=zqcw
+0x10042610 FirstMech mechclass.c pad 12 rename divisor=zqad front=zqag i=zqah mech=zqae rear=zqaf section=zqai
+0x10042ced UpdateMech mechclass.c early int~g_slideSlope 0 rename a=zqbi accelX=zqal accelY=zqat accelZ=zqaw angle=zqba b=zqby blocked=zqcr bound=zqb6 c=zqan damage=zqch drag=zqbe dragX=zqag dragZ=zqax dx=zqam dy=zqau dz=zqa7 eyeAngleX=zqbc eyeAngleY=zqbd eyeAngleZ=zqca eyeX=zqbt eyeY=zqbp eyeZ=zqbq fallPitch=zqbb fallRate=zqb0 fromX=zqcx fromY=zqb1 fromZ=zqbs ground=zqai heading=zqaj height=zqad hitPlayer=zqaf hitShape=zqah hitShape2=zqbk impact=zqak isLocal=zqa5 landMatrix=zqb3 landPitchStep=zqbr length=zqa6 matrix=zqc7 mech=zqb5 moveX=zqc2 moveY=zqb8 moveZ=zqb9 objX=zqce objY=zqcl objZ=zqb2 oldFallPitch=zqcv pitch=zqcb pitchStep=zqay posX=zqbw posX2=zqbz posY=zqbx posY2=zqcf posZ=zqae posZ2=zqao ray=zqb7 rayLength=zqdn savedCollisionTicks=zqcg savedTorsoPitch=zqcd shapeX=zqbu shapeY=zqaz shapeZ=zqbf slope=zqaa sound=zqbl sound2=zqap speed=zqav targetX=zqa8 targetZ=zqbv toX=zqb4 toY=zqcq toZ=zqcc topSpeed=zqa9 topSpeed2=zqbj velX=zqbg velY=zqbh velZ=zqa4 volume=zqa0 volume2=zqcw
 0x10044600 LateUpdateMech mechclass.c rename active=zqao cosine=zqaf degrees=zqaa delta=zqac dx=zqaj dy=zqal dz=zqam heading=zqab isLocal=zqae jumping=zqag mech=zqak previousDegrees=zqap speed=zqai text=zqas throttle=zqad turn=zqah turnRate=zqan x=zqa3 y=zqbo z=zqck
 0x100458c8 UpdateLocalMech mechclass.c rename dx=zqad dy=zqaf dz=zqag mech=zqae text=zqah
 0x10045d3e CreateMech mechclass.c rename buffer=zqad i=zqae mech=zqag size=zqaf
@@ -436,7 +437,7 @@
 0x100663a7 SayLancemateAck speech.c rename first=zqad index=zqae second=zqaf voice=zqag
 0x10066510 SayLancemateKill speech.c rename first=zqad index=zqae second=zqaf voice=zqag
 0x10066fef DoAudio audio.c pad 4
-0x100674ff ServeSamples soundfx.c pad 5 rename buffer=zqaf i=zqad size=zqae
+0x100674ff ServeSamples soundfx.c pad 3 rename buffer=zqaf i=zqad size=zqae
 0x10067a45 StartSample soundfx.c pad 3 rename flags=zqah i=zqaf sample=zqad slot=zqag victim=zqae
 0x10068077 SampleEosCallback soundfx.c rename data=zqae done=zqah id=zqad next=zqaf slot=zqag
 0x10068323 PlayPositionalSoundEx soundfx.c rename bearing=zqah delay=zqae distance=zqai horizontal=zqad pitch=zqaf range=zqaj volume=zqag
@@ -444,11 +445,13 @@
 0x10068c73 PlayMidiSequence midi.c rename data=zqad i=zqae sequence=zqag slot=zqaf
 0x10068e5f AnyMidiPlaying midi.c rename i=zqad playing=zqae
 0x100692a0 GetPlayerSlotFromNetId network.c pad 8
-0x10069512 UpdateNetwork network.c pad 16 rename from=zqag i=zqaf player=zqah slot=zqad tag=zqae text=zqai
+0x10069512 UpdateNetwork network.c pad 33 rename from=zqag i=zqaf player=zqah slot=zqad tag=zqae text=zqai
 0x10069a33 SendStateMsg network.c pad 3 rename i=zqag mech=zqaf player=zqad section=zqah steering=zqai thing=zqae
-0x10069e2e SendChatMsg network.c pad 8 rename i=zqad size=zqae
-0x1006a065 ReceiveStateMsg network.c pad 8 rename damage1=zqae damage2=zqaf i=zqak levels=zqai mech=zqaj msg=zqad player=zqag section=zqal text=zqam text2=zqan thing=zqah
+0x10069e2e SendChatMsg network.c pad 6 rename i=zqad size=zqae
+0x1006a065 ReceiveStateMsg network.c pad 6 rename damage1=zqae damage2=zqaf i=zqak levels=zqai mech=zqaj msg=zqad player=zqag section=zqal text=zqam text2=zqan thing=zqah
 0x1006a8d5 ReceiveWeaponsMsg network.c rename bit=zqaf i=zqah mech=zqag msg=zqae player=zqad
+0x1006a96c SendCollisionMsg network.c pad 4
+0x1006aa13 ReceiveCollisionMsg network.c pad 5
 0x1006ab78 ReceiveGoMsg network.c pad 5
 0x1006ac2b SendThingsMsg network.c rename bits=zqag count=zqaf i=zqae out=zqad
 0x1006acec ReceiveThingsMsg network.c rename bits=zqah count=zqag i=zqaf in=zqad msgCount=zqae
@@ -460,17 +463,16 @@
 0x1006b940 IsInsideWindow mouse.c pad 11
 0x1006bc1a HandleDebugKey pausebanner.c pad 4
 0x1006c687 TypedCodeMatches gamekeys.c rename c=zqaf n=zqae typed=zqad
-0x1006c6fe DecodeCheatMessages gamekeys.c pad 1 rename i=zqaf j=zqag length=zqae message=zqad
+0x1006c6fe DecodeCheatMessages gamekeys.c pad 15 rename i=zqaf j=zqag length=zqae message=zqad
 0x1006c7e6 HandleCheatInput gamekeys.c rename target=zqad victim=zqae
 0x1006ce5a HandleChatKey gamekeys.c pad 2 rename c=zqae text=zqad to=zqaf
 0x1006d593 RunGameKey gamekeys.c rename mech=zqad step=zqae text=zqaf
 0x1006e900 ProcessCmdLineArgs cmdline.c rename arg=zqae rate=zqag result=zqad value=zqaf
-0x1006ee50 RegisterInputDevice inputmap.c rename count=zqag driver=zqae i=zqaf index=zqad
+0x1006ee50 RegisterInputDevice inputmap.c pad 1 rename count=zqag driver=zqae i=zqaf index=zqad
 0x1006f082 FindInputDevice inputmap.c pad 2 rename i=zqae index=zqad
-0x1006f592 GetOrCreateInputAxis inputmap.c pad 1 rename i=zqad name=zqag sink=zqaf suffix=zqae
+0x1006f592 GetOrCreateInputAxis inputmap.c pad 15 rename i=zqad name=zqag sink=zqaf suffix=zqae
 0x1006f9c4 AddAnalogBinding inputmap.c pad 9 early int~g_analogBindingCount 0 rename device=zqad found=zqag i=zqaf index=zqae
 0x1006fbbb ParseInputConditions inputmap.c rename button=zqai buttonName=zqaf device=zqad deviceName=zqag line=zqae name=zqaj sign=zqah
-0x1006fd83 CheckInputConditions inputmap.c pad 2
 0x1006fe24 ParseInputMap inputmap.c rename channel=zqai channelName=zqag deviceName=zqah index=zqaf line=zqad name=zqaj sign=zqak sink=zqae suffix=zqal
 0x100703ba LoadInputMap inputmap.c pad 6 rename file=zqaf i=zqae name=zqad
 0x100705ac LoadGamekeyMap inputmap.c rename action=zqai code=zqak file=zqaj i=zqag keyCode=zqaf keys=zqah line=zqad token=zqae
@@ -531,7 +533,7 @@
 0x1007aafe LoadSndCfg config.c rename data=zqaf file=zqae size=zqad
 0x1007ac74 SaveScreenshot config.c rename count=zqaf name=zqad target=zqae
 0x1007ae30 OpenBwdStream bwd.c rename data=zqad dot=zqag file=zqah header=zqaf id=zqae line=zqak result=zqai size=zqaj
-0x1007b104 GetNextNode bwd.c pad 2 rename next=zqad result=zqaf size=zqae
+0x1007b104 GetNextNode bwd.c rename next=zqad result=zqaf size=zqae
 0x1007b2d8 LogKeywordName bwd.c rename line=zqae name=zqad
 0x1007b36e ReadStaticMemoryTable poolsizes.c rename buffer=zqah key=zqae keyData=zqag result=zqaf stream=zqad
 0x1007b463 CountMissionStream poolsizes.c pad 23 rename known=zqah node=zqaf result=zqad rev=zqae table=zqag type=zqai
@@ -540,14 +542,15 @@
 0x1007ce29 LoadShapes wtbshapes.c rename count=zqaf next=zqad shape=zqae
 0x1007cf05 LoadShapeRecord wtbshapes.c pad 7 rename checksum=zqat count=zqak extra=zqah extraSize=zqai face=zqa0 faces=zqbl facesSize=zqag header=zqc8 i=zqcx id=zqal indices=zqae j=zqd4 key=zqaf name=zqao obj=zqaj polygon=zqep record=zqdd size=zqap suffix=zqad u=zqam v=zqan vertex=zqe0 vertexCount=zqbi vertices=zqbg x=zqbj y=zqch z=zqdt
 0x1007d8c0 LoadMapBitmap resource.c rename count=zqae i=zqad record=zqaf
-0x1007db13 LoadPathTable resource.c rename count=zqah i=zqae index=zqaf record=zqag result=zqad
-0x1007dd5a LoadFormationTable resource.c rename count=zqah i=zqaf index=zqae record=zqag result=zqad
-0x1007de71 ExecuteInclude resource.c rename buffer=zqai key=zqaf keyData=zqah ok=zqag record=zqaj result=zqad stream=zqae
-0x1007dfd4 LoadStarTable resource.c pad 9
+0x1007db13 LoadPathTable resource.c pad 3 rename count=zqah i=zqae index=zqaf record=zqag result=zqad
+0x1007dd5a LoadFormationTable resource.c pad 3 rename count=zqah i=zqaf index=zqae record=zqag result=zqad
+0x1007de71 ExecuteInclude resource.c pad 4 rename buffer=zqai key=zqaf keyData=zqah ok=zqag record=zqaj result=zqad stream=zqae
+0x1007dfd4 LoadStarTable resource.c pad 6
 0x1007e173 RunIncludedStream resource.c rename buffer=zqaj id=zqah key=zqaf keyData=zqai record=zqag result=zqad stream=zqae
-0x1007e3dd GetTriangleNormal resource.c rename a=zqad b=zqae c=zqaf ux=zqag uy=zqah uz=zqai vx=zqaj vy=zqak vz=zqal
-0x1007e471 GetTrianglePlane resource.c pad 2 rename a=zqad b=zqae c=zqaf d=zqag ux=zqah uy=zqai uz=zqaj vx=zqak vy=zqal vz=zqam
-0x1007e528 GetPointNormalPlane resource.c pad 10
+0x1007e3dd GetTriangleNormal resource.c pad 4 rename a=zqad b=zqae c=zqaf ux=zqag uy=zqah uz=zqai vx=zqaj vy=zqak vz=zqal
+0x1007e471 GetTrianglePlane resource.c pad 16 rename a=zqad b=zqae c=zqaf d=zqag ux=zqah uy=zqai uz=zqaj vx=zqak vy=zqal vz=zqam
+0x1007e528 GetPointNormalPlane resource.c pad 7
+0x1007e58d MapResourceId resource.c pad 8
 0x1007e5b8 CreateObjectNode resource.c pad 7 rename classShape=zqd7 data=zqaj first=zqas flags=zqak fromResource=zqah handle=zqck id=zqa3 kind=zqal mapped=zqao matrix=zqab name=zqam obj=zqdw offset=zqad parent=zqag parentIndex=zqai parentObj=zqdg record=zqan resource=zqac shape=zqap shapeKind=zqae size=zqbo thing=zqaa xform=zqaf
 0x1007ebb9 NextThingRecordObject resource.c rename id=zqad obj=zqae
 0x1007ed13 UpdateWeaponFireState weapons.c rename def=zqaj dx=zqaf dy=zqad dz=zqag fired=zqal first=zqae i=zqak pan=zqam slot=zqah time=zqai
@@ -587,7 +590,7 @@
 0x100847d4 UpdateMenuKey menu.c rename flags=zqae menu=zqad
 0x10084a45 UpdateMenus menu.c rename done=zqag requested=zqad slot=zqaf state=zqae
 0x10084b4a DrawAndRunMenu menu.c rename backgroundTarget=zqaf result=zqad target=zqae
-0x10084d5b RunMenuItems menu.c pad 3 rename back=zqee controlPos=zqad cursor=zqdy font=zqae hasHeading=zqcl heading=zqa4 height=zqb0 i=zqa5 item=zqbp key=zqdh move=zqdx n=zqat number=zqd9 numberWidth=zqdi offset=zqba page=zqcm selected=zqb1 target=zqau textPos=zqbq
+0x10084d5b RunMenuItems menu.c pad 2 rename back=zqee controlPos=zqad cursor=zqdy font=zqae hasHeading=zqcl heading=zqa4 height=zqb0 i=zqa5 item=zqbp key=zqdh move=zqdx n=zqat number=zqd9 numberWidth=zqdi offset=zqba page=zqcm selected=zqb1 target=zqau textPos=zqbq
 0x10085619 GetMenuSlotState menu.c rename result=zqae slot=zqad
 0x10085660 FirstShots shots.c rename effect=zqaf i=zqad shot=zqae
 0x100858e0 UpdateAllShots shots.c rename i=zqad shot=zqae

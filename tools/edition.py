@@ -69,10 +69,13 @@ DIRS = MANIFEST[SOURCE]["sources"]
 
 
 def configure(target):
-    """Select the /Od edition the commands work on: its original and its rebuild's path in a build tree."""
-    global TARGET, TARGET_BINARY, REBUILD
+    """Select the /Od edition the commands work on: its original, its rebuild's path in a build tree,
+    and the original it is paired with (its baseline in targets.toml, else the first simulator's)."""
+    global TARGET, TARGET_BINARY, REBUILD, SOURCE, SOURCE_BINARY
     entry = MANIFEST[target]
     TARGET, TARGET_BINARY = target, entry["binary"]
+    SOURCE = entry.get("baseline", manifest.simulators(MANIFEST, built=True)[0])
+    SOURCE_BINARY = MANIFEST[SOURCE]["binary"]
     REBUILD = os.path.join(entry["built-in"], os.path.splitext(entry["output"])[0])
 
 
@@ -124,7 +127,7 @@ def functions_in_sources():
             if not m:
                 continue
             target = None
-            for k in range(i + 1, min(i + 6, len(lines))):
+            for k in range(i + 1, min(i + 14, len(lines))):
                 t = re.match(r"// FUNCTION: %s (0x[0-9a-f]+)" % TARGET, lines[k])
                 if t:
                     target = int(t.group(1), 16)
@@ -141,7 +144,7 @@ def functions_in_sources():
             m = re.match(r"// FUNCTION: %s (0x[0-9a-f]+)$" % TARGET, line)
             if not m or (i > 0 and re.match(r"// FUNCTION: %s " % SOURCE, lines[i - 1])):
                 continue
-            for k in range(i + 1, min(i + 6, len(lines))):
+            for k in range(i + 1, min(i + 14, len(lines))):
                 n = re.match(r"^[A-Za-z].*?\b(\w+)\(", lines[k])
                 if n and not lines[k].startswith("//"):
                     name, address = n.group(1), int(m.group(1), 16)

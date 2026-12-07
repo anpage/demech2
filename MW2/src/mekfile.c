@@ -77,7 +77,7 @@ typedef struct MekVariant {
 // GLOBAL: MW2ATI 0x1018e258
 // GLOBAL: MW2S3 0x10073eb0
 // GLOBAL: MW2POWERVR 0x101b9540
-MechU16 g_weaponValues[30] = {183, 137, 91,  46,  51,  34, 17,  74,  49, 25, 2,   228, 42, 82, 123,
+MechU16 g_weaponValues[32] = {183, 137, 91,  46,  51,  34, 17,  74,  49, 25, 2,   228, 42, 82, 123,
 							  157, 74,  144, 247, 329, 4,  228, 166, 51, 21, 177, 74,  16, 50, 40};
 
 // Loads mech p_mech's configuration mek\<p_config>.mek (or MEK resource p_id when the file is

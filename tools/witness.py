@@ -370,7 +370,9 @@ def scope_groups(body, tail, outer, active=None):
     blocks = defaultdict(list)
     for k, line in enumerate(body):
         m = re.match(r"^\t+(?:const )?\w[\w ]*?[\s*]+(\w+)(?:\[[^\]]*\])*(?:\s*=[^=].*)?;$", line)  # with its initializer
-        if m and len(stacks.get(k, ())) > 1:
+        # Only the declarations the target compiles: another #if branch's (the weather record's
+        # `spec` outside MW2_WEATHER_ZONES) is no copy in its listing.
+        if m and len(stacks.get(k, ())) > 1 and (active is None or active[k]):
             blocks[stacks[k]].append(m.group(1))
     where = defaultdict(list)  # name -> the blocks declaring it, in order
     for block in sorted(blocks, key=lambda stack: stack[-1]):
@@ -765,7 +767,10 @@ class Search:
                 record = read_recipe(text)
                 ahead = record["early"] + ((("@" + record["mid"][0], record["mid"][1]),) if record["mid"] else ())
                 jobs += [(u, record["pads"], ahead) for n, u in by_name.items() if pending.get(n)]
-            self.stage(jobs, base, pending, exact, slots_only=True)
+            # A recipe given by hand is renamed whatever the audit makes of its differences: one
+            # the audit can't classify may still be slots (an SEH scope table's handler address,
+            # which moves with the slots' encodings: SimMain).
+            self.stage(jobs, base, pending, exact)
         if self.args.early:
             self.early_stages(by_name, base, pending, exact)
         if self.args.mid:

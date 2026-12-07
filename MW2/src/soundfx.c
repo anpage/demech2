@@ -48,15 +48,27 @@ MechS32 g_sampleRates[10] = {9922, 10143, 10364, 10584, 10804, 11025, 11246, 114
 // GLOBAL: MW2POWERVR 0x101aead8
 AudioEngine* g_audioEngine = NULL;
 
-// GLOBAL: MW2 0x100ba654
-// GLOBAL: MW2GBL 0x100adc24
-// GLOBAL: MW2PREMERCS 0x100b52d4
-// GLOBAL: MW2MATROX 0x100bbbfc
+#if defined(MW2_3DFX) || defined(MW2_ATI) || defined(MW2_S3) || defined(MW2_POWERVR)
 // GLOBAL: MW23DFX 0x1024f768
 // GLOBAL: MW2ATI 0x10183a78
 // GLOBAL: MW2S3 0x100732a8
 // GLOBAL: MW2POWERVR 0x101aeae0
 MechChar g_sampleTag[] = "SFLX";
+#else
+// The unoptimized builds have the tag 4-aligned with a word after it, where 4.1 would align a
+// five-byte array to 8: four characters without a terminator, and a word nothing refers to.
+// GLOBAL: MW2 0x100ba654
+// GLOBAL: MW2GBL 0x100adc24
+// GLOBAL: MW2PREMERCS 0x100b52d4
+// GLOBAL: MW2MATROX 0x100bbbfc
+MechChar g_sampleTag[4] = "SFLX";
+
+// GLOBAL: MW2 0x100ba658
+// GLOBAL: MW2GBL 0x100adc28
+// GLOBAL: MW2PREMERCS 0x100b52d8
+// GLOBAL: MW2MATROX 0x100bbc00
+undefined4 g_unk0x100ba658 = 0;
+#endif
 
 // GLOBAL: MW2 0x10174930
 // GLOBAL: MW2GBL 0x100bcaa0

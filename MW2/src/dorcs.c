@@ -1042,6 +1042,17 @@ MenuDefinition g_dorcsMenu = {
 	&g_dorcsPage
 };
 
+// A word every edition has here, which nothing refers to.
+// GLOBAL: MW2 0x100b134c
+// GLOBAL: MW2GBL 0x100a39fc
+// GLOBAL: MW2PREMERCS 0x100c5c0c
+// GLOBAL: MW2MATROX 0x100b1034
+// GLOBAL: MW23DFX 0x10264464
+// GLOBAL: MW2ATI 0x1019875c
+// GLOBAL: MW2S3 0x1006962c
+// GLOBAL: MW2POWERVR 0x101c3ad4
+undefined4 g_unk0x100b134c = 0;
+
 // GLOBAL: MW2 0x100b1350
 // GLOBAL: MW2GBL 0x100a3a00
 // GLOBAL: MW2PREMERCS 0x100c2f50

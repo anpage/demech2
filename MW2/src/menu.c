@@ -600,27 +600,27 @@ void UpdateMenuKey(void)
 			}
 		}
 		else if (flags & 1) {
-			if (g_sinkMenuEnter) {
+			if (g_menuSinks.m_enter) {
 				g_menuKey = 0x0d;
 			}
-			else if (g_sinkMenuAbort) {
+			else if (g_menuSinks.m_abort) {
 				g_menuKey = 0x1b;
 			}
 
 			if (g_menuKey == 0 && GetTicks(g_menuRepeatTimer) > 90) {
-				if (g_sinkMenuItem < -0x2000) {
+				if (g_menuSinks.m_item < -0x2000) {
 					g_menuKey = 0xc6;
 				}
-				else if (g_sinkMenuItem > 0x2000) {
+				else if (g_menuSinks.m_item > 0x2000) {
 					g_menuKey = 0xc7;
 				}
 			}
 
 			if (g_menuKey == 0 && GetTicks(g_menuRepeatTimer) > 45) {
-				if (g_sinkMenuValue < -0x2000) {
+				if (g_menuSinks.m_value < -0x2000) {
 					g_menuKey = 0xc9;
 				}
-				else if (g_sinkMenuValue > 0x2000) {
+				else if (g_menuSinks.m_value > 0x2000) {
 					g_menuKey = 0x20;
 				}
 			}
@@ -628,8 +628,8 @@ void UpdateMenuKey(void)
 
 		if (g_menuKey && (flags & 1)) {
 			ResetTicks(g_menuRepeatTimer);
-			g_sinkMenuItemReset = 1;
-			g_sinkMenuValueReset = 1;
+			g_menuSinks.m_itemReset = 1;
+			g_menuSinks.m_valueReset = 1;
 		}
 	}
 }

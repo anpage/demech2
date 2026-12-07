@@ -20,7 +20,7 @@ extern "C"
 	extern Point g_altimeterOrigin;
 	extern Point g_compassOrigin;
 	extern Point g_hudGaugePositions[6];
-	extern undefined4 g_showHud;
+	extern MechS32 g_showHud;
 	extern MechS32 g_showCrosshair;
 	extern MechS32 g_showTargetMarker;
 	extern MechS32 g_showCompass;

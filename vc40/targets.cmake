@@ -164,6 +164,7 @@ function(demech2_add_mw2matrox)
       "${DEMECH2_SOURCE_DIR}/MW2/src/accel/floatmath.c"
       "${DEMECH2_SOURCE_DIR}/MW2/src/palidentity.c"
       "${DEMECH2_SOURCE_DIR}/MW2/src/missionsetup.c"
+      "${DEMECH2_SOURCE_DIR}/MW2/src/ainames.c"
       "${DEMECH2_SOURCE_DIR}/MW2/src/ai.c"
       "${DEMECH2_SOURCE_DIR}/MW2/src/poolsizes.c"
       "${DEMECH2_SOURCE_DIR}/MW2/src/debugprint.c"

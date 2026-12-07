@@ -36,10 +36,9 @@
 0x10008c10 RunTimedCallbacks callbacks.c pad 8
 0x1000a120 CollapseWhitespace objective.c pad 21
 0x1000a1c0 DoFirstObjtv objective.c pad 5
-0x1000a780 AnnounceMissionResult objective.c pad 9
-0x1000a8b0 TestObjectiveCondition objective.c pad 4
-0x1000a940 ObjectiveConditionsHold objective.c pad 8
-0x1000b1e0 UpdateObjectives objective.c pad 16
+0x1000a780 AnnounceMissionResult objective.c pad 10
+0x1000a940 ObjectiveConditionsHold objective.c pad 9
+0x1000b1e0 UpdateObjectives objective.c pad 17
 0x1000b500 RestartStarMission objective.c pad 7
 0x1000b590 GetTeamHomeTarget objective.c pad 11
 0x1000b940 ClipRayToGround ray.c pad 2
@@ -65,17 +64,23 @@
 0x10010d90 IntersectRayFace collision.c pad 13
 0x10011630 IsPointInFaceYZ collision.c pad 24
 0x10011950 SetGridObject gridobject.c pad 1
-0x10012b30 ChooseTeamLeader ai.c pad 17
-0x10012bb0 LogPlayerSkillLines ai.c pad 17
-0x10012c30 RetargetGoals ai.c pad 8
-0x10013150 AiMessageDist ai.c pad 23
-0x10013b10 LeaveAIState ai.c pad 2
-0x10013ee0 NextTarget ai.c pad 3
-0x10014220 HasAIState ai.c pad 11
-0x10014320 ReleaseNavPoints ai.c pad 8
-0x10014820 OrderStarSlot ai.c pad 2
-0x100149b0 AssignStarObjective ai.c pad 16
-0x10015400 SweepTorso ai.c pad 24
+0x100123a0 CollectAIRules ai.c pad 5
+0x100124e0 FindAIName ai.c pad 13
+0x10012520 FirstAI ai.c early int~g_monoEnabled 0
+0x100126b0 LogPlayerStatusLines ai.c pad 14
+0x10012b30 ChooseTeamLeader ai.c pad 20
+0x10012c30 RetargetGoals ai.c pad 11
+0x10013150 AiMessageDist ai.c pad 25
+0x10013800 FindAttacker ai.c pad 1
+0x10013ee0 NextTarget ai.c pad 2
+0x10014220 HasAIState ai.c pad 14
+0x10014320 ReleaseNavPoints ai.c pad 11
+0x10014390 PlacePatrolNavs ai.c pad 2
+0x100146b0 FindStarSlotPlayer ai.c pad 5 early int~g_playerCount 13
+0x10014720 OrderPlayers ai.c pad 13
+0x10014820 OrderStarSlot ai.c pad 8
+0x100149b0 AssignStarObjective ai.c pad 4 early int~g_localPlayerId 10
+0x10015400 SweepTorso ai.c early int~g_currentClock 0
 0x10015820 BlowOffChunk debris.c pad 8
 0x10015b00 UpdateDebrisPiece debris.c pad 7
 0x10015eb0 FindDebrisPiece debris.c pad 9
@@ -87,15 +92,15 @@
 0x10017a60 GetTextWidth statuspanels.c pad 22
 0x10017f40 DrawObjectivesPanel statuspanels.c pad 8
 0x100181d0 DrawNetworkPanel statuspanels.c pad 14 early int~g_localPlayerId 16
-0x10018ca0 ShutdownAllPlayers players.c pad 5
-0x10018d30 CreateSimPlayer players.c pad 11
+0x10018ca0 ShutdownAllPlayers players.c pad 37
+0x10018d30 CreateSimPlayer players.c pad 9
 0x10018f70 SetTeamFormationByName team.c pad 6
 0x10019090 SetPlayerSlot team.c pad 14
 0x100190c0 SetTeamLeader team.c pad 8
 0x10019280 GetTeamSlotPosition team.c pad 12
 0x10019440 OnSameSide team.c pad 1
-0x100196a0 UpdateMech mechclass.c pad 23
-0x1001a530 LateUpdateMech mechclass.c pad 18
+0x100196a0 UpdateMech mechclass.c early struct~DifficultyCfg*~g_difficulty 6
+0x1001a530 LateUpdateMech mechclass.c pad 19
 0x1001b1a0 UpdateLocalMech mechclass.c pad 26
 0x1001b9b0 DrawDamageOutline damagepanel.c pad 22
 0x1001c3d0 PlayMechLanding fadepal.c pad 2 early struct~Eyepoint*~g_eyepoint 1
@@ -189,28 +194,27 @@
 0x10031ac0 UpdateAmbientSound soundfx.c pad 11
 0x10031da0 StopMidiSequences midi.c pad 16
 0x10031fe0 SetMidiVolume midi.c pad 5
-0x10032480 GetPlayerSlotFromNetId network.c pad 1
 0x10032700 UpdateNetwork network.c rename from=zqai i=zqal player=zqaj slot=zqak tag=zqam text=zqan
 0x10032c00 SendStateMsg network.c pad 1 rename i=zqak mech=zqaj player=zqal section=zqam steering=zqan thing=zqai
 0x100330e0 SendChatMsg network.c early struct~NetLaunchInfo*~g_netLaunch 11 rename i=zqaj p_text=zqal p_to=zqak size=zqai
 0x10033330 ReceiveStateMsg network.c rename damage1=zqam damage2=zqaj i=zqan levels=zqak mech=zqal msg=zqaa p_msg=zqad p_slot=zqae player=zqao section=zqap text=zqab text2=zqac thing=zqai
 0x10033ce0 SendWeaponsMsg network.c rename i=zqaj mech=zqai player=zqak
 0x10033db0 ReceiveWeaponsMsg network.c rename bit=zqai i=zqak mech=zqaj msg=zqal p_msg=zqan p_slot=zqao player=zqam
-0x10033e50 SendCollisionMsg network.c pad 1
-0x10034150 ReceiveGoMsg network.c early short~g_gameStarted 9
+0x10034150 ReceiveGoMsg network.c pad 2
 0x10034210 SendThingsMsg network.c rename bits=zqai count=zqal i=zqaj out=zqak
 0x100342d0 ReceiveThingsMsg network.c rename bits=zqai count=zqal i=zqaj in=zqak msgCount=zqam p_msg=zqan p_slot=zqao
-0x10034640 StartExternalIO network.c rename desc=zqal guid=zqai p_netLaunch=zqam result=zqak unk0x04=zqaj
+0x10034470 CountPlayersCallback network.c pad 9
+0x10034640 StartExternalIO network.c pad 6 rename desc=zqal guid=zqai p_netLaunch=zqam result=zqak unk0x04=zqaj
 0x10034b40 ElectMaster network.c pad 11
 0x10034d50 MousePoll mouse.c pad 10
 0x10035ed0 HandleChatKey gamekeys.c pad 20
-0x100379a0 FindInputDevice inputmap.c pad 4
+0x100379a0 FindInputDevice inputmap.c pad 1
 0x10037a30 FindInputAxis inputmap.c pad 19
 0x10037b20 FindInputButton inputmap.c pad 15
 0x10037d00 GetOrCreateInputAxis inputmap.c pad 16
 0x10038000 AddAnalogBinding inputmap.c pad 16
 0x100382a0 CheckInputConditions inputmap.c pad 4
-0x10038fb0 ReportInputDeviceError inputmap.c pad 21
+0x10038fb0 ReportInputDeviceError inputmap.c pad 22
 0x100391a0 NetReceive netio.c pad 5
 0x10039250 FillJoystickDeviceInfo joystick.c pad 17
 0x10039980 JoystickCloseDevice joystick.c pad 10
@@ -226,7 +230,6 @@
 0x1003e630 SaveSndCfg config.c pad 11
 0x1003eb10 GetKeywordName bwd.c pad 5
 0x10040800 ExecuteInclude resource.c pad 29
-0x100408e0 LoadStarTable resource.c pad 2
 0x10040980 SetTeamFormations resource.c pad 6
 0x10040a20 FreeMissionTables resource.c pad 8
 0x10040ff0 UpdateWeaponFireState weapons.c pad 4
@@ -256,9 +259,9 @@
 0x10061af0 PrepareCommandPointPage lancemenu.c pad 2
 0x10061d60 GetSlotGoalName lancemenu.c pad 2
 0x10062610 RunMenuTextBox menucontrols.c pad 15
-0x10062b20 FreeMenus menu.c pad 13
-0x10062b60 LayoutMenu menu.c pad 1
-0x10062da0 LoadMenuResources menu.c pad 28
+0x10062b20 FreeMenus menu.c pad 14
+0x10062b60 LayoutMenu menu.c pad 2
+0x10062da0 LoadMenuResources menu.c pad 9
 0x10063db0 FUN_10063db0 a3d.c pad 4
 0x10063e20 FUN_10063e20 a3d.c pad 14
 0x10063eb0 FUN_10063eb0 a3d.c pad 11

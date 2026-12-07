@@ -23,6 +23,17 @@
 #include <stdlib.h>
 #include <string.h>
 
+// ProcessCmdLineArgs' separators: the originals have one copy of them, ahead of its literals.
+// GLOBAL: MW2 0x100a3804
+// GLOBAL: MW2GBL 0x100ad878
+// GLOBAL: MW2PREMERCS 0x100b64f4
+// GLOBAL: MW2MATROX 0x100a4f60
+// GLOBAL: MW23DFX 0x10251124
+// GLOBAL: MW2ATI 0x10185434
+// GLOBAL: MW2S3 0x100654f4
+// GLOBAL: MW2POWERVR 0x101b0604
+static MechChar g_separators[] = " ,";
+
 // Parses the command line MECH2.EXE passes: switches start with / or -, anything else names the
 // mission (p_mission, "s.$" by default), which is shown with MonoPrintLine. /C sets p_flags[0];
 // /S and /X clear p_flags[1]. Returns FALSE without a command line (not launched by MECH2.EXE).
@@ -49,7 +60,7 @@ MechS32 ProcessCmdLineArgs(MechChar* p_cmdLine, undefined4* p_flags, MechChar* p
 	}
 
 	strcpy(p_mission, "s.$");
-	arg = strtok(p_cmdLine, " ,");
+	arg = strtok(p_cmdLine, g_separators);
 	while (arg) {
 		if (*arg == '/' || *arg == '-') {
 			switch (toupper(arg[1])) {
@@ -182,7 +193,7 @@ MechS32 ProcessCmdLineArgs(MechChar* p_cmdLine, undefined4* p_flags, MechChar* p
 			strcpy(p_mission, arg);
 		}
 
-		arg = strtok(NULL, " ,");
+		arg = strtok(NULL, g_separators);
 	}
 
 	MonoPrintLine(p_mission);

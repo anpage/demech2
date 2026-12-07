@@ -40,25 +40,26 @@
 0x10010650 A3D_DrawPolygon a3d.c pad 8
 0x10010930 A3D_polygon_clip_XY_and_render a3d.c pad 6
 0x10011280 HandleDebugKey pausebanner.c pad 2
-0x10012160 HandleChatKey gamekeys.c pad 30
+0x10012160 HandleChatKey gamekeys.c early int~g_chatLength 0
 0x10012330 HandleGameKeys gamekeys.c pad 3
 0x10013620 DrawTargetPanel targetpanel.c pad 17
 0x10014250 CreateDoor door.c pad 5
 0x10014bc0 ScaleBarGauges bargauges.c pad 13
 0x10015180 DrawVerticalBar bargauges.c pad 15
-0x100154f0 RunAIRules ai.c pad 28
-0x10015950 FindAIName ai.c pad 2
-0x100159a0 TargetAttacker ai.c pad 26
-0x10015e20 RetargetGoals ai.c pad 21
+0x100154f0 RunAIRules ai.c pad 30
+0x10015750 FirstAI ai.c pad 14
+0x100159a0 TargetAttacker ai.c pad 28
+0x10015e20 RetargetGoals ai.c pad 23
 0x10015fd0 LogPlayerSkillLines ai.c pad 4
-0x10016050 AiMessageProx ai.c pad 6
-0x100164b0 FindNearestTarget ai.c pad 2
-0x100167a0 AiMessageDestroy ai.c pad 1
-0x10017160 NextTarget ai.c pad 8
-0x10017510 SetAIState ai.c pad 1
+0x10016050 AiMessageProx ai.c pad 8
+0x100164b0 FindNearestTarget ai.c pad 3
+0x10017160 NextTarget ai.c pad 12
+0x100175a0 ReleaseNavPoints ai.c pad 15
 0x10017820 RecordAttack ai.c pad 11
 0x10017930 FindStarSlotPlayer ai.c pad 2
-0x10017c30 AssignStarObjective ai.c pad 8
+0x100179a0 OrderPlayers ai.c pad 1
+0x10017aa0 OrderStarSlot ai.c early int~g_localPlayerId 0
+0x10017c30 AssignStarObjective ai.c pad 10
 0x10018f00 InitializeManeuvers maneuvers.c pad 14
 0x100190e0 ChooseManeuver maneuvers.c pad 2
 0x10019e80 ManeuverAdfa maneuvers.c pad 2
@@ -81,9 +82,9 @@
 0x1001ec60 TestPointUnderFloor shapecollision.c pad 23
 0x1001ee60 TestRayFaces shapecollision.c pad 9
 0x1001eed0 CollapseWhitespace objective.c pad 9
-0x1001f340 AnnounceObjective objective.c pad 3
-0x1001f660 TestObjectiveCondition objective.c pad 3
-0x1001f7b0 UpdateObjective objective.c pad 47 mid shots.h 10
+0x1001f340 AnnounceObjective objective.c pad 4
+0x1001f660 TestObjectiveCondition objective.c pad 4
+0x1001f7b0 UpdateObjective objective.c pad 47 mid shots.h 11
 0x100203b0 LoadBaseLevelShapes classtable.c pad 14
 0x10020600 LoadClassLevel classtable.c pad 12
 0x100209c0 GetClassObject classtable.c pad 5
@@ -98,8 +99,6 @@
 0x10021f80 FirstClassFunctions players.c pad 14
 0x10021fc0 UpdateAllPlayers players.c pad 15
 0x100220a0 ShutdownAllPlayers players.c pad 16
-0x10022120 CreateSimPlayer players.c pad 2
-0x10022190 AllocPlayer players.c pad 3
 0x10022340 IsBelowFacePlane collision.c pad 3
 0x100223b0 GetTerrainHeight collision.c pad 4
 0x10022520 GetHighestSurface collision.c pad 11
@@ -107,8 +106,8 @@
 0x100230b0 IsPointInFaceXY collision.c pad 27
 0x100233b0 IsPointInFaceYZ collision.c pad 12
 0x10023890 UpdateMotionSounds gpanim.c pad 6
-0x10023a60 FreeMenus menu.c pad 25
-0x10023cd0 LoadMenuResources menu.c pad 4
+0x10023a60 FreeMenus menu.c pad 26
+0x10023cd0 LoadMenuResources menu.c pad 5
 0x10024a80 BlowOffChunk debris.c pad 17
 0x10024ba0 BlowOffObjTree debris.c pad 1
 0x10024d60 UpdateDebrisPiece debris.c pad 2
@@ -120,7 +119,6 @@
 0x100263b0 TransformShapeCenter shape.c pad 2
 0x10026450 ApproximateShapeDistance shape.c pad 4
 0x10026550 RayShapeDistance shape.c pad 2
-0x10027b10 LogDebugLine bwd.c pad 2
 0x10028030 GetPrjResourceSize prjfile.c pad 8
 0x100280d0 ReadPrjResource prjfile.c pad 15
 0x10028210 RotatePoint transform.c pad 7
@@ -141,11 +139,11 @@
 0x1002dcc0 ParseStaticPoolConfig staticmem.c pad 12
 0x1002dd00 AddStaticPoolType staticmem.c pad 6
 0x1002ecd0 InitRefreshMode refreshmode.c pad 16
-0x1002ef60 ProfileRefreshModes refreshmode.c pad 8
+0x1002ef60 ProfileRefreshModes refreshmode.c pad 10
 0x1002f110 SelectFastestRefreshMode refreshmode.c pad 16
 0x1002f710 PlayMechLanding fadepal.c pad 3
 0x1002feb0 FUN_10005950 directdraw.c pad 6
-0x10030f50 FindInputDevice inputmap.c pad 4
+0x10030f50 FindInputDevice inputmap.c pad 1
 0x10030fe0 FindInputAxis inputmap.c pad 10
 0x100310d0 FindInputButton inputmap.c pad 9
 0x100312b0 GetOrCreateInputAxis inputmap.c pad 8
@@ -154,6 +152,7 @@
 0x10031c30 LoadInputMap inputmap.c pad 2
 0x10032530 ReportInputDeviceError inputmap.c pad 14
 0x10032630 InitRandom random.c pad 16
+0x100331b0 LoadStarTable resource.c pad 3
 0x10033880 SetUpStarMission missionsetup.c pad 2
 0x10033fe0 FlushEventLists missionsetup.c pad 10
 0x100340e0 AddClass geocache.c pad 11
@@ -187,20 +186,20 @@
 0x1003b8b0 RemoveTask callbacks.c pad 1
 0x1003c290 DecideAIFire aiweapons.c pad 11
 0x1003c690 UpdateNetwork network.c pad 141 rename from=zqag i=zqaf player=zqah slot=zqad tag=zqae text=zqai
-0x1003cb90 SendStateMsg network.c rename i=zqag mech=zqaf player=zqad section=zqah steering=zqai thing=zqae
-0x1003d070 SendChatMsg network.c pad 3 rename i=zqad p_text=zqag p_to=zqaf size=zqae
-0x1003d2c0 ReceiveStateMsg network.c pad 1 rename damage1=zqae damage2=zqaf i=zqak levels=zqai mech=zqaj msg=zqad p_msg=zqao p_slot=zqap player=zqag section=zqal text=zqam text2=zqan thing=zqah
+0x1003cb90 SendStateMsg network.c pad 2 rename i=zqag mech=zqaf player=zqad section=zqah steering=zqai thing=zqae
+0x1003d070 SendChatMsg network.c rename i=zqad p_text=zqag p_to=zqaf size=zqae
+0x1003d2c0 ReceiveStateMsg network.c pad 7 rename damage1=zqae damage2=zqaf i=zqak levels=zqai mech=zqaj msg=zqad p_msg=zqao p_slot=zqap player=zqag section=zqal text=zqam text2=zqan thing=zqah
 0x1003dc90 ReceiveWeaponsMsg network.c rename bit=zqaf i=zqah mech=zqag msg=zqae p_msg=zqai p_slot=zqaj player=zqad
 0x1003dd30 SendCollisionMsg network.c pad 4
-0x1003de40 ReceiveCollisionMsg network.c pad 55
 0x1003e000 ReceiveGoMsg network.c pad 9
 0x1003e0c0 SendThingsMsg network.c rename bits=zqag count=zqaf i=zqae out=zqad
 0x1003e180 ReceiveThingsMsg network.c rename bits=zqah count=zqag i=zqaf in=zqad msgCount=zqae p_msg=zqai p_slot=zqaj
+0x1003e2a0 ReceiveSuccessMsg network.c pad 4
 0x1003e420 FindSession network.c rename desc=zqad p_desc=zqaf result=zqae
 0x1003e4f0 StartExternalIO network.c pad 3 rename desc=zqaf guid=zqae p_netLaunch=zqah result=zqag unk0x04=zqad
 0x1003f7b0 UpdateEyepoint eyepoint.c pad 6
-0x1003fc10 GetPlayerEyeView eyepoint.c pad 15
-0x10040d60 UpdateCockpit eyepoint.c pad 3
+0x1003fc10 GetPlayerEyeView eyepoint.c pad 16
+0x10040d60 UpdateCockpit eyepoint.c pad 2
 0x100410e0 PlayCockpitWarnings eyepoint.c pad 9
 0x10041440 InitSoundInfo soundlimits.c pad 15
 0x10041cd0 RunMenuTextBox menucontrols.c pad 27

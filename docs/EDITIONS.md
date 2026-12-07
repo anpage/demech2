@@ -300,7 +300,7 @@ tests an `MW2_` macro the table doesn't define, and when no target compiles a br
 
 ## Features
 
-From the table in `util/types.h` (290 features) and the 1782 conditional sites of the simulators' sources (`MW2/`, `common/`, `3rdparty/vfx`). A feature's cell is its value where it has one.
+From the table in `util/types.h` (290 features) and the 1752 conditional sites of the simulators' sources (`MW2/`, `common/`, `3rdparty/vfx`). A feature's cell is its value where it has one.
 
 ### The ATI, S3, Matrox, PowerVR and 3Dfx editions (`MW2_ACCEL`)
 
@@ -610,7 +610,7 @@ Every edition that has one of these has them all, so no binary separates one fro
 | `MW2_EXTERNAL_HEAT` |  |  | yes |  |  |  | yes |  | 3 | Mechs take heat from outside (Mech::m_externalHeat, which the radius damage adds to and CalculateHeat adds to the frame's heat) |
 | `MW2_MECH_SECOND_FLAGS` |  |  | yes |  |  |  | yes |  | 2 | Mechs have a second word of flags (Mech::m_flags2, whose bit 0 UpdateShot sets for a NARC hit) |
 | `MW2_FOURTEEN_WEAPON_SLOTS` |  |  | yes |  |  |  | yes |  | 7 | Mechs have 14 weapon slots, not 10 (WEAPON_SLOT_COUNT) |
-| `MW2_PILOT_TABLE` |  |  | yes |  |  |  | yes |  | 13 | An AI player whose gunnery is above 6 takes its skills from a table of pilots, with two more values and a flag the AI's fire decisions test (Player::m_groupFire, m_range, m_maneuverTable) |
+| `MW2_PILOT_TABLE` |  |  | yes |  |  |  | yes |  | 14 | An AI player whose gunnery is above 6 takes its skills from a table of pilots, with two more values and a flag the AI's fire decisions test (Player::m_groupFire, m_range, m_maneuverTable) |
 | `MW2_STATIC_MANEUVER_TABLES` |  |  | yes |  |  |  | yes |  | 7 | The maneuver tables are data, five of them the pilot table's, and each player has its table and a range (Player::m_maneuverTable, m_range: InitializeManeuvers) |
 | `MW2_AI_FLAGS_INT` |  |  | yes |  |  |  | yes |  | 4 | *Representation.* A player's AI flags are an int, not a short (PlayerAi::m_flags) |
 | `MW2_CHAT_KEY` |  |  | yes |  |  |  | yes |  | 2 | The CHAT_MODE game key, action 66: the later actions are one higher (GAME_KEY_ACTION) |
@@ -684,7 +684,7 @@ Every edition that has one of these has them all, so no binary separates one fro
 | `MW2_WEATHER_RECORD` |  |  | yes |  |  |  |  |  | 6 | A BWD stream's WTHR record starts rain or snow (StartPrecipitation, premercs/precipitation.c) |
 | `MW2_AI_LEAD_TARGET` |  |  | yes |  |  |  |  |  | 3 | The AI leads its target when Player::m_leadsTarget is set (LeadAITarget: where the target will be when the shot reaches it), fires below its pilot's heat limit and locks on by its lock chance (RollAILock), and decides the group's fire apart (DecideAIGroupFire) |
 | `MW2_SOUND_CONFIG_DEFAULTS` |  |  | yes |  |  |  |  |  | 1 | LoadSndCfg makes default sound settings (full volumes, every detail on, mcga.dll) when it can't read MW2SND.CFG, where the later builds clear them |
-| `MW2_PILOT_SKILLS` |  |  | yes |  |  |  |  |  | 9 | The pilot table is indexed by the gpspec's seventh AI parameter (Player::m_pilotIndex) and gives a mech's AI its maneuver table, range, group fire, heat limit, lock chance and aim (InitializePilot); there are 17 maneuver tables, the pilot table's from 9 on |
+| `MW2_PILOT_SKILLS` |  |  | yes |  |  |  |  |  | 10 | The pilot table is indexed by the gpspec's seventh AI parameter (Player::m_pilotIndex) and gives a mech's AI its maneuver table, range, group fire, heat limit, lock chance and aim (InitializePilot); there are 17 maneuver tables, the pilot table's from 9 on |
 | `MW2_PONG_MANEUVER` |  |  | yes |  |  |  |  |  | 7 | Maneuver 13, "pong" (ManeuverPong, in player type 8's table), closes on the target as ManeuverCircle does |
 | `MW2_LOG_GROUP_FIRE` |  |  | yes |  |  |  |  |  | 3 | The AI log marks a player firing its group as well as its weapon (LogPlayerStatusLines) |
 | `MW2_PAUSE_UNTIL_KEY` |  |  | yes |  |  |  |  |  | 2 | PauseUntilKey pauses with 1.1's pause sound and the banner until a key is pressed |
@@ -706,7 +706,7 @@ Every edition that has one of these has them all, so no binary separates one fro
 | `MW2_INI_ERROR_CODES` |  |  | yes |  |  |  |  |  | 2 | FindIniSection's errors are 0x41 and 0x4a, the error codes numbered on from GBL's |
 | `MW2_INI_SECTION_HEADERS` |  |  | yes |  |  |  |  |  | 1 | FindIniSection reads only the lines that open with a bracket, as section headers, and looks past the bracket |
 | `MW2_NUKE_RADIUS` |  |  | 10000 |  |  |  |  |  | 2 | A nuke's blast reaches this far, whatever its effect's shape (StartNuke) |
-| `MW2_RESOLVE_NEAREST_FLAG` |  |  | yes |  |  |  |  |  | 4 | A player in the target state resolves a symbolic target to the nearest one when Player::m_spreadTargets is set, else to the best, whatever g_aiSpreadTargets (ResolveTarget) |
+| `MW2_RESOLVE_NEAREST_FLAG` |  |  | yes |  |  |  |  |  | 3 | A player in the target state resolves a symbolic target to the nearest one when Player::m_spreadTargets is set, else to the best, whatever g_aiSpreadTargets (ResolveTarget) |
 | `MW2_EYE_AIM_ADDS_PITCH` |  |  | yes |  |  |  |  |  | 1 | With bit 2 of Mech::m_flags2 set the weapons aim along the eye tilted by the torso's pitch, not at the torso's pitch (GetEyeAimDirection) |
 | `MW2_DEPTH_ENTRY_UNK_MEMBERS` |  |  | yes |  |  |  |  |  | 4 | The depth sort's entries are 0x20 bytes, 0x18 nothing decompiled reads (DepthEntry::m_unk0x08) |
 | `MW2_DODGE_TORSO_PITCH` |  |  | yes |  |  |  |  |  | 1 | DodgeShot takes the shot's pitch from the target's and the torso's, modulo 360 degrees, not the target's alone scaled |
@@ -899,7 +899,7 @@ Every edition that has one of these has them all, so no binary separates one fro
 - `MW2_EXTERNAL_HEAT`: `MW2/include/mech.h`: `Mech`; `MW2/src/mechclass.c`: file scope; `MW2/src/mechdamage.c`: the definition of `CalculateHeat`
 - `MW2_MECH_SECOND_FLAGS`: `MW2/include/mech.h`: `Mech`; `MW2/src/mechclass.c`: file scope
 - `MW2_FOURTEEN_WEAPON_SLOTS`: `MW2/include/cockpitpanel.h`: `enum`; `MW2/include/weaponslot.h`: file scope; `MW2/src/cockpitpanels.c`: file scope (4); `MW2/src/config.c`: `LoadCptFile`
-- `MW2_PILOT_TABLE`: `MW2/include/aiweapons.h`: file scope; `MW2/include/players.h`: `Player` (2); `MW2/src/ai.c`: `InitializeAI` (3), file scope (3); `MW2/src/aiweapons.c`: `RunAIWeapons`, the definition of `DecideAIFire`, the definition of `GroupAIWeapons`; `MW2/src/poolsizes.c`: `BuildStaticMemoryTable`
+- `MW2_PILOT_TABLE`: `MW2/include/aiweapons.h`: file scope; `MW2/include/players.h`: `Player` (2); `MW2/src/ai.c`: `InitializeAI` (3), file scope (4); `MW2/src/aiweapons.c`: `RunAIWeapons`, the definition of `DecideAIFire`, the definition of `GroupAIWeapons`; `MW2/src/poolsizes.c`: `BuildStaticMemoryTable`
 - `MW2_STATIC_MANEUVER_TABLES`: `MW2/include/maneuvers.h`: file scope; `MW2/src/maneuvers.c`: `ChooseManeuver`, `ManeuverStupid`, file scope (3), the definition of `InitializeManeuvers`
 - `MW2_AI_FLAGS_INT`: `MW2/include/playerai.h`: `PlayerAi`; `MW2/src/ai.c`: `AssignStarObjective`, `LeadStar`, file scope
 - `MW2_CHAT_KEY`: `MW2/src/gamekeys.c`: `RunGameKey`; `MW2/src/inputmap.c`: `g_gameKeyNames`
@@ -977,8 +977,8 @@ Every edition that has one of these has them all, so no binary separates one fro
 - `MW2_WEATHER_RECORD`: `MW2/src/simmain.c`: `SimMain` (2), file scope; `MW2/src/world.c`: `BwdExecuteStream`, file scope (2)
 - `MW2_AI_LEAD_TARGET`: `MW2/include/aiweapons.h`: file scope; `MW2/src/aiweapons.c`: file scope, the definitions of `DecideAIFire`, `DecideAIGroupFire`, `LeadAITarget`, `RollAILock`, `RunAIWeapons`, `RunAIWeaponsDirect`, `RunAIWeaponsLeading`
 - `MW2_SOUND_CONFIG_DEFAULTS`: `MW2/src/config.c`: the definition of `LoadSndCfg`
-- `MW2_PILOT_SKILLS`: `MW2/include/maneuvers.h`: file scope; `MW2/src/ai.c`: file scope (2), the definitions of `InitializeAI`, `InitializePilot`; `MW2/src/maneuvers.c`: `ManeuverStupid` (2), file scope (3)
-- `MW2_PONG_MANEUVER`: `MW2/include/maneuvers.h`: `enum`, file scope; `MW2/src/ai.c`: `g_aiBehaviorNames`, file scope; `MW2/src/maneuvers.c`: `StartManeuver`, file scope, the definition of `ManeuverPong`
+- `MW2_PILOT_SKILLS`: `MW2/include/maneuvers.h`: file scope; `MW2/src/ai.c`: file scope (3), the definitions of `InitializeAI`, `InitializePilot`; `MW2/src/maneuvers.c`: `ManeuverStupid` (2), file scope (3)
+- `MW2_PONG_MANEUVER`: `MW2/include/ainames.h`: file scope; `MW2/include/maneuvers.h`: `enum`, file scope; `MW2/src/ainames.c`: `g_aiBehaviorNames`; `MW2/src/maneuvers.c`: `StartManeuver`, file scope, the definition of `ManeuverPong`
 - `MW2_LOG_GROUP_FIRE`: `MW2/src/ai.c`: `LogPlayerStatusLines` (3)
 - `MW2_PAUSE_UNTIL_KEY`: `MW2/src/pausebanner.c`: file scope, the definition of `PauseUntilKey`
 - `MW2_GROUP_CYCLE_NOT_FIRING`: `MW2/src/mechclass.c`: `LateUpdateMech`, `UpdateLocalMech`; `MW2/src/weapons.c`: `UpdateWeaponFireState`
@@ -999,7 +999,7 @@ Every edition that has one of these has them all, so no binary separates one fro
 - `MW2_INI_ERROR_CODES`: `MW2/src/inifile.c`: `FindIniSection` (2)
 - `MW2_INI_SECTION_HEADERS`: `MW2/src/inifile.c`: `FindIniSection`
 - `MW2_NUKE_RADIUS`: `MW2/src/shots.c`: `StartNuke` (2)
-- `MW2_RESOLVE_NEAREST_FLAG`: `MW2/src/ai.c`: `AiMessageTargetable`, `ResolveTarget`, file scope; `MW2/src/aiattacker.c`: `TargetAttacker`
+- `MW2_RESOLVE_NEAREST_FLAG`: `MW2/src/ai.c`: `AiMessageTargetable`, `ResolveTarget`; `MW2/src/aiattacker.c`: `TargetAttacker`
 - `MW2_EYE_AIM_ADDS_PITCH`: `MW2/src/weapons.c`: `GetEyeAimDirection`
 - `MW2_DEPTH_ENTRY_UNK_MEMBERS`: `MW2/include/depthsort.h`: `DepthEntry`; `MW2/src/depthsort.c`: file scope, the definitions of `IsDrawnBefore`, `SortDepthEntries`; `MW2/src/recordstacks.c`: `InitializeDrawBuffer`
 - `MW2_DODGE_TORSO_PITCH`: `MW2/src/maneuvers.c`: `DodgeShot`
@@ -1107,37 +1107,39 @@ Where an edition's version of a function differs in its control flow or in more 
 
 What tests `MW2_ACCEL`, `MW2_MATROX` or `MW2_3DFX` itself rather than a feature, sorted by what the site holds (the tool's reading of its content).
 
-### `MW2_ACCEL` (85 sites)
+### `MW2_ACCEL` (48 sites)
 
 - In a function: the edition's back end, what the shared code does for it, or the same computation written another way (9): `MW2/src/aiweapons.c`: `DecideAIFire`; `MW2/src/cockpit.c`: `SatelliteFaceColor`; `MW2/src/mekfile.c`: `LoadMechConfig`; `MW2/src/menucontrols.c`: `RunMenuStatus` (2); `MW2/src/ramp.c`: `SetWrappedRampTarget`, `UpdateWrappedRamp`; `MW2/src/world.c`: `BwdExecuteStream`; `MW2/src/wtbshapes.c`: `LoadShapeRecord`
 - An edition's own definition of a function, or functions only some editions' objects have (7): `MW2/src/accel/queueface.c`: the definitions of `ClipEdgeToNearPlane`, `GetFaceShade`, `GetViewVertex`, `ProjectVertex`, `QueueFace`; `MW2/src/shape.c`: the definition of `GetShapeLoadFlags`, the definition of `SelectModelByKey`, the definition of `SelectNextModel`, the definitions of `FUN_1003a859`, `FUN_1003a889`, `GetModelKey`, the definitions of `GetNewShapeFlags`, `SelectFirstModel`, `SetNewShapeFlags`, the definitions of `GetShapeFace`, `GetTransformedVertex`, `GetVertexPosition`
 - A fragment included at the position of the object that holds it (21): `MW2/src/ai.c`: file scope (7); `MW2/src/clockmath.c`: file scope; `MW2/src/cockpit.c`: file scope (3); `MW2/src/config.c`: file scope; `MW2/src/depthsort.c`: file scope (2); `MW2/src/joystick.c`: file scope (2); `MW2/src/shape.c`: file scope (4); `MW2/src/transform.c`: file scope
-- The same definition at another address or in another section (34): `MW2/src/cockpit.c`: file scope; `MW2/src/inputmap.c`: file scope (32); `MW2/src/recordstacks.c`: file scope
-- Data and declarations that differ (10): `MW2/include/simmain.h`: file scope; `MW2/src/gdi.c`: file scope; `MW2/src/inputmap.c`: file scope (8)
+- The same definition at another address or in another section (5): `MW2/src/cockpit.c`: file scope; `MW2/src/inputmap.c`: file scope (3); `MW2/src/recordstacks.c`: file scope
+- Data and declarations that differ (2): `MW2/include/simmain.h`: file scope; `MW2/src/gdi.c`: file scope
 - Includes (4): `MW2/include/depthsort.h`: file scope; `MW2/src/classtable.c`: file scope; `MW2/src/simmain.c`: file scope; `MW2/src/view.c`: file scope
 
-### `MW2_ATI` (34 sites)
+### `MW2_ATI` (35 sites)
 
 - In a function: the edition's back end, what the shared code does for it, or the same computation written another way (14): `MW2/src/animation.c`: `DrawAnimatedPolygon`, `FlushRenderer`; `MW2/src/cockpit.c`: `FUN_100751a9`; `MW2/src/directdraw.c`: `DdrawLockBuffer`; `MW2/src/mapview.c`: `BeginMapView`; `MW2/src/mechdamage.c`: `ApplyDamageToMech`; `MW2/src/polydraw.c`: `DrawSkyAndGround`, `FUN_100688fe`, `FUN_10068b57` (2); `MW2/src/shots.c`: `SpawnEffectEx`; `MW2/src/simmain.c`: `SimMain`; `MW2/src/view.c`: `UpdateProjection` (2)
 - An edition's own definition of a function, or functions only some editions' objects have (3): `MW2/src/bandpoly.c`: the definition of `FUN_1002a480`; `MW2/src/simmain.c`: the definition of `SimMain`, the definition of `SimWindowProc`
 - A fragment included at the position of the object that holds it (1): `MW2/src/targeting.c`: file scope
-- Data and declarations that differ (8): `MW2/include/accel/a3d.h`: file scope; `MW2/include/accel/a3dvertex.h`: file scope; `MW2/include/animation.h`: file scope; `MW2/include/bandpoly.h`: file scope; `MW2/include/directdraw.h`: file scope; `MW2/src/bwdkeywords.c`: file scope; `MW2/src/damagepanel.c`: file scope; `MW2/src/directdraw.c`: file scope
+- Data and declarations that differ (9): `MW2/include/accel/a3d.h`: file scope; `MW2/include/accel/a3dvertex.h`: file scope; `MW2/include/animation.h`: file scope; `MW2/include/bandpoly.h`: file scope; `MW2/include/directdraw.h`: file scope; `MW2/src/bwdkeywords.c`: file scope; `MW2/src/damagepanel.c`: file scope; `MW2/src/directdraw.c`: file scope; `MW2/src/soundfx.c`: file scope
 - Includes (4): `MW2/include/bandpoly.h`: file scope; `MW2/include/directdraw.h`: file scope; `MW2/src/animation.c`: file scope; `MW2/src/bandpoly.c`: file scope
 - Pragmas that reproduce a unit's flags (4): `MW2/src/accel/queueface.c`: file scope (2); `MW2/src/keyboard.c`: file scope (2)
 
-### `MW2_PREMERCS` (34 sites)
+### `MW2_PREMERCS` (38 sites)
 
 - In a function: the edition's back end, what the shared code does for it, or the same computation written another way (19): `MW2/src/ai.c`: `LeadStar`; `MW2/src/audio.c`: `StartMissionMusic`; `MW2/src/bandpoly.c`: `DrawBand`; `MW2/src/cockpitpanels.c`: `UpdateCockpit`; `MW2/src/eyepoint.c`: `UpdateTrackView`; `MW2/src/gbl/ams.c`: `AmsFrame` (2); `MW2/src/mekfile.c`: `GetMechValue`; `MW2/src/menu.c`: `RunMenuItems`; `MW2/src/missionsetup.c`: `PostEventToList`; `MW2/src/overlay.c`: `ShowEyePosition`; `MW2/src/palette.c`: `ApplyPendingPalette`; `MW2/src/polydraw.c`: `DrawSkyAndGround`; `MW2/src/quadtree.c`: `BuildQuadtreeChild`; `MW2/src/render.c`: `InitDisplayGeometry`; `MW2/src/resource.c`: `GetPointNormalPlane`, `GetTrianglePlane`; `MW2/src/shots.c`: `SpawnEffectEx`; `MW2/src/weapons.c`: `SelectNextWeaponInGroup`
 - A fragment included at the position of the object that holds it (3): `MW2/src/clock.c`: file scope; `MW2/src/config.c`: file scope; `MW2/src/objectanim.c`: file scope
-- Data and declarations that differ (12): `MW2/src/ai.c`: file scope; `MW2/src/eyepoint.c`: file scope (3); `MW2/src/network.c`: file scope (2); `MW2/src/refreshmode.c`: file scope; `MW2/src/screenscale.c`: file scope (2); `MW2/src/simmain.c`: file scope; `MW2/src/statuspanels.c`: file scope; `MW2/src/weapondata.c`: `g_effectInfo`
+- The same definition at another address or in another section (1): `MW2/src/simmain.c`: file scope
+- Data and declarations that differ (13): `MW2/src/eyepoint.c`: file scope (3); `MW2/src/network.c`: file scope (2); `MW2/src/refreshmode.c`: file scope; `MW2/src/render.c`: file scope (2); `MW2/src/screenscale.c`: file scope (2); `MW2/src/simmain.c`: file scope; `MW2/src/statuspanels.c`: file scope; `MW2/src/weapondata.c`: `g_effectInfo`
+- Includes (2): `MW2/src/ai.c`: file scope (2)
 
-### `MW2_S3` (64 sites)
+### `MW2_S3` (65 sites)
 
 - In a function: the edition's back end, what the shared code does for it, or the same computation written another way (14): `MW2/src/animation.c`: `DrawAnimatedPolygon`, `FlushRenderer`; `MW2/src/directdraw.c`: `DdrawInit` (2), `DdrawLockBuffer`, `DdrawStop` (2), `DdrawUnlock`; `MW2/src/mapview.c`: `BeginMapView`; `MW2/src/mechdamage.c`: `ApplyDamageToMech`; `MW2/src/polydraw.c`: `FUN_10068b57` (2); `MW2/src/view.c`: `UpdateProjection` (2)
 - An edition's own definition of a function, or functions only some editions' objects have (19): `MW2/src/animation.c`: the definition of `FUN_1001e300`, the definition of `RotateTexturePoint`, the definitions of `FUN_10051c07`, `FUN_10051ea2`; `MW2/src/cockpit.c`: the definition of `FUN_100751a9`; `MW2/src/directdraw.c`: the definition of `DdrawCreateSurfaces`, the definitions of `FUN_10005950`, `FUN_100059b0`; `MW2/src/polydraw.c`: the definition of `DrawSkyAndGround`, the definition of `FUN_1000bcc0`, the definition of `FUN_1000d960`, the definition of `FUN_10067b90`, the definition of `FUN_10068856`, the definition of `FUN_100688fe`, the definition of `FUN_100689f5`, the definition of `FUN_10068b57`, the definition of `LoadSkyGroundSettings`, the definitions of `FUN_10069172`, `FUN_100692db`; `MW2/src/simmain.c`: the definition of `SetGameResolution`, the definition of `SimMain`, the definition of `SimWindowProc`
 - A fragment included at the position of the object that holds it (2): `MW2/src/eyepoint.c`: file scope; `MW2/src/palette.c`: file scope
 - The same definition at another address or in another section (1): `MW2/src/menu.c`: file scope
-- Data and declarations that differ (18): `MW2/include/accel/a3d.h`: file scope; `MW2/include/accel/a3dvertex.h`: file scope; `MW2/include/animation.h`: file scope (2); `MW2/include/bandpoly.h`: file scope; `MW2/include/directdraw.h`: file scope (2); `MW2/include/polydraw.h`: file scope; `MW2/src/animation.c`: file scope; `MW2/src/bwdkeywords.c`: file scope; `MW2/src/damagepanel.c`: file scope; `MW2/src/directdraw.c`: file scope; `MW2/src/palette.c`: file scope; `MW2/src/polydraw.c`: file scope (4); `MW2/src/render.c`: file scope
+- Data and declarations that differ (19): `MW2/include/accel/a3d.h`: file scope; `MW2/include/accel/a3dvertex.h`: file scope; `MW2/include/animation.h`: file scope (2); `MW2/include/bandpoly.h`: file scope; `MW2/include/directdraw.h`: file scope (2); `MW2/include/polydraw.h`: file scope; `MW2/src/animation.c`: file scope; `MW2/src/bwdkeywords.c`: file scope; `MW2/src/damagepanel.c`: file scope; `MW2/src/directdraw.c`: file scope; `MW2/src/palette.c`: file scope; `MW2/src/polydraw.c`: file scope (4); `MW2/src/render.c`: file scope; `MW2/src/soundfx.c`: file scope
 - Includes (6): `MW2/include/bandpoly.h`: file scope; `MW2/include/directdraw.h`: file scope; `MW2/src/animation.c`: file scope; `MW2/src/bandpoly.c`: file scope; `MW2/src/directdraw.c`: file scope; `MW2/src/simmain.c`: file scope
 - Pragmas that reproduce a unit's flags (4): `MW2/src/accel/queueface.c`: file scope (2); `MW2/src/keyboard.c`: file scope (2)
 
@@ -1149,28 +1151,29 @@ What tests `MW2_ACCEL`, `MW2_MATROX` or `MW2_3DFX` itself rather than a feature,
 - Data and declarations that differ (5): `MW2/include/accel/a3d.h`: file scope; `MW2/src/refreshmode.c`: `g_displayBackends`, `g_refreshModes`; `MW2/src/simmain.c`: file scope (2)
 - Includes (3): `MW2/src/refreshmode.c`: file scope; `MW2/src/simmain.c`: file scope (2)
 
-### `MW2_POWERVR` (209 sites)
+### `MW2_POWERVR` (174 sites)
 
 - In a function: the edition's back end, what the shared code does for it, or the same computation written another way (78): `MW2/src/addmodel.c`: `AddModel` (2); `MW2/src/animation.c`: `AddAnimFrame` (2), `AdvanceAnimations` (2), `DrawAnimatedPolygon`, `FUN_10051ba1`, `InitAnimations` (2), `SetAnimMode`, `StartAnimation` (2); `MW2/src/classtable.c`: `LoadClassEntryShape` (5), `ReleaseClassEntryShape`, `ReleaseObjShape` (2), `ResetClassTable`; `MW2/src/cockpit.c`: `ToggleSatelliteView`; `MW2/src/cockpitpanel.c`: `InitCockpitPanel` (2); `MW2/src/cockpitpanels.c`: `InitCockpitPanels` (2); `MW2/src/directdraw.c`: `DdrawBlit`, `DdrawBlitFlip`, `DdrawBlitRect`, `DdrawFlip`, `DdrawLockBuffer`, `DdrawPaletteFade` (5), `DdrawStretchBlit`; `MW2/src/eyepoint.c`: `ApplyCameraFov`; `MW2/src/geocache.c`: `LoadStaticObject`; `MW2/src/joystick.c`: `JoystickOpenDevice` (2); `MW2/src/mapview.c`: `BeginMapView`, `DrawMapViewScene`; `MW2/src/mechdamage.c`: `ApplyDamageToMech`; `MW2/src/mechreload.c`: `RestoreMechSegments`; `MW2/src/object.c`: `CreateObj`, `DestroyObjTree`, `DetachObj`, `InitObj`, `MoveObj`, `RaisePartDamageLevel`, `RotateObj`, `RotateObjMatrix` (2), `SetObjLocalMatrix` (2), `SetObjPosition`, `SetObjRotation`, `SetObjRotationMatrix` (2), `SetObjShape`, `SetObjTransform` (2); `MW2/src/polydraw.c`: `DrawSkyAndGround`, `FUN_100688fe`, `FUN_10068b57` (2), `LoadSkyGroundSettings`; `MW2/src/render.c`: `ShutdownRender`; `MW2/src/shape.c`: `CreateShape`, `FreeShape`; `MW2/src/shapelists.c`: `HideShape`, `ShowShape`; `MW2/src/view.c`: `UpdateProjection` (2); `MW2/src/wtbshapes.c`: `LoadShapeRecord` (2)
 - An edition's own definition of a function, or functions only some editions' objects have (25): `MW2/src/accel/graphicsmenu.c`: the definitions of `GetFilterTextures`, `GetFog`, `GetSmoothShading`, `GetTexturedGround`, `GetTexturedSky`, `SetFilterTextures`, `SetFog`, `SetSmoothShading`, `SetTexturedGround`, `SetTexturedSky`; `MW2/src/animation.c`: the definition of `FUN_100519b0`, the definition of `FUN_10069586`, the definitions of `FUN_10027350`, `FUN_100273e0`; `MW2/src/bandpoly.c`: the definition of `FUN_1002a480`; `MW2/src/classtable.c`: the definition of `ChoosePlayerDetailLevels`, the definition of `FUN_100259c0`; `MW2/src/cockpit.c`: the definition of `DrawMapView`, the definition of `FUN_10003310`, the definition of `SwitchCockpitView`; `MW2/src/directdraw.c`: the definition of `DdrawFill`, the definition of `DdrawStretchBlit320`, the definitions of `DdrawCreateSurfaces`, `DdrawInit`; `MW2/src/eyepoint.c`: the definition of `FUN_10028ac0`; `MW2/src/joystick.c`: the definition of `JoystickPoll`; `MW2/src/mechviewpanel.c`: the definitions of `DrawMechViewPanel`, `FUN_10010b10`, `FUN_10010d50`; `MW2/src/render.c`: the definition of `DrawScene`, the definition of `FirstRender`; `MW2/src/shape.c`: the definition of `SetShapeDamageLevel`, the definitions of `AddShapeFace`, `AddShapeFaceIndex`; `MW2/src/simmain.c`: the definition of `SetGameResolution`, the definition of `SimMain`, the definition of `SimWindowProc`, the definitions of `FUN_10007db0`, `FUN_1008fad0`; `MW2/src/targetpanel.c`: the definitions of `FUN_10020450`, `FUN_100206e0`
 - A fragment included at the position of the object that holds it (1): `MW2/src/targeting.c`: file scope
-- The same definition at another address or in another section (35): `MW2/src/accel/graphicsmenu.c`: file scope; `MW2/src/inputmap.c`: file scope (32); `MW2/src/perf.c`: file scope; `MW2/src/settings.c`: file scope
-- Data and declarations that differ (50): `MW2/include/accel/a3d.h`: file scope; `MW2/include/accel/a3dvertex.h`: file scope; `MW2/include/animation.h`: `Animation`, file scope (2); `MW2/include/animframe.h`: `AnimFrame`; `MW2/include/bandpoly.h`: file scope; `MW2/include/classentry.h`: `ClassEntry`; `MW2/include/cockpit.h`: file scope; `MW2/include/cockpitpanel.h`: `CockpitPanel` (2); `MW2/include/mechviewpanel.h`: file scope; `MW2/include/model.h`: `Model`; `MW2/include/object.h`: `SceneObject`; `MW2/include/shape.h`: `Shape`, file scope (4); `MW2/include/targetpanel.h`: file scope; `MW2/src/accel/graphicsmenu.c`: file scope (4); `MW2/src/animation.c`: file scope (3); `MW2/src/bwdkeywords.c`: file scope; `MW2/src/classtable.c`: file scope; `MW2/src/cockpit.c`: file scope; `MW2/src/cockpitlayouts.c`: file scope; `MW2/src/cockpitpanel.c`: file scope; `MW2/src/cockpitpanels.c`: `g_cockpitPanelPanes`; `MW2/src/damagepanel.c`: file scope; `MW2/src/directdraw.c`: file scope (3); `MW2/src/geocache.c`: file scope; `MW2/src/inputmap.c`: file scope (8); `MW2/src/joystick.c`: file scope; `MW2/src/object.c`: file scope; `MW2/src/simmain.c`: file scope; `MW2/src/targetpanel.c`: file scope
+- The same definition at another address or in another section (6): `MW2/src/accel/graphicsmenu.c`: file scope; `MW2/src/inputmap.c`: file scope (3); `MW2/src/perf.c`: file scope; `MW2/src/settings.c`: file scope
+- Data and declarations that differ (44): `MW2/include/accel/a3d.h`: file scope; `MW2/include/accel/a3dvertex.h`: file scope; `MW2/include/animation.h`: `Animation`, file scope (2); `MW2/include/animframe.h`: `AnimFrame`; `MW2/include/bandpoly.h`: file scope; `MW2/include/classentry.h`: `ClassEntry`; `MW2/include/cockpit.h`: file scope; `MW2/include/cockpitpanel.h`: `CockpitPanel` (2); `MW2/include/mechviewpanel.h`: file scope; `MW2/include/model.h`: `Model`; `MW2/include/object.h`: `SceneObject`; `MW2/include/shape.h`: `Shape`, file scope (4); `MW2/include/targetpanel.h`: file scope; `MW2/src/accel/graphicsmenu.c`: file scope (4); `MW2/src/animation.c`: file scope (3); `MW2/src/bwdkeywords.c`: file scope; `MW2/src/classtable.c`: file scope; `MW2/src/cockpit.c`: file scope; `MW2/src/cockpitlayouts.c`: file scope; `MW2/src/cockpitpanel.c`: file scope; `MW2/src/cockpitpanels.c`: `g_cockpitPanelPanes`; `MW2/src/damagepanel.c`: file scope; `MW2/src/directdraw.c`: file scope (3); `MW2/src/geocache.c`: file scope; `MW2/src/joystick.c`: file scope; `MW2/src/object.c`: file scope; `MW2/src/simmain.c`: file scope (2); `MW2/src/soundfx.c`: file scope; `MW2/src/targetpanel.c`: file scope
 - Includes (16): `MW2/include/bandpoly.h`: file scope; `MW2/src/animation.c`: file scope (2); `MW2/src/bandpoly.c`: file scope; `MW2/src/classtable.c`: file scope; `MW2/src/cockpit.c`: file scope; `MW2/src/directdraw.c`: file scope; `MW2/src/eyepoint.c`: file scope; `MW2/src/mapview.c`: file scope; `MW2/src/mechreload.c`: file scope; `MW2/src/mechviewpanel.c`: file scope; `MW2/src/object.c`: file scope; `MW2/src/shape.c`: file scope; `MW2/src/shapelists.c`: file scope; `MW2/src/simmain.c`: file scope; `MW2/src/targetpanel.c`: file scope
 - Pragmas that reproduce a unit's flags (4): `MW2/src/accel/queueface.c`: file scope (2); `MW2/src/keyboard.c`: file scope (2)
 
-### `MW2_GBL` (9 sites)
+### `MW2_GBL` (10 sites)
 
 - In a function: the edition's back end, what the shared code does for it, or the same computation written another way (4): `MW2/src/mechcollision.c`: `MoveMechWithCollisions`; `MW2/src/quadtree.c`: `BuildQuadtreeChild`; `MW2/src/shapebounds.c`: `ComputeShapeBounds`; `MW2/src/weapons.c`: `SelectNextWeaponInGroup`
 - A fragment included at the position of the object that holds it (3): `MW2/src/clock.c`: file scope; `MW2/src/config.c`: file scope; `MW2/src/objectanim.c`: file scope
+- The same definition at another address or in another section (1): `MW2/src/simmain.c`: file scope
 - Data and declarations that differ (2): `MW2/src/refreshmode.c`: file scope; `MW2/src/simmain.c`: file scope
 
-### `MW2_3DFX` (39 sites)
+### `MW2_3DFX` (40 sites)
 
 - In a function: the edition's back end, what the shared code does for it, or the same computation written another way (19): `MW2/src/animation.c`: `DrawAnimatedPolygon`, `FlushRenderer`, `FUN_10051c07` (3), `FUN_10051ea2` (2); `MW2/src/cockpit.c`: `FUN_100751a9`; `MW2/src/mapview.c`: `BeginMapView`; `MW2/src/mechdamage.c`: `ApplyDamageToMech`; `MW2/src/mw2prj.c`: `CachePreloads`; `MW2/src/polydraw.c`: `DrawSkyAndGround`, `FUN_100688fe`, `FUN_10068b57` (2); `MW2/src/shots.c`: `SpawnEffectEx`; `MW2/src/simmain.c`: `SimMain`; `MW2/src/view.c`: `UpdateProjection` (2)
 - An edition's own definition of a function, or functions only some editions' objects have (4): `MW2/src/animation.c`: the definition of `FUN_1002cfd0`, the definition of `FUN_1002d760`; `MW2/src/simmain.c`: the definition of `SimMain`, the definition of `SimWindowProc`
 - A fragment included at the position of the object that holds it (1): `MW2/src/targeting.c`: file scope
-- Data and declarations that differ (9): `MW2/include/accel/a3d.h`: file scope; `MW2/include/accel/a3dvertex.h`: file scope; `MW2/include/animation.h`: file scope; `MW2/src/animation.c`: file scope; `MW2/src/bwdkeywords.c`: file scope; `MW2/src/damagepanel.c`: file scope; `MW2/src/refreshmode.c`: `g_displayBackends`, `g_refreshModes`; `MW2/src/simmain.c`: file scope
+- Data and declarations that differ (10): `MW2/include/accel/a3d.h`: file scope; `MW2/include/accel/a3dvertex.h`: file scope; `MW2/include/animation.h`: file scope; `MW2/src/animation.c`: file scope; `MW2/src/bwdkeywords.c`: file scope; `MW2/src/damagepanel.c`: file scope; `MW2/src/refreshmode.c`: `g_displayBackends`, `g_refreshModes`; `MW2/src/simmain.c`: file scope; `MW2/src/soundfx.c`: file scope
 - Includes (2): `MW2/src/refreshmode.c`: file scope; `MW2/src/simmain.c`: file scope
 - Pragmas that reproduce a unit's flags (4): `MW2/src/accel/queueface.c`: file scope (2); `MW2/src/keyboard.c`: file scope (2)
 

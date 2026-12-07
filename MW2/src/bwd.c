@@ -21,6 +21,27 @@ DECOMP_SIZE_ASSERT(BwdNode, 0x08)
 DECOMP_SIZE_ASSERT(BwdHeader, 0x0c)
 DECOMP_SIZE_ASSERT(BwdStream, 0x1f)
 
+// A word every edition has here, which nothing refers to.
+// GLOBAL: MW2 0x100a5be4
+// GLOBAL: MW2GBL 0x100af648
+// GLOBAL: MW2PREMERCS 0x100bf2e8
+// GLOBAL: MW2MATROX 0x100a5990
+// GLOBAL: MW23DFX 0x10259ea0
+// GLOBAL: MW2ATI 0x1018e198
+// GLOBAL: MW2S3 0x100661d8
+// GLOBAL: MW2POWERVR 0x101b9480
+undefined4 g_unk0x100a5be4 = 0;
+
+// GLOBAL: MW2 0x100a5be8
+// GLOBAL: MW2GBL 0x100af64c
+// GLOBAL: MW2PREMERCS 0x100bf2ec
+// GLOBAL: MW2MATROX 0x100a5994
+// GLOBAL: MW23DFX 0x10259ea4
+// GLOBAL: MW2ATI 0x1018e19c
+// GLOBAL: MW2S3 0x100661dc
+// GLOBAL: MW2POWERVR 0x101b9484
+undefined4 g_unk0x100a5be8 = 0;
+
 // Set by a command-line switch: OpenBwdStream reads every stream from a file, even one with a
 // resource id.
 // GLOBAL: MW2 0x100a5bec

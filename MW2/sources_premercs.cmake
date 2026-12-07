@@ -61,6 +61,8 @@ set(mw2premercs_sources
   "${DEMECH2_SOURCE_DIR}/MW2/src/fixedmul29.c"
   "${DEMECH2_SOURCE_DIR}/MW2/src/gridobject.c"
   "${DEMECH2_SOURCE_DIR}/MW2/src/mechviewpanel.c"
+  "${DEMECH2_SOURCE_DIR}/MW2/src/ainames.c"
+  "${DEMECH2_SOURCE_DIR}/MW2/src/premercs/aiflags.c"
   "${DEMECH2_SOURCE_DIR}/MW2/src/ai.c"
   "${DEMECH2_SOURCE_DIR}/MW2/src/debugbreak.c"
   "${DEMECH2_SOURCE_DIR}/MW2/src/lineofsight.c"

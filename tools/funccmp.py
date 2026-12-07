@@ -146,7 +146,10 @@ def tree_defines(root=ROOT):
             target: set(macros) | {f for m in macros for f in features[m]}
             for target, macros in ((name, t["macros"]) for name, t in MANIFEST.items() if t["macros"])
         }
-        _TREE_DEFINES[key] = (defines, set(EDITION_MACROS) | set(names))
+        # The portable C's selectors are off in every target's build (VC++ 4.1, 4.0 and 2.2, without
+        # /DPORTABLE_C): decided, never defined, so that a function with both bodies counts the
+        # assembly's braces, as the target compiles them.
+        _TREE_DEFINES[key] = (defines, set(EDITION_MACROS) | set(names) | {"PORTABLE_C", "PORTABLE_C_LABELS"})
     return _TREE_DEFINES[key]
 
 
