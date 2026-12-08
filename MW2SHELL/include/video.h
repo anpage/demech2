@@ -27,5 +27,8 @@ MechS32 PlayVideo(
 	MechU32 p_flags,
 	MechU32 p_fps
 );
+#ifdef MW2SHELL_VIDEO_CHAINS
+void WaitForVideo(MechS32 p_index);
+#endif
 
 #endif // VIDEO_H

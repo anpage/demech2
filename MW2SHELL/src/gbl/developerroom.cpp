@@ -1,3 +1,5 @@
+#include "developerroom.h"
+
 #include "archivereader.h"
 #include "audiosample.h"
 #include "buttonmenu.h"

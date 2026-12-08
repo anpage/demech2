@@ -125,8 +125,8 @@ void FullscreenVideoCallback(TMPackDataBase*, MechS32*, MechU8*, char**, MechS32
 		PostMessage(g_gameWindow, msg, g_fullscreenVideoWParam, 0);
 		g_fullscreenVideoMsg = g_fullscreenVideoWParam = c_msgScreenFrame;
 #ifdef MW2SHELL_VIDEO_CHAINS
-		if (g_cursorHidden) {
-			g_cursorHidden = FALSE;
+		if (g_showCursorAfterVideo) {
+			g_showCursorAfterVideo = FALSE;
 			ShowCursor(TRUE);
 		}
 #endif

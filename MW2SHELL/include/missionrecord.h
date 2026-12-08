@@ -2,6 +2,7 @@
 #define MISSIONRECORD_H
 
 #include "decomp.h"
+#include "menuscreen.h"
 #include "shellvideolist.h"
 #include "types.h"
 
@@ -26,5 +27,14 @@ struct MissionRecord {
 
 // The records of gbl/menudata.cpp, by mission.
 extern MissionRecord g_missionRecords[23];
+// By mission, the scenarios a failure leads to, by the pilot's count of failures, or NULL; all NULL
+// until filled in at run time.
+extern MechChar** g_unk0x10078d40[24];
+
+// The mission screen's own tables in gbl/menudata.cpp: its buttons and picture, and the two lists
+// of videos it loops through.
+extern MenuScreen g_missionScreens[2];
+extern ShellVideoList g_unk0x10078dc0;
+extern ShellVideoList g_unk0x10078dc8;
 
 #endif // MISSIONRECORD_H

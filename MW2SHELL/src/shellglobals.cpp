@@ -30,6 +30,7 @@ AudioSubsystem* g_audioSubsystem = NULL;
 // Confirmed as the cursor's image.
 // It was used in the DOS shell, but goes unused in the Win95 version.
 // GLOBAL: MW2SHELL 0x10071200
+// GLOBAL: MW2SHELLGBL 0x1006b7c0
 void* g_cursorShape = NULL;
 
 // GLOBAL: MW2SHELL 0x10071204
@@ -64,9 +65,11 @@ Font* g_buttonFont = NULL;
 
 // Items 0x1e and 0x1f: loaded, never used, so they keep their placeholders.
 // GLOBAL: MW2SHELL 0x1007121c
+// GLOBAL: MW2SHELLGBL 0x1006b7dc
 Font* g_unk0x1007121c = NULL;
 
 // GLOBAL: MW2SHELL 0x10071220
+// GLOBAL: MW2SHELLGBL 0x1006b7e0
 Font* g_unk0x10071220 = NULL;
 
 // The archive reader's font, in the archive, the briefing and the debriefing.
@@ -83,6 +86,13 @@ Font* g_bodyFont = NULL;
 // GLOBAL: MW2SHELLGBL 0x1006b7ec
 TMPackDataBase* g_mw2Database = NULL;
 
+#ifdef MW2SHELL_SOUND_DATABASE
+// The sound database (g_soundDatabaseName) the mission screen and the debriefing take the
+// missions' sounds from.
+// GLOBAL: MW2SHELLGBL 0x1006b7f0
+TMPackDataBase* g_soundDatabase = NULL;
+#endif
+
 // GLOBAL: MW2SHELL 0x10071230
 // GLOBAL: MW2SHELLGBL 0x1006b7f4
 ProjectArchive* g_projectArchive = NULL;
@@ -97,6 +107,7 @@ MechS32 g_digitalAudio = 1;
 
 // Cleared with the audio flags when there is no command line; nothing reads it.
 // GLOBAL: MW2SHELL 0x1007123c
+// GLOBAL: MW2SHELLGBL 0x1006b800
 MechS32 g_unk0x1007123c = 1;
 
 // Cleared when the shell runs without a command line, outside MECH2.EXE: LAUNCH then skips the
@@ -120,6 +131,13 @@ MechS32 g_unk0x1006b810 = 0;
 // GLOBAL: MW2SHELL 0x1007124c
 // GLOBAL: MW2SHELLGBL 0x1006b814
 MechU8 g_drawFmv = 0;
+
+#ifdef MW2SHELL_MISSION_SCREEN
+// Set when the pilot roster opened the mission screen on a mission of its list: leaving the
+// screen returns to the roster, and the pilot's record isn't saved.
+// GLOBAL: MW2SHELLGBL 0x1006b818
+MechU8 g_missionFromRoster = FALSE;
+#endif
 
 // GLOBAL: MW2SHELL 0x10071250
 // GLOBAL: MW2SHELLGBL 0x1006b81c

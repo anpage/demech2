@@ -23,11 +23,16 @@
 
 #ifdef MW2SHELL_MISSION_SCREEN
 #include "audiosubsystem.h"
+#include "customstar.h"
 #include "mechbay.h"
 #include "mechchassis.h"
+#include "mechvariant.h"
 #include "missionrecord.h"
 #include "pilotrecord.h"
+#include "pilotroster.h"
+#include "shellvideolist.h"
 #include "soundconfig.h"
+#include "textpages.h"
 #include "video.h"
 #endif
 
@@ -59,15 +64,48 @@ struct MechNameTag {
 
 DECOMP_SIZE_ASSERT(MechNameTag, 0x08)
 
-// Database item 103, as in 31st Century Combat's archive: started when the mission screen opens,
-// and again once a long entry's text has been read.
+// The mission screen's p_quote for LoadTextPages, as the briefing's.
+// GLOBAL: MW2SHELLGBL 0x10060acc
+MechChar g_unk0x10060acc[0x04] = "";
+
+// The mission's text: laid out under the briefing video, and wider for the reader the first
+// button opens. Each collection keeps the pages after its first.
+// GLOBAL: MW2SHELLGBL 0x10060ad0
+Collection* g_missionPages = NULL;
+
+// GLOBAL: MW2SHELLGBL 0x10060ad4
+Page* g_missionPage = NULL;
+
+// GLOBAL: MW2SHELLGBL 0x10060ad8
+Collection* g_missionReaderPages = NULL;
+
+// GLOBAL: MW2SHELLGBL 0x10060adc
+Page* g_missionReaderPage = NULL;
+
+// GLOBAL: MW2SHELLGBL 0x10060ae0
+ButtonMenu* g_missionMenu = NULL;
+
+// Database item 0x7a, looping while the mission screen is open; item 103 in 31st Century
+// Combat's archive.
 // GLOBAL: MW2SHELLGBL 0x10060ae4
 AudioSample* g_archiveSound = NULL;
+
+// The mission record's first sound, from the sound database: played with the briefing video.
+// GLOBAL: MW2SHELLGBL 0x10060ae8
+AudioSample* g_missionSound = NULL;
+
+// The mech types the mech buttons cycle through.
+// GLOBAL: MW2SHELLGBL 0x10060aec
+MechS32 g_missionChassisCount = 0x18;
 
 // The mission whose record the mission screen shows: the pilot's next, or the one the roster's
 // mission list chose.
 // GLOBAL: MW2SHELLGBL 0x10060af0
 MechS32 g_missionScreenIndex = -1;
+
+// Nothing refers to it.
+// GLOBAL: MW2SHELLGBL 0x10060af4
+MechS32 g_unk0x10060af4 = 0;
 
 // Whether the exit, next page and previous page arrows (videos 0x1d, 0x1b and 0x1f) are showing.
 // GLOBAL: MW2SHELLGBL 0x10060af8
@@ -82,6 +120,24 @@ MechU8 g_prevPageArrowShown = TRUE;
 // The archive reader the mission screen opens on the mission's text.
 // GLOBAL: MW2SHELLGBL 0x10060b04
 ArchiveReader* g_missionArchiveReader = NULL;
+
+// Set when the briefing video plays again (button 12): it is loaded again once it is over.
+// GLOBAL: MW2SHELLGBL 0x10060b08
+MechU8 g_briefingReplayed = FALSE;
+
+// Whether a button's lit take shows: the mech names, and the two buttons that share videos 6 and 7.
+// GLOBAL: MW2SHELLGBL 0x10060b0c
+MechU8 g_missionButtonLit = FALSE;
+
+// GLOBAL: MW2SHELLGBL 0x10060b10
+MechU8 g_mechNameLit = FALSE;
+
+// GLOBAL: MW2SHELLGBL 0x10060b14
+MechU8 g_sideButtonLit = FALSE;
+
+// Set when the mission's reader closes; nothing reads it.
+// GLOBAL: MW2SHELLGBL 0x10060b18
+MechU8 g_unk0x10060b18 = TRUE;
 
 // The video of the mission's first list playing, -1 before the first.
 // GLOBAL: MW2SHELLGBL 0x10060b1c
@@ -105,15 +161,50 @@ AudioSample* g_archiveSound = NULL;
 
 #endif
 
+#ifdef MW2SHELL_MISSION_SCREEN
+// The take of each of the two video lists the mission screen loops through.
+// GLOBAL: MW2SHELLGBL 0x1007e210
+MechS32 g_unk0x1007e210;
+
+// GLOBAL: MW2SHELLGBL 0x1008e73c
+MechS32 g_unk0x1008e73c;
+
+// The mech names' colors: each color maps to itself, and the lit names' color 1 is 0x50.
+// GLOBAL: MW2SHELLGBL 0x1008e218
+MechU8 g_missionTextColors[0x100];
+
+// GLOBAL: MW2SHELLGBL 0x1008eb80
+MechU8 g_missionLitColors[0x100];
+
+// Set on the last mission (peteSCN1): its mechs are given, and the screen hides their names and
+// disables their buttons.
+// GLOBAL: MW2SHELLGBL 0x1008e518
+MechU8 g_missionMechsGiven;
+
+// The slot of the first video of the lists.
+// GLOBAL: MW2SHELLGBL 0x1008e51c
+MechS32 g_missionVideoSlot;
+
+// The names of the player's star's mechs.
+// GLOBAL: MW2SHELLGBL 0x1008e760
+MechNameTag g_missionMechTags[3];
+
+// GLOBAL: MW2SHELLGBL 0x1008ec80
+CustomStar* g_missionStar;
+#endif
+
 // The text of the entry being loaded.
 // GLOBAL: MW2SHELL 0x1007ce10
+// GLOBAL: MW2SHELLGBL 0x1007e218
 MechChar g_archiveText[0x10000];
 
 // The entry's title, the topic link names and the text line being read.
 // GLOBAL: MW2SHELL 0x1008ce10
+// GLOBAL: MW2SHELLGBL 0x1008e318
 MechChar g_archiveTitle[0x200];
 
 // GLOBAL: MW2SHELL 0x1008d010
+// GLOBAL: MW2SHELLGBL 0x1008e520
 MechChar g_archiveTopicName[0x200];
 
 // The link buttons of PrevPage and NextPage.
@@ -128,10 +219,12 @@ MainMenuButton g_nextPageLinkButton;
 // The line ReadDBItemLine reads, which has no limit. 0x400 bytes: the Matrox edition's shell has
 // another global right after them (1.1 has eight more bytes before the next object's data).
 // GLOBAL: MW2SHELL 0x1008d250
+// GLOBAL: MW2SHELLGBL 0x1008e780
 MechChar g_archiveLine[0x400];
 
 #ifdef MW2SHELL_MISSION_SCREEN
 void MissionVideosCallback(TMPackDataBase*, MechS32*, MechU8*, MechChar**, MechS32);
+void MissionScreenCallback(TMPackDataBase*, MechS32*, MechU8*, MechChar**, MechS32);
 
 // Shows the name of mech type p_type at (p_left, p_top), replacing the tag's previous glyph.
 // FUNCTION: MW2SHELLGBL 0x10003960
@@ -155,10 +248,238 @@ void ShowMissionMechName(MechNameTag* p_tag, MechS32 p_type, MechS32 p_left, Mec
 	}
 }
 
-// STUB: MW2SHELLGBL 0x10003a37
-void DrawMissionScreen(TMPackDataBase*, MechChar**, MechS32, MechU8*, WPARAM)
+// Opens the mission screen: the mission's text (the scenario's first four letters, padded with
+// '_', plus "BRF1") on pages, its briefing video, the two video lists, the arrows and the names of
+// the player's star's mechs. From the clan hall, it plays agbmcx01 first; from the clan hall and
+// the debriefing, it names the star's other two pilots.
+// FUNCTION: MW2SHELLGBL 0x10003a37
+void DrawMissionScreen(TMPackDataBase* p_database, MechChar** p_scenario, MechS32 p_campaign, MechU8*, WPARAM p_wParam)
 {
-	STUB(0x10003a37);
+	MechU8 unused1 = TRUE;
+	MechU8 unused2 = FALSE;
+	MechU8 unused3 = FALSE;
+	MechU8 unused4 = FALSE;
+	MechS32 unused5 = -1;
+	void* audioData = NULL;
+	void* sampleData = NULL;
+	undefined4 unused6 = 0;
+	undefined4 locked = g_currentPilot->m_unk0x50;
+	POINT* pos;
+	MechS32 left;
+	MechS32 top;
+	MechS32 width;
+	MechS32 height;
+	MechS32 i;
+	MechS32 j;
+	MechS32 k;
+	MechS32 audioSize;
+	MechS32 sampleSize;
+	MechU8 available[3];
+	MechChar video[16];
+	MechChar name[0x80];
+
+	for (i = 1; i < 0x100; i++) {
+		g_missionTextColors[i] = i;
+		g_missionLitColors[i] = i;
+	}
+	g_missionLitColors[1] = 0x50;
+	CloseAllVideos();
+
+	if (p_wParam == c_msgClanHall) {
+		g_videoDriver->LoadBackground(p_database, 0x13);
+		g_missionMenu = new ButtonMenu(g_videoDriver, g_defaultFont, 0, NULL, 0);
+		PlayVideo(0, "agbmcx01", 0xbe, 0x1af, 0x40, 0);
+		ShowVideo(0);
+		SetVideoFlags(0, 1, 0);
+		WaitForVideo(0);
+		CloseAllVideos();
+		delete g_missionMenu;
+		g_missionMenu = NULL;
+	}
+
+	if (!strcmp(*p_scenario, "peteSCN1")) {
+		g_missionMechsGiven = TRUE;
+	}
+	else {
+		g_missionMechsGiven = FALSE;
+	}
+
+	CreateCollection(&g_missionPages, 10, NULL, 4, NULL);
+	CreateCollection(&g_missionReaderPages, 10, NULL, 4, NULL);
+	switch (p_campaign) {
+	case 0:
+		left = 0x55;
+		top = 0x1b;
+		width = 0x1d5;
+		height = 430 - top;
+		break;
+	default:
+		left = 0x58;
+		top = 0x1e;
+		width = 0x1c6;
+		height = 438 - top;
+		break;
+	}
+
+	for (j = 0; j < 4 && p_scenario[0][j] && p_scenario[0][j] != '.'; j++) {
+		name[j] = p_scenario[0][j];
+	}
+	while (j < 4) {
+		name[j] = '_';
+		j++;
+	}
+	name[j] = '\0';
+	strcat(name, "BRF1");
+	UppercaseString(name);
+
+	g_mw2Database->GetDBItem(0x4f, &audioData, &audioSize);
+	g_pageSound = new AudioSample(g_audioSubsystem, audioData, audioSize);
+	g_pageSound->EnableLoop();
+
+	LoadTextPages(g_missionPages, left, top, width, height, name, g_bodyFont, g_unk0x10060acc);
+	g_missionPage = (Page*) CollectionGet(g_missionPages, 0);
+	LoadTextPages(g_missionReaderPages, left, top, 500, height, name, g_bodyFont, g_unk0x10060acc);
+	g_missionReaderPage = (Page*) CollectionGet(g_missionReaderPages, 0);
+	if (!g_missionPage) {
+		PostMessage(g_gameWindow, c_msgLaunchSim, c_msgMissionScreen, 0);
+	}
+
+	CollectionRemove(g_missionPages, g_missionPage, FALSE);
+	CollectionRemove(g_missionReaderPages, g_missionReaderPage, FALSE);
+	g_keyboardInput->FlushKeys();
+
+	g_videoDriver->LoadBackground(p_database, g_missionScreens[p_campaign].m_picture);
+	g_missionMenu = new ButtonMenu(g_videoDriver, g_defaultFont, 0, g_missionScreens[p_campaign].m_buttons, 13);
+	if (!g_missionFromRoster) {
+		g_missionScreenIndex = g_currentPilot->m_mission;
+	}
+
+	PlayVideo(0xc, g_missionRecords[g_missionScreenIndex].m_briefing, 0x28, 0x10b, 0x240, 0);
+	g_missionVideoSlot = 0xd;
+	for (k = 0; k < g_unk0x10078dc8.m_count; k++) {
+		PlayVideo(
+			g_missionVideoSlot + k,
+			g_unk0x10078dc8.m_videos[k].m_name,
+			g_unk0x10078dc8.m_videos[k].m_x,
+			g_unk0x10078dc8.m_videos[k].m_y,
+			g_unk0x10078dc8.m_videos[k].m_unk0x0c,
+			0
+		);
+	}
+	for (k = 0; k < g_unk0x10078dc0.m_count; k++) {
+		PlayVideo(
+			g_unk0x10078dc8.m_count + g_missionVideoSlot + k,
+			g_unk0x10078dc0.m_videos[k].m_name,
+			g_unk0x10078dc0.m_videos[k].m_x,
+			g_unk0x10078dc0.m_videos[k].m_y,
+			g_unk0x10078dc0.m_videos[k].m_unk0x0c,
+			0
+		);
+	}
+
+	PlayVideo(2, "wgbmc005", 0x14f, 0x132, 0x44, 0);
+	PlayVideo(3, "wgbmc005", 0x14f, 0x159, 0x44, 0);
+	PlayVideo(4, "wgbmc005", 0x14f, 0x17e, 0x44, 0);
+	PlayVideo(7, "wgbmc001", 2, 8, 0x41, 0);
+	PlayVideo(6, "wgbmc002", 2, 0x77, 0x41, 0);
+	PlayVideo(5, "wgbmc003", 0x228, 8, 0x41, 0);
+	PlayVideo(0, "wgbmc004", 0xe, 0x146, 0x44, 0);
+	PlayVideo(1, "wgbmcg04", 0xe, 0x146, 0x44, 0);
+	SetVideoFlags(0, 0x20, 0x20);
+	SetVideoFlags(1, 0x20, 0x20);
+	SetVideoFlags(0, 1, 1);
+	SetVideoFlags(1, 1, 1);
+	ShowVideo(2);
+	SetVideoFlags(2, 1, 0);
+	ShowVideo(3);
+	SetVideoFlags(3, 1, 0);
+	ShowVideo(4);
+	SetVideoFlags(4, 1, 0);
+
+	if (!g_missionMechsGiven) {
+		sprintf(video, "wgbmc%s", g_mechChassis[GetStarMechChassis(0)].m_code);
+	}
+	PlayVideo(0xb, video, 0x1a7, 0x11c, 0x48, 0x14);
+	ShowVideo(0xb);
+	SetVideoFlags(0xb, 1, 0);
+	ShowVideo(0);
+	SetVideoFlags(0, 1, 0);
+	SetVideoFlags(1, 0x20, 0x20);
+	SetVideoFrame(0xc, 0);
+	UpdateVideos();
+	SetVideoFlags(0xc, 1, 1);
+
+	g_unk0x1008e73c = 0;
+	SetVideoFlags(g_missionVideoSlot + g_unk0x1008e73c, 1, 0);
+	ShowVideo(g_missionVideoSlot + g_unk0x1008e73c);
+	g_unk0x1007e210 = 0;
+	SetVideoFlags(g_unk0x10078dc8.m_count + g_missionVideoSlot + g_unk0x1007e210, 1, 0);
+	ShowVideo(g_unk0x10078dc8.m_count + g_missionVideoSlot + g_unk0x1007e210);
+
+	g_missionStar = GetStar(0);
+	if (p_wParam == c_msgClanHall || p_wParam == c_msgDebrief) {
+		SetStarMech(1, NULL, "GhostBear", "Starmate 2");
+		SetStarMech(2, NULL, "GhostBear", "Starmate 3");
+		SelectStar(0, 0, g_missionStar->m_size, g_missionStar->m_count, g_missionStar->m_tonnage);
+	}
+	SelectStar(0, -1, -1, -1, -1);
+
+	for (i = 0; i < 3; i++) {
+		g_missionMechTags[i].m_type = GetStarMechChassis(i);
+		g_missionMechTags[i].m_glyph = NULL;
+		pos = &g_missionScreens[p_campaign].m_buttons[i + 2].m_textPos;
+		if (g_missionStar->m_size > i) {
+			available[i] = TRUE;
+		}
+		else {
+			available[i] = FALSE;
+		}
+		if (!g_missionMechsGiven) {
+			ShowMissionMechName(&g_missionMechTags[i], GetStarMechChassis(i), pos->x, pos->y, g_missionTextColors);
+		}
+	}
+
+	if (!g_missionPages->m_count) {
+		g_missionMenu->DisableButton(0);
+	}
+	if (locked) {
+		g_missionMenu->DisableButton(6);
+		g_missionMenu->DisableButton(9);
+	}
+	if (g_missionMechsGiven) {
+		g_missionMenu->DisableButton(6);
+		g_missionMenu->DisableButton(9);
+		g_missionMenu->DisableButton(7);
+		g_missionMenu->DisableButton(10);
+		g_missionMenu->DisableButton(8);
+		g_missionMenu->DisableButton(11);
+		g_missionMenu->DisableButton(2);
+		g_missionMenu->DisableButton(3);
+		g_missionMenu->DisableButton(4);
+	}
+
+	p_database->GetDBItem(0x7a, &audioData, &audioSize);
+	g_archiveSound = new AudioSample(g_audioSubsystem, audioData, audioSize);
+	if (g_archiveSound) {
+		g_archiveSound->SetVolume(0x32);
+		g_archiveSound->EnableLoop();
+	}
+
+	if (g_soundDatabase && g_missionRecords[g_missionScreenIndex].m_unk0x0c != -1) {
+		g_soundDatabase->GetDBItem(g_missionRecords[g_missionScreenIndex].m_unk0x0c, &sampleData, &sampleSize);
+		g_missionSound = new AudioSample(g_audioSubsystem, sampleData, sampleSize);
+		if (g_missionSound) {
+			g_missionSound->SetVolume(0x4b);
+		}
+	}
+
+	if (g_archiveSound) {
+		g_archiveSound->Start();
+	}
+	if (g_missionPage) {
+		g_missionPage->Restart();
+	}
+	RegisterScreenFunction(MissionScreenCallback);
 }
 
 // FUNCTION: MW2SHELLGBL 0x100047fe
@@ -170,10 +491,456 @@ void FUN_100047fe()
 	}
 }
 
-// STUB: MW2SHELLGBL 0x1000485e
-void MissionScreenCallback(TMPackDataBase*, MechS32*, MechU8*, MechChar**, MechS32)
+// The mission screen's frame: the mission's text in a reader (button 0), back (1), the mechs'
+// names (2 to 4: the mech bay), LAUNCH (5: the mission's videos), the mechs' types (6 to 8 up,
+// 9 to 11 down) and the briefing again (12). The buttons light their videos while the mouse is
+// over them. The mech buttons test an array the original never sets (DrawMissionScreen fills
+// its own).
+// FUNCTION: MW2SHELLGBL 0x1000485e
+void MissionScreenCallback(TMPackDataBase* p_database, MechS32* p_campaign, MechU8*, MechChar**, MechS32 p_msg)
 {
-	STUB(0x1000485e);
+	undefined4 locked = g_currentPilot->m_unk0x50;
+	POINT* pos;
+	MechChar* variant;
+	MechU32 i;
+	MechS32 button;
+	MechS32 result;
+	MechU8 available[3];
+	MechChar video[16];
+
+	if (p_msg != c_msgScreenFrame) {
+		goto done;
+	}
+
+	if (!g_missionArchiveReader) {
+		if (g_missionPage) {
+			g_missionPage->TypeStep();
+		}
+
+		button = g_missionMenu->HitTest(g_mouseState->m_x, g_mouseState->m_y);
+		switch (button) {
+		case 2:
+		case 3:
+		case 4:
+			i = button - 2;
+			if (!g_missionButtonLit || g_mechNameLit) {
+				pos = &g_missionScreens[*p_campaign].m_buttons[i + 2].m_textPos;
+				if (GetStarMechChassis(i) >= 0) {
+					ShowMissionMechName(&g_missionMechTags[i], -50, pos->x, pos->y, g_missionLitColors);
+				}
+				else {
+					ShowMissionMechName(
+						&g_missionMechTags[i],
+						GetStarMechChassis(i),
+						pos->x,
+						pos->y,
+						g_missionLitColors
+					);
+				}
+				g_missionButtonLit = TRUE;
+				g_mechNameLit = TRUE;
+			}
+			if (g_mouseState->GetLeftPressed() != 1 || g_missionMechTags[i].m_type == -1 ||
+				g_missionStar->m_count - (button - 2) < 0 || !available[button - 2]) {
+				break;
+			}
+			SetStarMech(button - 2, NULL, NULL, NULL);
+			p_msg = c_msgMechBay;
+			break;
+		case 0:
+			if (!g_missionButtonLit || g_sideButtonLit) {
+				SetVideoFrame(7, 2);
+				ShowVideo(7);
+				SetVideoFrame(6, 0);
+				ShowVideo(6);
+				g_missionButtonLit = TRUE;
+				g_sideButtonLit = TRUE;
+			}
+			if (g_mouseState->GetLeftPressed() != 1) {
+				break;
+			}
+			SetVideoFlags(g_missionVideoSlot + g_unk0x1008e73c, 1, 1);
+			SetVideoFlags(g_missionVideoSlot + g_unk0x1008e73c, 0x20, 0x20);
+			SetVideoFlags(g_unk0x10078dc8.m_count + g_missionVideoSlot + g_unk0x1007e210, 1, 1);
+			SetVideoFlags(g_unk0x10078dc8.m_count + g_missionVideoSlot + g_unk0x1007e210, 0x20, 0x20);
+			SetVideoFrame(7, 1);
+			ShowVideo(7);
+			UpdateVideos();
+			g_videoDriver->DrawShell();
+			Sleep(500);
+
+			SetVideoFlags(2, 0x20, 0x20);
+			SetVideoFlags(3, 0x20, 0x20);
+			SetVideoFlags(4, 0x20, 0x20);
+			SetVideoFlags(5, 0x20, 0x20);
+			SetVideoFlags(6, 0x20, 0x20);
+			SetVideoFlags(0, 0x20, 0x20);
+			SetVideoFlags(0xb, 0x20, 0x20);
+			SetVideoFlags(0xc, 0x20, 0x20);
+			SetVideoFlags(2, 1, 1);
+			SetVideoFlags(3, 1, 1);
+			SetVideoFlags(4, 1, 1);
+			SetVideoFlags(0, 1, 1);
+			SetVideoFlags(0xb, 1, 1);
+			SetVideoFlags(0xc, 1, 1);
+			SetVideoFlags(0xc, 0x40000000, 0x40000000);
+			SetVideoFlags(7, 0x20, 0x20);
+
+			g_videoDriver->LoadBackground(p_database, 0x16);
+			if (g_missionPage) {
+				g_missionPage->Hide();
+			}
+			delete g_missionMenu;
+			g_missionMenu = NULL;
+			g_missionArchiveReader = new ArchiveReader(
+				"",
+				g_archiveFont,
+				-1,
+				FALSE,
+				NULL,
+				g_missionReaderPages,
+				g_situationScreens[*p_campaign].m_buttons,
+				g_situationScreens[*p_campaign].m_count
+			);
+			break;
+		case 12:
+			if (IsVideoPlaying(0xc)) {
+				break;
+			}
+			if (!g_missionButtonLit) {
+				ShowVideo(1);
+				SetVideoFlags(0, 0x20, 0x20);
+				g_missionButtonLit = TRUE;
+			}
+			if (g_mouseState->GetLeftPressed() != 1) {
+				break;
+			}
+			if (g_missionSound) {
+				g_missionSound->Start();
+			}
+			SetVideoFrame(0xc, 0);
+			ShowVideo(0xc);
+			SetVideoFlags(0xc, 1, 0);
+			g_briefingReplayed = TRUE;
+			break;
+		case 5:
+			if (!g_missionButtonLit) {
+				SetVideoFrame(5, 2);
+				ShowVideo(5);
+				g_missionButtonLit = TRUE;
+			}
+			if (g_mouseState->GetLeftPressed() != 1) {
+				break;
+			}
+			p_msg = c_msgMissionVideos;
+			if (!g_missionFromRoster) {
+				SavePilotRoster();
+			}
+			SetVideoFrame(5, 1);
+			ShowVideo(5);
+			UpdateVideos();
+			break;
+		case 1:
+			if (!g_missionButtonLit || g_sideButtonLit) {
+				SetVideoFrame(6, 2);
+				ShowVideo(6);
+				SetVideoFrame(7, 0);
+				ShowVideo(7);
+				g_missionButtonLit = TRUE;
+				g_sideButtonLit = TRUE;
+			}
+			if (g_mouseState->GetLeftPressed() != 1) {
+				break;
+			}
+			if (!g_missionFromRoster) {
+				SavePilotRoster();
+				p_msg = c_msgClanHall;
+			}
+			else {
+				p_msg = c_msgPilotRoster;
+			}
+			SetVideoFrame(6, 1);
+			ShowVideo(6);
+			UpdateVideos();
+			break;
+		case 6:
+		case 7:
+		case 8:
+			i = button - 6;
+			if (!g_missionButtonLit || g_mechNameLit) {
+				pos = &g_missionScreens[*p_campaign].m_buttons[i + 2].m_textPos;
+				ShowMissionMechName(&g_missionMechTags[i], GetStarMechChassis(i), pos->x, pos->y, g_missionLitColors);
+				g_missionButtonLit = TRUE;
+				g_mechNameLit = TRUE;
+			}
+			if (g_mouseState->GetLeftPressed() != 1 || !available[i] || (g_currentPilot->m_unk0x1fc < i && locked)) {
+				break;
+			}
+			pos = &g_missionScreens[*p_campaign].m_buttons[i + 2].m_textPos;
+			do {
+				if (!locked) {
+					g_missionMechTags[i].m_type++;
+				}
+				else if (g_missionMechTags[i].m_type == -1) {
+					g_missionMechTags[i].m_type = g_currentPilot->m_star.m_mechs[i].m_chassis;
+				}
+				else {
+					g_missionMechTags[i].m_type = -1;
+				}
+
+				if (g_missionMechTags[i].m_type == -1 || g_missionMechTags[i].m_type >= g_missionChassisCount) {
+					g_missionMechTags[i].m_type = -1;
+					variant = "";
+					if (!locked) {
+						g_currentPilot->m_unk0x1fc = i - 1;
+					}
+				}
+				else {
+					variant = g_mechChassis[g_missionMechTags[i].m_type].m_prefix;
+					if (!locked) {
+						g_currentPilot->m_unk0x1fc = i;
+					}
+				}
+				SelectStar(0, -1, -1, -1, -1);
+			} while (!SetStarMech(i, variant, NULL, NULL));
+
+			ShowMissionMechName(&g_missionMechTags[i], GetStarMechChassis(i), pos->x, pos->y, g_missionLitColors);
+			if (i == 0) {
+				SetVideoFlags(0xb, 0x40000000, 0x40000000);
+				sprintf(video, "wgbmc%s", g_mechChassis[GetStarMechChassis(0)].m_code);
+				PlayVideo(0xb, video, 0x1a7, 0x11c, 0x48, 0x14);
+				ShowVideo(0xb);
+				SetVideoFlags(0xb, 1, 0);
+			}
+			break;
+		case 9:
+		case 10:
+		case 11:
+			i = button - 9;
+			if (!g_missionButtonLit || g_mechNameLit) {
+				pos = &g_missionScreens[*p_campaign].m_buttons[i + 2].m_textPos;
+				ShowMissionMechName(&g_missionMechTags[i], GetStarMechChassis(i), pos->x, pos->y, g_missionLitColors);
+				g_missionButtonLit = TRUE;
+				g_mechNameLit = TRUE;
+			}
+			if (g_mouseState->GetLeftPressed() != 1 || !available[i] || (g_currentPilot->m_unk0x1fc < i && locked)) {
+				break;
+			}
+			pos = &g_missionScreens[*p_campaign].m_buttons[i + 2].m_textPos;
+			do {
+				if (!locked) {
+					g_missionMechTags[i].m_type--;
+				}
+				else if (g_missionMechTags[i].m_type == -1) {
+					g_missionMechTags[i].m_type = g_currentPilot->m_star.m_mechs[i].m_chassis;
+				}
+				else {
+					g_missionMechTags[i].m_type = -1;
+				}
+
+				if (g_missionMechTags[i].m_type == -1) {
+					g_missionMechTags[i].m_type = -1;
+					variant = "";
+					if (!locked) {
+						g_currentPilot->m_unk0x1fc = i - 1;
+					}
+				}
+				else if (g_missionMechTags[i].m_type == -2) {
+					g_missionMechTags[i].m_type = g_missionChassisCount - 1;
+					variant = g_mechChassis[g_missionMechTags[i].m_type].m_prefix;
+					if (!locked) {
+						g_currentPilot->m_unk0x1fc = i;
+					}
+				}
+				else {
+					variant = g_mechChassis[g_missionMechTags[i].m_type].m_prefix;
+					if (!locked) {
+						g_currentPilot->m_unk0x1fc = i;
+					}
+				}
+				SelectStar(0, -1, -1, -1, -1);
+			} while (!SetStarMech(i, variant, NULL, NULL));
+
+			ShowMissionMechName(&g_missionMechTags[i], GetStarMechChassis(i), pos->x, pos->y, g_missionLitColors);
+			if (i == 0) {
+				SetVideoFlags(0xb, 0x40000000, 0x40000000);
+				sprintf(video, "wgbmc%s", g_mechChassis[GetStarMechChassis(0)].m_code);
+				PlayVideo(0xb, video, 0x1a7, 0x11c, 0x48, 0x14);
+				ShowVideo(0xb);
+				SetVideoFlags(0xb, 1, 0);
+			}
+			break;
+		default:
+			if (g_missionButtonLit) {
+				g_missionButtonLit = FALSE;
+				g_sideButtonLit = FALSE;
+				g_mechNameLit = FALSE;
+				SetVideoFrame(5, 0);
+				SetVideoFrame(6, 0);
+				SetVideoFrame(7, 0);
+				ShowVideo(0);
+				SetVideoFlags(1, 0x20, 0x20);
+				ShowVideo(2);
+				ShowVideo(3);
+				ShowVideo(4);
+
+				pos = &g_missionScreens[*p_campaign].m_buttons[2].m_textPos;
+				ShowMissionMechName(&g_missionMechTags[0], GetStarMechChassis(0), pos->x, pos->y, g_missionTextColors);
+				pos = &g_missionScreens[*p_campaign].m_buttons[3].m_textPos;
+				ShowMissionMechName(&g_missionMechTags[1], GetStarMechChassis(1), pos->x, pos->y, g_missionTextColors);
+				pos = &g_missionScreens[*p_campaign].m_buttons[4].m_textPos;
+				ShowMissionMechName(&g_missionMechTags[2], GetStarMechChassis(2), pos->x, pos->y, g_missionTextColors);
+			}
+			break;
+		}
+
+		if (!IsVideoPlaying(0xc) && g_briefingReplayed && !g_missionArchiveReader) {
+			SetVideoFlags(0xc, 0x40000000, 0x40000000);
+			PlayVideo(0xc, g_missionRecords[g_missionScreenIndex].m_briefing, 0x28, 0x10b, 0x240, 0);
+			SetVideoFrame(0xc, 0);
+			UpdateVideos();
+			SetVideoFlags(0xc, 1, 1);
+			g_briefingReplayed = FALSE;
+		}
+
+		if (!IsVideoPlaying(g_missionVideoSlot + g_unk0x1008e73c)) {
+			SetVideoFlags(g_missionVideoSlot + g_unk0x1008e73c, 0x20, 0x20);
+			g_unk0x1008e73c = (g_unk0x1008e73c + 1) % g_unk0x10078dc8.m_count;
+			ShowVideo(g_missionVideoSlot + g_unk0x1008e73c);
+			SetVideoFlags(g_missionVideoSlot + g_unk0x1008e73c, 1, 0);
+		}
+
+		if (!IsVideoPlaying(g_unk0x10078dc8.m_count + g_missionVideoSlot + g_unk0x1007e210)) {
+			SetVideoFlags(g_unk0x10078dc8.m_count + g_missionVideoSlot + g_unk0x1007e210, 0x20, 0x20);
+			g_unk0x1007e210 = (g_unk0x1007e210 + 1) % g_unk0x10078dc0.m_count;
+			ShowVideo(g_unk0x10078dc8.m_count + g_missionVideoSlot + g_unk0x1007e210);
+			SetVideoFlags(g_unk0x10078dc8.m_count + g_missionVideoSlot + g_unk0x1007e210, 1, 0);
+		}
+	}
+	else {
+		result = g_missionArchiveReader->Run();
+		if (result == c_msgQuit) {
+			p_msg = c_msgQuit;
+		}
+		if (result == c_msgMainMenu) {
+			p_msg = c_msgMainMenu;
+		}
+
+		if (result != c_msgArchive) {
+			g_unk0x10060b18 = TRUE;
+			FUN_100047fe();
+			g_videoDriver->LoadBackground(p_database, g_missionScreens[*p_campaign].m_picture);
+			g_missionMenu =
+				new ButtonMenu(g_videoDriver, g_defaultFont, 0, g_missionScreens[*p_campaign].m_buttons, 13);
+			if (!g_missionMechsGiven) {
+				for (i = 0; i < 3; i++) {
+					pos = &g_missionScreens[*p_campaign].m_buttons[i + 2].m_textPos;
+					ShowMissionMechName(
+						&g_missionMechTags[i],
+						GetStarMechChassis(i),
+						pos->x,
+						pos->y,
+						g_missionTextColors
+					);
+				}
+			}
+
+			ShowVideo(g_missionVideoSlot + g_unk0x1008e73c);
+			SetVideoFlags(g_missionVideoSlot + g_unk0x1008e73c, 1, 0);
+			ShowVideo(g_unk0x10078dc8.m_count + g_missionVideoSlot + g_unk0x1007e210);
+			SetVideoFlags(g_unk0x10078dc8.m_count + g_missionVideoSlot + g_unk0x1007e210, 1, 0);
+
+			if (locked) {
+				g_missionMenu->DisableButton(6);
+				g_missionMenu->DisableButton(9);
+			}
+			if (g_missionMechsGiven) {
+				g_missionMenu->DisableButton(6);
+				g_missionMenu->DisableButton(9);
+				g_missionMenu->DisableButton(7);
+				g_missionMenu->DisableButton(10);
+				g_missionMenu->DisableButton(8);
+				g_missionMenu->DisableButton(11);
+				g_missionMenu->DisableButton(2);
+				g_missionMenu->DisableButton(3);
+				g_missionMenu->DisableButton(4);
+			}
+			if (g_missionPage) {
+				g_missionPage->Restart();
+			}
+
+			ShowVideo(0);
+			SetVideoFlags(0, 1, 0);
+			SetVideoFlags(1, 0x20, 0x20);
+			ShowVideo(2);
+			ShowVideo(3);
+			ShowVideo(4);
+			ShowVideo(5);
+			ShowVideo(6);
+			ShowVideo(7);
+			ShowVideo(0);
+			ShowVideo(0xb);
+			SetVideoFlags(2, 1, 0);
+			SetVideoFlags(3, 1, 0);
+			SetVideoFlags(4, 1, 0);
+			SetVideoFlags(0, 1, 0);
+			SetVideoFlags(0xb, 1, 0);
+			PlayVideo(0xc, g_missionRecords[g_missionScreenIndex].m_briefing, 0x28, 0x10b, 0x240, 0);
+			SetVideoFrame(0xc, 0);
+			UpdateVideos();
+			SetVideoFlags(0xc, 1, 1);
+		}
+	}
+
+done:
+	if (p_msg != c_msgScreenFrame) {
+		FUN_100047fe();
+		delete g_missionMenu;
+		g_missionMenu = NULL;
+
+		if (g_missionPages) {
+			if (g_missionPages->m_items) {
+				HeapFree(g_primaryHeap, HEAP_NO_SERIALIZE, g_missionPages->m_items);
+			}
+			HeapFree(g_primaryHeap, HEAP_NO_SERIALIZE, g_missionPages);
+			g_missionPages = NULL;
+		}
+		if (g_missionReaderPages) {
+			if (g_missionReaderPages->m_items) {
+				HeapFree(g_primaryHeap, HEAP_NO_SERIALIZE, g_missionReaderPages->m_items);
+			}
+			HeapFree(g_primaryHeap, HEAP_NO_SERIALIZE, g_missionReaderPages);
+			g_missionReaderPages = NULL;
+		}
+		if (g_missionPage) {
+			delete g_missionPage;
+			g_missionPage = NULL;
+		}
+		if (g_missionReaderPage) {
+			delete g_missionReaderPage;
+			g_missionReaderPage = NULL;
+		}
+
+		if (g_pageSound) {
+			g_pageSound->Stop();
+			delete g_pageSound;
+			g_pageSound = NULL;
+		}
+		if (g_archiveSound) {
+			g_archiveSound->Stop();
+			delete g_archiveSound;
+			g_archiveSound = NULL;
+		}
+		if (g_missionSound) {
+			g_missionSound->Stop();
+			delete g_missionSound;
+			g_missionSound = NULL;
+		}
+
+		g_videoDriver->ClearGlyphs(TRUE);
+		UnregisterScreenFunction(MissionScreenCallback);
+		PostMessage(g_gameWindow, p_msg, c_msgMissionScreen, 0);
+	}
 }
 
 // Plays the current mission's first list of videos full screen, one after the other.
@@ -745,9 +1512,10 @@ MechS32 ArchiveReader::Run()
 }
 #endif
 
-// Moves an entry's offset past a string and its terminator.
+// Moves an entry's offset past a string and its terminator. Ghost Bear's Legacy's adds the length as
+// unsigned.
 #ifdef MW2SHELL_GBL
-#define SKIP_STRING(p_offset, p_text) p_offset = p_offset + 1 + strlen(p_text)
+#define SKIP_STRING(p_offset, p_text) p_offset += (MechU32) ((MechS32) strlen(p_text) + 1)
 #else
 #define SKIP_STRING(p_offset, p_text) p_offset += (MechS32) strlen(p_text) + 1
 #endif
@@ -762,6 +1530,7 @@ MechS32 ArchiveReader::Run()
 // Reads an archive entry: a title command, then text, picture and topic commands up to the end
 // command. The text is laid out into as many pages as it needs.
 // FUNCTION: MW2SHELL 0x10029db5
+// FUNCTION: MW2SHELLGBL 0x10006df2
 void ArchiveReader::Load(MechS32 p_entry)
 {
 	Page* page;

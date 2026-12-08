@@ -57,7 +57,7 @@ void RegisterMenuFunction(void (*p_callback)(MechS32 p_active));
 void UnregisterMenuFunction(void (*p_callback)(MechS32 p_active));
 
 #ifdef MW2SHELL_VIDEO_CHAINS
-extern MechS32 g_cursorHidden;
+extern MechS32 g_showCursorAfterVideo;
 #endif
 
 #endif // SHELLMAIN_H

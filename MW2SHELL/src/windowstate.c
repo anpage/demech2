@@ -36,6 +36,7 @@ MechS32 g_showDialog = 1;
 MechS32 g_menuVisible = 0;
 
 // GLOBAL: MW2SHELL 0x1006a9e8
+// GLOBAL: MW2SHELLGBL 0x100681fc
 MechS32 g_helpRegistered = 0;
 
 // GLOBAL: MW2SHELL 0x1006a9ec
@@ -43,7 +44,8 @@ MechS32 g_helpRegistered = 0;
 MechS32 g_menuDialogOpen = 0;
 
 // GLOBAL: MW2SHELL 0x1006a9f0
-MechS32 g_littleMovies = 0;
+// GLOBAL: MW2SHELLGBL 0x10068204
+MechS32 g_littleMovies = MW2SHELL_LITTLE_MOVIES;
 
 // GLOBAL: MW2SHELL 0x1006a9f4
 // GLOBAL: MW2SHELLGBL 0x10068208

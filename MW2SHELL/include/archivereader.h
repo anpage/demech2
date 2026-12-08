@@ -89,6 +89,7 @@ private:
 extern MechS32 g_missionScreenIndex;
 
 void DrawMissionScreen(TMPackDataBase*, MechChar**, MechS32, MechU8*, WPARAM);
+void StartMissionVideos();
 #else
 void DrawArchive(TMPackDataBase* p_database, MechS32 p_campaign, WPARAM p_wParam);
 #endif

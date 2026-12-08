@@ -1,3 +1,5 @@
+#include "honorroll.h"
+
 #include "buttonmenu.h"
 #include "decomp.h"
 #include "font.h"
@@ -150,7 +152,7 @@ void DrawHonorEntries()
 }
 
 // FUNCTION: MW2SHELLGBL 0x100349ed
-void DrawHonorRoll(TMPackDataBase* p_database, MechS32, char**, WPARAM)
+void DrawHonorRoll(TMPackDataBase* p_database)
 {
 	MechS32 i;
 
