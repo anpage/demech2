@@ -179,7 +179,7 @@ demech2_add_dll(mw2shell
     MW2SHELL/src/textglyphlist.cpp
     MW2SHELL/src/hallofhonor.cpp
     MW2SHELL/src/cockpitcontrols.cpp
-    MW2SHELL/src/menudata.cpp
+    MW2SHELL/src/31cc/menudata.cpp
     MW2SHELL/src/options.cpp
     MW2SHELL/src/keyboardinput.cpp
     MW2SHELL/src/page.cpp
@@ -321,7 +321,7 @@ if (MSVC_FOR_DECOMP)
       MW2SHELL/src/stringcollection.c
       MW2SHELL/src/audio.cpp
       MW2SHELL/src/shellmain.cpp
-      MW2SHELL/src/menudata.cpp
+      MW2SHELL/src/gbl/menudata.cpp
       MW2SHELL/src/hallofhonor.cpp
       MW2SHELL/src/refreshmode.c
       MW2SHELL/src/directdraw.c

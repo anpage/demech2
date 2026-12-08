@@ -14,8 +14,10 @@
 0x10003770 CollectionGet collection.c pad 5
 0x1000381e ClearCollection collection.c pad 4
 0x10007aba ProjectArchive::FindNextBwdNode projectarchive.cpp rename end=zqad node=zqae type=zqaf
-0x10007cbf BwdAddRegistryTemplate projectarchive.cpp pad 9
+0x10007cbf BwdAddRegistryTemplate projectarchive.cpp pad 7
 0x10007d41 BwdInitRegistry projectarchive.cpp rename revision=zqae root=zqad table=zqaf
+0x10007e5f PrjBuildMechVariantTemplate projectarchive.cpp rename i=zqae node=zqad variant=zqaf
+0x100080a7 PrjWriteStarTemplates projectarchive.cpp pad 1 rename difficulty=zqaf file=zqai fileName=zqae i=zqah j=zqau level=zqag picked=zqav pilot=zqat settings=zqad
 0x10008416 PrjBuildPlayerStarTemplates projectarchive.cpp rename buffer=zqaf link=zqag node=zqae size=zqad
 0x10008959 LayoutTextPages textpages.cpp rename page=zqad text=zqae
 0x10008a67 LoadTextPages textpages.cpp rename i=zqad node=zqae
@@ -102,18 +104,20 @@
 0x1003ae7f VideoDriver::DrawChar videodriver.cpp rename acquired=zqae width=zqad
 0x1003b1d5 ShowFields mechbay.cpp rename height=zqad top=zqae
 0x1003b4f6 PlaceCriticals mechbay.cpp rename i=zqad other=zqae
-0x1003b923 DeleteItem mechbay.cpp pad 8 rename group=zqae i=zqag id=zqad index=zqaf j=zqah
+0x1003b923 DeleteItem mechbay.cpp pad 5 rename group=zqae i=zqag id=zqad index=zqaf j=zqah
 0x1003bce7 CountAmmo mechbay.cpp rename count=zqae i=zqad
-0x1003c119 UpdateMass mechbay.cpp pad 1
-0x1003d122 DrawWeaponTableEntry mechbay.cpp pad 2 rename colors=zqaf glyph=zqae index=zqad
+0x1003c119 UpdateMass mechbay.cpp pad 15
+0x1003d122 DrawWeaponTableEntry mechbay.cpp rename colors=zqaf glyph=zqae index=zqad
 0x1003d7db DrawCritical mechbay.cpp rename i=zqae id=zqad
 0x1003d9ad DrawUnassigned mechbay.cpp rename count=zqae i=zqaf id=zqad
 0x1003dc23 DrawEquipmentName mechbay.cpp rename id=zqad text=zqae
-0x1003df0b ClickFaster mechbay.cpp pad 1
-0x1003dfbe ClickSlower mechbay.cpp pad 1
 0x1003ea62 ClickUnassigned mechbay.cpp rename count=zqae id=zqad
+0x1003f0c9 FindFieldAt mechbay.cpp pad 1
+0x1003f155 FindMekItemInLocation mechbay.cpp pad 6
 0x1003f1cf FindMekItem mechbay.cpp rename location=zqad slot=zqae
+0x1003f24c SaveMekFile mechbay.cpp pad 13
 0x100406a9 PlayChassisName mechbay.cpp rename audioData=zqae audioSize=zqad
+0x10040b72 SaveUserVariant mechbay.cpp pad 1
 0x10042540 GdiBegin gdi.c rename colors=zqad i=zqae
 0x10042b1d GdiRealizePalette gdi.c pad 4
 0x10042db4 GdiLoadStaticColors gdi.c pad 9
@@ -122,7 +126,7 @@
 0x10043b4d CopyStringCollection stringcollection.c rename collection=zqaf copy=zqad i=zqae item=zqag
 0x10043bcc CompareStringEntries stringcollection.c rename a=zqad b=zqae entryA=zqag entryB=zqaf
 0x100445e4 VideoSound::VideoSound audio.cpp rename format=zqae minimum=zqad
-0x100463c6 PlayMidiSong shellmain.cpp rename data=zqae result=zqaf size=zqad song=zqag
+0x100463c6 PlayMidiSong shellmain.cpp pad 8 rename data=zqae result=zqaf size=zqad song=zqag
 0x10046922 LoadSettingsFromRegistry shellmain.cpp rename key=zqah result=zqae size=zqaf type=zqag value=zqad
 0x10046a7e SaveSettingsToRegistry shellmain.cpp rename key=zqaf result=zqae value=zqad
 0x10046f61 DecodeCheatCallsigns shellmain.cpp rename i=zqad j=zqae length=zqaf
@@ -140,4 +144,3 @@
 0x1004ab79 ReadFileToken tokenstream.c rename buffer=zqag c=zqaf last=zqah length=zqad trimmed=zqae
 0x1004b52c EditTextField keyboardinput.cpp rename glyph=zqag key=zqad length=zqaf width=zqae
 0x1004c4a0 ShowPilotCallsigns rosterscreen.cpp rename i=zqaf pilot=zqad top=zqae
-0x1004c7c8 DrawMissionListEntry rosterscreen.cpp pad 1

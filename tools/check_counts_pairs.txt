@@ -7,6 +7,7 @@
 ManeuverTable m_count m_entries counts  # ChooseManeuver
 PilotGroup m_count m_entries counts  # InitializeAI (GBL), InitializePilot (the early Mercenaries build)
 MenuScreen m_count m_buttons counts  # MW2SHELL's screens
+ShellVideoList m_count m_videos counts  # the GBL shell's video lists (gbl/menudata.cpp)
 LancemateVoice m_ackCount m_lines counts:m_ackFirst  # speech.c
 LancemateVoice m_killCount m_lines counts:m_killFirst  # speech.c
 

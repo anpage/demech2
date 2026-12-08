@@ -123,6 +123,10 @@ typedef char MechChar;
 /* Cadet training keeps its ambience playing while a chosen mission's door video plays
    (CadetTrainingCallback) */
 #define MW2SHELL_TRAINING_AMBIENCE_KEPT
+/* Instant action picks its enemies at random (RandomBetween), with names from a table (g_enemyPilots,
+   PrjWriteStarTemplates), a star's mech templates carry the mech's second name (BwdGpsNode, 0x68 bytes),
+   and the sixth and seventh cheat callsigns offer two more chassis (GetChassisCount: 29, 30 or 31) */
+#define MW2SHELL_RANDOM_ENEMIES
 /* The credits have 715 lines (g_creditLines), 543 in 31st Century Combat */
 #define MW2SHELL_CREDIT_LINES 0x2cb
 /* DdrawCreateSurfaces describes its surfaces without DDSD_CAPS, which the 1.1 shell sets */

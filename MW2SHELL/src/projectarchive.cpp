@@ -12,6 +12,11 @@
 #include "types.h"
 #include "windowstate.h"
 
+#ifdef MW2SHELL_RANDOM_ENEMIES
+#include "missionui.h"
+#include "shellmain.h"
+#endif
+
 #include <stdio.h>
 #include <string.h>
 
@@ -60,26 +65,31 @@ struct BwdLinkNode {
 };
 
 // SIZE 0x5c
-// One mech of a star; the registry takes its first 0x5a bytes.
+// One mech of a star; the registry takes its first 0x5a bytes (Ghost Bear's Legacy's: 0x68 and 0x66).
 struct BwdGpsNode {
-	MechS32 m_type;                   // 0x00
-	MechS32 m_size;                   // 0x04
-	MechS16 m_variantId;              // 0x08 — the variant's resource, -2 for a user variant
-	MechS16 m_chassisId;              // 0x0a — the chassis' resource
-	MechU8 m_level;                   // 0x0c
-	MechU8 m_firstInStar;             // 0x0d
-	MechU8 m_unk0x0e;                 // 0x0e — 0 for a star's leader at level 0, else 2; written for the simulator
-	undefined m_unk0x0f;              // 0x0f — never written, the node is cleared first
-	MechS16 m_difficultySettings[5];  // 0x10 — g_bwdDifficultySettings' row
-	MechS16 m_unk0x1a;                // 0x1a — written as 0 for the simulator
-	MechS16 m_unk0x1c;                // 0x1c — written as 0 for the simulator
-	MechS16 m_unk0x1e;                // 0x1e — written as 0 for the simulator
-	MechS16 m_unk0x20;                // 0x20 — written as 6 for the simulator
-	MechS16 m_unk0x22;                // 0x22 — written as 0x400 for the simulator
-	char m_chassis[9];                // 0x24
-	char m_mech[9];                   // 0x2d
-	char m_variant[16];               // 0x36
+	MechS32 m_type;                  // 0x00
+	MechS32 m_size;                  // 0x04
+	MechS16 m_variantId;             // 0x08 — the variant's resource, -2 for a user variant
+	MechS16 m_chassisId;             // 0x0a — the chassis' resource
+	MechU8 m_level;                  // 0x0c
+	MechU8 m_firstInStar;            // 0x0d
+	MechU8 m_unk0x0e;                // 0x0e — 0 for a star's leader at level 0, else 2; written for the simulator
+	undefined m_unk0x0f;             // 0x0f — never written, the node is cleared first
+	MechS16 m_difficultySettings[5]; // 0x10 — g_bwdDifficultySettings' row
+	MechS16 m_unk0x1a;               // 0x1a — written as 0 for the simulator
+	MechS16 m_unk0x1c;               // 0x1c — written as 0 for the simulator
+	MechS16 m_unk0x1e;               // 0x1e — written as 0 for the simulator
+	MechS16 m_unk0x20;               // 0x20 — written as 6 for the simulator
+	MechS16 m_unk0x22;               // 0x22 — written as 0x400 for the simulator
+	char m_chassis[9];               // 0x24
+	char m_mech[9];                  // 0x2d
+	char m_variant[16];              // 0x36
+#ifdef MW2SHELL_RANDOM_ENEMIES
+	char m_name[0x16];                // 0x46 — the mech's second name (StarMech::m_unk0x2a)
+	undefined m_unk0x5c[0x68 - 0x5c]; // 0x5c — cleared, never written
+#else
 	undefined m_unk0x46[0x5c - 0x46]; // 0x46 — cleared, never written
+#endif
 };
 
 // A node whose size depends on the name it carries.
@@ -98,7 +108,18 @@ void PrjHeapFree(void* p_block);
 void BwdAddRegistryTemplate(void* p_node, MechS32 p_size);
 void BwdInitRegistry();
 void BwdWriteRegistry(char* p_fileName);
+#ifdef MW2SHELL_RANDOM_ENEMIES
+void PrjBuildMechVariantTemplate(
+	char* p_mech,
+	char* p_variant,
+	char* p_name,
+	MechS32 p_index,
+	MechS32 p_level,
+	MechS32 p_difficulty
+);
+#else
 void PrjBuildMechVariantTemplate(char* p_mech, char* p_variant, MechS32 p_index, MechS32 p_level, MechS32 p_difficulty);
+#endif
 
 // GLOBAL: MW2SHELL 0x100668c0
 // GLOBAL: MW2SHELLGBL 0x10060d10
@@ -119,6 +140,28 @@ char g_bwdTags[][4] = {
 	{'L', 'T', 'B', 'L'}, {'P', 'T', 'B', 'L'}, {'F', 'T', 'B', 'L'}, {'H', 'T', 'X', 'T'}, {'P', 'D', 'S', 'C'},
 	{'S', 'D', 'S', 'C'}, {'S', 'U', 'P', 'S'},
 };
+
+#ifdef MW2SHELL_RANDOM_ENEMIES
+// SIZE 0x08
+// A name for an instant action enemy: the first is the Black Hawk's, the others are drawn at random.
+struct EnemyPilot {
+	MechChar* m_unk0x00; // 0x00
+	MechChar* m_name;    // 0x04
+};
+
+// GLOBAL: MW2SHELLGBL 0x10060e30
+EnemyPilot g_enemyPilots[9] = {
+	{"Enemy Mech", "Nova Cpt. Franzen"},
+	{"", "Nova Cpt. Mamais      "},
+	{"", "Nova Cpt. Findley     "},
+	{"", "Nova Cpt. Burton      "},
+	{"", "Nova Cpt. Ferrer      "},
+	{"", "Nova Cpt. tik         "},
+	{"", "Nova Cpt. Lovecraft   "},
+	{"", "Nova Cpt. Franzen     "},
+	{"", "Nova Cpt. Jody        "},
+};
+#endif
 
 // GLOBAL: MW2SHELL 0x100669e0
 // GLOBAL: MW2SHELLGBL 0x10060e78
@@ -388,10 +431,29 @@ void BwdWriteRegistry(char* p_fileName)
 	fclose(file);
 }
 
+// What the registry takes of a node.
+#ifdef MW2SHELL_RANDOM_ENEMIES
+#define GPS_NODE_SIZE 0x66
+#else
+#define GPS_NODE_SIZE 0x5a
+#endif
+
 // Adds the template of one mech of a star to the registry: its chassis and variant, and the
 // settings of p_difficulty (1 to 8; 0 for a mech without a level).
 // FUNCTION: MW2SHELL 0x1002e830
+// FUNCTION: MW2SHELLGBL 0x10007e5f
+#ifdef MW2SHELL_RANDOM_ENEMIES
+void PrjBuildMechVariantTemplate(
+	char* p_mech,
+	char* p_variant,
+	char* p_name,
+	MechS32 p_index,
+	MechS32 p_level,
+	MechS32 p_difficulty
+)
+#else
 void PrjBuildMechVariantTemplate(char* p_mech, char* p_variant, MechS32 p_index, MechS32 p_level, MechS32 p_difficulty)
+#endif
 {
 	MechS32 i;
 	BwdGpsNode node;
@@ -417,7 +479,7 @@ void PrjBuildMechVariantTemplate(char* p_mech, char* p_variant, MechS32 p_index,
 		p_difficulty = 0;
 	}
 
-	memset(&node, 0, 0x5a);
+	memset(&node, 0, GPS_NODE_SIZE);
 	node.m_type = *(MechS32*) g_bwdTags[c_tagGps];
 	node.m_size = sizeof(node);
 	strncpy(node.m_mech, p_mech, 8);
@@ -426,6 +488,10 @@ void PrjBuildMechVariantTemplate(char* p_mech, char* p_variant, MechS32 p_index,
 	node.m_chassis[8] = '\0';
 	strncpy(node.m_variant, p_variant, 15);
 	node.m_variant[15] = '\0';
+#ifdef MW2SHELL_RANDOM_ENEMIES
+	strcpy(node.m_name, p_name);
+	node.m_name[0x15] = '\0';
+#endif
 	node.m_unk0x22 = 0x400;
 	if (_strnicmp(p_mech + 5, "std", 3)) {
 		variant = -2;
@@ -457,9 +523,94 @@ void PrjBuildMechVariantTemplate(char* p_mech, char* p_variant, MechS32 p_index,
 	node.m_unk0x1c = 0;
 	node.m_unk0x1e = 0;
 	node.m_unk0x20 = 6;
-	BwdAddRegistryTemplate(&node, 0x5a);
+	BwdAddRegistryTemplate(&node, GPS_NODE_SIZE);
 }
 
+#ifdef MW2SHELL_RANDOM_ENEMIES
+// FUNCTION: MW2SHELLGBL 0x100080a7
+void PrjWriteStarTemplates(MechS32 p_count, StarMech* p_mechs, MechS32 p_enemyCount, StarMech* p_enemies, MechS32 p_msg)
+{
+	FILE* file;
+	MechS32 i;
+	MechS32 level;
+	MechS32 difficulty;
+	char fileName[0x10];
+	DifficultyConfig settings;
+
+	BwdInitRegistry();
+	for (i = 0; i < p_count; i++) {
+		if (p_mechs[i].m_chassis >= 0) {
+			PrjBuildMechVariantTemplate(p_mechs[i].m_variant, p_mechs[i].m_pilot, p_mechs[i].m_unk0x2a, i, 0, 0);
+		}
+	}
+	BwdWriteRegistry("userstar.bwd");
+
+	difficulty = g_enemyStarDifficulty - 2;
+	file = fopen("MW2DIF.CFG", "rb");
+	if (file != NULL) {
+		fread(&settings, sizeof(settings), 1, file);
+		fclose(file);
+		if (settings.m_enemySkill == 0) {
+			difficulty++;
+		}
+		else if (settings.m_enemySkill == 2) {
+			difficulty--;
+		}
+	}
+
+	for (level = 1; level <= 5; level++, difficulty--) {
+		MechS32 picked[3] = {-1, -1, -1};
+		MechS32 j = 0;
+		MechS32 pilot = 0;
+
+		BwdInitRegistry();
+		// Instant action's enemies are drawn at random: one to three mechs, each with another name.
+		if (p_msg == c_msgTrials) {
+			p_enemyCount = RandomBetween(0, 0x1d) / 10 + 1;
+		}
+
+		for (i = 0; i < p_enemyCount; i++) {
+			if (p_msg == c_msgTrials) {
+				p_enemies[i].m_chassis = RandomBetween(0, 299) / 10;
+				if (!strcmp(g_mechChassis[p_enemies[i].m_chassis].m_prefix, "bhm")) {
+					strcpy(p_enemies[i].m_pilot, "Enemy Mech");
+					strcpy(p_enemies[i].m_unk0x2a, g_enemyPilots[0].m_name);
+				}
+				else {
+					do {
+						pilot = RandomBetween(0, 0x4f) / 10;
+						for (j = 0; j < i && picked[j] != pilot; j++) {
+						}
+						if (picked[j] == pilot) {
+							pilot = -1;
+						}
+					} while (pilot == -1);
+
+					picked[i] = pilot;
+					strcpy(p_enemies[i].m_pilot, "Enemy Mech");
+					strcpy(p_enemies[i].m_unk0x2a, g_enemyPilots[pilot + 1].m_name);
+				}
+
+				sprintf(p_enemies[i].m_variant, "%s00std", g_mechChassis[p_enemies[i].m_chassis].m_prefix);
+			}
+
+			if (p_enemies[i].m_chassis >= 0) {
+				PrjBuildMechVariantTemplate(
+					p_enemies[i].m_variant,
+					p_enemies[i].m_pilot,
+					p_enemies[i].m_unk0x2a,
+					i,
+					level,
+					difficulty
+				);
+			}
+		}
+
+		sprintf(fileName, "en%02dstar.bwd", level);
+		BwdWriteRegistry(fileName);
+	}
+}
+#else
 // FUNCTION: MW2SHELL 0x1002ea62
 #ifdef MW2SHELL_HANDOFF_MSG
 void PrjWriteStarTemplates(MechS32 p_count, StarMech* p_mechs, MechS32 p_enemyCount, StarMech* p_enemies, MechS32)
@@ -507,6 +658,7 @@ void PrjWriteStarTemplates(MechS32 p_count, StarMech* p_mechs, MechS32 p_enemyCo
 		BwdWriteRegistry(fileName);
 	}
 }
+#endif
 
 // FUNCTION: MW2SHELL 0x1002ec0e
 // FUNCTION: MW2SHELLGBL 0x10008416

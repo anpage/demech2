@@ -28,6 +28,11 @@
 #include <string.h>
 #include <windows.h>
 
+#ifdef MW2SHELL_RANDOM_ENEMIES
+#include <stdlib.h>
+#include <time.h>
+#endif
+
 // The mission briefing screen: the mission's stars and their mechs, read from the mission's
 // BWD file, and its briefing text and videos.
 
@@ -114,6 +119,12 @@ TextGlyph* g_enemyFormationName = NULL;
 // GLOBAL: MW2SHELL 0x1006a2a4
 // GLOBAL: MW2SHELLGBL 0x10067ac4
 TextGlyph* g_playerFormationName = NULL;
+
+#ifdef MW2SHELL_RANDOM_ENEMIES
+// Set once RandomBetween has seeded the C runtime's generator.
+// GLOBAL: MW2SHELLGBL 0x10067ac8
+MechS32 g_randomSeeded = 0;
+#endif
 
 // GLOBAL: MW2SHELL 0x1006a2a8
 ButtonMenu* g_missionBriefingMenu = NULL;
@@ -376,6 +387,40 @@ void ShowFormationNames()
 		g_textFont->AddText(pos->x, pos->y, g_formations[g_enemyFormation].m_name, g_briefingTextColors);
 }
 
+#ifdef MW2SHELL_RANDOM_ENEMIES
+// A random number from p_min up to p_max, seeding the generator from the clock the first time.
+// FUNCTION: MW2SHELLGBL 0x10021dd0
+MechS32 RandomBetween(MechS32 p_min, MechS32 p_max)
+{
+	MechS32 value;
+
+	if (!g_randomSeeded) {
+		srand(clock());
+		g_randomSeeded = 1;
+	}
+
+	value = (MechS32) (rand() / 32767.0 * (p_max - p_min) + p_min);
+	return value;
+}
+
+// Picks a value by the pilot of the player's first mech: 31 and 30 for the sixth and seventh cheat
+// callsigns, 29 for anyone else.
+// FUNCTION: MW2SHELLGBL 0x10021e3d
+MechS32 GetChassisCount()
+{
+	CustomStar* star;
+
+	star = GetStar(0);
+	if (!strcmp(star->m_mechs[0].m_pilot, g_cheatCallsigns[5])) {
+		return 0x1f;
+	}
+	if (!strcmp(star->m_mechs[0].m_pilot, g_cheatCallsigns[6])) {
+		return 0x1e;
+	}
+
+	return 0x1d;
+}
+#else
 // Picks a value by the pilot of the player's first mech: 0x12 for Enzo, 0x11 for Hobbes, 0x10
 // for Calvin and 0xf for anyone else.
 // FUNCTION: MW2SHELL 0x100381c2
@@ -396,6 +441,7 @@ MechS32 GetChassisCount()
 
 	return 0xf;
 }
+#endif
 
 // Sets up the mission briefing screen. p_wParam is WM_USER + 0xe for a trial.
 // FUNCTION: MW2SHELL 0x100382e6
