@@ -199,7 +199,6 @@ MW2SHELLGBL g_missionBriefingMenu  # not yet checked
 MW2SHELLGBL g_launchSound  # not yet checked
 MW2SHELLGBL g_trialSound  # not yet checked
 MW2SHELLGBL g_briefingTipsShown  # not yet checked
-MW2SHELLGBL g_missionName  # not yet checked
 MW2SHELLGBL g_readyRoomExitVideo  # not yet checked
 MW2SHELLGBL g_readyRoomExitMessage  # not yet checked
 MW2SHELLGBL g_readyRoomSound  # not yet checked
@@ -273,7 +272,6 @@ MW2SHELLGBL g_weaponFields  # not yet checked
 MW2SHELLGBL g_criticalFields  # not yet checked
 MW2SHELLGBL g_customizeFields  # not yet checked
 MW2SHELLGBL g_mechBayFields  # not yet checked
-MW2SHELLGBL g_cursorHidden  # not yet checked
 MW2SHELLGBL g_wolfClanHallCadetTrainingLabel  # not yet checked
 MW2SHELLGBL g_wolfClanHallArchiveLabel  # not yet checked
 MW2SHELLGBL g_wolfClanHallReadyRoomLabel  # not yet checked

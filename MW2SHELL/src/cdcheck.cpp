@@ -17,6 +17,7 @@ MechChar g_cdDriveLetter = '\0';
 MechS32 g_cdDriveNumber = 0;
 
 // FUNCTION: MW2SHELL 0x10030a20
+// FUNCTION: MW2SHELLGBL 0x1000fad0
 char CdCheck()
 {
 	WIN32_FIND_DATA findData;
@@ -31,7 +32,11 @@ char CdCheck()
 
 	driveStrings = (LPSTR) calloc(0x69, 1);
 	GetLogicalDriveStrings(0x69, driveStrings);
+#ifdef MW2SHELL_GBL_CD_DRIVER
+	sprintf(path, " :\\GBL_HERC.DRV");
+#else
 	sprintf(path, " :\\OLD_HERC.DRV");
+#endif
 
 	drive = driveStrings;
 	g_cdDriveNumber = 0;

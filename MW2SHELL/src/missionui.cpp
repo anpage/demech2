@@ -170,6 +170,7 @@ MechS32 g_briefingMission;
 
 // Sets up a star from a BWD star node, and registers its mechs' variants.
 // FUNCTION: MW2SHELL 0x10037c60
+// FUNCTION: MW2SHELLGBL 0x100219a0
 void LoadStar(MechS32 p_star, BwdStar* p_data)
 {
 	MechS32 i;

@@ -189,13 +189,18 @@ MechU8 TextGlyph::TypeStep()
 }
 
 // FUNCTION: MW2SHELL 0x100479b7
+// FUNCTION: MW2SHELLGBL 0x1002c733
 TextGlyph::TextGlyph(MechChar* p_text, MechS32 p_left, MechS32 p_top, undefined* p_colors, Font* p_font)
 {
 	m_font = p_font;
 	m_videoDriver = p_font->m_videoDriver;
 
 	if (p_text == NULL) {
+#ifdef MW2SHELL_GLYPH_TEXT_CLEARED
+		*p_text = '\0';
+#else
 		p_text = "";
+#endif
 	}
 
 	// A leading '~' centers the text on p_left.
@@ -218,7 +223,11 @@ TextGlyph::TextGlyph(MechChar* p_text, MechS32 p_left, MechS32 p_top, undefined*
 
 	m_top = p_top;
 	m_right = m_left + m_width;
+#ifdef MW2SHELL_GLYPH_TEXT_CLEARED
+	m_bottom = m_height + m_top;
+#else
 	m_bottom = m_top + m_height;
+#endif
 	m_done = 0;
 	m_cursorX = -1;
 	m_textIndex = -1;
@@ -243,11 +252,15 @@ void TextGlyph::Shutdown()
 }
 
 // FUNCTION: MW2SHELL 0x10047b71
+// FUNCTION: MW2SHELLGBL 0x1002c8ec
 TextGlyph::~TextGlyph()
 {
 	Shutdown();
 
 	if (m_text != NULL) {
 		HeapFree(g_primaryHeap, HEAP_NO_SERIALIZE, m_text);
+#ifdef MW2SHELL_GLYPH_TEXT_CLEARED
+		m_text = NULL;
+#endif
 	}
 }

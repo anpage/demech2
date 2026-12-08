@@ -237,7 +237,12 @@ void RestoreStars()
 // Sets a mech of the selected star: its pilot name and its variant file. A three-letter variant
 // name is the mech's standard variant. Returns 0 when the mech is too heavy for the star.
 // FUNCTION: MW2SHELL 0x10002de7
+// FUNCTION: MW2SHELLGBL 0x10038157
+#ifdef MW2SHELL_STAR_MECH_UNK0X2A
+MechS32 SetStarMech(MechS32 p_index, MechChar* p_variant, MechChar* p_name, MechChar* p_unk0x0c)
+#else
 MechS32 SetStarMech(MechS32 p_index, MechChar* p_variant, MechChar* p_name)
+#endif
 {
 	MechS32 type;
 
@@ -251,6 +256,12 @@ MechS32 SetStarMech(MechS32 p_index, MechChar* p_variant, MechChar* p_name)
 	if (p_name) {
 		strcpy(g_selectedStar->m_mechs[p_index].m_pilot, p_name);
 	}
+
+#ifdef MW2SHELL_STAR_MECH_UNK0X2A
+	if (p_unk0x0c) {
+		strcpy(g_selectedStar->m_mechs[p_index].m_unk0x2a, p_unk0x0c);
+	}
+#endif
 
 	if (p_variant) {
 		for (type = 0; g_mechChassis[type].m_prefix; type++) {
@@ -389,7 +400,12 @@ void SelectStar(MechS32 p_star, MechS32 p_formation, MechS32 p_size, MechS32 p_c
 
 // Adds the formations to the simulator's command line and writes the stars' .bwd files.
 // FUNCTION: MW2SHELL 0x10003221
+// FUNCTION: MW2SHELLGBL 0x10038579
+#ifdef MW2SHELL_HANDOFF_MSG
+void WriteStarFiles(MechS32 p_msg)
+#else
 void WriteStarFiles()
+#endif
 {
 	strcat(g_simHandoff.m_cmdLine, " -of=");
 	strcat(g_simHandoff.m_cmdLine, g_formationOptions[g_playerStar.m_formation].m_option);
@@ -398,7 +414,11 @@ void WriteStarFiles()
 		strcat(g_simHandoff.m_cmdLine, g_formationOptions[g_enemyStar.m_formation].m_option);
 	}
 
+#ifdef MW2SHELL_HANDOFF_MSG
+	PrjWriteStarTemplates(g_playerStar.m_count, g_playerStar.m_mechs, g_enemyStar.m_count, g_enemyStar.m_mechs, p_msg);
+#else
 	PrjWriteStarTemplates(g_playerStar.m_count, g_playerStar.m_mechs, g_enemyStar.m_count, g_enemyStar.m_mechs);
+#endif
 }
 
 #define STAR_LAYOUT(formation, i) g_formationLayout[formation].m_posts[i]

@@ -50,7 +50,11 @@ LoopingMovie* g_optionsMovie = NULL;
 // GLOBAL: MW2SHELL 0x1007116c
 MechChar g_optionsMovieName[0x10] = "amwlogo1";
 
+#ifdef MW2SHELL_SOUND_CONFIG_UNK0X3C
+DECOMP_SIZE_ASSERT(SoundConfig, 0x40)
+#else
 DECOMP_SIZE_ASSERT(SoundConfig, 0x3c)
+#endif
 DECOMP_SIZE_ASSERT(DifficultyConfig, 0x17)
 
 // GLOBAL: MW2SHELL 0x10092c18
@@ -327,6 +331,7 @@ void DragVolumeSlider(ScreenField* p_option)
 }
 
 // FUNCTION: MW2SHELL 0x10043926
+// FUNCTION: MW2SHELLGBL 0x1002d65a
 void LoadSoundConfig()
 {
 	FILE* file;
@@ -365,6 +370,7 @@ void SaveDifficultyConfig()
 }
 
 // FUNCTION: MW2SHELL 0x10043a1f
+// FUNCTION: MW2SHELLGBL 0x1002d753
 void SaveSoundConfig()
 {
 	FILE* file;

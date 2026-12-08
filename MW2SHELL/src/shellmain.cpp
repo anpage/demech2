@@ -69,6 +69,7 @@ void (*g_menuFunction)(MechS32 p_active) = NULL;
 MidiSequence* g_midiBackgroundMusic = NULL;
 
 // GLOBAL: MW2SHELL 0x10062984
+// GLOBAL: MW2SHELLGBL 0x10076e3c
 MechS32 g_cursorHidden = 0;
 
 // PlayMidiSong's state: whether the base song id is set, the base, and the song playing.

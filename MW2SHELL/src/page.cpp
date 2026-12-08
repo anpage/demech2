@@ -466,6 +466,7 @@ void Page::Show()
 
 // Starts typing the page out again.
 // FUNCTION: MW2SHELL 0x1004596f
+// FUNCTION: MW2SHELLGBL 0x1002bd40
 void Page::Restart()
 {
 	TextGlyph* glyph;
@@ -476,6 +477,9 @@ void Page::Restart()
 	}
 
 	if (m_sample && !m_sample->IsPlaying()) {
+#ifdef MW2SHELL_VIDEO_CHAINS
+		m_sample->SetVolume(10);
+#endif
 		m_sample->Start();
 	}
 

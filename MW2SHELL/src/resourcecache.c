@@ -401,9 +401,12 @@ void* AllocateMemory(undefined4 p_size)
 // for the dwords, then rep movsb/stosb for the rest. Modern compilers (COMPAT_MODE) call the CRT.
 
 // FUNCTION: MW2SHELL 0x10013fc7
+// FUNCTION: MW2SHELLGBL 0x1002eb19
 void* CopyMemoryFast(void* p_destination, void* p_source, MechU32 p_size)
 {
-#ifdef COMPAT_MODE
+#ifdef MW2SHELL_MEMORY_FAST_CRT
+	return memcpy(p_destination, p_source, p_size);
+#elif defined(COMPAT_MODE)
 	memcpy(p_destination, p_source, p_size);
 #else
 	__asm {
@@ -419,13 +422,18 @@ void* CopyMemoryFast(void* p_destination, void* p_source, MechU32 p_size)
 	}
 #endif
 
+#ifndef MW2SHELL_MEMORY_FAST_CRT
 	return p_destination;
+#endif
 }
 
 // FUNCTION: MW2SHELL 0x10013ff1
+// FUNCTION: MW2SHELLGBL 0x1002eb3d
 void* FillMemoryFast(void* p_destination, MechS32 p_value, MechU32 p_size)
 {
-#ifdef COMPAT_MODE
+#ifdef MW2SHELL_MEMORY_FAST_CRT
+	return memset(p_destination, p_value, p_size);
+#elif defined(COMPAT_MODE)
 	memset(p_destination, p_value, p_size);
 #else
 	__asm {
@@ -447,7 +455,9 @@ void* FillMemoryFast(void* p_destination, MechS32 p_value, MechU32 p_size)
 	}
 #endif
 
+#ifndef MW2SHELL_MEMORY_FAST_CRT
 	return p_destination;
+#endif
 }
 
 // Unused.

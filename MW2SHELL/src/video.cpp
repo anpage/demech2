@@ -99,6 +99,7 @@ BOOL CheckVideoExists(const MechChar* p_name)
 // The screen callback while a full-screen video plays: a click, a key or any other message ends
 // it.
 // FUNCTION: MW2SHELL 0x10015e8e
+// FUNCTION: MW2SHELLGBL 0x100018fe
 void FullscreenVideoCallback(TMPackDataBase*, MechS32*, MechU8*, char**, MechS32 p_msg)
 {
 	FmvSlot* video;
@@ -107,6 +108,11 @@ void FullscreenVideoCallback(TMPackDataBase*, MechS32*, MechU8*, char**, MechS32
 	video = &g_fmvSlots[0];
 	if (!IsVideoPlaying(0) || g_mouseState->GetLeftPressed() == 1 || g_keyboardInput->PollKey() ||
 		p_msg != c_msgScreenFrame) {
+#ifdef MW2SHELL_VIDEO_CHAINS
+		if (IsVideoPlaying(0) && p_msg == c_msgScreenFrame) {
+			g_unk0x1006b810 = 1;
+		}
+#endif
 		CloseVideo(0);
 		UnregisterScreenFunction(FullscreenVideoCallback);
 		if (p_msg == c_msgScreenFrame) {
@@ -118,6 +124,12 @@ void FullscreenVideoCallback(TMPackDataBase*, MechS32*, MechU8*, char**, MechS32
 
 		PostMessage(g_gameWindow, msg, g_fullscreenVideoWParam, 0);
 		g_fullscreenVideoMsg = g_fullscreenVideoWParam = c_msgScreenFrame;
+#ifdef MW2SHELL_VIDEO_CHAINS
+		if (g_cursorHidden) {
+			g_cursorHidden = FALSE;
+			ShowCursor(TRUE);
+		}
+#endif
 		g_drawFmv = FALSE;
 	}
 }
@@ -145,8 +157,18 @@ MechS32 BeginFullscreenVideo(const char* p_name, MechS32 p_msg, MechS32 p_wParam
 }
 
 // FUNCTION: MW2SHELL 0x10015fed
+// FUNCTION: MW2SHELLGBL 0x10001aa5
 MechS32 PlayFullscreenVideo(const char* p_name, MechS32 p_msg, MechS32 p_wParam)
 {
+#ifdef MW2SHELL_VIDEO_CHAINS
+	// With the videos off, only the introduction and the ending play.
+	if (!g_soundConfig.m_unk0x3c && strcmp(p_name, "mintro") && strcmp(p_name, "mend")) {
+		PostMessage(g_gameWindow, p_msg, p_wParam, 0);
+		g_fullscreenVideoMsg = g_fullscreenVideoWParam = c_msgScreenFrame;
+		return 0;
+	}
+#endif
+
 	if (BeginFullscreenVideo(p_name, p_msg, p_wParam) == 0) {
 		return 0;
 	}
@@ -256,6 +278,7 @@ void FUN_100162ef(void* p_block)
 }
 
 // FUNCTION: MW2SHELL 0x1001630b
+// FUNCTION: MW2SHELLGBL 0x10001dfb
 void LoopingMovie::Update()
 {
 	if (m_smack == NULL) {
@@ -299,13 +322,14 @@ MechS32 g_largestSoundChunk = 0;
 
 // Streams the next chunk of a video's sound track to its sound object once it wants one.
 // FUNCTION: MW2SHELL 0x1001643e
+// FUNCTION: MW2SHELLGBL 0x10001f2b
 void StreamVideoSound(FmvSlot* p_video)
 {
 	AIL_serve();
 	if (p_video->m_sound != NULL && p_video->m_soundPending) {
 		if (p_video->m_sound->IsBufferReady()) {
 			p_video->m_soundBuffer = p_video->m_sound->GetReadyBuffer();
-			p_video->m_soundSize = SmackGetTrackData(p_video->m_smack, p_video->m_soundBuffer, 0x200);
+			p_video->m_soundSize = SmackGetTrackData(p_video->m_smack, p_video->m_soundBuffer, MW2SHELL_SMACK_TRACK1);
 			if (p_video->m_soundSize > g_largestSoundChunk) {
 				g_largestSoundChunk = p_video->m_soundSize;
 			}
@@ -318,10 +342,13 @@ void StreamVideoSound(FmvSlot* p_video)
 
 // Plays the next frame of the full-screen video in slot 0, closing it after the last.
 // FUNCTION: MW2SHELL 0x100164f2
+// FUNCTION: MW2SHELLGBL 0x10001fdf
 void PlayFullscreenVideoFrame()
 {
 	MechS32 result;
+#ifndef MW2SHELL_GBL
 	PaletteColor* palette;
+#endif
 	FmvSlot* video;
 
 	video = &g_fmvSlots[0];
@@ -330,6 +357,12 @@ void PlayFullscreenVideoFrame()
 			g_videoDriver->m_fmvFirstFrame = 1;
 		}
 
+#ifdef MW2SHELL_GBL
+		// Its SMACKW32 has one palette.
+		if (video->m_smack->NewPalette) {
+			g_videoDriver->SetPalette((PaletteColor*) video->m_smack->Palette, 0);
+		}
+#else
 		if (video->m_smack->NewPalette) {
 			if (video->m_smack->PalType == 1) {
 				palette = (PaletteColor*) video->m_smack->Palette;
@@ -339,6 +372,7 @@ void PlayFullscreenVideoFrame()
 			}
 			g_videoDriver->SetPalette(palette, 0);
 		}
+#endif
 
 		if (g_windowActive) {
 			result = g_currentDisplayBackend->m_acquireFramebuffer();
@@ -366,6 +400,7 @@ void PlayFullscreenVideoFrame()
 // (m_shp) on their timer. A video past its last frame stops (flag 4), loops (flag 8) or
 // closes.
 // FUNCTION: MW2SHELL 0x1001661b
+// FUNCTION: MW2SHELLGBL 0x100020de
 void UpdateVideos()
 {
 	FmvSlot* video;
@@ -619,6 +654,7 @@ void ShowVideo(MechS32 p_index)
 }
 
 // FUNCTION: MW2SHELL 0x10016d90
+// FUNCTION: MW2SHELLGBL 0x10002850
 void CloseVideo(MechS32 p_index)
 {
 	if (p_index < 0 || p_index >= 0x20) {
@@ -641,6 +677,17 @@ void CloseVideo(MechS32 p_index)
 		MEM_free_lock(g_fmvSlots[p_index].m_shp);
 	}
 
+#ifdef MW2SHELL_VIDEO_CHAINS
+	if (g_fmvSlots[p_index].m_frameBuffer != NULL) {
+		HeapFree(g_primaryHeap, HEAP_NO_SERIALIZE, g_fmvSlots[p_index].m_frameBuffer);
+	}
+
+	g_fmvSlots[p_index].m_smack = NULL;
+	g_fmvSlots[p_index].m_sound = NULL;
+	g_fmvSlots[p_index].m_shp = NULL;
+	g_fmvSlots[p_index].m_flags = 0;
+	g_fmvSlots[p_index].m_frameBuffer = NULL;
+#else
 	if (g_fmvSlots[p_index].m_frameBuffer != NULL) {
 		MEM_free_lock(g_fmvSlots[p_index].m_frameBuffer);
 	}
@@ -650,6 +697,7 @@ void CloseVideo(MechS32 p_index)
 	g_fmvSlots[p_index].m_shp = NULL;
 	ZeroMemory(&g_fmvSlots[p_index].m_flags, 4);
 	g_fmvSlots[p_index].m_frameBuffer = NULL;
+#endif
 }
 
 // FUNCTION: MW2SHELL 0x10016f45
@@ -678,25 +726,33 @@ void MoveVideo(MechS32 p_index, MechS32 p_left, MechS32 p_top)
 	}
 }
 
+// The slot's flag 0x40 as SmackOpen takes it.
+#ifdef MW2SHELL_GBL
+#define SMACK_SLOT_FLAGS(p_slot) (((p_slot)->m_flags & 0x40) << 3)
+#else
+#define SMACK_SLOT_FLAGS(p_slot) (((p_slot)->m_flags & 0x40) >> 1)
+#endif
+
 // Opens the video p_name in the slot. A video with sound that the audio subsystem can play gets
 // Smacker's sound (flag 0x2000). With flag 0x1000 the first frame goes straight to the screen, with
 // flag 2 to the back buffer, otherwise to a buffer of its own.
 // FUNCTION: MW2SHELL 0x1001703b
+// FUNCTION: MW2SHELLGBL 0x10002b03
 BOOL LoadVideoFile(FmvSlot* p_slot, const MechChar* p_name)
 {
 	undefined4 dataDrive;
 
 	dataDrive = g_videoOnDataDrive;
-	p_slot->m_smack = SmackOpen(GetPathToVideo(p_name), ((p_slot->m_flags & 0x40) >> 1) | 0xfe00, 0);
+	p_slot->m_smack = SmackOpen(GetPathToVideo(p_name), SMACK_SLOT_FLAGS(p_slot) | MW2SHELL_SMACK_TRACKS, 0);
 	if (!p_slot->m_smack) {
 		return FALSE;
 	}
 
-	if (g_audioSubsystem && SmackSoundInTrack(p_slot->m_smack, 0x200)) {
+	if (g_audioSubsystem && SmackSoundInTrack(p_slot->m_smack, MW2SHELL_SMACK_TRACK1)) {
 		SmackClose(p_slot->m_smack);
 		g_audioSubsystem->CloseDigitalDriver();
 		g_videoOnDataDrive = dataDrive;
-		p_slot->m_smack = SmackOpen(GetPathToVideo(p_name), ((p_slot->m_flags & 0x40) >> 1) | 0xfe00, 0);
+		p_slot->m_smack = SmackOpen(GetPathToVideo(p_name), SMACK_SLOT_FLAGS(p_slot) | MW2SHELL_SMACK_TRACKS, 0);
 		if (!p_slot->m_smack) {
 			return FALSE;
 		}
@@ -706,7 +762,7 @@ BOOL LoadVideoFile(FmvSlot* p_slot, const MechChar* p_name)
 	else {
 		SmackClose(p_slot->m_smack);
 		g_videoOnDataDrive = dataDrive;
-		p_slot->m_smack = SmackOpen(GetPathToVideo(p_name), (p_slot->m_flags & 0x40) >> 1, 0);
+		p_slot->m_smack = SmackOpen(GetPathToVideo(p_name), SMACK_SLOT_FLAGS(p_slot), 0);
 		if (!p_slot->m_smack) {
 			return FALSE;
 		}

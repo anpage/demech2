@@ -1183,6 +1183,7 @@ void UpdateAmmoMass()
 }
 
 // FUNCTION: MW2SHELL 0x10008bce
+// FUNCTION: MW2SHELLGBL 0x1003c661
 TextGlyph* DrawLocationMap(ScreenField* p_tab)
 {
 	// An empty test of the unused parameter: the original compiles it to a cmp with a zero-length je.
@@ -1193,7 +1194,7 @@ TextGlyph* DrawLocationMap(ScreenField* p_tab)
 	MoveVideo(
 		12,
 		g_locationMapLefts[g_variant.m_selectedLocation] + 0xd8,
-		g_locationMapTops[g_variant.m_selectedLocation] + 0x34
+		g_locationMapTops[g_variant.m_selectedLocation] + MW2SHELL_LOCATION_MAP_TOP
 	);
 	ShowVideo(12);
 	return NULL;
@@ -2285,10 +2286,21 @@ void SelectWeapon(ScreenField* p_tab)
 }
 
 // FUNCTION: MW2SHELL 0x1000af16
+// FUNCTION: MW2SHELLGBL 0x1003e931
 void SelectWeaponType(ScreenField* p_tab)
 {
 	if (p_tab) {
 	}
+
+#ifdef MW2SHELL_CHEAT_CALLSIGNS
+	// Weapon types 0x1e and 0x20 are on offer only with their cheat.
+	if (MECH_PTR_TO_S32(p_tab->m_data) == 0x1e && !g_unk0x1006f4c0) {
+		return;
+	}
+	if (MECH_PTR_TO_S32(p_tab->m_data) == 0x20 && !g_unk0x1006f4c4) {
+		return;
+	}
+#endif
 
 	if (MECH_PTR_TO_S32(p_tab->m_data) * 100 == g_variant.m_selectedWeapon) {
 		if (g_mouseState->GetDoubleClicked()) {
@@ -2301,12 +2313,19 @@ void SelectWeaponType(ScreenField* p_tab)
 }
 
 // FUNCTION: MW2SHELL 0x1000af87
+// FUNCTION: MW2SHELLGBL 0x1003e9e0
 void NextLocation(ScreenField* p_tab)
 {
 	if (p_tab) {
 	}
 
+#ifdef MW2SHELL_LOCATION_SOUND_CHECKED
+	if (g_locationSound) {
+		g_locationSound->Start();
+	}
+#else
 	g_locationSound->Start();
+#endif
 	g_variant.m_selectedLocation++;
 	if (g_variant.m_selectedLocation >= 8) {
 		g_variant.m_selectedLocation = 0;
@@ -2314,9 +2333,16 @@ void NextLocation(ScreenField* p_tab)
 }
 
 // FUNCTION: MW2SHELL 0x1000afc9
+// FUNCTION: MW2SHELLGBL 0x1003ea2f
 void SelectLocation(ScreenField* p_tab)
 {
+#ifdef MW2SHELL_LOCATION_SOUND_CHECKED
+	if (g_locationSound) {
+		g_locationSound->Start();
+	}
+#else
 	g_locationSound->Start();
+#endif
 	g_variant.m_selectedLocation = MECH_PTR_TO_S32(p_tab->m_data);
 }
 

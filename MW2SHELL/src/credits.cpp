@@ -22,7 +22,7 @@ void CreditsCallback(MechS32 p_active);
 // The lines of the credits: '<' marks a title, '>' a heading, '~' a title in
 // g_creditsTitleColors, and NULL a blank line.
 // GLOBAL: MW2SHELL 0x10071db0
-MechChar* g_creditLines[0x21f] = {
+MechChar* g_creditLines[MW2SHELL_CREDIT_LINES] = {
 	"<ACTIVISION presents",
 	NULL,
 	"<MECHWARRIOR 2",
@@ -620,6 +620,7 @@ void DrawCredits()
 
 // Scroll the credits, and restore the shell once dismissed by a key or mouse click.
 // FUNCTION: MW2SHELL 0x10046fa8
+// FUNCTION: MW2SHELLGBL 0x1000e678
 void CreditsCallback(MechS32 p_active)
 {
 	MechU32 index;
@@ -630,7 +631,7 @@ void CreditsCallback(MechS32 p_active)
 		g_videoDriver->RestoreBackground(0, 0x7d, 0x280, 0x14f);
 		top = g_creditsFirstLine * 0x14 + g_creditsScrollTop;
 		g_creditsScrollTop--;
-		for (index = g_creditsFirstLine; index < 0x21f && top < 0x1cc; index++) {
+		for (index = g_creditsFirstLine; index < MW2SHELL_CREDIT_LINES && top < 0x1cc; index++) {
 			if (top >= 0x69) {
 				if (g_creditLines[index] == NULL) {
 					// A blank line.

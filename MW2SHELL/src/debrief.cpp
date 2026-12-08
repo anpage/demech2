@@ -603,6 +603,7 @@ void ReadMissionResults(void* p_results)
 // letters and DBFS after a completed mission, DBFF otherwise; a pilot of the highest rank gets
 // the clan's own).
 // FUNCTION: MW2SHELL 0x10002207
+// FUNCTION: MW2SHELLGBL 0x10031e43
 void LayoutDebriefPages(
 	MissionResults* p_results,
 	MechChar* p_name,
@@ -613,8 +614,12 @@ void LayoutDebriefPages(
 	MechS32 p_height,
 	Collection* p_pages,
 	MechChar* p_scenario,
+#ifdef MW2SHELL_DEBRIEF_NO_CLAN_TEXT
+	MechChar* p_text
+#else
 	MechChar* p_text,
 	MechS32 p_campaign
+#endif
 )
 {
 	MechS32 i;
@@ -630,6 +635,7 @@ void LayoutDebriefPages(
 
 	switch (p_results->m_outcome) {
 	case 2:
+#ifndef MW2SHELL_DEBRIEF_NO_CLAN_TEXT
 		if (g_currentPilot->m_rank >= 8) {
 			switch (p_campaign) {
 			case 0:
@@ -640,6 +646,7 @@ void LayoutDebriefPages(
 				break;
 			}
 		}
+#endif
 		strcat(p_name, "DBFS");
 		break;
 	default:
@@ -654,6 +661,7 @@ void LayoutDebriefPages(
 // Returns the rank a trial earns: its successful primary objectives, when a clan pilot has
 // completed a trial without the options that make it easier (p_difficulty, g_difficultyConfig).
 // FUNCTION: MW2SHELL 0x100023bf
+// FUNCTION: MW2SHELLGBL 0x10031f55
 MechS32 GetTrialRank(MissionResults* p_results, DifficultyConfig* p_difficulty)
 {
 	MechS32 count;
@@ -664,9 +672,15 @@ MechS32 GetTrialRank(MissionResults* p_results, DifficultyConfig* p_difficulty)
 		p_results->m_outcome == 2 && p_difficulty->m_heatTracking == 1) {
 		count = 0;
 		for (i = 0; i < p_results->m_objectiveCount; i++) {
+#ifdef MW2SHELL_DEBRIEF_NO_CLAN_TEXT
+			if (p_results->m_objectives[i].m_status == 1) {
+				count++;
+			}
+#else
 			if (p_results->m_objectives[i].m_type == 1 && p_results->m_objectives[i].m_status == 1) {
 				count++;
 			}
+#endif
 		}
 
 		return count;
@@ -752,8 +766,12 @@ void DrawMissionDebrief(TMPackDataBase* p_database, MechS32 p_campaign, char** p
 			height,
 			g_debriefPages,
 			*p_scenario,
+#ifdef MW2SHELL_DEBRIEF_NO_CLAN_TEXT
+			g_debriefText
+#else
 			g_debriefText,
 			p_campaign
+#endif
 		);
 	}
 

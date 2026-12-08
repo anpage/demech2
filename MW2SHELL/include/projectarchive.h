@@ -31,7 +31,17 @@ private:
 extern char g_bwdTags[][4];
 extern MechS32 g_enemyStarDifficulty;
 
+#ifdef MW2SHELL_HANDOFF_MSG
+void PrjWriteStarTemplates(
+	MechS32 p_count,
+	StarMech* p_mechs,
+	MechS32 p_enemyCount,
+	StarMech* p_enemies,
+	MechS32 p_msg
+);
+#else
 void PrjWriteStarTemplates(MechS32 p_count, StarMech* p_mechs, MechS32 p_enemyCount, StarMech* p_enemies);
+#endif
 void PrjBuildPlayerStarTemplates(MechS32 p_clan, MechS32 p_rival);
 
 #endif // PROJECTARCHIVE_H

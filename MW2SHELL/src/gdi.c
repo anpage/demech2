@@ -349,6 +349,7 @@ MechS32 GdiBlitCentered(MechS32 p_left, MechS32 p_top, MechS32 p_right, MechS32 
 // Copies p_count colors into g_paletteColors from p_first and realizes the logical palette,
 // either all 256 entries or only those between the static colors.
 // FUNCTION: MW2SHELL 0x10031171
+// FUNCTION: MW2SHELLGBL 0x10042b1d
 MechS32 GdiRealizePalette(MechS32 p_first, MechS32 p_count, PaletteColor* p_palette, MechS32 p_allColors)
 {
 	MechS32 i;
@@ -392,8 +393,10 @@ MechS32 GdiRealizePalette(MechS32 p_first, MechS32 p_count, PaletteColor* p_pale
 		SetPaletteEntries(g_gdiPalette, 0, 0x100, g_gdiLogPalette.m_entries);
 	}
 
+#ifndef MW2SHELL_GDI_NO_SYSPAL_RESET
 	SetSystemPaletteUse(g_gdiWindowDc, SYSPAL_NOSTATIC);
 	SetSystemPaletteUse(g_gdiWindowDc, SYSPAL_STATIC);
+#endif
 	RealizePalette(g_gdiWindowDc);
 	return TRUE;
 }

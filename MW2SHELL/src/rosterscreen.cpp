@@ -151,14 +151,27 @@ TextGlyph* DrawRosterLabel(ScreenField* p_tab)
 
 // The mission list: the tab's data is the mission index. Missions the pilot hasn't reached stay blank.
 // FUNCTION: MW2SHELL 0x10014dfe
+// FUNCTION: MW2SHELLGBL 0x1004c7c8
 TextGlyph* DrawMissionListEntry(ScreenField* p_tab)
 {
+#ifdef MW2SHELL_CHEAT_CALLSIGNS
+	// The eighth cheat callsign lists every mission.
+	if (strcmp(g_currentPilot->m_baseCallsign, g_cheatCallsigns[7]) &&
+		(MECH_PTR_TO_S32(p_tab->m_data) >= g_currentPilot->m_mission || MECH_PTR_TO_S32(p_tab->m_data) >= 0x11 ||
+		 MECH_PTR_TO_S32(p_tab->m_data) >= 0x16)) {
+		return NULL;
+	}
+
+	sprintf(g_rosterFieldText, "~%s", g_campaignMissions[g_rosterCampaign][MECH_PTR_TO_S32(p_tab->m_data)].m_title);
+	return g_textFont->AddText(p_tab->m_left + p_tab->m_width / 2, p_tab->m_top, g_rosterFieldText, NULL);
+#else
 	if (MECH_PTR_TO_S32(p_tab->m_data) >= g_currentPilot->m_mission) {
 		return NULL;
 	}
 
 	sprintf(g_rosterFieldText, "~%s", g_campaignMissions[g_rosterCampaign][MECH_PTR_TO_S32(p_tab->m_data)].m_title);
 	return g_textFont->AddText(p_tab->m_left + p_tab->m_width / 2, p_tab->m_top, g_rosterFieldText, NULL);
+#endif
 }
 
 // The pilot record callbacks below open with a test of p_tab that does nothing.

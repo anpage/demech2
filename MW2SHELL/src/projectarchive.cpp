@@ -461,7 +461,11 @@ void PrjBuildMechVariantTemplate(char* p_mech, char* p_variant, MechS32 p_index,
 }
 
 // FUNCTION: MW2SHELL 0x1002ea62
+#ifdef MW2SHELL_HANDOFF_MSG
+void PrjWriteStarTemplates(MechS32 p_count, StarMech* p_mechs, MechS32 p_enemyCount, StarMech* p_enemies, MechS32)
+#else
 void PrjWriteStarTemplates(MechS32 p_count, StarMech* p_mechs, MechS32 p_enemyCount, StarMech* p_enemies)
+#endif
 {
 	FILE* file;
 	MechS32 i;
@@ -505,6 +509,7 @@ void PrjWriteStarTemplates(MechS32 p_count, StarMech* p_mechs, MechS32 p_enemyCo
 }
 
 // FUNCTION: MW2SHELL 0x1002ec0e
+// FUNCTION: MW2SHELLGBL 0x10008416
 void PrjBuildPlayerStarTemplates(MechS32 p_clan, MechS32 p_rival)
 {
 	MechS32 size;

@@ -111,6 +111,12 @@ MechS32 g_runSim = 1;
 // GLOBAL: MW2SHELLGBL 0x1006b80c
 MechU32 g_movieOpenFlags = 0;
 
+#ifdef MW2SHELL_VIDEO_CHAINS
+// Set when the player ended a full-screen video; the video chains read it.
+// GLOBAL: MW2SHELLGBL 0x1006b810
+MechS32 g_unk0x1006b810 = 0;
+#endif
+
 // GLOBAL: MW2SHELL 0x1007124c
 // GLOBAL: MW2SHELLGBL 0x1006b814
 MechU8 g_drawFmv = 0;
@@ -206,9 +212,13 @@ MechS32 g_newPilotRegistered = 0;
 PaletteColor g_savedScreenPalette[0x100] = {0};
 
 // The sound settings (MW2SND.CFG).
-// GLOBAL: MW2SHELL 0x10071678
+#ifdef MW2SHELL_SOUND_CONFIG_UNK0X3C
 // GLOBAL: MW2SHELLGBL 0x1006bc48
+SoundConfig g_soundConfig = {0x10000, 0x10000, 0x10000, 0x10000, 0xf, 1, 1, 1, 1, 1, 8, {0}, 1};
+#else
+// GLOBAL: MW2SHELL 0x10071678
 SoundConfig g_soundConfig = {0x10000, 0x10000, 0x10000, 0x10000, 0xf, 1, 1, 1, 1, 1, 8, {0}};
+#endif
 
 // The difficulty settings (MW2DIF.CFG).
 // GLOBAL: MW2SHELL 0x100716b8

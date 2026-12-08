@@ -241,10 +241,18 @@ void DdrawDestroySurfaces()
 	}
 }
 
+// The flag that says a surface description's ddsCaps is set.
+#ifdef MW2SHELL_SURFACE_CAPS_UNFLAGGED
+#define SURFACE_CAPS_FLAG 0
+#else
+#define SURFACE_CAPS_FLAG DDSD_CAPS
+#endif
+
 // Creates the primary surface and g_ddrawBuffer: the 320x200 mode flips through two back
 // buffers, the flipping modes (0 and 1) through one, and the blitting modes (2 and 3) draw into
 // an offscreen surface.
 // FUNCTION: MW2SHELL 0x10011630
+// FUNCTION: MW2SHELLGBL 0x100482e0
 MechS32 DdrawCreateSurfaces(MechS32 p_width, MechS32 p_height)
 {
 	MechS32 flip = FALSE;
@@ -255,7 +263,7 @@ MechS32 DdrawCreateSurfaces(MechS32 p_width, MechS32 p_height)
 		}
 
 		g_ddrawPrimaryDesc.dwSize = sizeof(DDSURFACEDESC);
-		g_ddrawPrimaryDesc.dwFlags = DDSD_CAPS | DDSD_BACKBUFFERCOUNT;
+		g_ddrawPrimaryDesc.dwFlags = SURFACE_CAPS_FLAG | DDSD_BACKBUFFERCOUNT;
 		g_ddrawPrimaryDesc.ddsCaps.dwCaps = DDSCAPS_PRIMARYSURFACE | DDSCAPS_FLIP | DDSCAPS_COMPLEX;
 		g_ddrawPrimaryDesc.dwBackBufferCount = 2;
 		g_ddrawResult = IDirectDraw_CreateSurface(g_ddraw, &g_ddrawPrimaryDesc, &g_ddrawPrimary, NULL);
@@ -285,7 +293,7 @@ MechS32 DdrawCreateSurfaces(MechS32 p_width, MechS32 p_height)
 		}
 
 		g_ddrawPrimaryDesc.dwSize = sizeof(DDSURFACEDESC);
-		g_ddrawPrimaryDesc.dwFlags = DDSD_CAPS;
+		g_ddrawPrimaryDesc.dwFlags = SURFACE_CAPS_FLAG;
 		g_ddrawPrimaryDesc.ddsCaps.dwCaps = DDSCAPS_PRIMARYSURFACE | DDSCAPS_VIDEOMEMORY;
 		if (flip) {
 			g_ddrawPrimaryDesc.dwFlags |= DDSD_BACKBUFFERCOUNT;
@@ -325,7 +333,7 @@ MechS32 DdrawCreateSurfaces(MechS32 p_width, MechS32 p_height)
 		}
 		else {
 			g_ddrawBufferDesc.dwSize = sizeof(DDSURFACEDESC);
-			g_ddrawBufferDesc.dwFlags = DDSD_CAPS | DDSD_HEIGHT | DDSD_WIDTH;
+			g_ddrawBufferDesc.dwFlags = SURFACE_CAPS_FLAG | DDSD_HEIGHT | DDSD_WIDTH;
 			g_ddrawBufferDesc.ddsCaps.dwCaps = DDSCAPS_OFFSCREENPLAIN;
 			g_ddrawBufferDesc.dwWidth = p_width;
 			g_ddrawBufferDesc.dwHeight = p_height;
@@ -347,6 +355,7 @@ MechS32 DdrawCreateSurfaces(MechS32 p_width, MechS32 p_height)
 }
 
 // FUNCTION: MW2SHELL 0x10011a15
+// FUNCTION: MW2SHELLGBL 0x100486c5
 MechS32 DdrawInit(WINDOW* p_buffer, MechS32 p_width, MechS32 p_height)
 {
 	LPPALETTEENTRY entries;

@@ -169,6 +169,7 @@ MechS32 RefillTokens(TokenStream* p_stream)
 // p_value. Line ends are skipped unless p_key is one. A mismatch leaves the token in place, still
 // copied, and returns c_tokenMismatch.
 // FUNCTION: MW2SHELL 0x1003972c
+// FUNCTION: MW2SHELLGBL 0x1004adfc
 MechS32 TakeToken(TokenStream* p_stream, MechChar* p_key, MechChar* p_value)
 {
 	if (RefillTokens(p_stream) == c_tokenEndOfFile) {
@@ -183,8 +184,13 @@ MechS32 TakeToken(TokenStream* p_stream, MechChar* p_key, MechChar* p_value)
 		return c_tokenOk;
 	}
 
+#ifdef MW2SHELL_TOKEN_STRCMP
+	if (strcmp(p_key, "\n")) {
+		while (!strcmp("\n", p_stream->m_tokens[p_stream->m_index])) {
+#else
 	if (memcmp(p_key, "\n", 2)) {
 		while (!memcmp("\n", p_stream->m_tokens[p_stream->m_index], 2)) {
+#endif
 			free(p_stream->m_tokens[p_stream->m_index]);
 			p_stream->m_tokens[p_stream->m_index] = NULL;
 			p_stream->m_index++;
