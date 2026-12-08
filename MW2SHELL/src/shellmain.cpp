@@ -335,7 +335,11 @@ extern "C" LRESULT CALLBACK ShellWindowProc(HWND p_hWnd, UINT p_msg, WPARAM p_wP
 		DrawPilotRoster(g_mw2Database, g_selectedCampaign, &g_pilotChosen, &g_scenario);
 		break;
 	case c_msgArchive:
+#ifdef MW2SHELL_MISSION_SCREEN
+		DrawMissionScreen(g_mw2Database, &g_scenario, g_selectedCampaign, &g_pilotChosen, p_wParam);
+#else
 		DrawArchive(g_mw2Database, g_selectedCampaign, p_wParam);
+#endif
 		break;
 	case c_msgCadetTraining:
 		DrawCadetTraining(g_mw2Database, g_selectedCampaign, &g_scenario, p_wParam);

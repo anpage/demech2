@@ -73,7 +73,8 @@ typedef char MechChar;
 /* Videos: without the sound settings' last word only the introduction and the ending play
    (PlayFullscreenVideo); a video the player lets run to its end sets g_unk0x1006b810, and ending one
    shows the cursor again (FullscreenVideoCallback); a slot's frame buffer is the heap's, and its flags
-   are cleared by assignment (CloseVideo); a page's sound starts at volume 10 (Page::Restart) */
+   are cleared by assignment (CloseVideo); a page's sound starts at volume 10 (Page::Restart); a screen can wait for a
+   video to end (WaitForVideo) */
 #define MW2SHELL_VIDEO_CHAINS
 /* The handoff's command line ends in " -x" with the third cheat callsign, and the star files are written
    for the message the shell leaves with (WriteSimHandoff, WriteStarFiles, PrjWriteStarTemplates) */
@@ -85,11 +86,21 @@ typedef char MechChar;
    memcpy and memcmp take the length */
 #define MW2SHELL_JOYSTICK_NAME_STRINGS
 /* A page's typing sound is the screen's (g_pageSound), which the page only stops; the 1.1 shell's pages
-   load and delete their own. Its Page is 0x38 bytes */
+   load and delete their own. Its Page is 0x38 bytes, with a second constructor that nothing calls */
 #define MW2SHELL_PAGE_SHARED_SOUND
 /* An archive reader runs a topic's reader itself until it is done (OpenTopic), where the 1.1 shell's keeps
    it as its child for Run; and it doesn't poll the mouse while it loads an entry (Load) */
 #define MW2SHELL_ARCHIVE_TOPIC_RUN
+/* The archive screen (c_msgArchive) is the mission screen, which opens an archive reader on the mission's
+   text (archivereader.cpp); a reader shows its page arrows as videos 0x1b and 0x1f (PrevPage, NextPage) */
+#define MW2SHELL_MISSION_SCREEN
+/* The main menu plays the intro's four videos (aintro01 to aintro04) with its sounds, and the music again,
+   quieter, after them (DrawMainMenu, MainMenuCallback) */
+#define MW2SHELL_INTRO_VIDEOS
+/* The pilot roster plays agball02 before it first opens, has no exit button (its 14 buttons start at the
+   pilot slots), loops its sound, shows no quick tips, selects a pilot's star with the pilot, and lists the
+   missions past the 17th only to the eighth cheat callsign (DrawPilotRoster, PilotRosterCallback) */
+#define MW2SHELL_GBL_ROSTER
 /* The Inner Sphere chassis (24 to 28) are named "I.S. - " and the chassis name up to its first double
    space (LoadChassis, NextVariant, PreviousVariant), and the chassis video's last argument is 0x14 */
 #define MW2SHELL_IS_CHASSIS_NAMES
@@ -154,6 +165,12 @@ typedef char MechChar;
 #define MW2SHELL_DEBRIEF_NO_CLAN_TEXT
 /* The mech bay offers 29 chassis (g_chassisCount), where 31st Century Combat's offers 15 */
 #define MW2SHELL_CHASSIS_COUNT 29
+/* The chassis are Ghost Bear's Legacy's 32: the 1.1 shell's 18 in another order, some renamed, and the
+   Inner Sphere's and the expansion's own (g_mechChassis) */
+#define MW2SHELL_GBL_CHASSIS
+/* The ranks start at Cadet and end at Galaxy Commander (g_rankNames), where 31st Century Combat's start at
+   Mechwarrior and end at Khan */
+#define MW2SHELL_CADET_RANK
 /* VFX as released (unaligned fills and runs, word-wise character copies), where the 1.1 shell's is
    modified; the assembly gets it from cmake/editions.cmake */
 #define MW2_VFX_STOCK

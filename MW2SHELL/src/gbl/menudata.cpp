@@ -5,6 +5,9 @@
 #include "formation.h"
 #include "mainmenubutton.h"
 #include "menuscreen.h"
+#include "missionrecord.h"
+#include "shellvideo.h"
+#include "shellvideolist.h"
 #include "types.h"
 
 #include <windows.h>
@@ -15,39 +18,6 @@
 // The expansion kept the 31st Century Combat shell's tables it no longer shows (Wolf's ready
 // room, the Jade Falcon screens) and added its own: three variants of the clan hall, the mission
 // screen, the hall of honor and a record of videos for each mission.
-
-// A video a screen plays: its name and where, as PlayVideo takes them.
-// SIZE 0x10
-struct ShellVideo {
-	MechChar* m_name;  // 0x00
-	MechS32 m_x;       // 0x04
-	MechS32 m_y;       // 0x08
-	MechS32 m_unk0x0c; // 0x0c — a sound, -1 for none
-};
-
-// SIZE 0x08
-struct ShellVideoList {
-	MechS32 m_count;      // 0x00
-	ShellVideo* m_videos; // 0x04
-};
-
-#pragma pack(1)
-// SIZE 0x39
-// What the shell shows of each campaign mission, indexed like the campaign's CampaignMission
-// table: the briefing and debriefing videos, and lists of videos.
-struct MissionRecord {
-	MechChar* m_briefing;        // 0x00 — "bassbrf1"
-	MechChar* m_unk0x04;         // 0x04
-	MechChar* m_debriefing;      // 0x08 — "bassdbfs"
-	MechS32 m_unk0x0c;           // 0x0c — a sound, -1 for none
-	MechS32 m_unk0x10;           // 0x10 — a sound, -1 for none
-	undefined4 m_unk0x14;        // 0x14
-	undefined m_unk0x18;         // 0x18
-	undefined4 m_unk0x19;        // 0x19
-	undefined4 m_unk0x1d;        // 0x1d
-	ShellVideoList m_unk0x21[3]; // 0x21
-};
-#pragma pack()
 
 DECOMP_SIZE_ASSERT(ShellVideo, 0x10)
 DECOMP_SIZE_ASSERT(ShellVideoList, 0x08)

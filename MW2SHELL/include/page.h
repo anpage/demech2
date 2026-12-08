@@ -49,6 +49,9 @@ public:
 		MechS32 p_width,
 		MechS32 p_height
 	);
+#ifdef MW2SHELL_PAGE_SHARED_SOUND
+	Page(Collection* p_pages, MechS32 p_index);
+#endif
 	~Page();
 
 	MechS32 SkipSpaces(MechChar* p_text, MechS32* p_pos, MechS32 p_end);

@@ -176,18 +176,10 @@ MW2POWERVR g_numStrings  # uninitialized, and only gifsave.c's functions use it,
 MW2POWERVR g_dorcsGifTarget  # uninitialized, and only UpdateDorcs uses it, which the original doesn't have
 MW2POWERVR g_dorcsSavedTarget  # uninitialized, and only UpdateDorcs uses it, which the original doesn't have
 MW2POWERVR g_dorcsState  # uninitialized, and only UpdateDorcs and ShowDorcs use it, which the original doesn't have
-MW2SHELLGBL g_archiveReader  # not yet checked
-MW2SHELLGBL g_archiveReturnMessage  # not yet checked
-MW2SHELLGBL g_archiveSound  # not yet checked
 MW2SHELLGBL g_bwdDifficultySettings  # not yet checked
 MW2SHELLGBL g_enemyStarDifficulty  # not yet checked
 MW2SHELLGBL g_clanBitmapNames  # not yet checked
 MW2SHELLGBL g_creditLines  # not yet checked
-MW2SHELLGBL g_mainMenu  # not yet checked
-MW2SHELLGBL g_mainMenuMusic  # not yet checked
-MW2SHELLGBL g_mainMenuIntro  # not yet checked
-MW2SHELLGBL g_mainMenuMusicStarted  # not yet checked
-MW2SHELLGBL g_mainMenuLogoVideo  # not yet checked
 MW2SHELLGBL g_briefingVideos  # not yet checked
 MW2SHELLGBL g_briefingScenarios  # not yet checked
 MW2SHELLGBL g_clanVideos  # not yet checked
@@ -221,7 +213,6 @@ MW2SHELLGBL g_cursorShape  # not yet checked
 MW2SHELLGBL g_unk0x1007121c  # not yet checked
 MW2SHELLGBL g_unk0x10071220  # not yet checked
 MW2SHELLGBL g_unk0x1007123c  # not yet checked
-MW2SHELLGBL g_rankNames  # not yet checked
 MW2SHELLGBL g_clanNames  # not yet checked
 MW2SHELLGBL g_trialsSongs  # not yet checked
 MW2SHELLGBL g_wolfSongs  # not yet checked
@@ -249,7 +240,6 @@ MW2SHELLGBL g_starMassLine  # not yet checked
 MW2SHELLGBL g_starTipShown  # not yet checked
 MW2SHELLGBL g_engines  # not yet checked
 MW2SHELLGBL g_weapons  # not yet checked
-MW2SHELLGBL g_mechChassis  # not yet checked
 MW2SHELLGBL g_wolfChassisVideo  # not yet checked
 MW2SHELLGBL g_jadeFalconChassisVideo  # not yet checked
 MW2SHELLGBL g_trialChassisVideo  # not yet checked
@@ -281,15 +271,10 @@ MW2SHELLGBL g_ddrawVideoMemoryRefreshMode  # not yet checked
 MW2SHELLGBL g_ddrawSystemMemoryRefreshMode  # not yet checked
 MW2SHELLGBL g_pilotRecordFields  # not yet checked
 MW2SHELLGBL g_missionListFields  # not yet checked
-MW2SHELLGBL g_jadeFalconTipsShown  # not yet checked
-MW2SHELLGBL g_wolfTipsShown  # not yet checked
 MW2SHELLGBL g_archiveLine  # not yet checked
 MW2SHELLGBL g_archiveText  # not yet checked
 MW2SHELLGBL g_archiveTitle  # not yet checked
-MW2SHELLGBL g_nextPageLinkButton  # not yet checked
 MW2SHELLGBL g_archiveTopicName  # not yet checked
-MW2SHELLGBL g_prevPageLinkButton  # not yet checked
-MW2SHELLGBL g_expandedText  # not yet checked
 MW2SHELLGBL g_briefingLine  # not yet checked
 MW2SHELLGBL g_briefingRival  # not yet checked
 MW2SHELLGBL g_briefingMission  # not yet checked
@@ -315,4 +300,3 @@ MW2SHELLGBL g_variantSound  # not yet checked
 MW2SHELLGBL g_mechBayMessage  # not yet checked
 MW2SHELLGBL g_textColors  # not yet checked
 MW2SHELLGBL g_hallOfHonorText  # not yet checked
-MW2SHELLGBL g_rosterMenu  # not yet checked

@@ -85,6 +85,12 @@ private:
 #pragma pack()
 
 // The functions and globals of archivereader.cpp that other units use.
+#ifdef MW2SHELL_MISSION_SCREEN
+extern MechS32 g_missionScreenIndex;
+
+void DrawMissionScreen(TMPackDataBase*, MechChar**, MechS32, MechU8*, WPARAM);
+#else
 void DrawArchive(TMPackDataBase* p_database, MechS32 p_campaign, WPARAM p_wParam);
+#endif
 
 #endif // ARCHIVEREADER_H

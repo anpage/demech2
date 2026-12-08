@@ -932,6 +932,20 @@ MechS32 GetVideoFrame(MechS32 p_index)
 	}
 }
 
+#ifdef MW2SHELL_VIDEO_CHAINS
+// Plays video p_index to its end, drawing the shell meanwhile.
+// FUNCTION: MW2SHELLGBL 0x10003160
+void WaitForVideo(MechS32 p_index)
+{
+	SetVideoFlags(p_index, 8, 0);
+	do {
+		UpdateVideos();
+		g_mouseState->ReadMouseState();
+		g_videoDriver->DrawShell();
+	} while (IsVideoPlaying(p_index));
+}
+#endif
+
 // FUNCTION: MW2SHELL 0x10017698
 // FUNCTION: MW2SHELLGBL 0x100031af
 void SetVideoFrame(MechS32 p_index, MechS32 p_frame)

@@ -14,6 +14,9 @@
 #include "mechvariant.h"
 #include "menudata.h"
 #include "menuscreen.h"
+#ifdef MW2SHELL_VIDEO_CHAINS
+#include "missionrecord.h"
+#endif
 #include "mousestate.h"
 #include "options.h"
 #include "page.h"
@@ -22,6 +25,9 @@
 #include "refreshmode.h"
 #include "shellglobals.h"
 #include "shellmain.h"
+#ifdef MW2SHELL_VIDEO_CHAINS
+#include "soundconfig.h"
+#endif
 #include "stringutil.h"
 #include "textpages.h"
 #include "tmpackdatabase.h"
@@ -96,6 +102,16 @@ Collection* g_debriefPages = NULL;
 // The aftermath reader, while it is open.
 // GLOBAL: MW2SHELL 0x1005b04c
 ArchiveReader* g_aftermathReader = NULL;
+
+#ifdef MW2SHELL_VIDEO_CHAINS
+// The video of the mission's second or third list playing, -1 before the first.
+// GLOBAL: MW2SHELLGBL 0x1006df00
+MechS32 g_debriefVideoIndex = -1;
+
+// The mission the debriefing is of, an index into g_missionRecords.
+// GLOBAL: MW2SHELLGBL 0x1009cd14
+MechS32 g_debriefMission;
+#endif
 
 // The debriefing's text buffers.
 // GLOBAL: MW2SHELL 0x10076860
@@ -943,3 +959,110 @@ done:
 		UnregisterScreenFunction(MissionDebriefCallback);
 	}
 }
+
+#ifdef MW2SHELL_VIDEO_CHAINS
+// GBL's messages that 31st Century Combat doesn't have.
+enum {
+	c_msgDebriefVideos = 0x419,
+	c_msgAfterDebriefVideos = 0x41a
+};
+
+void DebriefVideosCallback(TMPackDataBase*, MechS32*, MechU8*, MechChar**, MechS32);
+void AfterDebriefVideosCallback(TMPackDataBase*, MechS32*, MechU8*, MechChar**, MechS32);
+
+// Plays the debriefed mission's second list of videos full screen, one after the other.
+// FUNCTION: MW2SHELLGBL 0x1003425f
+void StartDebriefVideos()
+{
+	if (g_debriefVideoIndex == -1) {
+		g_unk0x1006b810 = 0;
+	}
+	RegisterScreenFunction(DebriefVideosCallback);
+}
+
+// Starts the list's next video once the last is over; when the list is done or the player ended a
+// video, goes back to the debriefing. With the sound config's m_unk0x3c clear, only the "mraid"
+// and "mend" videos play.
+// FUNCTION: MW2SHELLGBL 0x10034293
+void DebriefVideosCallback(TMPackDataBase*, MechS32*, MechU8*, MechChar**, MechS32 p_msg)
+{
+	MechS32 count;
+
+	if (p_msg != c_msgScreenFrame) {
+		goto done;
+	}
+
+	count = g_missionRecords[g_debriefMission].m_videos[1].m_count;
+	if (!IsVideoPlaying(0) && ++g_debriefVideoIndex < count && !g_unk0x1006b810 &&
+		(g_soundConfig.m_unk0x3c ||
+		 !strcmp(g_missionRecords[g_debriefMission].m_videos[1].m_videos[g_debriefVideoIndex].m_name, "mraid") ||
+		 !strcmp(g_missionRecords[g_debriefMission].m_videos[1].m_videos[g_debriefVideoIndex].m_name, "mend"))) {
+		g_audioSubsystem->StopMidiSequence();
+		PlayFullscreenVideo(
+			g_missionRecords[g_debriefMission].m_videos[1].m_videos[g_debriefVideoIndex].m_name,
+			c_msgDebriefVideos,
+			c_msgDebrief
+		);
+	}
+	else {
+		p_msg = c_msgDebrief;
+	}
+
+done:
+	if (p_msg != c_msgScreenFrame) {
+		g_unk0x1006b810 = 0;
+		CloseVideo(0);
+		g_audioSubsystem->StopMidiSequence();
+		g_debriefVideoIndex = -1;
+		UnregisterScreenFunction(DebriefVideosCallback);
+		PostMessage(g_gameWindow, p_msg, c_msgDebriefVideos, 0);
+	}
+}
+
+// Plays the debriefed mission's third list of videos full screen, one after the other.
+// FUNCTION: MW2SHELLGBL 0x10034425
+void StartAfterDebriefVideos()
+{
+	RegisterScreenFunction(AfterDebriefVideosCallback);
+	if (g_debriefVideoIndex == -1) {
+		g_unk0x1006b810 = 0;
+	}
+}
+
+// As DebriefVideosCallback, then goes on to the clan hall.
+// FUNCTION: MW2SHELLGBL 0x10034459
+void AfterDebriefVideosCallback(TMPackDataBase*, MechS32*, MechU8*, MechChar**, MechS32 p_msg)
+{
+	MechS32 count;
+
+	if (p_msg != c_msgScreenFrame) {
+		goto done;
+	}
+
+	count = g_missionRecords[g_debriefMission].m_videos[2].m_count;
+	if (!IsVideoPlaying(0) && ++g_debriefVideoIndex < count && !g_unk0x1006b810 &&
+		(g_soundConfig.m_unk0x3c ||
+		 !strcmp(g_missionRecords[g_debriefMission].m_videos[2].m_videos[g_debriefVideoIndex].m_name, "mraid") ||
+		 !strcmp(g_missionRecords[g_debriefMission].m_videos[2].m_videos[g_debriefVideoIndex].m_name, "mend"))) {
+		g_audioSubsystem->StopMidiSequence();
+		PlayFullscreenVideo(
+			g_missionRecords[g_debriefMission].m_videos[2].m_videos[g_debriefVideoIndex].m_name,
+			c_msgAfterDebriefVideos,
+			c_msgDebrief
+		);
+	}
+	else {
+		p_msg = c_msgClanHall;
+	}
+
+done:
+	if (p_msg != c_msgScreenFrame) {
+		g_unk0x1006b810 = 0;
+		CloseVideo(0);
+		g_audioSubsystem->StopMidiSequence();
+		g_debriefVideoIndex = -1;
+		UnregisterScreenFunction(AfterDebriefVideosCallback);
+		PostMessage(g_gameWindow, p_msg, c_msgAfterDebriefVideos, 0);
+	}
+}
+#endif

@@ -135,6 +135,16 @@ Page::Page(
 	m_glyphs = glyphs;
 }
 
+#ifdef MW2SHELL_PAGE_SHARED_SOUND
+// FUNCTION: MW2SHELLGBL 0x1002af38
+Page::Page(Collection* p_pages, MechS32 p_index)
+{
+	m_sample = g_pageSound;
+	m_banner = NULL;
+	m_unk0x34 = (undefined4) CollectionGet(p_pages, p_index);
+}
+#endif
+
 // Returns the number of spaces skipped.
 // FUNCTION: MW2SHELL 0x10044a44
 // FUNCTION: MW2SHELLGBL 0x1002af7e

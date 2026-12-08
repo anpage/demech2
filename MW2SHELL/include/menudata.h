@@ -33,6 +33,7 @@ extern MenuScreen g_briefingScreens[2];
 extern MenuScreen g_situationScreens[2];
 extern MenuScreen g_cadetTrainingScreens[1];
 extern MenuScreen g_mechBayScreens[3];
+extern MenuScreen g_hallOfHonorScreens[2];
 #else
 extern MenuScreen g_clanHallScreens[3];
 extern MenuScreen g_rosterScreens[3];

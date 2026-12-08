@@ -30,10 +30,12 @@ MechU8 g_textPageColors[0x100];
 // The text with its escapes expanded: \\Q the quote, \\R0 to \\R2 the pilot's rank and the next
 // two, \\H the pilot's honor. The original also writes the unexpanded text to tmp.out.
 // GLOBAL: MW2SHELL 0x1008d658
+// GLOBAL: MW2SHELLGBL 0x1008f488
 MechChar g_expandedText[0x2000];
 
 // Expands the escapes of p_text into g_expandedText and returns a copy of the result.
 // FUNCTION: MW2SHELL 0x1002dc60
+// FUNCTION: MW2SHELLGBL 0x100085f0
 MechChar* ExpandTextEscapes(MechChar* p_text, MechChar* p_quote)
 {
 	MechS32 i;

@@ -353,6 +353,44 @@ MechS32 g_locationMapTops[8] = {171, 206, 206, 206, 204, 204, 310, 310};
 // GLOBAL: MW2SHELLGBL 0x10071148
 AudioSample* g_locationSound = NULL;
 
+#ifdef MW2SHELL_GBL_CHASSIS
+// GLOBAL: MW2SHELLGBL 0x10074af0
+MechChassis g_mechChassis[] = {
+	{"fm", "frm", "firemoth", "Firemoth           ", 20, 87},
+	{"vx", "vxn", "vixen", "Incubus             ", 30, 102},
+	{"kf", "ktf", "kitfox", "Kit Fox              ", 30, 91},
+	{"pg", "prg", "peregrin", "Horned Owl     ", 35, 103},
+	{"jn", "jnr", "jenner", "Jenner IIC          ", 35, 90},
+	{"pt", "ptm", "phantom", "Phantom           ", 40, 104},
+	{"nv", "nva", "nova", "Nova                 ", 50, 94},
+	{"sc", "stm", "strmcrow", "Stormcrow       ", 55, 96},
+	{"md", "mdg", "maddog", "Mad Dog          ", 60, 92},
+	{"hb", "hlb", "hellbrgr", "Hellbringer        ", 65, 89},
+	{"lb", "lbk", "lineback", "LineBacker        ", 65, 105},
+	{"rf", "rfl", "rifleman", "Rifleman IIC      ", 65, 95},
+	{"gr", "grz", "grizzly", "Grizzly              ", 70, 106},
+	{"su", "smn", "summoner", "Summoner       ", 70, 97},
+	{"tw", "tbr", "timbrwlf", "Timber Wolf    ", 75, 98},
+	{"gg", "grg", "gargoyle", "Gargoyle          ", 80, 88},
+	{"ng", "nga", "naga", "Naga                 ", 80, 107},
+	{"wh", "whm", "warhammr", "Warhammer    ", 80, 99},
+	{"mr", "mrd", "marauder", "Marauder IIC    ", 85, 93},
+	{"wk", "whk", "warhawk", "Warhawk         ", 85, 100},
+	{"ex", "exe", "executnr", "Executioner       ", 95, 108},
+	{"dw", "drw", "direwolf", "Dire Wolf         ", 100, 85},
+	{"kd", "kdk", "kodiak", "Kodiak               ", 100, 109},
+	{"bh", "bhm", "behemoth", "Stone Rhino      ", 100, 110},
+	{"rv", "rvn", "raven", "Raven                ", 35, 111},
+	{"hc", "hat", "hatamoto", "Hatamoto-Chi      ", 80, 112},
+	{"vt", "vct", "victor", "Victor               ", 80, 113},
+	{"an", "ani", "anihilat", "Anihilator           ", 100, 114},
+	{"at", "atl", "atlas", "Atlas                   ", 100, 115},
+	{"el", "ele", "elementl", "Elemental", 100, 86},
+	{"tr", "tar", "tarantul", "Tarantula", 100, -1},
+	{"bm", "btm", "bttlmstr", "Battle Master IIC", 100, 101},
+	{NULL, NULL, NULL, NULL, 0, 0},
+};
+#else
 // GLOBAL: MW2SHELL 0x10061560
 MechChassis g_mechChassis[] = {
 	{"ds", "frm", "firemoth", "Firemoth", 20, 85},
@@ -375,6 +413,7 @@ MechChassis g_mechChassis[] = {
 	{"bm", "btm", "btllmstr", "Battle Master IIC", 100, 99},
 	{NULL, NULL, NULL, NULL, 0, 0},
 };
+#endif
 
 // The chassis on offer: 15, and up to 18 in a trial (GetChassisCount); 29 in Ghost Bear's Legacy.
 // GLOBAL: MW2SHELL 0x10061728

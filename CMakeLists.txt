@@ -309,6 +309,7 @@ if (MSVC_FOR_DECOMP)
       MW2SHELL/src/buttonmenu.cpp
       MW2SHELL/src/dispdib.c
       MW2SHELL/src/debrief.cpp
+      MW2SHELL/src/gbl/honorroll.cpp
       MW2SHELL/src/debugout.c
       ${vfx3d}
       MW2SHELL/src/mechvariant.cpp
@@ -325,6 +326,7 @@ if (MSVC_FOR_DECOMP)
       MW2SHELL/src/hallofhonor.cpp
       MW2SHELL/src/refreshmode.c
       MW2SHELL/src/directdraw.c
+      MW2SHELL/src/gbl/developerroom.cpp
       MW2SHELL/src/tokenstream.c
       MW2SHELL/src/keyboardinput.cpp
       MW2SHELL/src/gbl/clanhall.cpp

@@ -127,7 +127,20 @@ MechChar g_dataDrivePath[4] = "A:\\";
 
 // The pilot roster clamps rank + 1 and rank + 2 to index 9: the NULL after Khan.
 // GLOBAL: MW2SHELL 0x10071258
+// GLOBAL: MW2SHELLGBL 0x1006b820
 MechChar* g_rankNames[10] = {
+#ifdef MW2SHELL_CADET_RANK
+	"Cadet",
+	"Mechwarrior",
+	"Star Commander",
+	"Nova Commander",
+	"Star Captain",
+	"Nova Captain",
+	"Star Colonel",
+	"Nova Colonel",
+	"Galaxy Commander",
+	NULL,
+#else
 	"Mechwarrior",
 	"Star Commander",
 	"Nova Commander",
@@ -138,6 +151,7 @@ MechChar* g_rankNames[10] = {
 	"Galaxy Commander",
 	"Khan",
 	NULL,
+#endif
 };
 
 // GLOBAL: MW2SHELL 0x10071280

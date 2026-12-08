@@ -26,7 +26,7 @@ public:
 	friend class MidiSequence;
 	friend class VideoSound;
 
-private:
+	// Public: GBL's main menu reads m_digitalDriver directly.
 	MechU8 m_milesStarted;               // 0x00
 	HMDIDRIVER m_midiDriver;             // 0x01
 	HDIGDRIVER m_digitalDriver;          // 0x05
