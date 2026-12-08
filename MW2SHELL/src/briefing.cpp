@@ -29,6 +29,7 @@
 // The briefing's p_quote for LoadTextPages: empty, so the quote escapes in a briefing's text
 // expand to nothing. That is its only use, and it gives no name.
 // GLOBAL: MW2SHELL 0x10071cd8
+// GLOBAL: MW2SHELLGBL 0x10067e7c
 MechChar g_unk0x10071cd8[0x04] = "";
 
 // GLOBAL: MW2SHELL 0x10071cdc
@@ -54,6 +55,7 @@ void BriefingCallback(TMPackDataBase*, MechS32* p_campaign, MechU8*, MechChar**,
 // with '_', plus "BRF1") out on pages under the menu. A campaign's last mission briefs from
 // KTWOBRF1/KTJFBRF1 once the pilot's rank is high enough.
 // FUNCTION: MW2SHELL 0x10046200
+// FUNCTION: MW2SHELLGBL 0x10024180
 void DrawBriefing(TMPackDataBase* p_database, char* p_scenario, MechS32 p_campaign)
 {
 	MechS32 left;
@@ -85,7 +87,7 @@ void DrawBriefing(TMPackDataBase* p_database, char* p_scenario, MechS32 p_campai
 		break;
 	}
 
-	if (g_currentPilot->m_mission == 15 && g_currentPilot->m_rank >= 6) {
+	if (g_currentPilot->m_mission == MW2SHELL_LAST_MISSION && g_currentPilot->m_rank >= 6) {
 		switch (p_campaign) {
 		case 0:
 			strcpy(name, "KTWOBRF1");

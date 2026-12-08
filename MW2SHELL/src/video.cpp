@@ -125,8 +125,8 @@ void FullscreenVideoCallback(TMPackDataBase*, MechS32*, MechU8*, char**, MechS32
 		PostMessage(g_gameWindow, msg, g_fullscreenVideoWParam, 0);
 		g_fullscreenVideoMsg = g_fullscreenVideoWParam = c_msgScreenFrame;
 #ifdef MW2SHELL_VIDEO_CHAINS
-		if (g_cursorHidden) {
-			g_cursorHidden = FALSE;
+		if (g_showCursorAfterVideo) {
+			g_showCursorAfterVideo = FALSE;
 			ShowCursor(TRUE);
 		}
 #endif
@@ -931,6 +931,20 @@ MechS32 GetVideoFrame(MechS32 p_index)
 		return 0;
 	}
 }
+
+#ifdef MW2SHELL_VIDEO_CHAINS
+// Plays video p_index to its end, drawing the shell meanwhile.
+// FUNCTION: MW2SHELLGBL 0x10003160
+void WaitForVideo(MechS32 p_index)
+{
+	SetVideoFlags(p_index, 8, 0);
+	do {
+		UpdateVideos();
+		g_mouseState->ReadMouseState();
+		g_videoDriver->DrawShell();
+	} while (IsVideoPlaying(p_index));
+}
+#endif
 
 // FUNCTION: MW2SHELL 0x10017698
 // FUNCTION: MW2SHELLGBL 0x100031af

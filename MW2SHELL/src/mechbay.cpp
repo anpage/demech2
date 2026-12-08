@@ -267,6 +267,7 @@ MekVariant g_variant = {0};
 MekVariant g_previousVariant = {0};
 
 // GLOBAL: MW2SHELL 0x1005d590
+// GLOBAL: MW2SHELLGBL 0x100707c0
 EngineType g_engines[] = {
 	{10, 50, "Omni"},      {15, 50, "GM"},          {20, 50, "Pitban"},    {25, 50, "Omni"},
 	{30, 100, "Nissan"},   {35, 100, "VOX"},        {40, 100, "GM"},       {45, 100, "GM"},
@@ -291,6 +292,7 @@ EngineType g_engines[] = {
 };
 
 // GLOBAL: MW2SHELL 0x1005d950
+// GLOBAL: MW2SHELLGBL 0x10070b80
 Weapon g_weapons[] = {
 	{6, -1, -1, 7, 14, 1000, 500, 4, 6, "LRM 20"},
 	{5, -1, -1, 7, 14, 1000, 350, 2, 8, "LRM 15"},
@@ -312,7 +314,11 @@ Weapon g_weapons[] = {
 	{1, 5, -1, 7, 14, 600, 700, 3, 20, "Ultra AC/5"},
 	{3, 10, -1, 6, 12, 500, 1000, 4, 10, "Ultra AC/10"},
 	{7, 20, -1, 4, 8, 400, 1200, 8, 5, "Ultra AC/20"},
+#ifdef MW2SHELL_GBL_WEAPONS
+	{3, 2, -1, 2, 4, 10, 50, 1, 0, "Flamer"},
+#else
 	{3, 2, -1, 1, 2, 3, 50, 1, 0, "Flamer"},
+#endif
 	{15, 15, -1, 7, 14, 746, 600, 2, 0, "ER PPC"},
 	{12, 10, -1, 8, 15, 1019, 400, 1, 0, "ER Laser (Large)"},
 	{5, 7, -1, 5, 10, 510, 100, 1, 0, "ER Laser (Medium)"},
@@ -320,9 +326,19 @@ Weapon g_weapons[] = {
 	{10, 10, -1, 6, 14, 815, 600, 2, 0, "Pulse Laser (Large)"},
 	{4, 7, -1, 4, 8, 408, 200, 1, 0, "Pulse Laser (Medium)"},
 	{2, 3, -1, 2, 4, 204, 100, 1, 0, "Pulse Laser (Small)"},
+#ifdef MW2SHELL_GBL_WEAPONS
+	{0, 0, -1, 4, 8, 450, 200, 1, 6, "NARC"},
+	{1, 2, -1, -1, -1, -1, 50, 1, 20, "AMS"},
+	{0, 0, -1, -1, -1, -1, 2000, 5, 1, "Nuke"},
+	{2, -2, -1, 3, 6, 497, 50, 1, 50, "Inferno SRM-2"},
+	{4, -2, -1, 4, 8, 497, 300, 2, 15, "Torpedo"},
+	{2, -2, -1, 4, 8, 497, 100, 1, 50, "Inferno SSRM-2"},
+	{10, -20, -1, -1, -1, 1000, 1200, 12, 5, "ARROW IV"},
+#else
 	{0, 0, -1, 4, 8, 12, 200, 1, 0, "Narc Missile Beacon"},
 	{1, 0, -1, -1, -1, -1, 50, 1, 0, "Anti-Missile System"},
 	{0, 0, -1, -1, -1, -1, 0, 1, 0, "Nuke"},
+#endif
 };
 
 // The field table of the component shown on the right, NULL for none.
@@ -353,6 +369,44 @@ MechS32 g_locationMapTops[8] = {171, 206, 206, 206, 204, 204, 310, 310};
 // GLOBAL: MW2SHELLGBL 0x10071148
 AudioSample* g_locationSound = NULL;
 
+#ifdef MW2SHELL_GBL_CHASSIS
+// GLOBAL: MW2SHELLGBL 0x10074af0
+MechChassis g_mechChassis[] = {
+	{"fm", "frm", "firemoth", "Firemoth           ", 20, 87},
+	{"vx", "vxn", "vixen", "Incubus             ", 30, 102},
+	{"kf", "ktf", "kitfox", "Kit Fox              ", 30, 91},
+	{"pg", "prg", "peregrin", "Horned Owl     ", 35, 103},
+	{"jn", "jnr", "jenner", "Jenner IIC          ", 35, 90},
+	{"pt", "ptm", "phantom", "Phantom           ", 40, 104},
+	{"nv", "nva", "nova", "Nova                 ", 50, 94},
+	{"sc", "stm", "strmcrow", "Stormcrow       ", 55, 96},
+	{"md", "mdg", "maddog", "Mad Dog          ", 60, 92},
+	{"hb", "hlb", "hellbrgr", "Hellbringer        ", 65, 89},
+	{"lb", "lbk", "lineback", "LineBacker        ", 65, 105},
+	{"rf", "rfl", "rifleman", "Rifleman IIC      ", 65, 95},
+	{"gr", "grz", "grizzly", "Grizzly              ", 70, 106},
+	{"su", "smn", "summoner", "Summoner       ", 70, 97},
+	{"tw", "tbr", "timbrwlf", "Timber Wolf    ", 75, 98},
+	{"gg", "grg", "gargoyle", "Gargoyle          ", 80, 88},
+	{"ng", "nga", "naga", "Naga                 ", 80, 107},
+	{"wh", "whm", "warhammr", "Warhammer    ", 80, 99},
+	{"mr", "mrd", "marauder", "Marauder IIC    ", 85, 93},
+	{"wk", "whk", "warhawk", "Warhawk         ", 85, 100},
+	{"ex", "exe", "executnr", "Executioner       ", 95, 108},
+	{"dw", "drw", "direwolf", "Dire Wolf         ", 100, 85},
+	{"kd", "kdk", "kodiak", "Kodiak               ", 100, 109},
+	{"bh", "bhm", "behemoth", "Stone Rhino      ", 100, 110},
+	{"rv", "rvn", "raven", "Raven                ", 35, 111},
+	{"hc", "hat", "hatamoto", "Hatamoto-Chi      ", 80, 112},
+	{"vt", "vct", "victor", "Victor               ", 80, 113},
+	{"an", "ani", "anihilat", "Anihilator           ", 100, 114},
+	{"at", "atl", "atlas", "Atlas                   ", 100, 115},
+	{"el", "ele", "elementl", "Elemental", 100, 86},
+	{"tr", "tar", "tarantul", "Tarantula", 100, -1},
+	{"bm", "btm", "bttlmstr", "Battle Master IIC", 100, 101},
+	{NULL, NULL, NULL, NULL, 0, 0},
+};
+#else
 // GLOBAL: MW2SHELL 0x10061560
 MechChassis g_mechChassis[] = {
 	{"ds", "frm", "firemoth", "Firemoth", 20, 85},
@@ -375,6 +429,7 @@ MechChassis g_mechChassis[] = {
 	{"bm", "btm", "btllmstr", "Battle Master IIC", 100, 99},
 	{NULL, NULL, NULL, NULL, 0, 0},
 };
+#endif
 
 // The chassis on offer: 15, and up to 18 in a trial (GetChassisCount); 29 in Ghost Bear's Legacy.
 // GLOBAL: MW2SHELL 0x10061728
@@ -383,16 +438,27 @@ MechS32 g_chassisCount = MW2SHELL_CHASSIS_COUNT;
 
 // The chassis video of each campaign's bay, with the chassis code.
 // GLOBAL: MW2SHELL 0x10061730
+// GLOBAL: MW2SHELLGBL 0x10074e10
 MechChar g_wolfChassisVideo[] = "awomp%s";
 
 // GLOBAL: MW2SHELL 0x10061738
+// GLOBAL: MW2SHELLGBL 0x10074e18
 MechChar g_jadeFalconChassisVideo[] = "ajfmp%s";
 
+// Ghost Bear's Legacy's bay, the only one it has, takes its chassis videos from the third.
+#ifdef MW2SHELL_GBL_MECH_BAY
+// GLOBAL: MW2SHELLGBL 0x10074e20
+MechChar g_trialChassisVideo[] = "ashmp%s";
+
+// GLOBAL: MW2SHELLGBL 0x10074e28
+MechChar* g_chassisVideoFormat = g_trialChassisVideo;
+#else
 // GLOBAL: MW2SHELL 0x10061740
 MechChar g_trialChassisVideo[] = "aiamp%s";
 
 // GLOBAL: MW2SHELL 0x10061748
 MechChar* g_chassisVideoFormat = g_wolfChassisVideo;
+#endif
 
 // GLOBAL: MW2SHELL 0x1006176c
 // GLOBAL: MW2SHELLGBL 0x10074e4c
@@ -404,27 +470,50 @@ AudioSample* g_chassisNameSound = NULL;
 
 // Set by the star screen when it opens the bay to change one of the star's mechs.
 // GLOBAL: MW2SHELL 0x10061774
+// GLOBAL: MW2SHELLGBL 0x10074e54
 MechS32 g_pickStarMech = 0;
 
 // GLOBAL: MW2SHELL 0x10061778
+// GLOBAL: MW2SHELLGBL 0x10074e58
 ButtonMenu* g_mechBayMenu = NULL;
 
 // GLOBAL: MW2SHELL 0x1006177c
+// GLOBAL: MW2SHELLGBL 0x10074e5c
 AudioSample* g_mechBayAmbience = NULL;
 
 // The wParam the screen was opened with.
 // GLOBAL: MW2SHELL 0x10061780
+// GLOBAL: MW2SHELLGBL 0x10074e60
 MechS32 g_mechBayWParam = c_msgScreenFrame;
+
+#ifdef MW2SHELL_GBL_MECH_BAY
+// GLOBAL: MW2SHELLGBL 0x10074e64
+AudioSample* g_variantSound = NULL;
+
+// GLOBAL: MW2SHELLGBL 0x10074e68
+AudioSample* g_acceptSound = NULL;
+
+// Set while DELETE can be used, which shows its video when nothing is under the mouse.
+// GLOBAL: MW2SHELLGBL 0x10074e6c
+MechU8 g_deleteEnabled = 0;
+
+// Set while the customize screen is open.
+// GLOBAL: MW2SHELLGBL 0x10074e70
+MechS32 g_customizing = 0;
+#endif
 
 // Set once the bay's and the customize screen's quick tips have been shown.
 // GLOBAL: MW2SHELL 0x10061784
+// GLOBAL: MW2SHELLGBL 0x10074e74
 MechS32 g_mechBayTipShown = 0;
 
 // GLOBAL: MW2SHELL 0x10061788
+// GLOBAL: MW2SHELLGBL 0x10074e78
 MechS32 g_customizeTipShown = 0;
 
 // Set to 1 when the mech bay closes; nothing reads it.
 // GLOBAL: MW2SHELL 0x1006178c
+// GLOBAL: MW2SHELLGBL 0x10074e7c
 MechS32 g_unk0x1006178c = 1;
 
 // GLOBAL: MW2SHELL 0x10079a98
@@ -438,17 +527,21 @@ undefined4 g_chassisVideoTop;
 // g_pickStarMech as the bay was opened: ACCEPT MECH checks the star's tonnage, and the other
 // screens are out of reach.
 // GLOBAL: MW2SHELL 0x10079aa0
+// GLOBAL: MW2SHELLGBL 0x1009fc78
 MechS32 g_pickingStarMech;
 
 // GLOBAL: MW2SHELL 0x10079aa8
 // GLOBAL: MW2SHELLGBL 0x1009fc80
 MechChar g_userMekName[0x20];
 
+#ifndef MW2SHELL_GBL_MECH_BAY
 // GLOBAL: MW2SHELL 0x10079ac8
 AudioSample* g_acceptSound;
+#endif
 
 // The pilot's callsign and the star's maximum weight.
 // GLOBAL: MW2SHELL 0x10079ad0
+// GLOBAL: MW2SHELLGBL 0x1009fcf0
 MechChar g_callsignLine[0x80];
 
 // GLOBAL: MW2SHELL 0x10079b50
@@ -461,8 +554,10 @@ MechChar g_tempBuffer[0x100];
 // GLOBAL: MW2SHELLGBL 0x1009fe70
 MekItem g_mekAmmo[25];
 
+#ifndef MW2SHELL_GBL_MECH_BAY
 // GLOBAL: MW2SHELL 0x10079d18
 AudioSample* g_variantSound;
+#endif
 
 // GLOBAL: MW2SHELL 0x10079d20
 // GLOBAL: MW2SHELLGBL 0x1009ff88
@@ -487,6 +582,7 @@ MekItem g_mekWeapons[MW2SHELL_VARIANT_WEAPONS];
 
 // DrawMechBay's p_wParam. Never read.
 // GLOBAL: MW2SHELL 0x1007a7f8
+// GLOBAL: MW2SHELLGBL 0x100a0a80
 MechS32 g_mechBayMessage;
 
 // GLOBAL: MW2SHELL 0x1007a800
@@ -514,6 +610,7 @@ undefined g_warningColors[0x100];
 undefined g_activeColors[0x100];
 
 // GLOBAL: MW2SHELL 0x1007cb60
+// GLOBAL: MW2SHELLGBL 0x100a2de8
 undefined g_textColors[0x100];
 
 // The path of the .mek file being saved.
@@ -525,6 +622,19 @@ MechChar g_mekPath[0x20];
 // GLOBAL: MW2SHELL 0x1007cc80
 // GLOBAL: MW2SHELLGBL 0x100a2f08
 MechS32 g_selectedVariant;
+
+#ifdef MW2SHELL_IS_CHASSIS_NAMES
+// The chassis name up to its first double space, for an Inner Sphere chassis's title: LoadChassis's,
+// NextVariant's and PreviousVariant's.
+// GLOBAL: MW2SHELLGBL 0x100a2f10
+MechChar g_loadChassisName[0x50];
+
+// GLOBAL: MW2SHELLGBL 0x1009ff38
+MechChar g_nextVariantName[0x50];
+
+// GLOBAL: MW2SHELLGBL 0x1009fca0
+MechChar g_previousVariantName[0x50];
+#endif
 
 #ifdef MW2SHELL_CHEAT_CALLSIGNS
 // FUNCTION: MW2SHELLGBL 0x1003b0d0
@@ -684,9 +794,13 @@ MechS32 RemoveCriticals(MechS32 p_id)
 }
 
 // FUNCTION: MW2SHELL 0x10007bee
+// FUNCTION: MW2SHELLGBL 0x1003b4f6
 MechS32 PlaceCriticals(MechS32 p_location, MechS32 p_id, MechS32 p_count)
 {
 	MechS32 i;
+#ifdef MW2SHELL_ARROW_IV_SECTIONS
+	MechS32 other;
+#endif
 
 	if (p_id <= 0) {
 		return FALSE;
@@ -699,7 +813,49 @@ MechS32 PlaceCriticals(MechS32 p_location, MechS32 p_id, MechS32 p_count)
 		}
 	}
 
+#ifdef MW2SHELL_ARROW_IV_SECTIONS
+	if (p_id - p_id % 100 == 3400 && p_count) {
+		switch (p_location) {
+		case 1:
+			other = 4;
+			break;
+		case 4:
+			other = 1;
+			break;
+		case 3:
+			other = 5;
+			break;
+		case 5:
+			other = 3;
+			break;
+		case 2:
+			break;
+		}
+
+		for (i = 0; p_count && i < 12; i++) {
+			if (g_variant.m_criticals[other][i] == 0) {
+				g_variant.m_criticals[other][i] = p_id;
+				p_count--;
+			}
+		}
+
+		if (p_count) {
+			for (i = 0; i < 12; i++) {
+				if (g_variant.m_criticals[p_location][i] == p_id) {
+					g_variant.m_criticals[p_location][i] = 0;
+				}
+				if (g_variant.m_criticals[other][i] == p_id) {
+					g_variant.m_criticals[other][i] = 0;
+				}
+			}
+
+			return FALSE;
+		}
+	}
+	else if (p_count) {
+#else
 	if (p_count) {
+#endif
 		for (i = 0; i < 12; i++) {
 			if (g_variant.m_criticals[p_location][i] == p_id) {
 				g_variant.m_criticals[p_location][i] = 0;
@@ -787,13 +943,14 @@ MechS32 AssignItem(MechS32 p_location, MechS32 p_id, MechS32 p_count)
 }
 
 // FUNCTION: MW2SHELL 0x10007e90
+// FUNCTION: MW2SHELLGBL 0x1003b923
 void DeleteItem(MechS32 p_id)
 {
-	MechS32 id;
 	MechS32 group;
 	MechS32 index;
 	MechS32 i;
 	MechS32 j;
+	MechS32 id;
 
 	group = p_id / 100;
 	index = p_id % 100;
@@ -1518,10 +1675,14 @@ TextGlyph* DrawWeaponEntry(ScreenField* p_tab)
 }
 
 // FUNCTION: MW2SHELL 0x100096bd
+// FUNCTION: MW2SHELLGBL 0x1003d122
 TextGlyph* DrawWeaponTableEntry(ScreenField* p_tab)
 {
 	MechS32 index;
 	undefined* colors;
+#ifdef MW2SHELL_CHEAT_CALLSIGNS
+	TextGlyph* glyph;
+#endif
 
 	index = MECH_PTR_TO_S32(p_tab->m_data);
 	colors = p_tab->m_colors;
@@ -1529,11 +1690,33 @@ TextGlyph* DrawWeaponTableEntry(ScreenField* p_tab)
 		return NULL;
 	}
 
+#ifdef MW2SHELL_CHEAT_CALLSIGNS
+	// Weapon types 0x1e and 0x20 are listed only with their cheat, and take the size of their name.
+	if (index == 0x1e && !g_unk0x1006f4c0) {
+		return NULL;
+	}
+	if (index == 0x20 && !g_unk0x1006f4c4) {
+		return NULL;
+	}
+
+	if (g_variant.m_selectedWeapon == index * 100) {
+		colors = g_activeColors;
+	}
+
+	glyph = g_defaultFont->AddOverlayText(p_tab->m_left, p_tab->m_top, g_weapons[index].m_name, colors);
+	if (index == 0x1e || index == 0x20) {
+		p_tab->m_width = glyph->m_width;
+		p_tab->m_height = glyph->m_height;
+	}
+
+	return glyph;
+#else
 	if (g_variant.m_selectedWeapon == index * 100) {
 		colors = g_activeColors;
 	}
 
 	return g_defaultFont->AddOverlayText(p_tab->m_left, p_tab->m_top, g_weapons[index].m_name, colors);
+#endif
 }
 
 // Draws the name of the weapon the field's data holds (times 100, -1 for none). Unused.
@@ -2347,6 +2530,7 @@ void SelectLocation(ScreenField* p_tab)
 }
 
 // FUNCTION: MW2SHELL 0x1000afef
+// FUNCTION: MW2SHELLGBL 0x1003ea62
 void ClickUnassigned(ScreenField* p_tab)
 {
 	MechS32 id;
@@ -2364,6 +2548,15 @@ void ClickUnassigned(ScreenField* p_tab)
 			ShowDialog("Jump Jets may only|be assigned to torso|or leg sections.#Ok", 0);
 			return;
 		}
+#ifdef MW2SHELL_ARROW_IV_SECTIONS
+		else if (
+			id - id % 100 == 3400 && g_variant.m_selectedLocation != 3 && g_variant.m_selectedLocation != 1 &&
+			g_variant.m_selectedLocation != 4 && g_variant.m_selectedLocation != 5
+		) {
+			ShowDialog("Arrow IV may only|be assigned to left/right torso|or arm sections.#Ok", 0);
+			return;
+		}
+#endif
 
 		if (!AssignItem(g_variant.m_selectedLocation, id, count)) {
 			ShowDialog("Insufficient criticals|for item placement.#Ok", 0);
@@ -2813,6 +3006,7 @@ void SetCritical(MechS32 p_location, MechS32 p_slot, MechS32 p_id)
 // Loads the .mek file p_name into the variant being edited, keeping the previous variant in
 // g_previousVariant, and derives the engine, armor and internal structure from it.
 // FUNCTION: MW2SHELL 0x1000befe
+// FUNCTION: MW2SHELLGBL 0x1003f992
 void LoadMekFile(MechChar* p_name)
 {
 	MechS32 id;
@@ -3015,8 +3209,13 @@ void LoadMekFile(MechChar* p_name)
 	}
 
 	if (g_variant.m_heatSinkType == 0) {
+#ifdef MW2SHELL_MEK_SINK_COUNT
+		if (g_variant.m_usedMass > g_variant.m_maxMass && g_mekHeader.m_heatSinks >= 20 &&
+			!(g_mekHeader.m_heatSinks & 1)) {
+#else
 		if (g_variant.m_usedMass > g_variant.m_maxMass && g_variant.m_heatSinkMass >= 1000 &&
 			g_variant.m_heatSinkMass / 2 % 100 == 0) {
+#endif
 			g_variant.m_heatSinkType = 2;
 		}
 		else {
@@ -3073,8 +3272,32 @@ void LoadMechBuildList(MechChar* p_prefix)
 }
 
 // FUNCTION: MW2SHELL 0x1000ca74
+// FUNCTION: MW2SHELLGBL 0x100404d9
 void LoadChassis()
 {
+#ifdef MW2SHELL_IS_CHASSIS_NAMES
+	MechU32 i;
+
+	sprintf(g_chassisVideoName, g_chassisVideoFormat, g_mechChassis[g_selectedChassis].m_code);
+	SetVideoFlags(0x10, 0x40000000, 0x40000000);
+	PlayVideo(0x10, g_chassisVideoName, g_chassisVideoLeft, g_chassisVideoTop, 0x88, 0x14);
+	LoadMechBuildList(g_mechChassis[g_selectedChassis].m_prefix);
+	LoadMekFile(g_variantFiles[g_selectedVariant]);
+	g_variant.m_title[0] = '~';
+
+	strcpy(g_loadChassisName, g_mechChassis[g_selectedChassis].m_name);
+	for (i = 0; i < strlen(g_loadChassisName) && (g_loadChassisName[i] != ' ' || g_loadChassisName[i + 1] != ' ');
+		 i++) {
+	}
+	g_loadChassisName[i] = '\0';
+
+	if (g_selectedChassis > 0x17 && g_selectedChassis < 0x1d) {
+		sprintf(&g_variant.m_title[1], "I.S. - %s", g_loadChassisName);
+	}
+	else {
+		strcpy(&g_variant.m_title[1], g_mechChassis[g_selectedChassis].m_name);
+	}
+#else
 	sprintf(g_chassisVideoName, g_chassisVideoFormat, g_mechChassis[g_selectedChassis].m_code);
 	SetVideoFlags(0x10, 0x40000000, 0x40000000);
 	PlayVideo(0x10, g_chassisVideoName, g_chassisVideoLeft, g_chassisVideoTop, 0x88, 0xe);
@@ -3082,6 +3305,7 @@ void LoadChassis()
 	LoadMekFile(g_variantFiles[g_selectedVariant]);
 	g_variant.m_title[0] = '~';
 	strcpy(&g_variant.m_title[1], g_mechChassis[g_selectedChassis].m_name);
+#endif
 }
 
 // Closes the chassis video after its next frame.
@@ -3159,8 +3383,13 @@ void PreviousChassis()
 }
 
 // FUNCTION: MW2SHELL 0x1000cd65
+// FUNCTION: MW2SHELLGBL 0x10040867
 void NextVariant()
 {
+#ifdef MW2SHELL_IS_CHASSIS_NAMES
+	MechU32 i;
+
+#endif
 	for (g_selectedVariant++; g_selectedVariant < 200; g_selectedVariant++) {
 		if (g_variantFiles[g_selectedVariant][0]) {
 			break;
@@ -3173,15 +3402,35 @@ void NextVariant()
 
 	LoadMekFile(g_variantFiles[g_selectedVariant]);
 	g_variant.m_title[0] = '~';
+#ifdef MW2SHELL_IS_CHASSIS_NAMES
+	strcpy(g_nextVariantName, g_mechChassis[g_selectedChassis].m_name);
+	for (i = 0; i < strlen(g_nextVariantName) && (g_nextVariantName[i] != ' ' || g_nextVariantName[i + 1] != ' ');
+		 i++) {
+	}
+	g_nextVariantName[i] = '\0';
+
+	if (g_selectedChassis > 0x17 && g_selectedChassis < 0x1d) {
+		sprintf(&g_variant.m_title[1], "I.S. - %s", g_nextVariantName);
+	}
+	else {
+		strcpy(&g_variant.m_title[1], g_nextVariantName);
+	}
+#else
 	strcpy(&g_variant.m_title[1], g_mechChassis[g_selectedChassis].m_name);
+#endif
 	HideFields(g_componentFields);
 	g_componentFields = NULL;
 	RedrawFields(g_screenFields);
 }
 
 // FUNCTION: MW2SHELL 0x1000ce50
+// FUNCTION: MW2SHELLGBL 0x100409e4
 void PreviousVariant()
 {
+#ifdef MW2SHELL_IS_CHASSIS_NAMES
+	MechU32 i;
+
+#endif
 	if (g_selectedVariant == 0) {
 		g_selectedVariant = 200;
 	}
@@ -3198,7 +3447,23 @@ void PreviousVariant()
 
 	LoadMekFile(g_variantFiles[g_selectedVariant]);
 	g_variant.m_title[0] = '~';
+#ifdef MW2SHELL_IS_CHASSIS_NAMES
+	strcpy(g_previousVariantName, g_mechChassis[g_selectedChassis].m_name);
+	for (i = 0;
+		 i < strlen(g_previousVariantName) && (g_previousVariantName[i] != ' ' || g_previousVariantName[i + 1] != ' ');
+		 i++) {
+	}
+	g_previousVariantName[i] = '\0';
+
+	if (g_selectedChassis > 0x17 && g_selectedChassis < 0x1d) {
+		sprintf(&g_variant.m_title[1], "I.S. - %s", g_previousVariantName);
+	}
+	else {
+		strcpy(&g_variant.m_title[1], g_previousVariantName);
+	}
+#else
 	strcpy(&g_variant.m_title[1], g_mechChassis[g_selectedChassis].m_name);
+#endif
 	HideFields(g_componentFields);
 	g_componentFields = NULL;
 	RedrawFields(g_screenFields);
@@ -3251,7 +3516,10 @@ MechS32 SaveUserVariant()
 #define MB_ROW(row, offset) ((MechS32) (0x80000000 | ((row) << 4) | (offset)))
 #define MB_TAB(left, top, width, height, colors, draw, click, data, next)                                              \
 	{left, top, width, height, 0, colors, NULL, draw, click, (void*) (data), next}
-#define MB_END {-1, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL}
+#define MB_END                                                                                                         \
+	{                                                                                                                  \
+		-1, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL                                                             \
+	}
 
 extern ScreenField g_engineFields[];
 extern ScreenField g_heatSinkFields[];
@@ -3265,13 +3533,18 @@ extern ScreenField g_customizeFields[];
 extern ScreenField g_mechBayFields[];
 
 // GLOBAL: MW2SHELL 0x1005de80
+// GLOBAL: MW2SHELLGBL 0x10071150
 ScreenField g_engineFields[] = {
 	MB_TAB(444, 64, -1, -1, g_textColors, DrawLabel, NULL, "ENGINE", NULL),
 	MB_TAB(444, MB_ROW(2, 2), -1, -1, g_textColors, DrawLabel, NULL, "Rating", NULL),
 	MB_TAB(544, MB_ROW(0, 0), -1, -1, g_textColors, DrawEngineRating, NULL, &g_variant.m_engine, NULL),
 	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawLabel, NULL, "Type", NULL),
 	MB_TAB(544, MB_ROW(0, 0), 50, -1, g_activeColors, DrawEngineType, ToggleEngineType, &g_variant.m_engine, NULL),
+#ifdef MW2SHELL_GBL_MECH_BAY
+	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawLabel, NULL, "Manufacturer", NULL),
+#else
 	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawLabel, NULL, "Manufactur", NULL),
+#endif
 	MB_TAB(544, MB_ROW(0, 0), -1, -1, g_textColors, DrawEngineMaker, NULL, &g_variant.m_engine, NULL),
 	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawLabel, NULL, "Mass", NULL),
 	MB_TAB(544, MB_ROW(0, 0), -1, -1, g_textColors, DrawMass, NULL, &g_variant.m_engineMass, NULL),
@@ -3285,6 +3558,7 @@ ScreenField g_engineFields[] = {
 };
 
 // GLOBAL: MW2SHELL 0x1005e140
+// GLOBAL: MW2SHELLGBL 0x10071410
 ScreenField g_heatSinkFields[] = {
 	MB_TAB(444, 64, -1, -1, g_textColors, DrawLabel, NULL, "HEAT SINKS", NULL),
 	MB_TAB(444, MB_ROW(2, 2), -1, -1, g_textColors, DrawLabel, NULL, "Count", NULL),
@@ -3309,6 +3583,7 @@ ScreenField g_heatSinkFields[] = {
 };
 
 // GLOBAL: MW2SHELL 0x1005e2f8
+// GLOBAL: MW2SHELLGBL 0x100715c8
 ScreenField g_jumpJetFields[] = {
 	MB_TAB(444, 64, -1, -1, g_textColors, DrawLabel, NULL, "JUMP JETS", NULL),
 	MB_TAB(444, MB_ROW(2, 2), -1, -1, g_textColors, DrawLabel, NULL, "Count", NULL),
@@ -3321,6 +3596,7 @@ ScreenField g_jumpJetFields[] = {
 };
 
 // GLOBAL: MW2SHELL 0x1005e458
+// GLOBAL: MW2SHELLGBL 0x10071728
 ScreenField g_internalFields[] = {
 	MB_TAB(444, 64, -1, -1, g_textColors, DrawLabel, NULL, "INTERNAL STRUCTURE", NULL),
 	MB_TAB(444, MB_ROW(2, 2), -1, -1, g_textColors, DrawLabel, NULL, "Type", NULL),
@@ -3357,6 +3633,7 @@ ScreenField g_internalFields[] = {
 };
 
 // GLOBAL: MW2SHELL 0x1005e820
+// GLOBAL: MW2SHELLGBL 0x10071af0
 ScreenField g_armorFields[] = {
 	MB_TAB(0, 0, -1, -1, g_textColors, DrawLocationMap, NULL, 0, NULL),
 	MB_TAB(444, 64, -1, -1, g_textColors, DrawLabel, NULL, "ARMOR", NULL),
@@ -3416,6 +3693,7 @@ ScreenField g_armorFields[] = {
 };
 
 // GLOBAL: MW2SHELL 0x1005efe0
+// GLOBAL: MW2SHELLGBL 0x100722b0
 ScreenField g_equipmentFields[] = {
 	MB_TAB(444, 64, -1, -1, g_textColors, DrawLabel, NULL, "EQUIPMENT", NULL),
 	MB_TAB(444, MB_ROW(2, 2), -1, -1, g_textColors, DrawLabel, NULL, "Yes", NULL),
@@ -3484,6 +3762,7 @@ ScreenField g_equipmentFields[] = {
 };
 
 // GLOBAL: MW2SHELL 0x1005f248
+// GLOBAL: MW2SHELLGBL 0x10072518
 ScreenField g_weaponFields[] = {
 	MB_TAB(224, 64, -1, -1, g_textColors, DrawLabel, NULL, "WEAPONS AND AMMO", NULL),
 	MB_TAB(224, MB_ROW(2, 2), 130, -1, g_textColors, DrawWeaponEntry, SelectWeapon, &g_variant.m_weapons[0], NULL),
@@ -3496,6 +3775,12 @@ ScreenField g_weaponFields[] = {
 	MB_TAB(224, MB_ROW(1, 1), 130, -1, g_textColors, DrawWeaponEntry, SelectWeapon, &g_variant.m_weapons[7], NULL),
 	MB_TAB(224, MB_ROW(1, 1), 130, -1, g_textColors, DrawWeaponEntry, SelectWeapon, &g_variant.m_weapons[8], NULL),
 	MB_TAB(224, MB_ROW(1, 1), 130, -1, g_textColors, DrawWeaponEntry, SelectWeapon, &g_variant.m_weapons[9], NULL),
+#if MW2SHELL_VARIANT_WEAPONS > 10
+	MB_TAB(224, MB_ROW(1, 1), 130, -1, g_textColors, DrawWeaponEntry, SelectWeapon, &g_variant.m_weapons[10], NULL),
+	MB_TAB(224, MB_ROW(1, 1), 130, -1, g_textColors, DrawWeaponEntry, SelectWeapon, &g_variant.m_weapons[11], NULL),
+	MB_TAB(224, MB_ROW(1, 1), 130, -1, g_textColors, DrawWeaponEntry, SelectWeapon, &g_variant.m_weapons[12], NULL),
+	MB_TAB(224, MB_ROW(1, 1), 130, -1, g_textColors, DrawWeaponEntry, SelectWeapon, &g_variant.m_weapons[13], NULL),
+#endif
 	MB_TAB(224, MB_ROW(2, 2), -1, -1, g_activeColors, DrawLabel, ClickAddWeapon, "ADD WEAPON", NULL),
 	MB_TAB(324, MB_ROW(0, 0), -1, -1, g_activeColors, DrawLabel, ClickAddAmmo, "ADD AMMO", NULL),
 	MB_TAB(224, MB_ROW(1, 1), -1, -1, g_activeColors, DrawLabel, ClickDeleteWeapon, "DELETE WEAPON", NULL),
@@ -3516,6 +3801,43 @@ ScreenField g_weaponFields[] = {
 	MB_TAB(324, MB_ROW(0, 0), -1, -1, g_textColors, DrawLabel, NULL, "Ammo", NULL),
 	MB_TAB(374, MB_ROW(0, 0), -1, -1, g_textColors, DrawWeaponInfo, NULL, 9, NULL),
 	MB_TAB(444, 64, -1, -1, g_textColors, DrawLabel, NULL, "WEAPONS TABLE", NULL),
+#ifdef MW2SHELL_GBL_WEAPONS
+	MB_TAB(444, MB_ROW(2, 2), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 22, NULL),
+	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 23, NULL),
+	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 24, NULL),
+	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 21, NULL),
+	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 20, NULL),
+	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 25, NULL),
+	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 26, NULL),
+	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 27, NULL),
+	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 29, NULL),
+	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 11, NULL),
+	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 12, NULL),
+	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 13, NULL),
+	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 14, NULL),
+	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 15, NULL),
+	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 10, NULL),
+	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 16, NULL),
+	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 17, NULL),
+	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 18, NULL),
+	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 19, NULL),
+	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 6, NULL),
+	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 5, NULL),
+	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 4, NULL),
+	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 9, NULL),
+	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 8, NULL),
+	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 7, NULL),
+	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 3, NULL),
+	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 2, NULL),
+	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 1, NULL),
+	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 0, NULL),
+	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 28, NULL),
+	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 31, NULL),
+	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 33, NULL),
+	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 34, NULL),
+	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 30, NULL),
+	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 32, NULL),
+#else
 	MB_TAB(444, MB_ROW(2, 2), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 22, NULL),
 	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 23, NULL),
 	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 24, NULL),
@@ -3543,10 +3865,12 @@ ScreenField g_weaponFields[] = {
 	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 2, NULL),
 	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 1, NULL),
 	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 0, NULL),
+#endif
 	MB_END,
 };
 
 // GLOBAL: MW2SHELL 0x1005fc70
+// GLOBAL: MW2SHELLGBL 0x10073150
 ScreenField g_criticalFields[] = {
 	MB_TAB(0, 0, -1, -1, g_textColors, DrawLocationMap, NULL, 0, NULL),
 	MB_TAB(224, 64, 100, -1, g_activeColors, DrawLocationName, NextLocation, &g_variant.m_selectedLocation, NULL),
@@ -3610,6 +3934,7 @@ ScreenField g_criticalFields[] = {
 };
 
 // GLOBAL: MW2SHELL 0x10060698
+// GLOBAL: MW2SHELLGBL 0x10073b78
 ScreenField g_customizeFields[] = {
 	MB_TAB(320, 4, -1, -1, g_textColors, DrawTitle, NULL, "~CUSTOMIZING", NULL),
 	MB_TAB(320, 28, -1, -1, g_textColors, DrawTitle, NULL, g_variant.m_title, NULL),
@@ -3652,6 +3977,7 @@ ScreenField g_customizeFields[] = {
 };
 
 // GLOBAL: MW2SHELL 0x10060d20
+// GLOBAL: MW2SHELLGBL 0x10074200
 ScreenField g_mechBayFields[] = {
 	MB_TAB(320, 4, -1, -1, g_textColors, DrawTitle, NULL, g_callsignLine, NULL),
 	MB_TAB(320, 28, -1, -1, g_textColors, DrawTitle, NULL, g_variant.m_title, NULL),
@@ -3700,6 +4026,12 @@ ScreenField g_mechBayFields[] = {
 	MB_TAB(444, MB_ROW(1, 1), 130, -1, g_textColors, DrawWeaponEntry, SelectWeapon, &g_variant.m_weapons[7], NULL),
 	MB_TAB(444, MB_ROW(1, 1), 130, -1, g_textColors, DrawWeaponEntry, SelectWeapon, &g_variant.m_weapons[8], NULL),
 	MB_TAB(444, MB_ROW(1, 1), 130, -1, g_textColors, DrawWeaponEntry, SelectWeapon, &g_variant.m_weapons[9], NULL),
+#if MW2SHELL_VARIANT_WEAPONS > 10
+	MB_TAB(444, MB_ROW(1, 1), 130, -1, g_textColors, DrawWeaponEntry, SelectWeapon, &g_variant.m_weapons[10], NULL),
+	MB_TAB(444, MB_ROW(1, 1), 130, -1, g_textColors, DrawWeaponEntry, SelectWeapon, &g_variant.m_weapons[11], NULL),
+	MB_TAB(444, MB_ROW(1, 1), 130, -1, g_textColors, DrawWeaponEntry, SelectWeapon, &g_variant.m_weapons[12], NULL),
+	MB_TAB(444, MB_ROW(1, 1), 130, -1, g_textColors, DrawWeaponEntry, SelectWeapon, &g_variant.m_weapons[13], NULL),
+#endif
 	MB_END,
 };
 
@@ -3709,6 +4041,163 @@ ScreenField g_mechBayFields[] = {
 
 void MechBayCallback(TMPackDataBase*, MechS32* p_campaign, MechU8*, MechChar** p_scenario, MechS32 p_msg);
 
+#ifdef MW2SHELL_GBL_MECH_BAY
+// Opens Ghost Bear's Legacy's mech bay: its sounds, color maps, menu and videos (one for each
+// button, lit and dimmed), the chassis and variant of the current star's selected mech, and its
+// fields.
+// FUNCTION: MW2SHELLGBL 0x10040ce5
+void DrawMechBay(TMPackDataBase* p_database, MechS32 p_campaign, WPARAM p_wParam)
+{
+	undefined4 pilotUnk0x50;
+	CustomStar* star;
+	void* data;
+	MechS32 i;
+	MechChar* variant;
+	MechS32 size;
+
+	pilotUnk0x50 = g_currentPilot->m_unk0x50;
+	g_mechBayMessage = p_wParam;
+	g_pickingStarMech = g_pickStarMech;
+	g_pickStarMech = 0;
+	g_chassisNameSound = NULL;
+
+	g_mw2Database->GetDBItem(0x52, &data, &size);
+	g_locationSound = new AudioSample(g_audioSubsystem, data, size);
+	if (g_locationSound) {
+		g_locationSound->SetVolume(0x28);
+	}
+	p_database->GetDBItem(0x4d, &data, &size);
+	g_mechBayAmbience = new AudioSample(g_audioSubsystem, data, size);
+	if (g_mechBayAmbience) {
+		g_mechBayAmbience->SetVolume(0x11);
+		g_mechBayAmbience->EnableLoop();
+	}
+
+	g_textColors[0] = 0xff;
+	g_activeColors[0] = 0xff;
+	g_warningColors[0] = 0xff;
+	for (i = 1; i < 0x100; i++) {
+		g_textColors[i] = g_activeColors[i] = g_warningColors[i] = i;
+	}
+	g_textColors[1] = 6;
+	g_activeColors[1] = 1;
+	g_warningColors[1] = 0x34;
+
+	g_videoDriver->LoadBackground(p_database, g_mechBayScreens[p_campaign].m_picture);
+	g_mechBayMenu = new ButtonMenu(
+		g_videoDriver,
+		g_defaultFont,
+		FALSE,
+		g_mechBayScreens[p_campaign].m_buttons,
+		g_mechBayScreens[p_campaign].m_count
+	);
+	g_mechBayMenu->DisableButton(7);
+	g_mechBayMenu->DisableButton(8);
+	CloseAllVideos();
+
+	PlayVideo(1, "wgbmp1", 0xd, 0x37, 0x46, 0);
+	PlayVideo(10, "wgbmp4ar", 0xd8, 0x37, 0x64, 0);
+	PlayVideo(11, "wgbmp7cr", 0x1b4, 0x37, 0x64, 0);
+	PlayVideo(12, "wgbmp4mp", 0x4b, 0xab, 0x21, 0);
+	PlayVideo(13, "wgbmp5wa", 0xd8, 0x37, 0x64, 0);
+	PlayVideo(14, "wgbmp1es", 0x1b4, 0x37, 0x46, 0);
+	PlayVideo(4, "wgbcsl", 0xab, 0x1a9, 1, 0);
+	PlayVideo(0, "wgbvrl", 0x14d, 0x1a9, 1, 0);
+	PlayVideo(0x11, "wgbacl", 0x18, 0x170, 0x44, 0);
+	PlayVideo(0x12, "wgbcul", 0x18, 0x191, 0x44, 0);
+	PlayVideo(0x13, "wgbexl", 0x18, 0x1b2, 0x44, 0);
+	PlayVideo(0x14, "wgbacd", 0x18, 0x170, 0x64, 0);
+	PlayVideo(0x15, "wgbcud", 0x18, 0x191, 0x64, 0);
+	PlayVideo(0x16, "wgbexd", 0x18, 0x1b2, 0x64, 0);
+	PlayVideo(0x17, "wgbdll", 0x1ed, 0x1b2, 0x64, 0);
+	PlayVideo(0x18, "wgbabl", 0x18, 0x181, 0x64, 0);
+	PlayVideo(0x19, "wgbsvl", 0x18, 0x1a2, 0x64, 0);
+	PlayVideo(0x1a, "wgbdld", 0x1ed, 0x1b2, 0x64, 0);
+	PlayVideo(0x1b, "wgbabd", 0x18, 0x181, 0x64, 0);
+	PlayVideo(0x1c, "wgbsvd", 0x18, 0x1a2, 0x64, 0);
+	g_chassisVideoFormat = g_trialChassisVideo;
+	g_chassisVideoLeft = 0x136;
+	g_chassisVideoTop = 0x17f;
+	g_warningColors[1] = 0xca;
+
+	if (g_pickingStarMech) {
+		g_mechBayMenu->DisableButton(0);
+		g_mechBayMenu->DisableButton(5);
+		g_mechBayMenu->DisableButton(9);
+		g_deleteEnabled = 0;
+		SetVideoFlags(0x17, 0x20, 0x20);
+		SetVideoFlags(0x1a, 0x20, 0x20);
+	}
+	else {
+		if (g_selectedChassis >= MW2SHELL_CHASSIS_COUNT) {
+			g_mechBayMenu->DisableButton(5);
+			SetVideoFlags(0x12, 0x20, 0x20);
+			SetVideoFlags(0x15, 0x20, 0x20);
+		}
+		if (g_selectedVariant < 100) {
+			g_mechBayMenu->DisableButton(9);
+			g_deleteEnabled = 0;
+			SetVideoFlags(0x17, 0x20, 0x20);
+			SetVideoFlags(0x1a, 0x20, 0x20);
+		}
+		else {
+			g_mechBayMenu->EnableButton(9);
+			g_deleteEnabled = 1;
+			ShowVideo(0x17);
+			SetVideoFlags(0x1a, 0x20, 0x20);
+		}
+	}
+
+	if (p_campaign == 0 && pilotUnk0x50) {
+		g_mechBayMenu->DisableButton(1);
+		g_mechBayMenu->DisableButton(2);
+	}
+
+	if (p_campaign == 2) {
+		g_chassisCount = GetChassisCount();
+	}
+	else {
+		g_chassisCount = 24;
+	}
+
+	g_selectedVariant = 0;
+	g_selectedChassis = GetStarMechChassis(-1);
+	if (g_selectedChassis >= 0) {
+		variant = GetStarMechVariant(-1);
+		g_selectedVariant = (variant[3] - '0') * 10 + variant[4] - '0';
+		if (_strnicmp(variant + 5, "std", 3)) {
+			g_selectedVariant += 100;
+		}
+	}
+	else {
+		g_selectedChassis = 0;
+	}
+	if (g_selectedChassis >= g_chassisCount) {
+		g_selectedChassis = 0;
+	}
+
+	g_mw2Database->GetDBItem(0x76, &data, &size);
+	g_variantSound = new AudioSample(g_audioSubsystem, data, size);
+	if (g_variantSound) {
+		g_variantSound->SetVolume(0x32);
+	}
+	g_mw2Database->GetDBItem(0x77, &data, &size);
+	g_acceptSound = new AudioSample(g_audioSubsystem, data, size);
+	if (g_acceptSound) {
+		g_acceptSound->SetVolume(0x32);
+	}
+
+	star = GetStar(-1);
+	sprintf(g_callsignLine, "~CALLSIGN: %s (%d.00 T MAX)", star->m_mechs[star->m_selected].m_pilot, star->m_tonnage);
+	PlayChassisName();
+	LoadChassis();
+	g_screenFields = g_mechBayFields;
+	ShowFields(g_screenFields);
+	g_mechBayWParam = p_wParam;
+	RegisterScreenFunction(MechBayCallback);
+	UpdateVideos();
+}
+#else
 // Opens the mech bay: its sounds, color maps, menu and videos, the chassis and variant of the
 // current star's selected mech, and its fields.
 // FUNCTION: MW2SHELL 0x1000d0d4
@@ -3878,6 +4367,396 @@ void DrawMechBay(TMPackDataBase* p_database, MechS32 p_campaign, WPARAM p_wParam
 	UpdateVideos();
 }
 
+#endif
+
+#ifdef MW2SHELL_GBL_MECH_BAY
+// Ghost Bear's Legacy's mech bay's frame: the fields' clicks and the menu (EXIT LAB, the chassis
+// and variant arrows, CUSTOMIZE, ACCEPT MECH, SAVE, ABORT and DELETE), each button lighting its
+// videos while the mouse is over it.
+// FUNCTION: MW2SHELLGBL 0x1004155e
+void MechBayCallback(TMPackDataBase*, MechS32* p_campaign, MechU8*, MechChar**, MechS32 p_msg)
+{
+	MechS32 pressed;
+	MechS32 i;
+	undefined4 pilotUnk0x50;
+	MechS32 button;
+	ScreenField* tab;
+
+	pilotUnk0x50 = g_currentPilot->m_unk0x50;
+	// The original skips the frame's work with a goto, like StarConfigCallback.
+	if (p_msg != c_msgScreenFrame) {
+		goto done;
+	}
+
+	if (g_quickTips && !g_mechBayTipShown && !g_chassisNameSound->IsPlaying()) {
+		DialogBoxParam(g_module, MAKEINTRESOURCE(0x71), g_gameWindow, (DLGPROC) OkDialogProc, 0);
+		g_mechBayTipShown = 1;
+	}
+
+	pressed = g_mouseState->GetLeftPressed();
+	if (pressed == 1) {
+		tab = FindFieldAt(g_screenFields, g_mouseState->m_x, g_mouseState->m_y);
+		if (tab && tab->m_click) {
+			tab->m_click(tab);
+		}
+		else if (g_componentFields) {
+			tab = FindFieldAt(g_componentFields, g_mouseState->m_x, g_mouseState->m_y);
+			if (tab && tab->m_click) {
+				tab->m_click(tab);
+				RedrawFields(g_componentFields);
+				RedrawFields(g_screenFields);
+			}
+		}
+	}
+
+	button = g_mechBayMenu->HitTest(g_mouseState->m_x, g_mouseState->m_y);
+	if (*p_campaign == 2) {
+		SetVideoFlags(5, 0x20, 0x20);
+	}
+	else {
+		SetVideoFlags(5, 1, 1);
+	}
+	SetVideoFlags(6, 0x20, 0x20);
+	SetVideoFlags(7, 0x20, 0x20);
+	SetVideoFlags(8, 0x20, 0x20);
+	SetVideoFlags(9, 0x20, 0x20);
+
+	switch (button) {
+	case 0:
+		ShowVideo(0x11);
+		ShowVideo(0x12);
+		SetVideoFlags(0x13, 0x20, 0x20);
+		SetVideoFlags(0x14, 0x20, 0x20);
+		SetVideoFlags(0x15, 0x20, 0x20);
+		ShowVideo(0x16);
+		if (pressed != 1) {
+			break;
+		}
+		if (*p_campaign == 2) {
+			p_msg = c_msgTrials;
+		}
+		else {
+			p_msg = c_msgArchive;
+		}
+		break;
+	case 1:
+		SetVideoFrame(4, 1);
+		if (pressed != 1) {
+			break;
+		}
+		NextChassis();
+		HideFields(g_componentFields);
+		g_componentFields = NULL;
+		RedrawFields(g_screenFields);
+		if (g_selectedChassis >= MW2SHELL_CHASSIS_COUNT) {
+			g_mechBayMenu->DisableButton(5);
+			SetVideoFlags(0x12, 0x20, 0x20);
+			SetVideoFlags(0x15, 0x20, 0x20);
+		}
+		else if (!g_pickingStarMech) {
+			g_mechBayMenu->EnableButton(5);
+			ShowVideo(0x12);
+		}
+		g_mechBayMenu->DisableButton(9);
+		g_deleteEnabled = 0;
+		SetVideoFlags(0x17, 0x20, 0x20);
+		SetVideoFlags(0x1a, 0x20, 0x20);
+		break;
+	case 2:
+		SetVideoFrame(4, 1);
+		if (pressed != 1) {
+			break;
+		}
+		PreviousChassis();
+		HideFields(g_componentFields);
+		g_componentFields = NULL;
+		RedrawFields(g_screenFields);
+		if (g_selectedChassis >= MW2SHELL_CHASSIS_COUNT) {
+			g_mechBayMenu->DisableButton(5);
+			SetVideoFlags(0x12, 0x20, 0x20);
+			SetVideoFlags(0x15, 0x20, 0x20);
+		}
+		else if (!g_pickingStarMech) {
+			g_mechBayMenu->EnableButton(5);
+			ShowVideo(0x12);
+		}
+		g_mechBayMenu->DisableButton(9);
+		g_deleteEnabled = 0;
+		SetVideoFlags(0x17, 0x20, 0x20);
+		SetVideoFlags(0x1a, 0x20, 0x20);
+		break;
+	case 3:
+		SetVideoFrame(0, 1);
+		if (pressed != 1) {
+			break;
+		}
+		if (g_variantSound) {
+			g_variantSound->Start();
+		}
+		NextVariant();
+		if (g_selectedVariant < 100) {
+			g_mechBayMenu->DisableButton(9);
+			g_deleteEnabled = 0;
+			SetVideoFlags(0x17, 0x20, 0x20);
+			SetVideoFlags(0x1a, 0x20, 0x20);
+		}
+		else {
+			g_mechBayMenu->EnableButton(9);
+			g_deleteEnabled = 1;
+			ShowVideo(0x17);
+			SetVideoFlags(0x1a, 0x20, 0x20);
+		}
+		break;
+	case 4:
+		SetVideoFrame(0, 1);
+		if (g_mouseState->m_leftDown == 1) {
+			ShowVideo(7);
+		}
+		if (pressed != 1) {
+			break;
+		}
+		if (g_variantSound) {
+			g_variantSound->Start();
+		}
+		PreviousVariant();
+		if (g_selectedVariant < 100) {
+			g_mechBayMenu->DisableButton(9);
+			g_deleteEnabled = 0;
+			SetVideoFlags(0x17, 0x20, 0x20);
+			SetVideoFlags(0x1a, 0x20, 0x20);
+		}
+		else {
+			g_mechBayMenu->EnableButton(9);
+			g_deleteEnabled = 1;
+			ShowVideo(0x17);
+			SetVideoFlags(0x1a, 0x20, 0x20);
+		}
+		break;
+	case 9:
+		ShowVideo(0x1a);
+		SetVideoFlags(0x17, 0x20, 0x20);
+		if (pressed != 1) {
+			break;
+		}
+		if (ShowDialog("Delete this 'Mech?|Are you sure?#Yes|No", 1) == 1) {
+			break;
+		}
+		sprintf(g_tempBuffer, "mek\\%s.mek", g_variantFiles[g_selectedVariant]);
+		remove(g_tempBuffer);
+		g_variantFiles[g_selectedVariant][0] = '\0';
+		NextVariant();
+		if (g_selectedVariant < 100) {
+			g_mechBayMenu->DisableButton(9);
+			g_deleteEnabled = 0;
+			SetVideoFlags(0x17, 0x20, 0x20);
+			SetVideoFlags(0x1a, 0x20, 0x20);
+		}
+		else {
+			g_mechBayMenu->EnableButton(9);
+			g_deleteEnabled = 1;
+			ShowVideo(0x17);
+			SetVideoFlags(0x1a, 0x20, 0x20);
+		}
+		break;
+	case 5:
+		ShowVideo(0x11);
+		SetVideoFlags(0x12, 0x20, 0x20);
+		ShowVideo(0x13);
+		SetVideoFlags(0x14, 0x20, 0x20);
+		ShowVideo(0x15);
+		SetVideoFlags(0x16, 0x20, 0x20);
+		if (pressed != 1) {
+			break;
+		}
+		for (i = 100; i < 200; i++) {
+			if (!g_variantFiles[i][0]) {
+				break;
+			}
+		}
+		if (i >= 200) {
+			ShowDialog("Error: Too many mechs|of this variant to save.#Ok", 0);
+			break;
+		}
+		g_customizing = 1;
+		sprintf(g_variant.m_variantName, "User Variant #%d", i - 99);
+		SetVideoFlags(0, 1, 1);
+		CloseChassisVideo();
+		HideFields(g_screenFields);
+		g_screenFields = g_customizeFields;
+		ShowFields(g_screenFields);
+		HideFields(g_componentFields);
+		g_componentFields = g_engineFields;
+		ShowFields(g_componentFields);
+		g_mechBayMenu->DisableButton(0);
+		g_mechBayMenu->DisableButton(1);
+		g_mechBayMenu->DisableButton(2);
+		g_mechBayMenu->DisableButton(3);
+		g_mechBayMenu->DisableButton(4);
+		g_mechBayMenu->DisableButton(5);
+		g_mechBayMenu->DisableButton(6);
+		g_mechBayMenu->DisableButton(9);
+		SetVideoFlags(0x11, 0x20, 0x20);
+		SetVideoFlags(0x12, 0x20, 0x20);
+		SetVideoFlags(0x13, 0x20, 0x20);
+		SetVideoFlags(0x17, 0x20, 0x20);
+		SetVideoFlags(0x1a, 0x20, 0x20);
+		SetVideoFlags(0x14, 0x20, 0x20);
+		SetVideoFlags(0x15, 0x20, 0x20);
+		SetVideoFlags(0x16, 0x20, 0x20);
+		SetVideoFlags(4, 0x20, 0x20);
+		SetVideoFlags(0, 0x20, 0x20);
+		g_mechBayMenu->EnableButton(7);
+		g_mechBayMenu->EnableButton(8);
+		ShowVideo(0x18);
+		ShowVideo(0x19);
+		if (g_quickTips && !g_customizeTipShown) {
+			g_videoDriver->DrawShell();
+			DialogBoxParam(g_module, MAKEINTRESOURCE(0x72), g_gameWindow, (DLGPROC) OkDialogProc, 0);
+			g_customizeTipShown = 1;
+		}
+		break;
+	case 6:
+		SetVideoFlags(0x11, 0x20, 0x20);
+		ShowVideo(0x12);
+		ShowVideo(0x13);
+		ShowVideo(0x14);
+		SetVideoFlags(0x15, 0x20, 0x20);
+		SetVideoFlags(0x16, 0x20, 0x20);
+		if (pressed != 1) {
+			break;
+		}
+		if (!SetStarMech(-1, g_variantFiles[g_selectedVariant], NULL)) {
+			ShowDialog("'Mech exceeds|Keshik Defined Maximum Tonnage (KDMT)|for mission.#Ok", 0);
+		}
+		else {
+			p_msg = g_mechBayWParam;
+		}
+		break;
+	case 7:
+	case 8:
+		if (button == 7) {
+			ShowVideo(0x1c);
+			SetVideoFlags(0x19, 0x20, 0x20);
+			SetVideoFlags(0x1b, 0x20, 0x20);
+			ShowVideo(0x18);
+		}
+		else {
+			ShowVideo(0x1b);
+			SetVideoFlags(0x18, 0x20, 0x20);
+			SetVideoFlags(0x1c, 0x20, 0x20);
+			ShowVideo(0x19);
+		}
+		if (pressed != 1) {
+			break;
+		}
+		if (button == 7 && !SaveUserVariant()) {
+			break;
+		}
+		SetVideoFlags(10, 0x20, 0x20);
+		SetVideoFlags(11, 0x20, 0x20);
+		SetVideoFlags(12, 0x20, 0x20);
+		SetVideoFlags(13, 0x20, 0x20);
+		ShowVideo(14);
+		LoadChassis();
+		HideFields(g_componentFields);
+		g_componentFields = NULL;
+		HideFields(g_screenFields);
+		g_screenFields = g_mechBayFields;
+		ShowFields(g_screenFields);
+		ShowChassisVideo();
+		g_mechBayMenu->EnableButton(0);
+		g_mechBayMenu->EnableButton(1);
+		g_mechBayMenu->EnableButton(2);
+		g_mechBayMenu->EnableButton(3);
+		g_mechBayMenu->EnableButton(4);
+		g_mechBayMenu->EnableButton(5);
+		g_mechBayMenu->EnableButton(6);
+		ShowVideo(0x11);
+		ShowVideo(0x12);
+		ShowVideo(0x13);
+		ShowVideo(4);
+		ShowVideo(0);
+		g_customizing = 0;
+		g_mechBayMenu->DisableButton(7);
+		g_mechBayMenu->DisableButton(8);
+		SetVideoFlags(0x18, 0x20, 0x20);
+		SetVideoFlags(0x19, 0x20, 0x20);
+		SetVideoFlags(0x1b, 0x20, 0x20);
+		SetVideoFlags(0x1c, 0x20, 0x20);
+		if (g_selectedVariant < 100) {
+			g_mechBayMenu->DisableButton(9);
+			g_deleteEnabled = 0;
+			SetVideoFlags(0x17, 0x20, 0x20);
+			SetVideoFlags(0x1a, 0x20, 0x20);
+		}
+		else {
+			g_mechBayMenu->EnableButton(9);
+			g_deleteEnabled = 1;
+			ShowVideo(0x17);
+			SetVideoFlags(0x1a, 0x20, 0x20);
+		}
+		if (*p_campaign == 0 && pilotUnk0x50) {
+			g_mechBayMenu->DisableButton(1);
+			g_mechBayMenu->DisableButton(2);
+		}
+		break;
+	default:
+		switch (g_customizing) {
+		case 0:
+			ShowVideo(0x11);
+			ShowVideo(0x12);
+			ShowVideo(0x13);
+			if (g_deleteEnabled) {
+				ShowVideo(0x17);
+			}
+			SetVideoFlags(0x14, 0x20, 0x20);
+			SetVideoFlags(0x15, 0x20, 0x20);
+			SetVideoFlags(0x16, 0x20, 0x20);
+			SetVideoFlags(0x1a, 0x20, 0x20);
+			SetVideoFrame(4, 0);
+			break;
+		default:
+			ShowVideo(0x18);
+			ShowVideo(0x19);
+			SetVideoFlags(0x1b, 0x20, 0x20);
+			SetVideoFlags(0x1c, 0x20, 0x20);
+			break;
+		}
+		break;
+	}
+
+done:
+	if (p_msg != c_msgScreenFrame) {
+		HideFields(g_screenFields);
+		HideFields(g_componentFields);
+		CloseAllVideos();
+		if (g_mechBayAmbience) {
+			delete g_mechBayAmbience;
+		}
+		if (g_chassisNameSound) {
+			delete g_chassisNameSound;
+		}
+		if (g_locationSound) {
+			delete g_locationSound;
+		}
+		g_mechBayAmbience = g_chassisNameSound = g_locationSound = NULL;
+		g_mechBayTipShown = 0;
+		g_customizeTipShown = 0;
+		g_unk0x1006178c = 1;
+		if (g_acceptSound) {
+			delete g_acceptSound;
+		}
+		if (g_variantSound) {
+			delete g_variantSound;
+		}
+		g_variantSound = g_acceptSound = NULL;
+		delete g_mechBayMenu;
+		g_mechBayMenu = NULL;
+		PostMessage(g_gameWindow, p_msg, c_msgMechBay, 0);
+		UnregisterScreenFunction(MechBayCallback);
+	}
+}
+#else
 // The mech bay's frame: the fields' clicks and the menu (EXIT LAB, STAR CONFIG, the chassis and
 // variant arrows, CUSTOMIZE, ACCEPT MECH, SAVE, ABORT and DELETE).
 // FUNCTION: MW2SHELL 0x1000db35
@@ -4159,3 +5038,4 @@ done:
 		UnregisterScreenFunction(MechBayCallback);
 	}
 }
+#endif

@@ -26,7 +26,7 @@
 #include <string.h>
 
 void OptionsCallback(MechS32);
-extern ScreenField g_optionFields[15];
+extern ScreenField g_optionFields[];
 
 // A button with a centered caption. Nothing calls its two functions.
 // SIZE 0x9c
@@ -47,8 +47,13 @@ DECOMP_SIZE_ASSERT(PewterPlaque0x9c, 0x9c)
 // GLOBAL: MW2SHELLGBL 0x1006d5a8
 LoopingMovie* g_optionsMovie = NULL;
 
+#ifdef MW2SHELL_GBL
+// GLOBAL: MW2SHELLGBL 0x1006d9b4
+MechChar g_optionsMovieName[] = "amwlogo1";
+#else
 // GLOBAL: MW2SHELL 0x1007116c
 MechChar g_optionsMovieName[0x10] = "amwlogo1";
+#endif
 
 #ifdef MW2SHELL_SOUND_CONFIG_UNK0X3C
 DECOMP_SIZE_ASSERT(SoundConfig, 0x40)
@@ -383,6 +388,7 @@ void SaveSoundConfig()
 }
 
 // FUNCTION: MW2SHELL 0x10043a72
+// FUNCTION: MW2SHELLGBL 0x1002d7a6
 void DrawOptions()
 {
 	MechS32 paletteSize;
@@ -390,7 +396,7 @@ void DrawOptions()
 	MechS32 audioSize;
 	g_videoDriver->GetPalette(g_savedPalette);
 	g_mw2Database->GetDBItem(8, &g_sliderImages, &paletteSize);
-	g_mw2Database->GetDBItem(0x66, &audioData, &audioSize);
+	g_mw2Database->GetDBItem(MW2SHELL_ITEM(0x66, 0x77), &audioData, &audioSize);
 	g_volumeTestSample = new AudioSample(g_audioSubsystem, audioData, audioSize);
 	g_volumeTestSample->SetVolume(0x32);
 	g_videoDriver->LoadPalette(3);
@@ -455,12 +461,13 @@ void OptionsCallback(MechS32 p_active)
 	}
 }
 
-// Callbacks and value pointers come from the original 15-entry options table.
+// The options' fields, ended by a field whose m_left is -1 (ShowFields, RedrawFields).
 #define OPTION_ROW(x, y, width, draw, click, value) {x, y, width, -1, 0, NULL, NULL, draw, click, value, NULL}
 #define OPTION_BAR(x, y, width, height, draw, click, value)                                                            \
 	{x, y, width, height, 0, NULL, NULL, draw, click, value, NULL}
 // GLOBAL: MW2SHELL 0x10070da8
-ScreenField g_optionFields[15] = {
+// GLOBAL: MW2SHELLGBL 0x1006d5c0
+ScreenField g_optionFields[] = {
 	OPTION_ROW(0x189, 0xdb, 100, DrawSkillOption, CycleByteOption, &g_difficultyConfig.m_enemySkill),
 	OPTION_ROW(0x189, 0xef, 100, DrawByteToggle, ToggleByteOption, &g_difficultyConfig.m_heatTracking),
 	OPTION_ROW(0x189, 0x115, 100, DrawIntToggle, ToggleIntOption, &g_soundConfig.m_objectTextmaps),
@@ -469,6 +476,9 @@ ScreenField g_optionFields[15] = {
 	OPTION_ROW(0x189, 0x151, 100, DrawHighLowToggle, ToggleIntOption, &g_soundConfig.m_objectDensity),
 	OPTION_ROW(0x189, 0x165, 100, DrawIntToggle, ToggleIntOption, &g_soundConfig.m_explosionChunks),
 	OPTION_ROW(0x189, 0x179, 100, DrawResolutionOption, ToggleVesaDriver, g_soundConfig.m_videoDriver),
+#ifdef MW2SHELL_SOUND_CONFIG_UNK0X3C
+	OPTION_ROW(0x189, 0x18d, 100, DrawIntToggle, ToggleIntOption, &g_soundConfig.m_unk0x3c),
+#endif
 	OPTION_ROW(0x189, 0x1a0, 100, DrawDishonorableToggle, ToggleByteOption, &g_difficultyConfig.m_invulnerability),
 	OPTION_ROW(0x189, 0x1b4, 100, DrawDishonorableToggle, ToggleByteOption, &g_difficultyConfig.m_unlimitedAmmo),
 	OPTION_ROW(
@@ -483,6 +493,7 @@ ScreenField g_optionFields[15] = {
 	OPTION_BAR(0x14f, 0x80, 0x11d, 0x15, DrawVolumeSlider, DragVolumeSlider, &g_soundConfig.m_midiVolume),
 	OPTION_BAR(0x14f, 0x98, 0x11d, 0x15, DrawVolumeSlider, DragVolumeSlider, &g_soundConfig.m_effectsVolume),
 	OPTION_BAR(0x14f, 0xb0, 0x11d, 0x15, DrawVolumeSlider, DragVolumeSlider, &g_soundConfig.m_voiceVolume),
+	OPTION_BAR(-1, 0, 0, 0, NULL, NULL, NULL),
 };
 #undef OPTION_ROW
 #undef OPTION_BAR

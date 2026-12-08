@@ -24,21 +24,26 @@
 
 // The trainer's idle video alternates between two takes; a countdown to the next.
 // GLOBAL: MW2SHELL 0x1006acc8
+// GLOBAL: MW2SHELLGBL 0x10068450
 MechS32 g_trainerTake = 0;
 
 // GLOBAL: MW2SHELL 0x1006accc
+// GLOBAL: MW2SHELLGBL 0x10068454
 MechS32 g_trainerIdleCountdown = -1;
 
 // Set once the trainer's welcome video is over and the mission buttons are up.
 // GLOBAL: MW2SHELL 0x1006acd0
+// GLOBAL: MW2SHELLGBL 0x10068458
 MechS32 g_trainingButtonsShown = 0;
 
 // The trainer's video playing before a training mission starts, -1 for none.
 // GLOBAL: MW2SHELL 0x1006acd4
+// GLOBAL: MW2SHELLGBL 0x1006845c
 MechS32 g_trainingExitVideo = -1;
 
 // The room's sound, database item 0x4c, looped once the welcome is over.
 // GLOBAL: MW2SHELL 0x1006acd8
+// GLOBAL: MW2SHELLGBL 0x10068460
 AudioSample* g_trainingAmbience = NULL;
 
 // Set once the training screen's quick tips have been shown.
@@ -87,6 +92,7 @@ void DrawCadetTraining(TMPackDataBase* p_database, MechS32 p_campaign, char**, W
 // The training screen's frame: once the trainer's welcome is over, the mission buttons and the
 // room's sound; EXIT, or a training mission after the trainer's video.
 // FUNCTION: MW2SHELL 0x1003c966
+// FUNCTION: MW2SHELLGBL 0x10025ff6
 void CadetTrainingCallback(
 	TMPackDataBase* p_database,
 	MechS32* p_campaign,
@@ -116,7 +122,7 @@ void CadetTrainingCallback(
 			g_cadetTrainingMenu->AddButton(g_cadetTrainingScreens[*p_campaign].m_buttons[i], i, FALSE);
 		}
 
-		p_database->GetDBItem(0x4c, &data, &size);
+		p_database->GetDBItem(MW2SHELL_ITEM(0x4c, 0x4e), &data, &size);
 		g_trainingAmbience = new AudioSample(g_audioSubsystem, data, size);
 		g_trainingAmbience->SetVolume(0x32);
 		g_trainingAmbience->EnableLoop();
@@ -157,8 +163,10 @@ void CadetTrainingCallback(
 			}
 			*p_scenario = g_trainingScenarios[*p_campaign][button - 1];
 			ShellApplyMissionUiInfo(*p_scenario, 0, 0);
+#ifndef MW2SHELL_TRAINING_AMBIENCE_KEPT
 			delete g_trainingAmbience;
 			g_trainingAmbience = NULL;
+#endif
 			switch (*p_campaign) {
 			case 0:
 				g_trainingExitVideo = PlayVideo(0x10, "awotrndr", 0x230, 0xa8, 2, 0);

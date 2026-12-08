@@ -34,24 +34,30 @@
 
 // The video playing before the screen moves on, -1 for none, and the message it moves on with.
 // GLOBAL: MW2SHELL 0x1006a588
+// GLOBAL: MW2SHELLGBL 0x10067d5c
 MechS32 g_readyRoomExitVideo = -1;
 
 // GLOBAL: MW2SHELL 0x1006a58c
+// GLOBAL: MW2SHELLGBL 0x10067d60
 MechS32 g_readyRoomExitMessage = c_msgScreenFrame;
 
 // Database item 0x64, played with the mech bay's video.
 // GLOBAL: MW2SHELL 0x1006a590
+// GLOBAL: MW2SHELLGBL 0x10067d64
 AudioSample* g_readyRoomSound = NULL;
 
 // Set once the ready room's quick tips have been shown.
 // GLOBAL: MW2SHELL 0x1006a594
+// GLOBAL: MW2SHELLGBL 0x10067d68
 MechS32 g_readyRoomTipsShown = 0;
 
 // GLOBAL: MW2SHELL 0x100904a0
+// GLOBAL: MW2SHELLGBL 0x10091c90
 ButtonMenu* g_readyRoomMenu;
 
 // DrawReadyRoom's p_wParam: the quick tips show when it comes from the clan hall (c_msgClanHall).
 // GLOBAL: MW2SHELL 0x100904a4
+// GLOBAL: MW2SHELLGBL 0x10091c94
 WPARAM g_readyRoomMessage;
 
 // Play the second faction grid animation only when video slot zero is idle.
@@ -77,13 +83,16 @@ void ReadyRoomCallback(TMPackDataBase* p_database, MechS32* p_campaign, MechU8*,
 // Opens the ready room. Coming from the clan hall (c_msgClanHall) or a mission (c_msgDebrief) sets
 // up the pilot's next mission first; only the pilot FREEBIRTHTOAD gets the mission buttons.
 // FUNCTION: MW2SHELL 0x10039e72
+// FUNCTION: MW2SHELLGBL 0x100238c2
 void DrawReadyRoom(TMPackDataBase* p_database, MechS32 p_campaign, char** p_scenario, WPARAM p_wParam)
 {
+#ifndef MW2SHELL_READY_ROOM_KEEPS_STAR
 	if (p_wParam == c_msgClanHall || p_wParam == c_msgDebrief) {
 		SelectStar(0, 0, 3, 1, 100);
 		*p_scenario = g_campaignMissions[p_campaign][g_currentPilot->m_mission].m_scenario;
 		ShellApplyMissionUiInfo(*p_scenario, 1, 0);
 	}
+#endif
 
 	g_readyRoomMessage = p_wParam;
 	SelectStar(1, 0, 0, 0, 100);
@@ -124,6 +133,7 @@ void DrawReadyRoom(TMPackDataBase* p_database, MechS32 p_campaign, char** p_scen
 // The ready room's frame: CLAN HALL, MECH LAB, STAR CONFIG, MISSION BRIEFING, and for
 // FREEBIRTHTOAD the missions. The mech lab and briefing play a video before moving on.
 // FUNCTION: MW2SHELL 0x1003a151
+// FUNCTION: MW2SHELLGBL 0x10023b18
 void ReadyRoomCallback(TMPackDataBase* p_database, MechS32* p_campaign, MechU8*, MechChar** p_scenario, MechS32 p_msg)
 {
 	void* data = NULL;
@@ -176,7 +186,7 @@ void ReadyRoomCallback(TMPackDataBase* p_database, MechS32* p_campaign, MechU8*,
 				g_readyRoomExitVideo = PlayVideo(0, name, 0x114, 0xa4, 6, 0);
 				break;
 			}
-			p_database->GetDBItem(0x64, &data, &size);
+			p_database->GetDBItem(MW2SHELL_ITEM(0x64, 0x75), &data, &size);
 			g_readyRoomSound = new AudioSample(g_audioSubsystem, data, size);
 			g_readyRoomSound->SetVolume(0x32);
 			g_readyRoomSound->Start();
@@ -196,6 +206,20 @@ void ReadyRoomCallback(TMPackDataBase* p_database, MechS32* p_campaign, MechU8*,
 			if (g_mouseState->GetLeftPressed() != 1) {
 				break;
 			}
+#ifdef MW2SHELL_READY_ROOM_KEEPS_STAR
+			p_msg = c_msgClanHall;
+			switch (*p_campaign) {
+			case 0:
+				break;
+			case 1:
+				while (IsVideoPlaying(0x10)) {
+					PlayReadyRoomGrid(*p_campaign);
+					UpdateVideos();
+				}
+				g_readyRoomExitVideo = 0x10;
+				break;
+			}
+#else
 			switch (*p_campaign) {
 			case 0:
 				p_msg = c_msgClanHall;
@@ -204,6 +228,7 @@ void ReadyRoomCallback(TMPackDataBase* p_database, MechS32* p_campaign, MechU8*,
 				g_readyRoomExitVideo = 0x10;
 				break;
 			}
+#endif
 			break;
 		case 3:
 			if (g_mouseState->GetLeftPressed() != 1) {

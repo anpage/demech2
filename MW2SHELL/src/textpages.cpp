@@ -30,10 +30,12 @@ MechU8 g_textPageColors[0x100];
 // The text with its escapes expanded: \\Q the quote, \\R0 to \\R2 the pilot's rank and the next
 // two, \\H the pilot's honor. The original also writes the unexpanded text to tmp.out.
 // GLOBAL: MW2SHELL 0x1008d658
+// GLOBAL: MW2SHELLGBL 0x1008f488
 MechChar g_expandedText[0x2000];
 
 // Expands the escapes of p_text into g_expandedText and returns a copy of the result.
 // FUNCTION: MW2SHELL 0x1002dc60
+// FUNCTION: MW2SHELLGBL 0x100085f0
 MechChar* ExpandTextEscapes(MechChar* p_text, MechChar* p_quote)
 {
 	MechS32 i;
@@ -124,6 +126,7 @@ MechChar* ExpandTextEscapes(MechChar* p_text, MechChar* p_quote)
 // Lays out p_text (p_size bytes, the last of which becomes its terminator) on as many pages as
 // it takes, adding them to p_pages. With p_quote, the text's escapes are expanded first.
 // FUNCTION: MW2SHELL 0x1002e09b
+// FUNCTION: MW2SHELLGBL 0x10008959
 void LayoutTextPages(
 	MechChar* p_text,
 	MechS32 p_size,
@@ -150,11 +153,19 @@ void LayoutTextPages(
 
 	do {
 		page = new Page(p_font, g_videoDriver, p_colors, p_left, p_top, p_width, p_height);
+#ifdef MW2SHELL_GBL
+		if (text) {
+			text = page->Layout(text);
+			ExpandCollection(p_pages, page);
+		}
+	} while (text);
+#else
 		text = page->Layout(text);
 		ExpandCollection(p_pages, page);
 	} while (text);
 
 	HeapFree(g_primaryHeap, HEAP_NO_SERIALIZE, text);
+#endif
 }
 
 // Lays out the text (HTXT node) of the project file p_name on pages, in colors that draw 0

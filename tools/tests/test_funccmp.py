@@ -119,6 +119,11 @@ class ThisRepository(unittest.TestCase):
         # Another unit that happens to emit the same helper doesn't take the annotation.
         self.assertEqual(unit_annotations(annotations, FakeUnit(self.ROOT / "MW2/src/ai.c"), helpers, self.ROOT), {})
 
+    def test_overloads_pair_with_their_annotations_in_source_order(self):
+        # The GBL shell's Page has two constructors; the object has them in the order of their definitions.
+        page = FakeObject("??0Page@@QAE@PAVFont@@PAVVideoDriver@@PAEHHHH@Z", "??0Page@@QAE@PAUCollection@@H@Z")
+        found = unit_annotations(self.annotations("MW2SHELLGBL"), FakeUnit(self.ROOT / "MW2SHELL/src/page.cpp"), page, self.ROOT)
+        self.assertEqual({symbol: a.offset for symbol, a in found.items()}, dict(zip(page.functions, (0x1002AE10, 0x1002AF38))))
 
 if __name__ == "__main__":
     unittest.main()

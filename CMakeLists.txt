@@ -179,7 +179,7 @@ demech2_add_dll(mw2shell
     MW2SHELL/src/textglyphlist.cpp
     MW2SHELL/src/hallofhonor.cpp
     MW2SHELL/src/cockpitcontrols.cpp
-    MW2SHELL/src/menudata.cpp
+    MW2SHELL/src/31cc/menudata.cpp
     MW2SHELL/src/options.cpp
     MW2SHELL/src/keyboardinput.cpp
     MW2SHELL/src/page.cpp
@@ -257,8 +257,8 @@ endif()
 # Legacy's simulator is. MW2SHELL_GBL is defined.
 # Its units are the shell's, in its own order: what the two games share is in MW2SHELL/src, what
 # only 31st Century Combat has in MW2SHELL/src/31cc and what only Ghost Bear's Legacy has in
-# MW2SHELL/src/gbl (its hall, in place of the clan hall). Where its own version of a shared function
-# isn't decompiled yet, it compiles the 1.1 shell's, which carries no MW2SHELLGBL annotation.
+# MW2SHELL/src/gbl (its hall, in place of the clan hall). mw2shell.rc builds its resources with
+# MW2SHELL_GBL defined.
 # Modern compilers don't build it: it is MW2SHELL.DLL's code.
 if (MSVC_FOR_DECOMP)
   demech2_edition_masm_defines(shellgbl_masm_defines MW2SHELL_GBL)
@@ -309,6 +309,7 @@ if (MSVC_FOR_DECOMP)
       MW2SHELL/src/buttonmenu.cpp
       MW2SHELL/src/dispdib.c
       MW2SHELL/src/debrief.cpp
+      MW2SHELL/src/gbl/honorroll.cpp
       MW2SHELL/src/debugout.c
       ${vfx3d}
       MW2SHELL/src/mechvariant.cpp
@@ -321,10 +322,11 @@ if (MSVC_FOR_DECOMP)
       MW2SHELL/src/stringcollection.c
       MW2SHELL/src/audio.cpp
       MW2SHELL/src/shellmain.cpp
-      MW2SHELL/src/menudata.cpp
+      MW2SHELL/src/gbl/menudata.cpp
       MW2SHELL/src/hallofhonor.cpp
       MW2SHELL/src/refreshmode.c
       MW2SHELL/src/directdraw.c
+      MW2SHELL/src/gbl/developerroom.cpp
       MW2SHELL/src/tokenstream.c
       MW2SHELL/src/keyboardinput.cpp
       MW2SHELL/src/gbl/clanhall.cpp
@@ -337,6 +339,35 @@ if (MSVC_FOR_DECOMP)
     LIBRARIES winmm.lib ddraw kernel32.lib user32.lib gdi32.lib advapi32.lib wail32 smackw32
   )
   set_property(TARGET mw2shellgbl PROPERTY DEMECH2_NO_INTRINSICS TRUE)
+  target_compile_definitions(mw2shellgbl PRIVATE $<$<COMPILE_LANGUAGE:RC>:MW2SHELL_GBL>)
+
+  # Its icon 103 is Ghost Bear's Legacy's own, extracted from its original like the 1.1 shell's.
+  set(DEMECH2_MW2SHELLGBL_ORIGINAL "${PROJECT_SOURCE_DIR}/MW2SHELL_GBL.DLL" CACHE FILEPATH
+    "Original Ghost Bear's Legacy MW2SHELL.DLL to take its shell's icon from")
+  set(mw2shellgbl_icon FALSE)
+  if (EXISTS "${DEMECH2_MW2SHELLGBL_ORIGINAL}")
+    set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${DEMECH2_MW2SHELLGBL_ORIGINAL}")
+    file(SHA256 "${DEMECH2_MW2SHELLGBL_ORIGINAL}" sha256)
+    if (sha256 STREQUAL "57b5eda5e1aef0dacab537b670589283696a3184b93808be2b69c48c50bf7cb6")
+      set(mw2shellgbl_icon TRUE)
+    else()
+      message(WARNING "${DEMECH2_MW2SHELLGBL_ORIGINAL} is not Ghost Bear's Legacy's MW2SHELL.DLL; building its shell without its icon")
+    endif()
+  endif()
+  if (mw2shellgbl_icon)
+    demech2_add_extract_resource()
+    set(icon_dir "${CMAKE_CURRENT_BINARY_DIR}/MW2SHELL")
+    add_custom_command(OUTPUT "${icon_dir}/mw2shellgbl.ico"
+      COMMAND "${CMAKE_COMMAND}" -E make_directory "${icon_dir}"
+      COMMAND extract_resource icon "${DEMECH2_MW2SHELLGBL_ORIGINAL}" 103 "${icon_dir}/mw2shellgbl.ico"
+      DEPENDS extract_resource "${DEMECH2_MW2SHELLGBL_ORIGINAL}"
+      VERBATIM
+    )
+    add_custom_target(mw2shellgbl_icon DEPENDS "${icon_dir}/mw2shellgbl.ico")
+    add_dependencies(mw2shellgbl mw2shellgbl_icon)
+    target_compile_definitions(mw2shellgbl PRIVATE $<$<COMPILE_LANGUAGE:RC>:DEMECH2_GBL_ORIGINAL_ICON>)
+    target_include_directories(mw2shellgbl PRIVATE $<$<COMPILE_LANGUAGE:RC>:${icon_dir}>)
+  endif()
 endif()
 
 # MW2.DLL: C at /Od /Oi /G5, the debug CRT (4.1's LIBCMTD; /MTd predefines _DEBUG). The

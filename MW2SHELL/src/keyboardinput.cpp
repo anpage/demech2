@@ -115,6 +115,7 @@ void KeyboardInput::ResetText(undefined4 p_maxLength)
 }
 
 // FUNCTION: MW2SHELL 0x1004428e
+// FUNCTION: MW2SHELLGBL 0x1004b398
 void KeyboardInput::SetText(undefined4 p_maxLength, const MechChar* p_text)
 {
 	strcpy(m_text, p_text);

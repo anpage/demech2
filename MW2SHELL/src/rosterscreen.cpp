@@ -28,6 +28,12 @@
 #include "videodriver.h"
 #include "windowstate.h"
 
+#ifdef MW2SHELL_GBL_ROSTER
+#include "archivereader.h"
+#include "simhandoff.h"
+#include "video.h"
+#endif
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -236,6 +242,7 @@ void ClickMissionListEntry(ScreenField* p_tab)
 
 // The selected pilot's record.
 // GLOBAL: MW2SHELL 0x10063c78
+// GLOBAL: MW2SHELLGBL 0x1007bca0
 ScreenField g_pilotRecordFields[8] = {
 	ROSTER_TAB(0x1d4, 0x5c, -1, DrawPilotCallsign, NULL, NULL),
 	ROSTER_TAB(0x1d4, 0xd1, -1, DrawRosterLabel, NULL, "~RANK"),
@@ -249,8 +256,35 @@ ScreenField g_pilotRecordFields[8] = {
 
 // The mission list.
 // GLOBAL: MW2SHELL 0x10063dd8
+// GLOBAL: MW2SHELLGBL 0x1007be00
 ScreenField g_missionListFields[] = {
 	ROSTER_TAB(0x1d4, 0x5c, -1, DrawPilotCallsign, NULL, NULL),
+#ifdef MW2SHELL_GBL_ROSTER
+	ROSTER_TAB(0x184, 0xc8, -1, DrawRosterLabel, NULL, "~Select Mission"),
+	ROSTER_TAB(0x152, TAB_BELOW(2, 15), 100, DrawMissionListEntry, ClickMissionListEntry, 0),
+	ROSTER_TAB(0x152, TAB_BELOW(1, 2), 100, DrawMissionListEntry, ClickMissionListEntry, 1),
+	ROSTER_TAB(0x152, TAB_BELOW(1, 2), 100, DrawMissionListEntry, ClickMissionListEntry, 2),
+	ROSTER_TAB(0x152, TAB_BELOW(1, 2), 100, DrawMissionListEntry, ClickMissionListEntry, 3),
+	ROSTER_TAB(0x152, TAB_BELOW(1, 2), 100, DrawMissionListEntry, ClickMissionListEntry, 4),
+	ROSTER_TAB(0x152, TAB_BELOW(1, 2), 100, DrawMissionListEntry, ClickMissionListEntry, 5),
+	ROSTER_TAB(0x152, TAB_BELOW(1, 2), 100, DrawMissionListEntry, ClickMissionListEntry, 6),
+	ROSTER_TAB(0x152, TAB_BELOW(1, 2), 100, DrawMissionListEntry, ClickMissionListEntry, 7),
+	ROSTER_TAB(0x152, TAB_BELOW(1, 2), 100, DrawMissionListEntry, ClickMissionListEntry, 8),
+	ROSTER_TAB(0x152, TAB_BELOW(1, 2), 100, DrawMissionListEntry, ClickMissionListEntry, 9),
+	ROSTER_TAB(0x152, TAB_BELOW(1, 2), 100, DrawMissionListEntry, ClickMissionListEntry, 10),
+	ROSTER_TAB(0x21a, 0xc8, -1, DrawRosterLabel, NULL, "~Select Mission"),
+	ROSTER_TAB(0x1e8, TAB_BELOW(2, 15), 100, DrawMissionListEntry, ClickMissionListEntry, 11),
+	ROSTER_TAB(0x1e8, TAB_BELOW(1, 2), 100, DrawMissionListEntry, ClickMissionListEntry, 12),
+	ROSTER_TAB(0x1e8, TAB_BELOW(1, 2), 100, DrawMissionListEntry, ClickMissionListEntry, 13),
+	ROSTER_TAB(0x1e8, TAB_BELOW(1, 2), 100, DrawMissionListEntry, ClickMissionListEntry, 14),
+	ROSTER_TAB(0x1e8, TAB_BELOW(1, 2), 100, DrawMissionListEntry, ClickMissionListEntry, 15),
+	ROSTER_TAB(0x1e8, TAB_BELOW(1, 2), 100, DrawMissionListEntry, ClickMissionListEntry, 16),
+	ROSTER_TAB(0x1e8, TAB_BELOW(1, 2), 100, DrawMissionListEntry, ClickMissionListEntry, 17),
+	ROSTER_TAB(0x1e8, TAB_BELOW(1, 2), 100, DrawMissionListEntry, ClickMissionListEntry, 18),
+	ROSTER_TAB(0x1e8, TAB_BELOW(1, 2), 100, DrawMissionListEntry, ClickMissionListEntry, 19),
+	ROSTER_TAB(0x1e8, TAB_BELOW(1, 2), 100, DrawMissionListEntry, ClickMissionListEntry, 20),
+	ROSTER_TAB(0x1e8, TAB_BELOW(1, 2), 100, DrawMissionListEntry, ClickMissionListEntry, 21),
+#else
 	ROSTER_TAB(0x1d4, 0xc8, -1, DrawRosterLabel, NULL, "~Select Mission"),
 	ROSTER_TAB(0x1a2, TAB_BELOW(1, 3), 100, DrawMissionListEntry, ClickMissionListEntry, 0),
 	ROSTER_TAB(0x1a2, TAB_BELOW(1, 2), 100, DrawMissionListEntry, ClickMissionListEntry, 1),
@@ -268,12 +302,18 @@ ScreenField g_missionListFields[] = {
 	ROSTER_TAB(0x1a2, TAB_BELOW(1, 2), 100, DrawMissionListEntry, ClickMissionListEntry, 13),
 	ROSTER_TAB(0x1a2, TAB_BELOW(1, 2), 100, DrawMissionListEntry, ClickMissionListEntry, 14),
 	ROSTER_TAB(0x1a2, TAB_BELOW(1, 2), 100, DrawMissionListEntry, ClickMissionListEntry, 15),
+#endif
 	ROSTER_END,
 };
 
 #undef TAB_BELOW
 #undef ROSTER_TAB
 #undef ROSTER_END
+
+#ifdef MW2SHELL_GBL_ROSTER
+// GLOBAL: MW2SHELLGBL 0x1007c278
+ButtonMenu* g_rosterMenu = NULL;
+#endif
 
 // Database item 0x51, started when the roster opens.
 // GLOBAL: MW2SHELL 0x1006411c
@@ -285,15 +325,26 @@ AudioSample* g_rosterSound = NULL;
 // GLOBAL: MW2SHELLGBL 0x1007c280
 MechS32 g_missionListShown = 0;
 
-// Set once each clan's quick tips have been shown.
+#ifdef MW2SHELL_GBL_ROSTER
+// Set until the roster's video (agball02) has played: cleared when it starts, set again when the
+// roster closes.
+// GLOBAL: MW2SHELLGBL 0x1007c284
+MechS32 g_rosterVideoPending = 1;
+#endif
+
+// Set once each clan's quick tips have been shown. Ghost Bear's Legacy keeps them, unused.
 // GLOBAL: MW2SHELL 0x10064124
+// GLOBAL: MW2SHELLGBL 0x1007c288
 MechS32 g_jadeFalconTipsShown = 0;
 
 // GLOBAL: MW2SHELL 0x10064128
+// GLOBAL: MW2SHELLGBL 0x1007c28c
 MechS32 g_wolfTipsShown = 0;
 
+#ifndef MW2SHELL_GBL_ROSTER
 // GLOBAL: MW2SHELL 0x1007cda0
 ButtonMenu* g_rosterMenu;
+#endif
 
 void PilotRosterCallback(
 	TMPackDataBase*,
@@ -304,6 +355,290 @@ void PilotRosterCallback(
 );
 BOOL CALLBACK QuickTipsDialogProc(HWND p_hDlg, UINT p_msg, WPARAM p_wParam, LPARAM);
 
+#ifdef MW2SHELL_GBL_ROSTER
+// Opens the pilot roster of the campaign's clan hall: the first time, the roster's video plays and
+// opens it again. Ghost Bear's Legacy's roster has no exit button: its buttons are the ten pilot
+// slots, ACCEPT, DELETE MECHWARRIOR, LAUNCH OLD MISSION and PILOT INFO.
+// FUNCTION: MW2SHELLGBL 0x1004ca0a
+void DrawPilotRoster(TMPackDataBase* p_database, MechS32 p_campaign, MechU8* p_pilotChosen, char**)
+{
+	void* data = NULL;
+	MechS32 slot;
+	MechS32 i;
+	MechS32 size;
+
+	g_rosterCampaign = p_campaign;
+	if (g_rosterVideoPending == 1) {
+		g_rosterVideoPending = 0;
+		BeginFullscreenVideo("agball02", c_msgPilotRoster, c_msgPilotRoster);
+		return;
+	}
+
+	srand(clock());
+	g_videoDriver->LoadBackground(p_database, g_rosterScreens[p_campaign].m_picture);
+	LoadPilotRoster();
+	g_currentPilot = NULL;
+
+	switch (p_campaign) {
+	case 0:
+		slot = 0;
+		break;
+	case 1:
+		slot = 10;
+		break;
+	default:
+		slot = 0;
+		break;
+	}
+
+	for (i = 0; i < 10; slot++, i++) {
+		g_rosterPilots[i] = &g_pilotRoster[slot];
+		if (g_currentPilot) {
+			g_pilotRoster[slot].m_active = 0;
+		}
+		else if (g_pilotRoster[slot].m_active) {
+			if (g_pilotRoster[slot].m_inUse == 1) {
+				g_currentPilot = &g_pilotRoster[slot];
+			}
+			else {
+				g_pilotRoster[slot].m_active = 0;
+			}
+		}
+	}
+
+	g_rosterMenu = new ButtonMenu(g_videoDriver, g_defaultFont, FALSE, g_rosterScreens[p_campaign].m_buttons, 14);
+	ShowPilotCallsigns();
+	if (!g_currentPilot) {
+		g_rosterMenu->DisableButton(10);
+		g_rosterMenu->DisableButton(11);
+		g_rosterMenu->DisableButton(12);
+		g_rosterMenu->DisableButton(13);
+	}
+	else {
+		ShowFields(g_pilotRecordFields);
+		g_rosterMenu->DisableButton(13);
+		if (!g_currentPilot->m_mission) {
+			g_rosterMenu->DisableButton(12);
+		}
+	}
+
+	g_mw2Database->GetDBItem(0x51, &data, &size);
+	g_rosterSound = new AudioSample(g_audioSubsystem, data, size);
+	if (g_rosterSound) {
+		g_rosterSound->EnableLoop();
+		g_rosterSound->Start();
+	}
+	*p_pilotChosen = 0;
+	RegisterScreenFunction(PilotRosterCallback);
+	g_videoDriver->DrawShell();
+	g_videoDriver->ExpandRectBySize(0, 0, 640, 480);
+}
+
+// The pilot roster's frame: the ten pilot slots (an empty one asks for a callsign), ACCEPT,
+// DELETE MECHWARRIOR, LAUNCH OLD MISSION and PILOT INFO. Selecting a pilot selects their star, and
+// a callsign that cheats switches its cheat on when it is registered and off when it is deleted.
+// FUNCTION: MW2SHELLGBL 0x1004cd90
+void PilotRosterCallback(
+	TMPackDataBase*,
+	MechS32* p_campaign,
+	MechU8* p_pilotChosen,
+	MechChar** p_scenario,
+	MechS32 p_msg
+)
+{
+	MechS32 i;
+	PilotRecord* pilot;
+	MechS32 button;
+	ScreenField* tab;
+
+	if (p_msg != c_msgScreenFrame) {
+		goto done;
+	}
+
+	button = g_rosterMenu->HitTest(g_mouseState->m_x, g_mouseState->m_y);
+	if (g_mouseState->GetLeftPressed() == 1) {
+		if (g_missionListShown) {
+			tab = FindFieldAt(g_missionListFields, g_mouseState->m_x, g_mouseState->m_y);
+			if (tab && tab->m_click && g_currentPilot->m_mission > MECH_PTR_TO_S32(tab->m_data) &&
+				(MECH_PTR_TO_S32(tab->m_data) < 0x11 || !strcmp(g_currentPilot->m_baseCallsign, g_cheatCallsigns[7]))) {
+				*p_scenario = g_campaignMissions[*p_campaign][MECH_PTR_TO_S32(tab->m_data)].m_scenario;
+				g_missionScreenIndex = MECH_PTR_TO_S32(tab->m_data);
+				SelectStar(0, 0, 3, 1, 100);
+				ShellApplyMissionUiInfo(*p_scenario, 1, 0);
+				SelectStar(1, 0, 0, 0, 100);
+				SelectStar(0, -1, -1, -1, -1);
+				SetStarMech(0, NULL, g_currentPilot->m_callsign, NULL);
+				p_msg = c_msgArchive; // the mission screen
+			}
+		}
+
+	again:
+		switch (button) {
+		case 11:
+			if (g_currentPilot && ShowDialog("Terminate MechWarrior?#Yes|No", 1) == 1) {
+				break;
+			}
+			if (!strcmp(g_currentPilot->m_baseCallsign, g_cheatCallsigns[0])) {
+				SwitchCheat(0x80, 0);
+			}
+			if (!strcmp(g_currentPilot->m_baseCallsign, g_cheatCallsigns[1])) {
+				SwitchCheat(0x81, 0);
+			}
+			if (!strcmp(g_currentPilot->m_baseCallsign, g_cheatCallsigns[2])) {
+				FUN_10022f5a();
+			}
+			ClearPilot(g_currentPilot);
+			if (g_newPilotRegistered) {
+				g_newPilotRegistered = 0;
+			}
+			HideFields(g_pilotRecordFields);
+			HideFields(g_missionListFields);
+			g_missionListShown = 0;
+			g_currentPilot = NULL;
+			g_rosterMenu->DisableButton(10);
+			g_rosterMenu->DisableButton(11);
+			g_rosterMenu->DisableButton(12);
+			g_rosterMenu->DisableButton(13);
+			break;
+		case 0:
+		case 1:
+		case 2:
+		case 3:
+		case 4:
+		case 5:
+		case 6:
+		case 7:
+		case 8:
+		case 9:
+			pilot = g_rosterPilots[button];
+			if (pilot->m_inUse) {
+				g_currentPilot = pilot;
+				SetActivePilot(pilot);
+				SelectStar(
+					0,
+					pilot->m_star.m_formation,
+					pilot->m_star.m_size,
+					pilot->m_star.m_count,
+					pilot->m_star.m_tonnage
+				);
+				for (i = 0; i < pilot->m_star.m_count; i++) {
+					SetStarMech(i, pilot->m_star.m_mechs[i].m_variant, pilot->m_star.m_mechs[i].m_pilot, NULL);
+				}
+
+				if (g_mouseState->GetDoubleClicked()) {
+					*p_pilotChosen = 1;
+					p_msg = c_msgClanHall;
+					break;
+				}
+				g_rosterMenu->EnableButton(10);
+				g_rosterMenu->EnableButton(11);
+				if (g_currentPilot->m_mission) {
+					g_rosterMenu->EnableButton(12);
+				}
+				else {
+					g_rosterMenu->DisableButton(12);
+				}
+				g_rosterMenu->DisableButton(13);
+				HideFields(g_missionListFields);
+				g_missionListShown = 0;
+				HideFields(g_pilotRecordFields);
+				ShowFields(g_pilotRecordFields);
+			}
+			else {
+				g_rosterMenu->DisableButton(10);
+				g_rosterMenu->DisableButton(11);
+				g_rosterMenu->DisableButton(12);
+				g_rosterMenu->DisableButton(13);
+				HideFields(g_missionListFields);
+				g_missionListShown = 0;
+				HideFields(g_pilotRecordFields);
+				g_currentPilot = NULL;
+				pilot->m_callsign[0] = '\0';
+				EditTextField(g_titleFont, 0x2a, button * 35 + 0x5c, pilot->m_callsign, NULL, 14, 300);
+				UppercaseString(pilot->m_callsign);
+				strcpy(pilot->m_baseCallsign, pilot->m_callsign);
+				if (pilot->m_callsign[0]) {
+					g_currentPilot = pilot;
+					pilot->m_inUse = 1;
+					pilot->m_mission = 0;
+					pilot->m_rank = 0;
+
+					// The eighth cheat callsign starts at the last mission.
+					if (!strcmp(pilot->m_baseCallsign, g_cheatCallsigns[7])) {
+						pilot->m_mission = 0x16;
+					}
+					if (!strcmp(pilot->m_baseCallsign, g_cheatCallsigns[0])) {
+						SwitchCheat(0x80, 1);
+					}
+					if (!strcmp(pilot->m_baseCallsign, g_cheatCallsigns[1])) {
+						SwitchCheat(0x81, 1);
+					}
+					if (!strcmp(pilot->m_baseCallsign, g_cheatCallsigns[2])) {
+						FUN_10022f40();
+					}
+
+					pilot->m_honor = (MechS32) (rand() / 32767.0 * 1000.0 + 1000.0);
+					pilot->m_kills = 0;
+					pilot->m_hits = 0;
+					pilot->m_shotsFired = 0;
+					pilot->m_unk0x24 = 0;
+					SetActivePilot(pilot);
+					ShowPilotCallsigns();
+					g_rosterMenu->EnableButton(10);
+					g_rosterMenu->EnableButton(11);
+					ShowFields(g_pilotRecordFields);
+					g_newPilotRegistered = 1;
+				}
+
+				if (g_mouseState->m_leftDown == 1) {
+					button = g_rosterMenu->HitTest(g_mouseState->m_x, g_mouseState->m_y);
+					goto again;
+				}
+			}
+			break;
+		case 10:
+			if (g_currentPilot) {
+				*p_pilotChosen = 1;
+				p_msg = c_msgClanHall;
+			}
+			break;
+		case 12:
+			g_rosterMenu->DisableButton(12);
+			g_rosterMenu->EnableButton(13);
+			HideFields(g_pilotRecordFields);
+			ShowFields(g_missionListFields);
+			g_missionListShown = 1;
+			break;
+		case 13:
+			if (g_currentPilot->m_mission) {
+				g_rosterMenu->EnableButton(12);
+			}
+			g_rosterMenu->DisableButton(13);
+			HideFields(g_missionListFields);
+			g_missionListShown = 0;
+			ShowFields(g_pilotRecordFields);
+			break;
+		}
+	}
+
+done:
+	if (p_msg != c_msgScreenFrame) {
+		HideFields(g_missionListFields);
+		HideFields(g_pilotRecordFields);
+		SavePilotRoster();
+		delete g_rosterMenu;
+		g_rosterMenu = NULL;
+		if (g_rosterSound) {
+			delete g_rosterSound;
+			g_rosterSound = NULL;
+		}
+		HidePilotCallsigns();
+		g_rosterVideoPending = 1;
+		PostMessage(g_gameWindow, p_msg, c_msgPilotRoster, 0);
+		UnregisterScreenFunction(PilotRosterCallback);
+	}
+}
+#else
 // Opens the pilot roster of the campaign's clan hall: the ten pilot slots, the active pilot's
 // record, and the menu.
 // FUNCTION: MW2SHELL 0x10015008
@@ -551,6 +886,8 @@ done:
 		UnregisterScreenFunction(PilotRosterCallback);
 	}
 }
+
+#endif
 
 // The quick tips dialog of the pilot roster: whether the quick tips show, and a checkbox for
 // g_showDialog.

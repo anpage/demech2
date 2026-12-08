@@ -142,6 +142,7 @@ MechS32 g_cpcSelectedPart = 0;
 MechS32 g_curInputDeviceIdx = -1;
 
 // GLOBAL: MW2SHELL 0x1006af28
+// GLOBAL: MW2SHELLGBL 0x10068518
 MechChar* g_cpcControlLabels[c_bindingCount] = {
 	"Throttle ",      "Chassis ",        "Turret Turn",    "Turret Tilt",     "Eye Point ",      "Eye Point ",
 	"Eye Point ",     "Recenter Torso",  "Glance Left",    "Glance Right",    "Glance Up",       "Glance Down",
@@ -325,6 +326,7 @@ undefined g_cpcSelectedColors[0x100];
 
 // The bindings screen.
 // GLOBAL: MW2SHELL 0x1006b0d8
+// GLOBAL: MW2SHELLGBL 0x100686c8
 ScreenField g_cpcBindingsFields[169] = {
 	CPC_TEXT(172, 0x78, -1, CpcDrawDivider, NULL, 1),
 	CPC_TEXT(477, 0x78, -1, CpcDrawDivider, NULL, 1),
@@ -423,6 +425,7 @@ ScreenField g_cpcBindingsFields[169] = {
 
 // The input devices screen.
 // GLOBAL: MW2SHELL 0x1006cde8
+// GLOBAL: MW2SHELLGBL 0x1006a3d8
 ScreenField g_cpcDevicesFields[24] = {
 	CPC_TEXT(172, 0x78, -1, CpcDrawDivider, NULL, 1),
 	CPC_TEXT(477, 0x78, -1, CpcDrawDivider, NULL, 1),
@@ -1307,8 +1310,16 @@ TextGlyph* CpcDrawDeviceName(ScreenField* p_tab)
 	return g_textFont->AddText(p_tab->m_left, p_tab->m_top, name, p_tab->m_colors);
 }
 
+// Where a device name too wide for its column is cut for the "...".
+#ifdef MW2SHELL_GBL
+#define ELLIPSIS_AT(p_name) ((p_name) + (strlen(p_name) - 4))
+#else
+#define ELLIPSIS_AT(p_name) ((p_name) + strlen(p_name) - 4)
+#endif
+
 // An input device of the bindings screen, its name shortened to fit.
 // FUNCTION: MW2SHELL 0x1004067c
+// FUNCTION: MW2SHELLGBL 0x100281ee
 TextGlyph* CpcDrawBindingDevice(ScreenField* p_tab)
 {
 	InputDevice* device;
@@ -1336,7 +1347,7 @@ TextGlyph* CpcDrawBindingDevice(ScreenField* p_tab)
 	}
 
 	while (g_textFont->GetTextWidth(device->m_info.m_displayName) > 175) {
-		strcpy(device->m_info.m_displayName + strlen(device->m_info.m_displayName) - 4, "...");
+		strcpy(ELLIPSIS_AT(device->m_info.m_displayName), "...");
 	}
 
 	return g_textFont->AddText(p_tab->m_left, p_tab->m_top, device->m_info.m_displayName, colors);
@@ -1344,6 +1355,7 @@ TextGlyph* CpcDrawBindingDevice(ScreenField* p_tab)
 
 // An input device of the devices screen: highlighted when active, disabled while four are.
 // FUNCTION: MW2SHELL 0x1004079f
+// FUNCTION: MW2SHELLGBL 0x100282f9
 TextGlyph* CpcDrawDeviceEntry(ScreenField* p_tab)
 {
 	InputDevice* device;
@@ -1371,7 +1383,7 @@ TextGlyph* CpcDrawDeviceEntry(ScreenField* p_tab)
 	}
 
 	while (g_textFont->GetTextWidth(device->m_info.m_displayName) > 175) {
-		strcpy(device->m_info.m_displayName + strlen(device->m_info.m_displayName) - 4, "...");
+		strcpy(ELLIPSIS_AT(device->m_info.m_displayName), "...");
 	}
 
 	return g_textFont->AddText(p_tab->m_left, p_tab->m_top, device->m_info.m_displayName, colors);

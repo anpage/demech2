@@ -16,7 +16,11 @@ extern "C"
 	extern MechS32 g_windowWidth;
 	extern HINSTANCE g_module;
 	extern HMENU g_windowMenu;
-	extern char g_windowClassName[0x10];
+#ifdef MW2SHELL_GBL_WINDOW_CLASS
+	extern char g_windowClassName[0x14];
+#else
+extern char g_windowClassName[0x10];
+#endif
 	extern MechS32 g_windowActive;
 	extern MechS32 g_paused;
 	extern MechU32 g_quickTips;

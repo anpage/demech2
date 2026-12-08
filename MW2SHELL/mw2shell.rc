@@ -6,19 +6,27 @@
 // original's. Resource and control IDs stay numeric until their names are known.
 //
 // Icon 103 is not in the repository: the build extracts it from the original DLL and
-// defines DEMECH2_ORIGINAL_ICON. Without it the dialogs' icon controls stay empty.
+// defines DEMECH2_ORIGINAL_ICON (DEMECH2_GBL_ORIGINAL_ICON for Ghost Bear's Legacy's). Without it the dialogs' icon controls stay empty.
 //
 // The 1.1 patch's shell (1996-10-09) breaks a word in two of its dialog texts, dialog 102's
 // "shrieking" and dialog 113's "confident", with a space and a line break. The shell on the
 // "with NetMech" and Softkey discs (1996-10-17) is the same build with those two texts fixed:
 // its code, data, imports, relocations and other resources are the patch's. The build defines
 // MW2SHELL_DIALOG_TEXT_FIXED for that shell (DEMECH2_MW2SHELL_RETAIL).
+//
+// Ghost Bear's Legacy's shell (MW2SHELL_GBL) has its own icon 103, names the game in its menus and
+// in dialogs 128 and 129, and lays dialog 113 out again with "confident" whole; its dialog 102 is the
+// 1.1 patch's.
 
 #include <winres.h>
 
 LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
 
-#ifdef DEMECH2_ORIGINAL_ICON
+#ifdef MW2SHELL_GBL
+#ifdef DEMECH2_GBL_ORIGINAL_ICON
+103 ICON DISCARDABLE "mw2shellgbl.ico"
+#endif
+#elif defined(DEMECH2_ORIGINAL_ICON)
 103 ICON DISCARDABLE "mw2shell.ico"
 #endif
 
@@ -26,7 +34,11 @@ LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
 BEGIN
     POPUP "Clan"
     BEGIN
+#ifdef MW2SHELL_GBL
+        MENUITEM "New MechWarrior", 40001
+#else
         MENUITEM "New Allegiance", 40001
+#endif
         MENUITEM "Hall of Honor", 40002
         MENUITEM "Flee to Windows", 40003
     END
@@ -75,7 +87,11 @@ BEGIN
     END
     POPUP "Help"
     BEGIN
+#ifdef MW2SHELL_GBL
+        MENUITEM "Ghost Bear's Legacy Help Contents", 40012
+#else
         MENUITEM "MechWarrior 2 Help Contents", 40012
+#endif
         MENUITEM "Search for Help On...", 40014
         MENUITEM "The Keshik", 40082
     END
@@ -85,7 +101,11 @@ END
 BEGIN
     POPUP "&Clan"
     BEGIN
+#ifdef MW2SHELL_GBL
+        MENUITEM "&New MechWarrior", 40001, GRAYED
+#else
         MENUITEM "&New Allegiance", 40001, GRAYED
+#endif
         MENUITEM "&Hall of Honor", 40002, GRAYED
         MENUITEM "&QuickTips", 40050, CHECKED
         MENUITEM SEPARATOR
@@ -99,7 +119,9 @@ BEGIN
     END
     POPUP "&Help"
     BEGIN
+#ifndef MW2SHELL_GBL
         MENUITEM "&Codes and Procedures", 40012
+#endif
         MENUITEM "&Technical Help", 40085
         MENUITEM SEPARATOR
         MENUITEM "The &Keshik", 40082, GRAYED
@@ -127,7 +149,7 @@ FONT 8, "MS Sans Serif"
 BEGIN
     DEFPUSHBUTTON   "OK",IDOK,139,120,50,14
     LTEXT           "Welcome to Clan Wolf, MechWarrior.  ",IDC_STATIC,49,21,192,10
-#ifdef MW2SHELL_DIALOG_TEXT_FIXED
+#if defined(MW2SHELL_DIALOG_TEXT_FIXED) && !defined(MW2SHELL_GBL)
     LTEXT           "Since you are a new recruit, you are encouraged to select ""Play with QuickTips.""  If, however, you have tasted combat and are ready to serve your Clan without further instruction, select, ""Play without QuickTips.""  The shrieking Jade Falcons await you.",IDC_STATIC,19,34,286,27
 #else
     LTEXT           "Since you are a new recruit, you are encouraged to select ""Play with QuickTips.""  If, however, you have tasted combat and are ready to serve your Clan without further instruction, select, ""Play without QuickTips.""  The shrieki \nng Jade Falcons await you.",IDC_STATIC,19,34,286,27
@@ -177,6 +199,18 @@ BEGIN
     LTEXT           "MISSION BRIEFING provides the mission objectives and intelligence reports which you will need to succeed",IDC_STATIC,42,95,209,24
 END
 
+#ifdef MW2SHELL_GBL
+113 DIALOG DISCARDABLE  60, 60, 320, 135
+STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_VISIBLE | WS_CAPTION
+CAPTION "MECH LAB"
+FONT 8, "MS Sans Serif"
+BEGIN
+    DEFPUSHBUTTON   "OK",IDOK,141,103,50,14
+    LTEXT           "As a MechWarrior you wil ride in the cockpit of a BattleMech, a machine which can weigh up to 100 tons and stand 40 meters high. ",IDC_STATIC,19,11,279,16
+    LTEXT           "A neuro-helmet connects you with your 'Mech and allows you to operate as a single cyborg with the mind of a human and the metal body of a monster.  You may now instruct your tech to select and customize your war machine.",IDC_STATIC,20,32,279,27
+    LTEXT           "Certain 'Mechs are better suited to different terrain and conditions.  If you do not specify one, your tech will choose one for you based on her years of experience.  Your tech is very skilled; rely on her wisdom unless you are confident in your own.",IDC_STATIC,20,64,279,37
+END
+#else
 113 DIALOG DISCARDABLE  60, 60, 320, 126
 STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_VISIBLE | WS_CAPTION
 CAPTION "'MECH LAB"
@@ -185,12 +219,13 @@ BEGIN
     DEFPUSHBUTTON   "OK",IDOK,134,99,50,14
     LTEXT           "As a MechWarrior you wil ride in the cockpit of a BattleMech, a machine which can weigh up to 100 tons and stand 40 meters high. ",IDC_STATIC,19,11,279,16
     LTEXT           "A neuro-helmet connects you with your 'Mech and allows you to operate as a single cyborg with the mind of a human and the metal body of a monster.  You may now instruct your tech to select and customize your war machine.",IDC_STATIC,20,32,279,27
-#ifdef MW2SHELL_DIALOG_TEXT_FIXED
+#if defined(MW2SHELL_DIALOG_TEXT_FIXED) && !defined(MW2SHELL_GBL)
     LTEXT           "Certain 'Mechs are better suited to different terrain and conditions.  If you do not specify one, your tech will choose one for you based on her years of experience.  Your tech is very skilled; rely on her wisdom unless you are confident in your own.",IDC_STATIC,20,64,279,27
 #else
     LTEXT           "Certain 'Mechs are better suited to different terrain and conditions.  If you do not specify one, your tech will choose one for you based on her years of experience.  Your tech is very skilled; rely on her wisdom unless you are co \nnfident in your own.",IDC_STATIC,20,64,279,27
 #endif
 END
+#endif
 
 114 DIALOG DISCARDABLE  80, 80, 261, 93
 STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_VISIBLE | WS_SYSMENU | WS_CAPTION
@@ -313,7 +348,11 @@ END
 
 128 DIALOG DISCARDABLE  125, 90, 172, 85
 STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_VISIBLE | WS_CAPTION
+#ifdef MW2SHELL_GBL
+CAPTION "Ghost Bear's Legacy"
+#else
 CAPTION "MECHWARRIOR 2"
+#endif
 FONT 8, "MS Sans Serif"
 BEGIN
     DEFPUSHBUTTON   "&Yes",IDYES,26,59,50,14
@@ -326,7 +365,11 @@ END
 
 129 DIALOG DISCARDABLE  125, 90, 171, 84
 STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_VISIBLE | WS_CAPTION
+#ifdef MW2SHELL_GBL
+CAPTION "Ghost Bear's Legacy"
+#else
 CAPTION "MECHWARRIOR 2"
+#endif
 FONT 9, "MS Sans Serif"
 BEGIN
     DEFPUSHBUTTON   "OK",IDOK,60,57,50,14

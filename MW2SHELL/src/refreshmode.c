@@ -30,9 +30,11 @@ void PauseTimer(MechS32 p_flags, MechS32 p_pause);
 
 // Indexed by DisplayBackend::m_id.
 // GLOBAL: MW2SHELL 0x10062ca0
+// GLOBAL: MW2SHELLGBL 0x1007a868
 DisplayBackend* g_displayBackends[3] = {&g_directDrawBackend, &g_dispDibBackend, &g_gdiBackend};
 
 // GLOBAL: MW2SHELL 0x10062cb0
+// GLOBAL: MW2SHELLGBL 0x1007a878
 RefreshMode* g_refreshModes[6] = {
 	&g_ddrawFlipRefreshMode,
 	&g_ddrawBlitFlipRefreshMode,
@@ -86,6 +88,18 @@ MechS32 g_windowMode = 0;
 // GLOBAL: MW2SHELL 0x10063000
 // GLOBAL: MW2SHELLGBL 0x1007abc8
 MechS32 g_refreshModeInactive = 1;
+
+#ifdef MW2SHELL_FULL_SCREEN_MINIMUM
+// ToggleFullScreen toggles when the first is set, or when the screen is at least the size the other two give.
+// GLOBAL: MW2SHELLGBL 0x1007abcc
+MechS32 g_unk0x1007abcc = 0;
+
+// GLOBAL: MW2SHELLGBL 0x1007abd0
+MechS32 g_unk0x1007abd0 = 0;
+
+// GLOBAL: MW2SHELLGBL 0x1007abd4
+MechS32 g_unk0x1007abd4 = 0;
+#endif
 
 // GLOBAL: MW2SHELL 0x10063004
 // GLOBAL: MW2SHELLGBL 0x1007abd8
@@ -357,6 +371,7 @@ void SelectFastestRefreshMode()
 // Switches between fullscreen and the first available windowed refresh mode, or back to the
 // fullscreen mode last selected.
 // FUNCTION: MW2SHELL 0x10011071
+// FUNCTION: MW2SHELLGBL 0x10047ce1
 void ToggleFullScreen()
 {
 	MechS32 i;
@@ -366,6 +381,12 @@ void ToggleFullScreen()
 	if (g_refreshModeFallback) {
 		return;
 	}
+
+#ifdef MW2SHELL_FULL_SCREEN_MINIMUM
+	if (!g_unk0x1007abcc && g_refreshModeWidth >= g_unk0x1007abd0 && g_refreshModeHeight >= g_unk0x1007abd4) {
+		return;
+	}
+#endif
 
 	DebugPrint("ToggleFullScreen(1): pause_timer(TRUE)");
 	PauseTimer(0x80, TRUE);

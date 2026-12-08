@@ -43,39 +43,30 @@ MechChar g_wolfRosterNewAllegianceLabel[0x14] = "<~NEW ALLEGIANCE";
 
 // The ten pilot slots, which show the callsigns instead.
 // GLOBAL: MW2SHELL 0x100700f0
-// GLOBAL: MW2SHELLGBL 0x100799f8
 MechChar g_wolfRosterSlot0Label[0x04] = "";
 
 // GLOBAL: MW2SHELL 0x100700f4
-// GLOBAL: MW2SHELLGBL 0x100799fc
 MechChar g_wolfRosterSlot1Label[0x04] = "";
 
 // GLOBAL: MW2SHELL 0x100700f8
-// GLOBAL: MW2SHELLGBL 0x10079a00
 MechChar g_wolfRosterSlot2Label[0x04] = "";
 
 // GLOBAL: MW2SHELL 0x100700fc
-// GLOBAL: MW2SHELLGBL 0x10079a04
 MechChar g_wolfRosterSlot3Label[0x04] = "";
 
 // GLOBAL: MW2SHELL 0x10070100
-// GLOBAL: MW2SHELLGBL 0x10079a08
 MechChar g_wolfRosterSlot4Label[0x04] = "";
 
 // GLOBAL: MW2SHELL 0x10070104
-// GLOBAL: MW2SHELLGBL 0x10079a0c
 MechChar g_wolfRosterSlot5Label[0x04] = "";
 
 // GLOBAL: MW2SHELL 0x10070108
-// GLOBAL: MW2SHELLGBL 0x10079a10
 MechChar g_wolfRosterSlot6Label[0x04] = "";
 
 // GLOBAL: MW2SHELL 0x1007010c
-// GLOBAL: MW2SHELLGBL 0x10079a14
 MechChar g_wolfRosterSlot7Label[0x04] = "";
 
 // GLOBAL: MW2SHELL 0x10070110
-// GLOBAL: MW2SHELLGBL 0x10079a18
 MechChar g_wolfRosterSlot8Label[0x04] = "";
 
 // GLOBAL: MW2SHELL 0x10070114
@@ -210,7 +201,6 @@ MechChar g_wolfSituationNextPageLabel[0x0c] = "<~NEXT PAGE";
 
 // ArchiveReader's BACK button, placed off screen.
 // GLOBAL: MW2SHELL 0x10070300
-// GLOBAL: MW2SHELLGBL 0x10079b7c
 MechChar g_wolfSituationBackLabel[0x04] = "";
 
 // GLOBAL: MW2SHELL 0x10070304
@@ -567,22 +557,18 @@ MechChar g_mainMenuExitLabel[0x08] = "~EXIT";
 // The Trials of Grievance's ready room (missionui.cpp) labels only EXIT. Each ...Next/...Prev pair
 // steps a mech's chassis or the star's formation, and ...Clan steps the star's clan.
 // GLOBAL: MW2SHELL 0x1007088c
-// GLOBAL: MW2SHELLGBL 0x1007a018
 MechChar g_missionBriefingLaunchLabel[0x04] = "";
 
 // GLOBAL: MW2SHELL 0x10070890
 MechChar g_missionBriefingExitLabel[0x08] = "<~EXIT";
 
 // GLOBAL: MW2SHELL 0x10070898
-// GLOBAL: MW2SHELLGBL 0x1007a020
 MechChar g_missionBriefingMissionLabel[0x04] = "";
 
 // GLOBAL: MW2SHELL 0x1007089c
-// GLOBAL: MW2SHELLGBL 0x1007a024
 MechChar g_missionBriefingPlayerMech0NextLabel[0x04] = "";
 
 // GLOBAL: MW2SHELL 0x100708a0
-// GLOBAL: MW2SHELLGBL 0x1007a028
 MechChar g_missionBriefingPlayerMech1NextLabel[0x04] = "";
 
 // GLOBAL: MW2SHELL 0x100708a4
@@ -647,7 +633,6 @@ MechChar g_missionBriefingEnemyStarConfigLabel[0x04] = "";
 
 // Tab stops for the "\T" text escape, in pixels from the left edge.
 // GLOBAL: MW2SHELL 0x1006e150
-// GLOBAL: MW2SHELLGBL 0x10077108
 MechS32 g_textTabStops[19] =
 	{0, 36, 72, 108, 144, 180, 216, 252, 288, 324, 360, 396, 432, 468, 504, 540, 576, 612, 640};
 
@@ -661,7 +646,6 @@ MechChar* g_archiveNames[2] = {"ARCHWO.MW2", "ARCHJF.MW2"};
 
 // The star formations, as the mission briefing screen names them.
 // GLOBAL: MW2SHELL 0x1006e1a8
-// GLOBAL: MW2SHELLGBL 0x10077168
 Formation g_formations[6] = {
 	{g_echelonLeftPositions, "Echelon Left"},
 	{g_echelonRightPositions, "Echelon Right"},
@@ -674,27 +658,21 @@ Formation g_formations[6] = {
 // Where each formation puts its three mechs: x, y pairs in screen pixels. Nothing reads them;
 // the star screens use the layouts in mechvariant.cpp.
 // GLOBAL: MW2SHELL 0x1006e1d8
-// GLOBAL: MW2SHELLGBL 0x10077198
 MechS32 g_echelonLeftPositions[6] = {285, 176, 344, 222, 450, 320};
 
 // GLOBAL: MW2SHELL 0x1006e1f0
-// GLOBAL: MW2SHELLGBL 0x100771b0
 MechS32 g_echelonRightPositions[6] = {520, 212, 342, 225, 143, 253};
 
 // GLOBAL: MW2SHELL 0x1006e208
-// GLOBAL: MW2SHELLGBL 0x100771c8
 MechS32 g_lineAbreastPositions[6] = {222, 199, 341, 216, 498, 242};
 
 // GLOBAL: MW2SHELL 0x1006e220
-// GLOBAL: MW2SHELLGBL 0x100771e0
 MechS32 g_lineAsternPositions[6] = {385, 184, 343, 221, 264, 290};
 
 // GLOBAL: MW2SHELL 0x1006e238
-// GLOBAL: MW2SHELLGBL 0x100771f8
 MechS32 g_vFormPositions[6] = {269, 176, 506, 205, 269, 283};
 
 // GLOBAL: MW2SHELL 0x1006e250
-// GLOBAL: MW2SHELLGBL 0x10077210
 MechS32 g_wedgePositions[6] = {376, 186, 139, 254, 452, 325};
 
 // The buttons of each screen, Wolf's first. The Trials of Grievance use Wolf's.

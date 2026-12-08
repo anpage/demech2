@@ -15,7 +15,7 @@ class VideoDriver;
 // nn, and \Bnnn (back nnn pixels) and \Gnnn (to nnn pixels from the left) pass through to the
 // glyphs. The lines become TextGlyph items that
 // type themselves out to a looping sound.
-// SIZE 0x34
+// SIZE 0x34 (0x38 in Ghost Bear's Legacy)
 class Page {
 public:
 	enum {
@@ -49,6 +49,9 @@ public:
 		MechS32 p_width,
 		MechS32 p_height
 	);
+#ifdef MW2SHELL_PAGE_SHARED_SOUND
+	Page(Collection* p_pages, MechS32 p_index);
+#endif
 	~Page();
 
 	MechS32 SkipSpaces(MechChar* p_text, MechS32* p_pos, MechS32 p_end);
@@ -87,6 +90,11 @@ private:
 public:
 	// The archive reader turns the links into buttons.
 	Collection* m_links; // 0x30
+#ifdef MW2SHELL_PAGE_SHARED_SOUND
+
+private:
+	undefined4 m_unk0x34; // 0x34
+#endif
 };
 
 #endif // PAGE_H

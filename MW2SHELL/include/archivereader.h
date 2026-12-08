@@ -55,7 +55,11 @@ public:
 	void FirstPage();
 	void PrevPage();
 	void NextPage();
+#ifdef MW2SHELL_ARCHIVE_TOPIC_RUN
+	MechS32 OpenTopic(MechS32 p_id);
+#else
 	void OpenTopic(MechS32 p_id);
+#endif
 	MechS32 Run();
 	void Load(MechS32 p_entry);
 
@@ -81,6 +85,13 @@ private:
 #pragma pack()
 
 // The functions and globals of archivereader.cpp that other units use.
+#ifdef MW2SHELL_MISSION_SCREEN
+extern MechS32 g_missionScreenIndex;
+
+void DrawMissionScreen(TMPackDataBase*, MechChar**, MechS32, MechU8*, WPARAM);
+void StartMissionVideos();
+#else
 void DrawArchive(TMPackDataBase* p_database, MechS32 p_campaign, WPARAM p_wParam);
+#endif
 
 #endif // ARCHIVEREADER_H

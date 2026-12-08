@@ -30,6 +30,7 @@ AudioSubsystem* g_audioSubsystem = NULL;
 // Confirmed as the cursor's image.
 // It was used in the DOS shell, but goes unused in the Win95 version.
 // GLOBAL: MW2SHELL 0x10071200
+// GLOBAL: MW2SHELLGBL 0x1006b7c0
 void* g_cursorShape = NULL;
 
 // GLOBAL: MW2SHELL 0x10071204
@@ -64,9 +65,11 @@ Font* g_buttonFont = NULL;
 
 // Items 0x1e and 0x1f: loaded, never used, so they keep their placeholders.
 // GLOBAL: MW2SHELL 0x1007121c
+// GLOBAL: MW2SHELLGBL 0x1006b7dc
 Font* g_unk0x1007121c = NULL;
 
 // GLOBAL: MW2SHELL 0x10071220
+// GLOBAL: MW2SHELLGBL 0x1006b7e0
 Font* g_unk0x10071220 = NULL;
 
 // The archive reader's font, in the archive, the briefing and the debriefing.
@@ -83,6 +86,13 @@ Font* g_bodyFont = NULL;
 // GLOBAL: MW2SHELLGBL 0x1006b7ec
 TMPackDataBase* g_mw2Database = NULL;
 
+#ifdef MW2SHELL_SOUND_DATABASE
+// The sound database (g_soundDatabaseName) the mission screen and the debriefing take the
+// missions' sounds from.
+// GLOBAL: MW2SHELLGBL 0x1006b7f0
+TMPackDataBase* g_soundDatabase = NULL;
+#endif
+
 // GLOBAL: MW2SHELL 0x10071230
 // GLOBAL: MW2SHELLGBL 0x1006b7f4
 ProjectArchive* g_projectArchive = NULL;
@@ -97,6 +107,7 @@ MechS32 g_digitalAudio = 1;
 
 // Cleared with the audio flags when there is no command line; nothing reads it.
 // GLOBAL: MW2SHELL 0x1007123c
+// GLOBAL: MW2SHELLGBL 0x1006b800
 MechS32 g_unk0x1007123c = 1;
 
 // Cleared when the shell runs without a command line, outside MECH2.EXE: LAUNCH then skips the
@@ -121,13 +132,33 @@ MechS32 g_unk0x1006b810 = 0;
 // GLOBAL: MW2SHELLGBL 0x1006b814
 MechU8 g_drawFmv = 0;
 
+#ifdef MW2SHELL_MISSION_SCREEN
+// Set when the pilot roster opened the mission screen on a mission of its list: leaving the
+// screen returns to the roster, and the pilot's record isn't saved.
+// GLOBAL: MW2SHELLGBL 0x1006b818
+MechU8 g_missionFromRoster = FALSE;
+#endif
+
 // GLOBAL: MW2SHELL 0x10071250
 // GLOBAL: MW2SHELLGBL 0x1006b81c
 MechChar g_dataDrivePath[4] = "A:\\";
 
 // The pilot roster clamps rank + 1 and rank + 2 to index 9: the NULL after Khan.
 // GLOBAL: MW2SHELL 0x10071258
+// GLOBAL: MW2SHELLGBL 0x1006b820
 MechChar* g_rankNames[10] = {
+#ifdef MW2SHELL_CADET_RANK
+	"Cadet",
+	"Mechwarrior",
+	"Star Commander",
+	"Nova Commander",
+	"Star Captain",
+	"Nova Captain",
+	"Star Colonel",
+	"Nova Colonel",
+	"Galaxy Commander",
+	NULL,
+#else
 	"Mechwarrior",
 	"Star Commander",
 	"Nova Commander",
@@ -138,19 +169,32 @@ MechChar* g_rankNames[10] = {
 	"Galaxy Commander",
 	"Khan",
 	NULL,
+#endif
 };
 
 // GLOBAL: MW2SHELL 0x10071280
+// GLOBAL: MW2SHELLGBL 0x1006b848
 MechChar* g_clanNames[6] = {"Wolf", "Jade Falcon", "Ghost Bear", "Smoke Jaguar", "Nova Cat", "Steel Vipers"};
 
 // The song of each shell message from c_msgBriefing (0x406) up, per campaign (PlayMidiSong): a
 // database item (plus the base), 0 to keep the current one, 0x20000000 to stop the music.
 // 0x10000000 restarts the song. The Trials of Grievance's...
+#ifdef MW2SHELL_GBL_SONGS
+// GLOBAL: MW2SHELLGBL 0x1006b860
+MechS32 g_trialsSongs[18] =
+	{0, 0, 0, 0, 0x20000000, 0, 0, 0, 0x20000000, 0, 0x20000000, 0, 0, 0, 0, 0x20000000, 0x20000000, 0};
+#else
 // GLOBAL: MW2SHELL 0x10071298
 MechS32 g_trialsSongs[18] =
 	{0x23, 0, 0, 0, 0x20000000, 0, 0, 0x23, 0x20000000, 0x23, 0x20000000, 0, 0, 0x23, 0, 0x20000000, 0x20000000, 0};
+#endif
 
 // ...Wolf's...
+#ifdef MW2SHELL_GBL_SONGS
+// GLOBAL: MW2SHELLGBL 0x1006b8a8
+MechS32 g_wolfSongs[18] =
+	{0, 0, 0, 0, 0x20000000, 0, 0, 0, 0x20000000, 0, 0x20000000, 0, 0, 0, 0, 0x20000000, 0x20000000, 0};
+#else
 // GLOBAL: MW2SHELL 0x100712e0
 MechS32 g_wolfSongs[18] = {
 	0x25,
@@ -172,8 +216,32 @@ MechS32 g_wolfSongs[18] = {
 	0x20000000,
 	0
 };
+#endif
 
 // ...and Jade Falcon's.
+#ifdef MW2SHELL_GBL_SONGS
+// GLOBAL: MW2SHELLGBL 0x1006b8f0
+MechS32 g_jadeFalconSongs[18] = {
+	0x2a,
+	0x29,
+	0,
+	0,
+	0x20000000,
+	0x29,
+	0,
+	0x25,
+	0x20000000,
+	0x2a,
+	0x20000000,
+	0x2a,
+	0x29,
+	0x2a,
+	0x2b,
+	0x20000000,
+	0x20000000,
+	0
+};
+#else
 // GLOBAL: MW2SHELL 0x10071328
 MechS32 g_jadeFalconSongs[18] = {
 	0x28,
@@ -195,6 +263,7 @@ MechS32 g_jadeFalconSongs[18] = {
 	0x20000000,
 	0
 };
+#endif
 
 // GLOBAL: MW2SHELL 0x10071370
 // GLOBAL: MW2SHELLGBL 0x1006b938
@@ -204,6 +273,16 @@ PilotRecord* g_currentPilot = NULL;
 // GLOBAL: MW2SHELL 0x10071374
 // GLOBAL: MW2SHELLGBL 0x1006b93c
 MechS32 g_newPilotRegistered = 0;
+
+#ifdef MW2SHELL_PAGE_SHARED_SOUND
+// Nothing refers to it.
+// GLOBAL: MW2SHELLGBL 0x1006b940
+undefined4 g_unk0x1006b940 = 0;
+
+// The typing sound of the current screen's pages (Page::Page), which each screen loads.
+// GLOBAL: MW2SHELLGBL 0x1006b944
+AudioSample* g_pageSound = NULL;
+#endif
 
 // The palette the leaderboard, credits and cockpit controls screens, which load palettes of
 // their own, restore on exit.

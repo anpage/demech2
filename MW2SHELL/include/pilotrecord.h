@@ -31,8 +31,8 @@ struct PilotRecord {
 	undefined4 m_unk0x4c;          // 0x4c
 	undefined4 m_unk0x50;          // 0x50
 	CustomStar m_star;             // 0x54 — the player's star, kept when the roster is saved
-	undefined m_unk0x128[0x1fc - 0x128]; // 0x128
-	undefined4 m_unk0x1fc;               // 0x1fc
+	CustomStar m_trialStar;        // 0x128 — the player's star, kept while the trials' screen runs
+	undefined4 m_unk0x1fc;         // 0x1fc
 #endif
 	TextGlyph* m_glyph; // 0x38 (0x200) — the callsign on the roster screen, not saved
 };

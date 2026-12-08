@@ -40,6 +40,16 @@
 #include "videodriver.h"
 #include "windowstate.h"
 
+#ifdef MW2SHELL_DEVELOPER_ROOM
+#include "developerroom.h"
+#endif
+#ifdef MW2SHELL_HONOR_ROLL
+#include "honorroll.h"
+#endif
+#ifdef MW2SHELL_MISSION_SCREEN
+#include "missionrecord.h"
+#endif
+
 #include <ctype.h>
 #include <stdio.h>
 #include <string.h>
@@ -68,8 +78,15 @@ void (*g_menuFunction)(MechS32 p_active) = NULL;
 // GLOBAL: MW2SHELLGBL 0x10076e38
 MidiSequence* g_midiBackgroundMusic = NULL;
 
-// GLOBAL: MW2SHELL 0x10062984
+#ifdef MW2SHELL_VIDEO_CHAINS
+// Set when the shell came back from the simulator with the cursor shown: the next full-screen video
+// to end shows it once more (FullscreenVideoCallback).
 // GLOBAL: MW2SHELLGBL 0x10076e3c
+MechS32 g_showCursorAfterVideo = 0;
+#endif
+
+// GLOBAL: MW2SHELL 0x10062984
+// GLOBAL: MW2SHELLGBL 0x10076e40
 MechS32 g_cursorHidden = 0;
 
 // PlayMidiSong's state: whether the base song id is set, the base, and the song playing.
@@ -104,14 +121,31 @@ MechS32 SaveSettingsToRegistry(MechS32 p_quickTips, MechS32 p_showDialog, MechS3
 BOOL CALLBACK LittleMoviesDialogProc(HWND p_hWnd, UINT p_msg, WPARAM p_wParam, LPARAM p_lParam);
 void RunScreenFrame();
 void CloseMenuFunction();
+#ifdef MW2SHELL_CHEAT_CALLSIGNS
+void DecodeCheatCallsigns();
+#endif
+
+#if defined(MW2SHELL_MISSION_SCREEN) || defined(MW2SHELL_VIDEO_CHAINS) || defined(MW2SHELL_DEVELOPER_ROOM)
+// Ghost Bear's Legacy's messages that 31st Century Combat doesn't have.
+enum {
+	c_msgDeveloperRoom = 0x417,
+	c_msgMissionVideos = 0x418,     // the mission's videos, before the simulator
+	c_msgDebriefVideos = 0x419,     // the debriefed mission's videos
+	c_msgAfterDebriefVideos = 0x41a // the videos after the debriefing
+};
+#endif
 
 // FUNCTION: MW2SHELL 0x1000e670
+// FUNCTION: MW2SHELLGBL 0x10044970
 extern "C" LRESULT CALLBACK ShellWindowProc(HWND p_hWnd, UINT p_msg, WPARAM p_wParam, LPARAM p_lParam)
 {
 	char helpFile[32];
 	UINT msg;
 	MechS32 mouseY;
 	PAINTSTRUCT paint;
+#ifdef MW2SHELL_MISSION_SCREEN
+	MechS32 i;
+#endif
 
 	if (p_msg >= WM_KEYFIRST && p_msg <= WM_KEYLAST) {
 		HandleKeyboardMessages(p_msg, p_wParam, p_lParam);
@@ -215,6 +249,9 @@ extern "C" LRESULT CALLBACK ShellWindowProc(HWND p_hWnd, UINT p_msg, WPARAM p_wP
 
 		switch (LOWORD(p_wParam)) {
 		case c_menuNewAllegiance:
+#ifdef MW2SHELL_VIDEO_CHAINS
+			CloseAllVideos();
+#endif
 			CloseMenuFunction();
 			if (g_screenFunction) {
 				g_screenFunction(g_mw2Database, &g_selectedCampaign, &g_pilotChosen, &g_scenario, c_msgMainMenu);
@@ -290,6 +327,24 @@ extern "C" LRESULT CALLBACK ShellWindowProc(HWND p_hWnd, UINT p_msg, WPARAM p_wP
 			break;
 		}
 		return 0;
+#ifdef MW2SHELL_MISSION_SCREEN
+	case c_msgMissionVideos:
+		StartMissionVideos();
+		break;
+#endif
+#ifdef MW2SHELL_VIDEO_CHAINS
+	case c_msgDebriefVideos:
+		StartDebriefVideos();
+		break;
+	case c_msgAfterDebriefVideos:
+		StartAfterDebriefVideos();
+		break;
+#endif
+#ifdef MW2SHELL_DEVELOPER_ROOM
+	case c_msgDeveloperRoom:
+		DrawDeveloperRoom(g_mw2Database, p_wParam);
+		break;
+#endif
 	case c_msgMainMenu:
 		g_pilotChosen = FALSE;
 		DrawMainMenu(g_mw2Database, &g_selectedCampaign);
@@ -304,6 +359,24 @@ extern "C" LRESULT CALLBACK ShellWindowProc(HWND p_hWnd, UINT p_msg, WPARAM p_wP
 		DrawMissionBriefing(g_mw2Database, &g_scenario, p_wParam);
 		break;
 	case c_msgClanHall:
+#ifdef MW2SHELL_HALL_STAR
+		if (p_wParam == c_msgPilotRoster || p_wParam == c_msgTrials) {
+			if (p_wParam == c_msgTrials) {
+				g_selectedCampaign = 0;
+			}
+
+			SelectStar(0, 0, 3, 1, 100);
+			SetStarMech(0, NULL, g_currentPilot->m_callsign);
+		}
+
+		if (g_cursorHidden) {
+			while (ShowCursor(TRUE) < 0)
+				;
+			g_cursorHidden = FALSE;
+		}
+
+		DrawClanHall(g_mw2Database, g_selectedCampaign, g_pilotChosen, p_wParam);
+#else
 		if (!g_pilotChosen) {
 			switch (g_selectedCampaign) {
 			case 0:
@@ -324,6 +397,7 @@ extern "C" LRESULT CALLBACK ShellWindowProc(HWND p_hWnd, UINT p_msg, WPARAM p_wP
 
 			DrawClanHall(g_mw2Database, g_selectedCampaign, g_pilotChosen, p_wParam);
 		}
+#endif
 		break;
 	case c_msgPilotRoster:
 		if (g_cursorHidden) {
@@ -332,10 +406,61 @@ extern "C" LRESULT CALLBACK ShellWindowProc(HWND p_hWnd, UINT p_msg, WPARAM p_wP
 			g_cursorHidden = FALSE;
 		}
 
+#ifdef MW2SHELL_VIDEO_CHAINS
+		CloseAllVideos();
+#endif
 		DrawPilotRoster(g_mw2Database, g_selectedCampaign, &g_pilotChosen, &g_scenario);
 		break;
 	case c_msgArchive:
+#ifdef MW2SHELL_MISSION_SCREEN
+		if (p_wParam == c_msgClanHall || p_wParam == c_msgDebrief) {
+			SelectStar(0, 0, 3, 1, 100);
+			if (g_currentPilot->m_unk0x4c && g_unk0x10078d40[g_currentPilot->m_mission]) {
+				if (g_missionRecords[g_currentPilot->m_mission].m_unk0x19 >= g_currentPilot->m_unk0x4c) {
+					g_scenario = g_unk0x10078d40[g_currentPilot->m_mission][g_currentPilot->m_unk0x4c - 1];
+				}
+				else {
+					g_scenario = g_unk0x10078d40[g_currentPilot->m_mission]
+												[g_missionRecords[g_currentPilot->m_mission].m_unk0x19 - 1];
+				}
+			}
+			else {
+				g_scenario = g_campaignMissions[g_selectedCampaign][g_currentPilot->m_mission].m_scenario;
+			}
+
+			if (p_wParam == c_msgDebrief) {
+				SelectStar(
+					0,
+					g_currentPilot->m_star.m_formation,
+					g_currentPilot->m_star.m_size,
+					g_currentPilot->m_star.m_count,
+					g_currentPilot->m_star.m_tonnage
+				);
+				for (i = 0; i < g_currentPilot->m_star.m_count; i++) {
+					SetStarMech(
+						i,
+						g_currentPilot->m_star.m_mechs[i].m_variant,
+						g_currentPilot->m_star.m_mechs[i].m_pilot
+					);
+				}
+			}
+			else {
+				ShellApplyMissionUiInfo(g_scenario, 1, 0);
+			}
+		}
+
+		if (p_wParam == c_msgPilotRoster) {
+			g_missionFromRoster = 1;
+			SelectStar(0, 0, 3, 1, 100);
+		}
+
+		SelectStar(1, 0, 0, 0, 100);
+		SelectStar(0, -1, -1, -1, -1);
+		SetStarMech(0, NULL, NULL);
+		DrawMissionScreen(g_mw2Database, &g_scenario, g_selectedCampaign, &g_pilotChosen, p_wParam);
+#else
 		DrawArchive(g_mw2Database, g_selectedCampaign, p_wParam);
+#endif
 		break;
 	case c_msgCadetTraining:
 		DrawCadetTraining(g_mw2Database, g_selectedCampaign, &g_scenario, p_wParam);
@@ -351,19 +476,37 @@ extern "C" LRESULT CALLBACK ShellWindowProc(HWND p_hWnd, UINT p_msg, WPARAM p_wP
 	case c_msgMechBay:
 		DrawMechBay(g_mw2Database, g_selectedCampaign, p_wParam);
 		break;
+#ifndef MW2SHELL_MISSION_SCREEN
 	case c_msgStarConfig:
 		DrawStarConfig(g_mw2Database, g_selectedCampaign);
 		break;
+#endif
 	case c_msgBriefing:
 		DrawBriefing(g_mw2Database, g_scenario, g_selectedCampaign);
 		break;
 	case c_msgLaunchSim:
+#ifdef MW2SHELL_VIDEO_CHAINS
+		CloseAllVideos();
+#endif
+#ifdef MW2SHELL_MISSION_SCREEN
+		if ((p_wParam == c_msgMissionVideos || p_wParam == c_msgMechBay) && !g_missionFromRoster) {
+			msg = c_msgDebrief;
+		}
+		else if (g_missionFromRoster == 1) {
+			msg = c_msgPilotRoster;
+			g_missionFromRoster = 0;
+		}
+		else {
+			msg = p_wParam;
+		}
+#else
 		if (p_wParam == c_msgBriefing) {
 			msg = c_msgDebrief;
 		}
 		else {
 			msg = p_wParam;
 		}
+#endif
 
 		if (g_runSim) {
 			WriteSimHandoff(msg, g_selectedCampaign, g_pilotChosen, g_scenario);
@@ -382,6 +525,9 @@ extern "C" LRESULT CALLBACK ShellWindowProc(HWND p_hWnd, UINT p_msg, WPARAM p_wP
 			;
 		g_cursorHidden = TRUE;
 
+#ifdef MW2SHELL_HALL_STAR
+		BeginFullscreenVideo(NULL, c_msgClanHall, p_wParam);
+#else
 		switch (g_selectedCampaign) {
 		case 0:
 			if (!PlayFullscreenVideo("mwoland", c_msgClanHall, c_msgLandingVideo)) {
@@ -394,8 +540,22 @@ extern "C" LRESULT CALLBACK ShellWindowProc(HWND p_hWnd, UINT p_msg, WPARAM p_wP
 			}
 			break;
 		}
+#endif
 		break;
 	case c_msgEndingVideo:
+#ifdef MW2SHELL_HONOR_ROLL
+		if (g_currentPilot->m_unk0x48 || g_currentPilot->m_mission == 0x11) {
+			while (ShowCursor(FALSE) >= 0)
+				;
+			g_cursorHidden = TRUE;
+
+			PlayFullscreenVideo("mend", c_msgClanHall, p_wParam);
+			msg = c_msgClanHall;
+		}
+		else {
+			DrawHonorRoll(g_mw2Database);
+		}
+#else
 		while (ShowCursor(FALSE) >= 0)
 			;
 		g_cursorHidden = TRUE;
@@ -412,6 +572,7 @@ extern "C" LRESULT CALLBACK ShellWindowProc(HWND p_hWnd, UINT p_msg, WPARAM p_wP
 			}
 			break;
 		}
+#endif
 		break;
 	case c_msgQuit:
 		WriteSimHandoff(c_msgQuit, g_selectedCampaign, g_pilotChosen, "exittos");
@@ -429,6 +590,7 @@ extern "C" LRESULT CALLBACK ShellWindowProc(HWND p_hWnd, UINT p_msg, WPARAM p_wP
 }
 
 // FUNCTION: MW2SHELL 0x1000f35e
+// FUNCTION: MW2SHELLGBL 0x100457d3
 extern "C" int __stdcall ShellMain(
 	HINSTANCE p_hInstance,
 	HINSTANCE p_hPrevInstance,
@@ -471,6 +633,9 @@ extern "C" int __stdcall ShellMain(
 	InitTextColorMaps();
 
 	g_mw2Database = new TMPackDataBase(g_databaseName);
+#ifdef MW2SHELL_SOUND_DATABASE
+	g_soundDatabase = new TMPackDataBase(g_soundDatabaseName);
+#endif
 	g_audioSubsystem = new AudioSubsystem();
 	g_windowWidth = 640;
 	g_windowHeight = 480;
@@ -482,28 +647,31 @@ extern "C" int __stdcall ShellMain(
 	}
 
 	LoadSettingsFromRegistry(&g_quickTips, &g_showDialog, &g_littleMovies);
+#ifdef MW2SHELL_SOUND_CONFIG_UNK0X3C
+	LoadSoundConfig();
+#endif
 	if (!fromSim) {
 		PlayFullscreenVideo("mintro", c_msgMainMenu, c_msgMainMenu);
 	}
 
-	g_mw2Database->GetDBItem(0x1a, &itemData, &itemSize);
+	g_mw2Database->GetDBItem(MW2SHELL_ITEM(0x1a, 0x1c), &itemData, &itemSize);
 	g_textFont = new Font(itemData, g_videoDriver);
-	g_mw2Database->GetDBItem(0x1b, &itemData, &itemSize);
+	g_mw2Database->GetDBItem(MW2SHELL_ITEM(0x1b, 0x1d), &itemData, &itemSize);
 	g_titleFont = new Font(itemData, g_videoDriver);
-	g_mw2Database->GetDBItem(0x1c, &itemData, &itemSize);
+	g_mw2Database->GetDBItem(MW2SHELL_ITEM(0x1c, 0x1e), &itemData, &itemSize);
 	g_buttonFont = new Font(itemData, g_videoDriver);
-	g_mw2Database->GetDBItem(0x1e, &itemData, &itemSize);
+	g_mw2Database->GetDBItem(MW2SHELL_ITEM(0x1e, 0x20), &itemData, &itemSize);
 	g_unk0x1007121c = new Font(itemData, g_videoDriver);
-	g_mw2Database->GetDBItem(0x1f, &itemData, &itemSize);
+	g_mw2Database->GetDBItem(MW2SHELL_ITEM(0x1f, 0x21), &itemData, &itemSize);
 	g_unk0x10071220 = new Font(itemData, g_videoDriver);
 	g_defaultFont = g_textFont;
-	g_mw2Database->GetDBItem(0x20, &itemData, &itemSize);
+	g_mw2Database->GetDBItem(MW2SHELL_ITEM(0x20, 0x22), &itemData, &itemSize);
 	g_bodyFont = new Font(itemData, g_videoDriver);
 	g_archiveFont = g_bodyFont;
 	g_textFont = g_bodyFont;
 	g_defaultFont = g_textFont;
 
-	g_mw2Database->GetDBItem(0x19, &g_cursorShape, &itemSize);
+	g_mw2Database->GetDBItem(MW2SHELL_ITEM(0x19, 0x1b), &g_cursorShape, &itemSize);
 	g_mouseState = new MouseState(g_videoDriver, g_defaultFont, g_cursorShape);
 	g_keyboardInput = new KeyboardInput();
 	g_projectArchive = new ProjectArchive("MW2.PRJ");
@@ -511,6 +679,9 @@ extern "C" int __stdcall ShellMain(
 	LoadPilotRoster();
 	LoadDifficultyConfig();
 	ReadSimHandoff(fromSim, &g_selectedCampaign, &g_pilotChosen, &g_scenario);
+#ifdef MW2SHELL_CHEAT_CALLSIGNS
+	DecodeCheatCallsigns();
+#endif
 	ClipCursor(NULL);
 
 	if (fromSim) {
@@ -518,6 +689,9 @@ extern "C" int __stdcall ShellMain(
 		while (ShowCursor(TRUE) < 0)
 			;
 		g_cursorHidden = FALSE;
+#ifdef MW2SHELL_VIDEO_CHAINS
+		g_showCursorAfterVideo = TRUE;
+#endif
 	}
 	else {
 		while (ShowCursor(FALSE) >= 0)
@@ -566,6 +740,9 @@ extern "C" int __stdcall ShellMain(
 
 	delete g_projectArchive;
 	delete g_mw2Database;
+#ifdef MW2SHELL_SOUND_DATABASE
+	delete g_soundDatabase;
+#endif
 	delete g_mouseState;
 	delete g_keyboardInput;
 	delete g_videoDriver;
