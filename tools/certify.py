@@ -237,6 +237,9 @@ def unit_annotations(annotations, unit, obj, tree=ROOT):
     files = {str(path.resolve()) for path in paths}
     included = None
     found = {}
+    overloads = defaultdict(list)
+    for symbol in obj.functions:
+        overloads[symbol_name(symbol)].append(symbol)
     for symbol in obj.functions:
         name = symbol_name(symbol)
         own = [a for a in annotations.functions.get(name, []) if str(Path(a.filename).resolve()) in files]
@@ -248,6 +251,11 @@ def unit_annotations(annotations, unit, obj, tree=ROOT):
             own = [a for a in annotations.by_name[name] if Path(a.filename).name in {Path(n).name for n in included}]
         if len(own) == 1:
             found[symbol] = own[0]
+        elif len(own) > 1 and len(own) == len(overloads[name]):
+            # Overloads (a class's two constructors): the object has them in the order of their
+            # definitions, so they pair with their annotations in source order.
+            ordered = sorted(own, key=lambda a: a.line_number)
+            found[symbol] = ordered[overloads[name].index(symbol)]
     return found
 
 
