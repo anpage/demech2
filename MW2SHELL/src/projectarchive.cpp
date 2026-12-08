@@ -101,6 +101,7 @@ void BwdWriteRegistry(char* p_fileName);
 void PrjBuildMechVariantTemplate(char* p_mech, char* p_variant, MechS32 p_index, MechS32 p_level, MechS32 p_difficulty);
 
 // GLOBAL: MW2SHELL 0x100668c0
+// GLOBAL: MW2SHELLGBL 0x10060d10
 char g_bwdTags[][4] = {
 	{'B', 'W', 'D', 0},   {'R', 'E', 'V', 0},   {'D', 'T', 'B', 'L'}, {'P', 'L', 'N', 'T'}, {'P', 'A', 'L', 'G'},
 	{'T', 'E', 'R', 'R'}, {'C', 'L', 'I', 'M'}, {'L', 'I', 'T', 'E'}, {'V', 'W', 'S', 'P'}, {'V', 'W', 'S', 'T'},
@@ -120,9 +121,11 @@ char g_bwdTags[][4] = {
 };
 
 // GLOBAL: MW2SHELL 0x100669e0
+// GLOBAL: MW2SHELLGBL 0x10060e78
 MechS32 g_bwdRegistrySize = 0;
 
 // GLOBAL: MW2SHELL 0x100669e4
+// GLOBAL: MW2SHELLGBL 0x10060e7c
 MechS32 g_bwdLargestTemplate = 0;
 
 // GLOBAL: MW2SHELL 0x100669e8
@@ -148,9 +151,11 @@ MechS32 g_enemyStarDifficulty = 8;
 char* g_clanBitmapNames[] = {"l1wolfcl", "l1jadefn", "l1gostbr", "l1smojag", "l1novact", "l1steelv"};
 
 // GLOBAL: MW2SHELL 0x1008f758
+// GLOBAL: MW2SHELLGBL 0x1008ec88
 MechS32 g_bwdTemplateRegistry[0x200];
 
 // FUNCTION: MW2SHELL 0x1002e280
+// FUNCTION: MW2SHELLGBL 0x100078c0
 ProjectArchive::ProjectArchive(const char* p_name)
 {
 	m_bwdTable = 0xe;
@@ -167,18 +172,21 @@ ProjectArchive::ProjectArchive(const char* p_name)
 }
 
 // FUNCTION: MW2SHELL 0x1002e302
+// FUNCTION: MW2SHELLGBL 0x10007942
 void* PrjHeapAlloc(undefined4 p_size)
 {
 	return HeapAlloc(g_primaryHeap, HEAP_NO_SERIALIZE, p_size);
 }
 
 // FUNCTION: MW2SHELL 0x1002e324
+// FUNCTION: MW2SHELLGBL 0x10007964
 void PrjHeapFree(void* p_block)
 {
 	HeapFree(g_primaryHeap, HEAP_NO_SERIALIZE, p_block);
 }
 
 // FUNCTION: MW2SHELL 0x1002e346
+// FUNCTION: MW2SHELLGBL 0x10007986
 MechS32 ProjectArchive::FindResourceId(char* p_name, MechS32 p_type)
 {
 	if (m_handle < 0) {
@@ -189,6 +197,7 @@ MechS32 ProjectArchive::FindResourceId(char* p_name, MechS32 p_type)
 }
 
 // FUNCTION: MW2SHELL 0x1002e384
+// FUNCTION: MW2SHELLGBL 0x100079c4
 void* ProjectArchive::GetResource(MechS32 p_id, char* p_tag)
 {
 	if (p_id == -1 || p_id == -2) {
@@ -199,12 +208,14 @@ void* ProjectArchive::GetResource(MechS32 p_id, char* p_tag)
 }
 
 // FUNCTION: MW2SHELL 0x1002e3cf
+// FUNCTION: MW2SHELLGBL 0x10007a0f
 void* ProjectArchive::GetResourceByName(char* p_name, MechS32 p_type, char* p_tag)
 {
 	return GetResource(FindResourceId(p_name, p_type), p_tag);
 }
 
 // FUNCTION: MW2SHELL 0x1002e404
+// FUNCTION: MW2SHELLGBL 0x10007a44
 void ProjectArchive::ReleaseResource(MechS32 p_id, char* p_tag)
 {
 	if (p_id == -1 || p_id == -2) {
@@ -215,12 +226,14 @@ void ProjectArchive::ReleaseResource(MechS32 p_id, char* p_tag)
 }
 
 // FUNCTION: MW2SHELL 0x1002e445
+// FUNCTION: MW2SHELLGBL 0x10007a85
 void ProjectArchive::ReleaseResourceByName(char* p_name, MechS32 p_type, char* p_tag)
 {
 	ReleaseResource(FindResourceId(p_name, p_type), p_tag);
 }
 
 // FUNCTION: MW2SHELL 0x1002e47a
+// FUNCTION: MW2SHELLGBL 0x10007aba
 MechS32* ProjectArchive::FindNextBwdNode(MechS32* p_list, MechS32 p_index, MechS32* p_previous)
 {
 	MechS32* node;
@@ -246,6 +259,7 @@ MechS32* ProjectArchive::FindNextBwdNode(MechS32* p_list, MechS32 p_index, MechS
 }
 
 // FUNCTION: MW2SHELL 0x1002e512
+// FUNCTION: MW2SHELLGBL 0x10007b52
 MechU8 ProjectArchive::LoadBwd(char* p_name)
 {
 	MechS32 id;
@@ -273,6 +287,7 @@ MechU8 ProjectArchive::LoadBwd(char* p_name)
 }
 
 // FUNCTION: MW2SHELL 0x1002e5d8
+// FUNCTION: MW2SHELLGBL 0x10007c18
 MechS32* ProjectArchive::FindBwdNode(MechS32 p_type)
 {
 	MechS32* node;
@@ -292,6 +307,7 @@ MechS32* ProjectArchive::FindBwdNode(MechS32 p_type)
 }
 
 // FUNCTION: MW2SHELL 0x1002e638
+// FUNCTION: MW2SHELLGBL 0x10007c78
 ProjectArchive::~ProjectArchive()
 {
 	MechS32 result;
@@ -307,6 +323,7 @@ ProjectArchive::~ProjectArchive()
 }
 
 // FUNCTION: MW2SHELL 0x1002e67f
+// FUNCTION: MW2SHELLGBL 0x10007cbf
 void BwdAddRegistryTemplate(void* p_node, MechS32 p_size)
 {
 	char* destination;
@@ -325,6 +342,7 @@ void BwdAddRegistryTemplate(void* p_node, MechS32 p_size)
 }
 
 // FUNCTION: MW2SHELL 0x1002e703
+// FUNCTION: MW2SHELLGBL 0x10007d41
 void BwdInitRegistry()
 {
 	BwdRootNode root;
@@ -355,6 +373,7 @@ void BwdInitRegistry()
 }
 
 // FUNCTION: MW2SHELL 0x1002e7cb
+// FUNCTION: MW2SHELLGBL 0x10007dfa
 void BwdWriteRegistry(char* p_fileName)
 {
 	FILE* file;
@@ -442,7 +461,11 @@ void PrjBuildMechVariantTemplate(char* p_mech, char* p_variant, MechS32 p_index,
 }
 
 // FUNCTION: MW2SHELL 0x1002ea62
+#ifdef MW2SHELL_HANDOFF_MSG
+void PrjWriteStarTemplates(MechS32 p_count, StarMech* p_mechs, MechS32 p_enemyCount, StarMech* p_enemies, MechS32)
+#else
 void PrjWriteStarTemplates(MechS32 p_count, StarMech* p_mechs, MechS32 p_enemyCount, StarMech* p_enemies)
+#endif
 {
 	FILE* file;
 	MechS32 i;
@@ -486,6 +509,7 @@ void PrjWriteStarTemplates(MechS32 p_count, StarMech* p_mechs, MechS32 p_enemyCo
 }
 
 // FUNCTION: MW2SHELL 0x1002ec0e
+// FUNCTION: MW2SHELLGBL 0x10008416
 void PrjBuildPlayerStarTemplates(MechS32 p_clan, MechS32 p_rival)
 {
 	MechS32 size;

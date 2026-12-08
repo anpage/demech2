@@ -99,6 +99,7 @@ ArchiveReader* g_aftermathReader = NULL;
 
 // The debriefing's text buffers.
 // GLOBAL: MW2SHELL 0x10076860
+// GLOBAL: MW2SHELLGBL 0x10099570
 MechChar g_objectiveStatus[0x80];
 
 // GLOBAL: MW2SHELL 0x100768e0
@@ -106,12 +107,15 @@ MechChar g_debriefText[0x1000];
 
 // The mission's objectives, in the order CompareObjectives sorts them.
 // GLOBAL: MW2SHELL 0x100778e0
+// GLOBAL: MW2SHELLGBL 0x1009a5f0
 MissionObjective* g_sortedObjectives[48];
 
 // GLOBAL: MW2SHELL 0x100779a0
+// GLOBAL: MW2SHELLGBL 0x1009a6b0
 MechChar g_objectiveLine[0x400];
 
 // GLOBAL: MW2SHELL 0x10077da0
+// GLOBAL: MW2SHELLGBL 0x1009aab0
 MechChar g_careerHonor[0x200];
 
 // The pilot as the mission found them, restored by a replay.
@@ -120,36 +124,45 @@ PilotRecord g_pilotBeforeMission;
 
 // An identity color map (0 maps to 0xff) that BuildDebriefText builds and nothing reads.
 // GLOBAL: MW2SHELL 0x10077fe0
+// GLOBAL: MW2SHELLGBL 0x1009bfb8
 undefined g_unk0x10077fe0[0x100];
 
 // GLOBAL: MW2SHELL 0x100780e0
 MissionResults g_missionResults;
 
 // GLOBAL: MW2SHELL 0x10078ab8
+// GLOBAL: MW2SHELLGBL 0x1009ca90
 MechChar g_objectiveDescription[0x80];
 
 // GLOBAL: MW2SHELL 0x10078b38
+// GLOBAL: MW2SHELLGBL 0x1009cb10
 MechChar g_honorPoints[0x200];
 
 // GLOBAL: MW2SHELL 0x10078d38
+// GLOBAL: MW2SHELLGBL 0x1009cd18
 MechChar g_objectiveType[0x80];
 
 // GLOBAL: MW2SHELL 0x10078db8
+// GLOBAL: MW2SHELLGBL 0x1009cd98
 MechChar g_skillName[0x200];
 
 // GLOBAL: MW2SHELL 0x10078fb8
+// GLOBAL: MW2SHELLGBL 0x1009df98
 MechChar g_careerHonorLine[0x200];
 
 // GLOBAL: MW2SHELL 0x100791b8
+// GLOBAL: MW2SHELLGBL 0x1009e1a0
 MechChar g_honorLine[0x200];
 
 // GLOBAL: MW2SHELL 0x100793b8
+// GLOBAL: MW2SHELLGBL 0x1009f3b0
 MechChar g_objectiveTime[0x80];
 
 void MissionDebriefCallback(TMPackDataBase*, MechS32* p_campaign, MechU8*, MechChar** p_scenario, MechS32 p_msg);
 
 // Returns TRUE when one of the options that makes a trial easier is set.
 // FUNCTION: MW2SHELL 0x10001000
+// FUNCTION: MW2SHELLGBL 0x10030ff0
 MechU8 HasEasyOptions()
 {
 	if (g_difficultyConfig.m_unlimitedAmmo == 1) {
@@ -168,6 +181,7 @@ MechU8 HasEasyOptions()
 // The qsort order of the debriefing's objectives: by the time they were reached, the ones never
 // reached last.
 // FUNCTION: MW2SHELL 0x10001056
+// FUNCTION: MW2SHELLGBL 0x10031046
 int CompareObjectives(const void* p_a, const void* p_b)
 {
 	MissionObjective** a = (MissionObjective**) p_a;
@@ -447,6 +461,7 @@ MechS32 AppendHonorBreakdown(
 
 // Copies p_src to p_dst with every run of spaces and control characters turned into one space.
 // FUNCTION: MW2SHELL 0x10001c28
+// FUNCTION: MW2SHELLGBL 0x100319af
 void CollapseWhitespace(MechChar* p_dst, MechChar* p_src)
 {
 	MechS32 space = FALSE;
@@ -570,6 +585,7 @@ void BuildDebriefText(
 
 // Reads the simulator's mission results.
 // FUNCTION: MW2SHELL 0x100021a6
+// FUNCTION: MW2SHELLGBL 0x10031de2
 void ReadMissionResults(void* p_results)
 {
 	FILE* file = NULL;
@@ -587,6 +603,7 @@ void ReadMissionResults(void* p_results)
 // letters and DBFS after a completed mission, DBFF otherwise; a pilot of the highest rank gets
 // the clan's own).
 // FUNCTION: MW2SHELL 0x10002207
+// FUNCTION: MW2SHELLGBL 0x10031e43
 void LayoutDebriefPages(
 	MissionResults* p_results,
 	MechChar* p_name,
@@ -597,8 +614,12 @@ void LayoutDebriefPages(
 	MechS32 p_height,
 	Collection* p_pages,
 	MechChar* p_scenario,
+#ifdef MW2SHELL_DEBRIEF_NO_CLAN_TEXT
+	MechChar* p_text
+#else
 	MechChar* p_text,
 	MechS32 p_campaign
+#endif
 )
 {
 	MechS32 i;
@@ -614,6 +635,7 @@ void LayoutDebriefPages(
 
 	switch (p_results->m_outcome) {
 	case 2:
+#ifndef MW2SHELL_DEBRIEF_NO_CLAN_TEXT
 		if (g_currentPilot->m_rank >= 8) {
 			switch (p_campaign) {
 			case 0:
@@ -624,6 +646,7 @@ void LayoutDebriefPages(
 				break;
 			}
 		}
+#endif
 		strcat(p_name, "DBFS");
 		break;
 	default:
@@ -638,6 +661,7 @@ void LayoutDebriefPages(
 // Returns the rank a trial earns: its successful primary objectives, when a clan pilot has
 // completed a trial without the options that make it easier (p_difficulty, g_difficultyConfig).
 // FUNCTION: MW2SHELL 0x100023bf
+// FUNCTION: MW2SHELLGBL 0x10031f55
 MechS32 GetTrialRank(MissionResults* p_results, DifficultyConfig* p_difficulty)
 {
 	MechS32 count;
@@ -648,9 +672,15 @@ MechS32 GetTrialRank(MissionResults* p_results, DifficultyConfig* p_difficulty)
 		p_results->m_outcome == 2 && p_difficulty->m_heatTracking == 1) {
 		count = 0;
 		for (i = 0; i < p_results->m_objectiveCount; i++) {
+#ifdef MW2SHELL_DEBRIEF_NO_CLAN_TEXT
+			if (p_results->m_objectives[i].m_status == 1) {
+				count++;
+			}
+#else
 			if (p_results->m_objectives[i].m_type == 1 && p_results->m_objectives[i].m_status == 1) {
 				count++;
 			}
+#endif
 		}
 
 		return count;
@@ -736,8 +766,12 @@ void DrawMissionDebrief(TMPackDataBase* p_database, MechS32 p_campaign, char** p
 			height,
 			g_debriefPages,
 			*p_scenario,
+#ifdef MW2SHELL_DEBRIEF_NO_CLAN_TEXT
+			g_debriefText
+#else
 			g_debriefText,
 			p_campaign
+#endif
 		);
 	}
 

@@ -43,82 +43,104 @@ RefreshMode* g_refreshModes[6] = {
 };
 
 // GLOBAL: MW2SHELL 0x10062cc8
+// GLOBAL: MW2SHELLGBL 0x1007a890
 DisplayBackend* g_currentDisplayBackend = NULL;
 
 // GLOBAL: MW2SHELL 0x10062ccc
+// GLOBAL: MW2SHELLGBL 0x1007a894
 RefreshMode* g_currentRefreshMode = NULL;
 
 // The fastest refresh mode found by the profiling, the one to return to from windowed mode.
 // GLOBAL: MW2SHELL 0x10062cd0
+// GLOBAL: MW2SHELLGBL 0x1007a898
 RefreshMode* g_fastestRefreshMode = NULL;
 
 // GLOBAL: MW2SHELL 0x10062cd4
+// GLOBAL: MW2SHELLGBL 0x1007a89c
 MechS32 g_refreshModeFallback = FALSE;
 
 // The last refresh mode the profiling tries.
 // GLOBAL: MW2SHELL 0x10062cd8
+// GLOBAL: MW2SHELLGBL 0x1007a8a0
 MechS32 g_lastProfiledRefreshMode = 4;
 
 // The buffer the active refresh mode renders into.
 // GLOBAL: MW2SHELL 0x10062cdc
+// GLOBAL: MW2SHELLGBL 0x1007a8a4
 WINDOW* g_refreshModeBuffer = NULL;
 
 // GLOBAL: MW2SHELL 0x10062ce0
+// GLOBAL: MW2SHELLGBL 0x1007a8a8
 PaletteColor g_paletteColors[0x100] = {0};
 
 // The DIB bits of the GDI and DisplayDib back ends, restored into g_refreshModeBuffer by
 // m_acquireFramebuffer.
 // GLOBAL: MW2SHELL 0x10062fe0
+// GLOBAL: MW2SHELLGBL 0x1007aba8
 undefined* g_dibBits = NULL;
 
 // GLOBAL: MW2SHELL 0x10062ffc
+// GLOBAL: MW2SHELLGBL 0x1007abc4
 MechS32 g_windowMode = 0;
 
 // GLOBAL: MW2SHELL 0x10063000
+// GLOBAL: MW2SHELLGBL 0x1007abc8
 MechS32 g_refreshModeInactive = 1;
 
 // GLOBAL: MW2SHELL 0x10063004
+// GLOBAL: MW2SHELLGBL 0x1007abd8
 MechS32 g_profileFrame = 0;
 
 // GLOBAL: MW2SHELL 0x1007cc90
+// GLOBAL: MW2SHELLGBL 0x100a3090
 static LARGE_INTEGER g_profileStart;
 
 // When AdjustWindowSize last switched DirectDraw to a window (timeGetTime), with
 // g_windowedSwitchDeadline three seconds later and g_windowedSwitchPending set. Nothing reads
 // the three.
 // GLOBAL: MW2SHELL 0x100965d0
+// GLOBAL: MW2SHELLGBL 0x100a3d20
 MechU32 g_windowedSwitchTime;
 
 // GLOBAL: MW2SHELL 0x100965e4
+// GLOBAL: MW2SHELLGBL 0x100a3d34
 MechS32 g_windowedSwitchPending;
 
 // GLOBAL: MW2SHELL 0x100965e8
+// GLOBAL: MW2SHELLGBL 0x100a3d38
 MechU32 g_windowedSwitchDeadline;
 
 // GLOBAL: MW2SHELL 0x100965ec
+// GLOBAL: MW2SHELLGBL 0x100a3d3c
 HWND g_gameWindow;
 
 // The shell window's position and size in windowed mode (SetWindowPos arguments, not corners).
 // GLOBAL: MW2SHELL 0x10096a50
+// GLOBAL: MW2SHELLGBL 0x100a3810
 RECT g_windowedRect;
 
 // GLOBAL: MW2SHELL 0x10096a60
+// GLOBAL: MW2SHELLGBL 0x100a3820
 DrawBitmapInfo g_bitmapInfo;
 
 // The frame's size in pixels, p_width * p_height of InitRefreshMode.
 // GLOBAL: MW2SHELL 0x10096e88
+// GLOBAL: MW2SHELLGBL 0x100a3c48
 MechS32 g_refreshModePixelCount;
 
 // GLOBAL: MW2SHELL 0x10096e8c
+// GLOBAL: MW2SHELLGBL 0x100a3c4c
 MechS32 g_refreshModeWidth;
 
 // GLOBAL: MW2SHELL 0x10096e90
+// GLOBAL: MW2SHELLGBL 0x100a3c50
 MechS32 g_refreshModeHeight;
 
 // Switches to refresh mode p_mode (-1: the first), falling through the later modes while a mode
 // is unavailable if p_allowFallback is set. The window covers the screen unless p_width x
 // p_height is smaller.
 // FUNCTION: MW2SHELL 0x10010a30
+// FUNCTION: MW2SHELLGBL 0x100476a0
 MechS32 InitRefreshMode(
 	MechS32 p_mode,
 	MechS32 p_allowFallback,
@@ -217,6 +239,7 @@ MechS32 InitRefreshMode(
 }
 
 // FUNCTION: MW2SHELL 0x10010d49
+// FUNCTION: MW2SHELLGBL 0x100479b8
 void ShutdownRefreshMode()
 {
 	if (g_currentRefreshMode != NULL) {
@@ -232,6 +255,7 @@ void ShutdownRefreshMode()
 // Called once a frame while the refresh modes are profiled: times four frames of the current mode,
 // then moves to the next one; after the last, SelectFastestRefreshMode picks the fastest.
 // FUNCTION: MW2SHELL 0x10010d88
+// FUNCTION: MW2SHELLGBL 0x100479f7
 void ProfileRefreshModes()
 {
 	LARGE_INTEGER end;
@@ -302,6 +326,7 @@ void ProfileRefreshModes()
 
 // Switches to the available refresh mode with the shortest profile time.
 // FUNCTION: MW2SHELL 0x10010f83
+// FUNCTION: MW2SHELLGBL 0x10047bf2
 void SelectFastestRefreshMode()
 {
 	MechS32 i;
@@ -396,6 +421,7 @@ void ToggleFullScreen()
 
 // A top-down 8-bit DIB of p_width x p_height.
 // FUNCTION: MW2SHELL 0x1001125f
+// FUNCTION: MW2SHELLGBL 0x10047f03
 void InitBitmapInfo(MechS32 p_width, MechS32 p_height)
 {
 	g_bitmapInfo.m_header.biSize = sizeof(BITMAPINFOHEADER);
@@ -414,6 +440,7 @@ void InitBitmapInfo(MechS32 p_width, MechS32 p_height)
 // Restyles the shell window for p_backend's window mode, and sets g_windowMode: a mode that
 // covers the whole screen counts as fullscreen.
 // FUNCTION: MW2SHELL 0x100112da
+// FUNCTION: MW2SHELLGBL 0x10047f7e
 void AdjustWindowSize(DisplayBackend* p_backend)
 {
 	if (p_backend == NULL) {
@@ -463,6 +490,7 @@ void AdjustWindowSize(DisplayBackend* p_backend)
 
 // Copies p_count colors of g_paletteColors from p_first into p_palette.
 // FUNCTION: MW2SHELL 0x10011450
+// FUNCTION: MW2SHELLGBL 0x100480f4
 MechS32 GetPaletteColors(MechS32 p_first, MechS32 p_count, PaletteColor* p_palette)
 {
 	MechS32 i;

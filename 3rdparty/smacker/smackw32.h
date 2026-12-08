@@ -11,15 +11,20 @@ extern "C"
 #endif
 
 	typedef struct SMACK_TAG {
-		unsigned int Version;                  /* 0x00 */
-		unsigned int Width;                    /* 0x04 */
-		unsigned int Height;                   /* 0x08 */
-		int Frames;                            /* 0x0c: signed in the game's frame-loop comparison */
-		unsigned char Unknown10[0x68 - 0x10];  /* 0x10 */
-		unsigned int NewPalette;               /* 0x68: set when the frame changed the palette */
-		unsigned int PalType;                  /* 0x6c: 1 when Palette holds the palette */
-		unsigned char Palette[0x374 - 0x70];   /* 0x70 */
-		unsigned char AlternatePalette[0x300]; /* 0x374: used when PalType isn't 1 */
+		unsigned int Version;                 /* 0x00 */
+		unsigned int Width;                   /* 0x04 */
+		unsigned int Height;                  /* 0x08 */
+		int Frames;                           /* 0x0c: signed in the game's frame-loop comparison */
+		unsigned char Unknown10[0x68 - 0x10]; /* 0x10 */
+		unsigned int NewPalette;              /* 0x68: set when the frame changed the palette */
+#ifdef MW2SHELL_GBL
+		/* Ghost Bear's Legacy's shell was built for an earlier SMACKW32: one palette, at 0x6c */
+		unsigned char Palette[0x300]; /* 0x6c */
+#else
+	unsigned int PalType;                  /* 0x6c: 1 when Palette holds the palette */
+	unsigned char Palette[0x374 - 0x70];   /* 0x70 */
+	unsigned char AlternatePalette[0x300]; /* 0x374: used when PalType isn't 1 */
+#endif
 	} Smack;
 
 	Smack* SmackOpen(const char* p_name, unsigned int p_flags, unsigned int p_extraBuffers);
@@ -27,8 +32,17 @@ extern "C"
 	void SmackDoFrame(Smack* p_smack);
 	void SmackNextFrame(Smack* p_smack);
 	void SmackClose(Smack* p_smack);
-	unsigned short SmackWait(Smack* p_smack);
-	unsigned short SmackSoundInTrack(Smack* p_smack, unsigned int p_track);
+#ifdef MW2SHELL_GBL
+	// Ghost Bear's Legacy's shell tests the whole of eax: its header declared a 32-bit result.
+	unsigned int SmackWait(Smack* p_smack);
+#else
+unsigned short SmackWait(Smack* p_smack);
+#endif
+#ifdef MW2SHELL_GBL
+	unsigned int SmackSoundInTrack(Smack* p_smack, unsigned int p_track);
+#else
+unsigned short SmackSoundInTrack(Smack* p_smack, unsigned int p_track);
+#endif
 	void SmackToBuffer(
 		Smack* p_smack,
 		unsigned int p_left,

@@ -21,6 +21,10 @@ struct SoundConfig {
 	MechS32 m_explosionChunks;           // 0x24
 	MechS32 m_displayBrightness;         // 0x28
 	MechChar m_videoDriver[0x3c - 0x2c]; // 0x2c — "" or "vesa480.dll"
+#ifdef MW2SHELL_SOUND_CONFIG_UNK0X3C
+	undefined4
+		m_unk0x3c; // 0x3c — Ghost Bear's Legacy's alone, 1 by default; when 0, only the first and last videos play
+#endif
 };
 
 #endif // SOUNDCONFIG_H

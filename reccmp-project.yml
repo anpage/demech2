@@ -11,6 +11,18 @@ targets:
       - reccmp/mw2shell-vfx.csv
     report:
       icon: assets/dll.png
+  MW2SHELLGBL:
+    filename: MW2SHELL_GBL.DLL
+    source-root:
+      - MW2SHELL
+      - common
+    hash:
+      sha256: 57b5eda5e1aef0dacab537b670589283696a3184b93808be2b69c48c50bf7cb6
+    data-sources:
+      - reccmp/mw2shellgbl-ascii.csv
+      - reccmp/mw2shellgbl-vfx.csv
+    report:
+      icon: assets/dll.png
   MW2:
     filename: MW2.DLL
     source-root:

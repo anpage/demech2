@@ -129,13 +129,16 @@ void CpcShowDeviceMessage(MechS32 p_message, MechChar* p_unk0x04, MechChar* p_na
 
 // The binding selected for editing, -1 for none.
 // GLOBAL: MW2SHELL 0x1006af18
+// GLOBAL: MW2SHELLGBL 0x10068508
 MechS32 g_cpcSelectedBinding = -1;
 
 // Which part of the selected binding is edited: 0 the axis or button, 1 the axis's button.
 // GLOBAL: MW2SHELL 0x1006af1c
+// GLOBAL: MW2SHELLGBL 0x1006850c
 MechS32 g_cpcSelectedPart = 0;
 
 // GLOBAL: MW2SHELL 0x1006af20
+// GLOBAL: MW2SHELLGBL 0x10068510
 MechS32 g_curInputDeviceIdx = -1;
 
 // GLOBAL: MW2SHELL 0x1006af28
@@ -150,6 +153,7 @@ MechChar* g_cpcControlLabels[c_bindingCount] = {
 
 // The sim's name of each control, for input.map.
 // GLOBAL: MW2SHELL 0x1006afc0
+// GLOBAL: MW2SHELLGBL 0x100685b0
 MechChar* g_cpcSimControlNames[c_bindingCount] = {
 	"throttle",
 	"legs_pan_delta",
@@ -186,86 +190,110 @@ MechChar* g_cpcSimControlNames[c_bindingCount] = {
 
 // The configuration shown.
 // GLOBAL: MW2SHELL 0x1006b054
+// GLOBAL: MW2SHELLGBL 0x10068644
 MechS32 g_cpcConfigShown = 0;
 
 // The bindings of the four configurations, one after the other.
 // GLOBAL: MW2SHELL 0x10090ad0
+// GLOBAL: MW2SHELLGBL 0x10092220
 CpcBinding g_cpcBindings[c_configCount * c_bindingCount];
 
 // GLOBAL: MW2SHELL 0x1006b058
+// GLOBAL: MW2SHELLGBL 0x10068648
 CpcBinding* g_cpcShownBindings = g_cpcBindings;
 
 // The first button shown in the device's button list.
 // GLOBAL: MW2SHELL 0x1006b05c
+// GLOBAL: MW2SHELLGBL 0x1006864c
 MechS32 g_cpcFirstButton = 0;
 
 // GLOBAL: MW2SHELL 0x1006b060
+// GLOBAL: MW2SHELLGBL 0x10068650
 MechS32 g_curCpcConfigSlot = 1;
 
 // GLOBAL: MW2SHELL 0x1006b064
+// GLOBAL: MW2SHELLGBL 0x10068654
 MechS32 g_cpcConfigured = 0;
 
 // GLOBAL: MW2SHELL 0x1006b068
+// GLOBAL: MW2SHELLGBL 0x10068658
 MechS32 g_inputConfigChanged = 0;
 
 // GLOBAL: MW2SHELL 0x1006b06c
+// GLOBAL: MW2SHELLGBL 0x1006865c
 MechS32 g_cpcBindingsPage = 0;
 
 // GLOBAL: MW2SHELL 0x1006b070
+// GLOBAL: MW2SHELLGBL 0x10068660
 MechS32 g_activeInputDeviceCount = 0;
 
 // The device slot of the bindings CpcCheckControlCount adds for the legs' pan.
 // GLOBAL: MW2SHELL 0x1006b074
+// GLOBAL: MW2SHELLGBL 0x10068664
 MechS32 g_cpcLegsPanSlot = -1;
 
 // GLOBAL: MW2SHELL 0x1006b078
+// GLOBAL: MW2SHELLGBL 0x10068668
 MechChar* g_cpcConfigNames[c_configCount] =
 	{"Primary Controls", "Secondary Controls", "Tertiary Controls", "Quaternary Controls"};
 
 // Axis directions, normal and inverted, per kind of axis.
 // GLOBAL: MW2SHELL 0x1006b088
+// GLOBAL: MW2SHELLGBL 0x10068678
 MechChar* g_cpcAxisDirections[4][2] = {{"-/+", "+/-"}, {"L/R", "R/L"}, {"D/U", "U/D"}, {"I/O", "O/I"}};
 
 // Modifier names, by the modifier bits of a binding.
 // GLOBAL: MW2SHELL 0x1006b0a8
+// GLOBAL: MW2SHELLGBL 0x10068698
 MechChar* g_cpcModifierNames[5] = {"~--", "~Ctrl", "~Alt", "~--", "~Shft"};
 
 // GLOBAL: MW2SHELL 0x1006b0c0
+// GLOBAL: MW2SHELLGBL 0x100686b0
 MechChar* g_cpcSlotNames[5] = {"Default", "Custom 1", "Custom 2", "Custom 3", "Custom 4"};
 
 // GLOBAL: MW2SHELL 0x10090690
+// GLOBAL: MW2SHELLGBL 0x10091de0
 MechChar g_cpcConfigName[0x40];
 
 // The text of CpcShowDeviceMessage's message box.
 // GLOBAL: MW2SHELL 0x100906d0
+// GLOBAL: MW2SHELLGBL 0x10091e20
 MechChar g_cpcMessageText[0x400];
 
 // GLOBAL: MW2SHELL 0x100918b0
+// GLOBAL: MW2SHELLGBL 0x10093000
 LoopingMovie* g_cpcLogoMovie;
 
 // CpcSaveConfigSlot's file name, then its "Saved" dialog.
 // GLOBAL: MW2SHELL 0x100918b8
+// GLOBAL: MW2SHELLGBL 0x10093008
 MechChar g_cpcSlotText[0x40];
 
 // The bindings of one device's .cpc file.
 // GLOBAL: MW2SHELL 0x100918f8
+// GLOBAL: MW2SHELLGBL 0x10093048
 CpcBinding g_cpcDeviceFileBindings[c_configCount * c_bindingCount];
 
 // GLOBAL: MW2SHELL 0x100927d8
+// GLOBAL: MW2SHELLGBL 0x10093f28
 MechS32 g_inputDeviceActive[c_deviceSlotCount];
 
 // GLOBAL: MW2SHELL 0x10092818
+// GLOBAL: MW2SHELLGBL 0x10093f68
 MechChar g_cpcFieldText[0x100];
 
 // GLOBAL: MW2SHELL 0x10092918
+// GLOBAL: MW2SHELLGBL 0x10094068
 CpcDeviceSlot g_cpcDeviceSlots[c_deviceSlotCount];
 
 // Color map for disabled fields.
 // GLOBAL: MW2SHELL 0x10092a18
+// GLOBAL: MW2SHELLGBL 0x10094168
 undefined g_cpcDisabledColors[0x100];
 
 // Color map for the selected field.
 // GLOBAL: MW2SHELL 0x10092b18
+// GLOBAL: MW2SHELLGBL 0x10094268
 undefined g_cpcSelectedColors[0x100];
 
 // A field's m_top: a packed row and offset below the previous field (see ScreenField).
@@ -433,12 +461,15 @@ ScreenField g_cpcDevicesFields[24] = {
 
 // The axes and buttons written to the last input.map.
 // GLOBAL: MW2SHELL 0x1006d208
+// GLOBAL: MW2SHELLGBL 0x1006a7f8
 MechS32 g_cpcAnalogCount = 0;
 
 // GLOBAL: MW2SHELL 0x1006d20c
+// GLOBAL: MW2SHELLGBL 0x1006a7fc
 MechS32 g_cpcDiscreteCount = 0;
 
 // FUNCTION: MW2SHELL 0x1003e9d0
+// FUNCTION: MW2SHELLGBL 0x10026600
 TextGlyph* CpcDrawText(ScreenField* p_tab)
 {
 	MechChar* text;
@@ -449,12 +480,14 @@ TextGlyph* CpcDrawText(ScreenField* p_tab)
 
 // The text being edited by CpcEditTextField, with its cursor.
 // GLOBAL: MW2SHELL 0x100926d8
+// GLOBAL: MW2SHELLGBL 0x10093e28
 MechChar g_cpcEditText[0x100];
 
 // Edits p_text with a cursor ('_') drawn after it, like EditTextField but keeping the screen's
 // video running. Return or a click store the text and return 1; Escape stores it and returns
 // 0. When the window closes it gives up without a return value.
 // FUNCTION: MW2SHELL 0x1003ea0f
+// FUNCTION: MW2SHELLGBL 0x1002663f
 MechS32 CpcEditTextField(
 	Font* p_font,
 	MechS32 p_left,
@@ -569,6 +602,7 @@ MechS32 CpcEditTextField(
 
 // Edit a field's text in place, then show it.
 // FUNCTION: MW2SHELL 0x1003ee3e
+// FUNCTION: MW2SHELLGBL 0x10026a0b
 void CpcEditField(ScreenField* p_tab)
 {
 	if (p_tab->m_glyph != NULL) {
@@ -589,6 +623,7 @@ void CpcEditField(ScreenField* p_tab)
 
 // The same as CpcDrawText. Unused: a duplicate keeps its placeholder rather than a second name.
 // FUNCTION: MW2SHELL 0x1003eef3
+// FUNCTION: MW2SHELLGBL 0x10026ac0
 TextGlyph* FUN_1003eef3(ScreenField* p_tab)
 {
 	MechChar* text;
@@ -599,6 +634,7 @@ TextGlyph* FUN_1003eef3(ScreenField* p_tab)
 
 // The device and axis or button bound to a control.
 // FUNCTION: MW2SHELL 0x1003ef32
+// FUNCTION: MW2SHELLGBL 0x10026aff
 TextGlyph* CpcDrawBinding(ScreenField* p_tab)
 {
 	InputDevice* device;
@@ -653,6 +689,7 @@ TextGlyph* CpcDrawBinding(ScreenField* p_tab)
 
 // The button of a control bound to an axis with a button, placed after the previous field.
 // FUNCTION: MW2SHELL 0x1003f136
+// FUNCTION: MW2SHELLGBL 0x10026cbd
 TextGlyph* CpcDrawAxisButton(ScreenField* p_tab)
 {
 	InputDevice* device;
@@ -692,6 +729,7 @@ TextGlyph* CpcDrawAxisButton(ScreenField* p_tab)
 }
 
 // FUNCTION: MW2SHELL 0x1003f283
+// FUNCTION: MW2SHELLGBL 0x10026e0a
 TextGlyph* CpcDrawControlName(ScreenField* p_tab)
 {
 	return g_textFont
@@ -699,6 +737,7 @@ TextGlyph* CpcDrawControlName(ScreenField* p_tab)
 }
 
 // FUNCTION: MW2SHELL 0x1003f2c0
+// FUNCTION: MW2SHELLGBL 0x10026e47
 TextGlyph* CpcDrawNumber(ScreenField* p_tab)
 {
 	sprintf(g_cpcFieldText, "%d", *(MechS32*) p_tab->m_data);
@@ -706,6 +745,7 @@ TextGlyph* CpcDrawNumber(ScreenField* p_tab)
 }
 
 // FUNCTION: MW2SHELL 0x1003f30f
+// FUNCTION: MW2SHELLGBL 0x10026e96
 TextGlyph* CpcDrawConfigName(ScreenField* p_tab)
 {
 	return g_textFont->AddText(p_tab->m_left, p_tab->m_top, g_cpcConfigNames[g_cpcConfigShown], p_tab->m_colors);
@@ -713,6 +753,7 @@ TextGlyph* CpcDrawConfigName(ScreenField* p_tab)
 
 // Show the next configuration.
 // FUNCTION: MW2SHELL 0x1003f34b
+// FUNCTION: MW2SHELLGBL 0x10026ed2
 void CpcNextConfig(ScreenField* p_tab)
 {
 	if (p_tab) {
@@ -728,6 +769,7 @@ void CpcNextConfig(ScreenField* p_tab)
 
 // An axis's direction, placed after the previous field.
 // FUNCTION: MW2SHELL 0x1003f39e
+// FUNCTION: MW2SHELLGBL 0x10026f25
 TextGlyph* CpcDrawAxisDirection(ScreenField* p_tab)
 {
 	MechS32 inverted;
@@ -745,12 +787,14 @@ TextGlyph* CpcDrawAxisDirection(ScreenField* p_tab)
 }
 
 // FUNCTION: MW2SHELL 0x1003f42e
+// FUNCTION: MW2SHELLGBL 0x10026fb5
 void CpcToggleInverted(ScreenField* p_tab)
 {
 	g_cpcShownBindings[MECH_PTR_TO_S32(p_tab->m_data)].m_flags ^= CPC_FLAG_INVERTED;
 }
 
 // FUNCTION: MW2SHELL 0x1003f469
+// FUNCTION: MW2SHELLGBL 0x10026ff0
 TextGlyph* CpcDrawModifier(ScreenField* p_tab)
 {
 	return g_textFont->AddText(
@@ -763,6 +807,7 @@ TextGlyph* CpcDrawModifier(ScreenField* p_tab)
 
 // Cycle a binding's modifier: none, 1, 4, none.
 // FUNCTION: MW2SHELL 0x1003f4be
+// FUNCTION: MW2SHELLGBL 0x10027045
 void CpcCycleModifier(ScreenField* p_tab)
 {
 	switch (g_cpcShownBindings[MECH_PTR_TO_S32(p_tab->m_data)].m_flags & c_flagModifierMask) {
@@ -781,6 +826,7 @@ void CpcCycleModifier(ScreenField* p_tab)
 
 // Leave the screen without committing the configuration.
 // FUNCTION: MW2SHELL 0x1003f576
+// FUNCTION: MW2SHELLGBL 0x100270fd
 void CpcAbort(ScreenField*)
 {
 	g_cpcConfigured = 1;
@@ -788,6 +834,7 @@ void CpcAbort(ScreenField*)
 
 // Scroll the button list to the selected binding's button.
 // FUNCTION: MW2SHELL 0x1003f590
+// FUNCTION: MW2SHELLGBL 0x10027117
 void CpcScrollToSelection()
 {
 	MechS32 count;
@@ -817,6 +864,7 @@ void CpcScrollToSelection()
 // Advance a binding to the device's next named axis or button (p_mode: the axis's button);
 // past the last one, the binding loses its device.
 // FUNCTION: MW2SHELL 0x1003f677
+// FUNCTION: MW2SHELLGBL 0x100271fe
 void CpcAdvanceBinding(CpcBinding* p_binding, MechS32 p_mode)
 {
 	InputDevice* device;
@@ -864,6 +912,7 @@ void CpcAdvanceBinding(CpcBinding* p_binding, MechS32 p_mode)
 // Click on a binding's axis or button: select it, or advance it to the current device's next one.
 // A right click clears the binding.
 // FUNCTION: MW2SHELL 0x1003f78e
+// FUNCTION: MW2SHELLGBL 0x10027315
 void CpcClickBinding(ScreenField* p_tab)
 {
 	InputDevice* device;
@@ -952,6 +1001,7 @@ void CpcClickBinding(ScreenField* p_tab)
 // Click on the button of a binding to an axis with a button: select it, or advance it to the
 // current device's next button. A right click clears the binding.
 // FUNCTION: MW2SHELL 0x1003fbb3
+// FUNCTION: MW2SHELLGBL 0x1002773a
 void CpcClickAxisButton(ScreenField* p_tab)
 {
 	InputDevice* device;
@@ -1010,6 +1060,7 @@ void CpcClickAxisButton(ScreenField* p_tab)
 
 // An axis of the current device.
 // FUNCTION: MW2SHELL 0x1003fe7b
+// FUNCTION: MW2SHELLGBL 0x10027a02
 TextGlyph* CpcDrawDeviceAxis(ScreenField* p_tab)
 {
 	InputDevice* device;
@@ -1043,6 +1094,7 @@ TextGlyph* CpcDrawDeviceAxis(ScreenField* p_tab)
 
 // A button of the current device, in the scrolled list.
 // FUNCTION: MW2SHELL 0x1003ff95
+// FUNCTION: MW2SHELLGBL 0x10027b1c
 TextGlyph* CpcDrawDeviceButton(ScreenField* p_tab)
 {
 	InputDevice* device;
@@ -1079,6 +1131,7 @@ TextGlyph* CpcDrawDeviceButton(ScreenField* p_tab)
 
 // Bind the selected control to an axis of the current device.
 // FUNCTION: MW2SHELL 0x100400b7
+// FUNCTION: MW2SHELLGBL 0x10027c3e
 void CpcBindAxis(ScreenField* p_tab)
 {
 	InputDevice* device;
@@ -1106,6 +1159,7 @@ void CpcBindAxis(ScreenField* p_tab)
 
 // The button list's scroll arrows: up for a negative step, down otherwise.
 // FUNCTION: MW2SHELL 0x100401b8
+// FUNCTION: MW2SHELLGBL 0x10027d3f
 TextGlyph* CpcDrawScrollArrow(ScreenField* p_tab)
 {
 	undefined* colors;
@@ -1136,6 +1190,7 @@ TextGlyph* CpcDrawScrollArrow(ScreenField* p_tab)
 
 // Scroll the button list while a mouse button is held; the right button scrolls twice as fast.
 // FUNCTION: MW2SHELL 0x10040272
+// FUNCTION: MW2SHELLGBL 0x10027df9
 void CpcScrollButtons(ScreenField* p_tab)
 {
 	MechS32 count;
@@ -1169,6 +1224,7 @@ void CpcScrollButtons(ScreenField* p_tab)
 
 // Bind the selected control, or the selected axis's button, to a button of the current device.
 // FUNCTION: MW2SHELL 0x1004034e
+// FUNCTION: MW2SHELLGBL 0x10027ed5
 void CpcBindButton(ScreenField* p_tab)
 {
 	InputDevice* device;
@@ -1226,6 +1282,7 @@ void CpcBindButton(ScreenField* p_tab)
 
 // The current device's name: "Joystick N" for a joystick.
 // FUNCTION: MW2SHELL 0x1004059e
+// FUNCTION: MW2SHELLGBL 0x10028125
 TextGlyph* CpcDrawDeviceName(ScreenField* p_tab)
 {
 	undefined* colors; // Set and never read.
@@ -1322,6 +1379,7 @@ TextGlyph* CpcDrawDeviceEntry(ScreenField* p_tab)
 
 // Activate or deactivate a device; the keyboard stays as it is, and at most four are active.
 // FUNCTION: MW2SHELL 0x100408c2
+// FUNCTION: MW2SHELLGBL 0x10028404
 void InputToggleDeviceActive(ScreenField* p_tab)
 {
 	MechS32 count;
@@ -1354,6 +1412,7 @@ void InputToggleDeviceActive(ScreenField* p_tab)
 
 // Make an active device current.
 // FUNCTION: MW2SHELL 0x10040a0d
+// FUNCTION: MW2SHELLGBL 0x10028522
 void CpcSelectDevice(ScreenField* p_tab)
 {
 	if (g_inputDeviceActive[MECH_PTR_TO_S32(p_tab->m_data)]) {
@@ -1366,6 +1425,7 @@ void CpcSelectDevice(ScreenField* p_tab)
 
 // A vertical line from the field down to the bottom of the panel.
 // FUNCTION: MW2SHELL 0x10040a5d
+// FUNCTION: MW2SHELLGBL 0x10028572
 TextGlyph* CpcDrawDivider(ScreenField* p_tab)
 {
 	g_videoDriver->DrawLine(p_tab->m_left, p_tab->m_top, p_tab->m_left, 0x1d6, 0x10);
@@ -1373,6 +1433,7 @@ TextGlyph* CpcDrawDivider(ScreenField* p_tab)
 }
 
 // FUNCTION: MW2SHELL 0x10040a94
+// FUNCTION: MW2SHELLGBL 0x100285a9
 TextGlyph* CpcDrawSlotName(ScreenField* p_tab)
 {
 	MechS32 index;
@@ -1386,6 +1447,7 @@ TextGlyph* CpcDrawSlotName(ScreenField* p_tab)
 }
 
 // FUNCTION: MW2SHELL 0x10040af7
+// FUNCTION: MW2SHELLGBL 0x1002860c
 void CpcAcceptDevices(ScreenField*)
 {
 	if (g_inputConfigChanged) {
@@ -1398,6 +1460,7 @@ void CpcAcceptDevices(ScreenField*)
 
 // Text shown only while fewer than three devices are enumerated.
 // FUNCTION: MW2SHELL 0x10040b32
+// FUNCTION: MW2SHELLGBL 0x10028647
 TextGlyph* CpcDrawNoJoysticks(ScreenField* p_tab)
 {
 	MechChar* text;
@@ -1414,6 +1477,7 @@ TextGlyph* CpcDrawNoJoysticks(ScreenField* p_tab)
 
 // Enumerate the devices again, and explain when there is no joystick.
 // FUNCTION: MW2SHELL 0x10040b8e
+// FUNCTION: MW2SHELLGBL 0x100286a3
 void CpcCheckJoysticks(ScreenField*)
 {
 	MechS32 count;
@@ -1435,6 +1499,7 @@ void CpcCheckJoysticks(ScreenField*)
 
 // Enumerate the devices again; the current device falls back to the last one.
 // FUNCTION: MW2SHELL 0x10040c21
+// FUNCTION: MW2SHELLGBL 0x10028736
 void CpcRefreshDevices(ScreenField*)
 {
 	MechS32 count;
@@ -1450,6 +1515,7 @@ void CpcRefreshDevices(ScreenField*)
 
 // Leave the devices screen for the bindings screen.
 // FUNCTION: MW2SHELL 0x10040c72
+// FUNCTION: MW2SHELLGBL 0x10028788
 void CpcShowBindingsPage(ScreenField*)
 {
 	if (g_inputConfigChanged) {
@@ -1464,6 +1530,7 @@ void CpcShowBindingsPage(ScreenField*)
 
 // Open the Windows joystick control panel.
 // FUNCTION: MW2SHELL 0x10040cc7
+// FUNCTION: MW2SHELLGBL 0x100287dd
 void CpcOpenJoystickControlPanel(ScreenField*)
 {
 	STARTUPINFO startupInfo;
@@ -1488,6 +1555,7 @@ void CpcOpenJoystickControlPanel(ScreenField*)
 
 // Write a binding's modifier keys to input.map: pressed for bits 0-2, released for bits 4-6.
 // FUNCTION: MW2SHELL 0x10040d89
+// FUNCTION: MW2SHELLGBL 0x1002889a
 void CpcWriteModifiers(FILE* p_file, CpcBinding* p_binding)
 {
 	if (p_binding->m_flags & 1) {
@@ -1514,6 +1582,7 @@ void CpcWriteModifiers(FILE* p_file, CpcBinding* p_binding)
 
 // Write an axis binding to input.map.
 // FUNCTION: MW2SHELL 0x10040e5c
+// FUNCTION: MW2SHELLGBL 0x1002896d
 void CpcWriteAxisBinding(FILE* p_file, MechChar* p_name, CpcBinding* p_binding)
 {
 	InputDevice* device;
@@ -1540,6 +1609,7 @@ void CpcWriteAxisBinding(FILE* p_file, MechChar* p_name, CpcBinding* p_binding)
 
 // Write a button binding to input.map; a jump jet button also enables the jump jets.
 // FUNCTION: MW2SHELL 0x10040f14
+// FUNCTION: MW2SHELLGBL 0x10028a25
 void CpcWriteButtonBinding(FILE* p_file, MechChar* p_name, CpcBinding* p_binding)
 {
 	InputDevice* device;
@@ -1564,6 +1634,7 @@ void CpcWriteButtonBinding(FILE* p_file, MechChar* p_name, CpcBinding* p_binding
 // Write a binding to an axis with a button to input.map, as two buttons: the control's _minus
 // and _plus.
 // FUNCTION: MW2SHELL 0x10040fe2
+// FUNCTION: MW2SHELLGBL 0x10028af3
 void CpcWriteAxisButtonBinding(FILE* p_file, MechChar* p_name, CpcBinding* p_binding)
 {
 	CpcBinding saved;
@@ -1597,6 +1668,7 @@ void CpcWriteAxisButtonBinding(FILE* p_file, MechChar* p_name, CpcBinding* p_bin
 
 // Write a binding to input.map, with the sim controls that follow it.
 // FUNCTION: MW2SHELL 0x10041168
+// FUNCTION: MW2SHELLGBL 0x10028c0f
 void CpcWriteBinding(FILE* p_file, MechChar* p_name, CpcBinding* p_binding)
 {
 	if (p_binding->m_controlIndex < 0) {
@@ -1647,6 +1719,7 @@ void CpcWriteBinding(FILE* p_file, MechChar* p_name, CpcBinding* p_binding)
 // the same axis or button), writes the bindings to temp.map, and returns whether the sim can
 // take their analog and discrete counts.
 // FUNCTION: MW2SHELL 0x1004154b
+// FUNCTION: MW2SHELLGBL 0x10028e7a
 MechS32 CpcCheckControlCount()
 {
 	MechS32 mask;
@@ -1768,6 +1841,7 @@ MechS32 CpcCheckControlCount()
 // Mark the keyboard and the devices the bindings use active, drop the bindings of missing
 // devices, then keep at most four devices active; the last one becomes current.
 // FUNCTION: MW2SHELL 0x10041abc
+// FUNCTION: MW2SHELLGBL 0x100293eb
 void CpcValidateActiveDevices()
 {
 	InputDevice* device;
@@ -1812,6 +1886,7 @@ void CpcValidateActiveDevices()
 // missing joystick onto an unused one (explaining either way), and drops the bindings whose
 // device, axis or button is gone. Then records the present devices in the slots.
 // FUNCTION: MW2SHELL 0x10041c7e
+// FUNCTION: MW2SHELLGBL 0x1002957e
 void CpcRemapDeviceSlots(CpcBinding* p_bindings)
 {
 	InputDevice* device;
@@ -1915,6 +1990,7 @@ void CpcRemapDeviceSlots(CpcBinding* p_bindings)
 
 // Reset a binding: the first seven controls are axes, the rest buttons.
 // FUNCTION: MW2SHELL 0x1004207e
+// FUNCTION: MW2SHELLGBL 0x1002997e
 void CpcResetBinding(MechS32 p_index, CpcBinding* p_binding)
 {
 	if (p_binding != NULL) {
@@ -1935,6 +2011,7 @@ void CpcResetBinding(MechS32 p_index, CpcBinding* p_binding)
 
 // Reset every binding of the four configurations.
 // FUNCTION: MW2SHELL 0x100420eb
+// FUNCTION: MW2SHELLGBL 0x100299eb
 void CpcResetAllBindings(ScreenField* p_tab)
 {
 	MechS32 config;
@@ -1956,6 +2033,7 @@ void CpcResetAllBindings(ScreenField* p_tab)
 
 // Reset the bindings to the current device.
 // FUNCTION: MW2SHELL 0x10042199
+// FUNCTION: MW2SHELLGBL 0x10029a99
 void CpcResetBindingsToDevice(ScreenField* p_tab)
 {
 	MechS32 config;
@@ -1991,6 +2069,7 @@ void CpcResetBindingsToDevice(ScreenField* p_tab)
 
 // Load the current device's .cpc file and merge its bindings into the free ones.
 // FUNCTION: MW2SHELL 0x10042314
+// FUNCTION: MW2SHELLGBL 0x10029c14
 void CpcLoadDeviceFile(ScreenField* p_tab)
 {
 	FILE* file;
@@ -2050,6 +2129,7 @@ void CpcLoadDeviceFile(ScreenField* p_tab)
 
 // Load giddi\configNN.cpc: slot 0 without a field, the field's slot, or the current slot.
 // FUNCTION: MW2SHELL 0x100425d3
+// FUNCTION: MW2SHELLGBL 0x10029ed3
 void CpcLoadConfigSlot(ScreenField* p_tab)
 {
 	FILE* file;
@@ -2084,6 +2164,7 @@ void CpcLoadConfigSlot(ScreenField* p_tab)
 
 // Save giddi\configNN.cpc, naming a custom slot's configuration after the slot.
 // FUNCTION: MW2SHELL 0x100426e7
+// FUNCTION: MW2SHELLGBL 0x10029fe7
 void CpcSaveConfigSlot(ScreenField* p_tab)
 {
 	FILE* file;
@@ -2126,6 +2207,7 @@ void CpcSaveConfigSlot(ScreenField* p_tab)
 
 // Reset the bindings and load the .cpc file of every active device.
 // FUNCTION: MW2SHELL 0x1004289c
+// FUNCTION: MW2SHELLGBL 0x1002a16c
 void CpcLoadActiveDevices(ScreenField* p_tab)
 {
 	MechS32 current;
@@ -2147,6 +2229,7 @@ void CpcLoadActiveDevices(ScreenField* p_tab)
 
 // Install the new input.map (keeping the old one as input.bak) and save the configuration.
 // FUNCTION: MW2SHELL 0x10042940
+// FUNCTION: MW2SHELLGBL 0x1002a1f9
 void CpcAcceptAndCommit(ScreenField* p_tab)
 {
 	if (p_tab) {
@@ -2167,6 +2250,7 @@ void CpcAcceptAndCommit(ScreenField* p_tab)
 
 // Save the current device's bindings to its .cpc file.
 // FUNCTION: MW2SHELL 0x100429cf
+// FUNCTION: MW2SHELLGBL 0x1002a288
 void CpcSaveDeviceFile(ScreenField* p_tab)
 {
 	FILE* file;
@@ -2214,6 +2298,7 @@ void CpcSaveDeviceFile(ScreenField* p_tab)
 }
 
 // FUNCTION: MW2SHELL 0x10042b99
+// FUNCTION: MW2SHELLGBL 0x1002a452
 void CpcWarnControlCount(ScreenField* p_tab)
 {
 	if (p_tab) {
@@ -2227,6 +2312,7 @@ void CpcWarnControlCount(ScreenField* p_tab)
 // Opens the cockpit controls screen over the current one: its palette and logo, the devices
 // (the keyboard is required), the configuration of the first slot, and its fields.
 // FUNCTION: MW2SHELL 0x10042bcf
+// FUNCTION: MW2SHELLGBL 0x1002a488
 void OpenCockpitControls()
 {
 	InputDevice* device;
@@ -2303,6 +2389,7 @@ void OpenCockpitControls()
 // right button too on the bindings page, g_cpcBindingsPage). Closes the screen when p_active is
 // cleared, once configured, on the key code 3 or on a right click on the first page.
 // FUNCTION: MW2SHELL 0x10042f65
+// FUNCTION: MW2SHELLGBL 0x1002a7b1
 void CpcScreenTick(MechS32 p_active)
 {
 	ScreenField* tab;
@@ -2350,6 +2437,7 @@ void CpcScreenTick(MechS32 p_active)
 
 // Explain a problem with the input devices in a message box.
 // FUNCTION: MW2SHELL 0x100431b4
+// FUNCTION: MW2SHELLGBL 0x1002aa00
 void CpcShowDeviceMessage(MechS32 p_message, MechChar*, MechChar* p_name)
 {
 	// Set and never read.

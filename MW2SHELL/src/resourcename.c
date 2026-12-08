@@ -23,6 +23,7 @@ typedef struct ResourceTable {
 } ResourceTable;
 
 // FUNCTION: MW2SHELL 0x100050f0
+// FUNCTION: MW2SHELLGBL 0x10043300
 MechS32 FindResourceIdByName(MechS32 p_type, char* p_name)
 {
 	MechS32 j;
@@ -67,6 +68,7 @@ MechS32 FindResourceIdByName(MechS32 p_type, char* p_name)
 }
 
 // FUNCTION: MW2SHELL 0x10005232
+// FUNCTION: MW2SHELLGBL 0x10043442
 char* FindResourceNameById(MechS32 p_type, MechS32 p_id, char* p_buffer)
 {
 	MechS32 j;

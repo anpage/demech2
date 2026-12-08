@@ -17,10 +17,12 @@ enum {
 // The ring buffer of GetDBItemLZ's LZSS decoder, which wraps at its size. 1.1 has 0x230 more
 // bytes before the next object's data, the Matrox edition's shell 0x80: other data.
 // GLOBAL: MW2SHELL 0x10094c90
+// GLOBAL: MW2SHELLGBL 0x10098570
 MechU8 g_lzWindow[c_lzWindowSize];
 
 // Prints the database's entries to stdout. Unused.
 // FUNCTION: MW2SHELL 0x10047bc0
+// FUNCTION: MW2SHELLGBL 0x1002eb80
 void TMPackDataBase::DumpEntries()
 {
 	TMPackDBEntry* entry;
@@ -86,6 +88,7 @@ TMPackDataBase::TMPackDataBase(char* p_name)
 }
 
 // FUNCTION: MW2SHELL 0x10047f03
+// FUNCTION: MW2SHELLGBL 0x1002ef01
 TMPackDataBase::~TMPackDataBase()
 {
 	TMPackDBEntry* entry;
@@ -102,6 +105,7 @@ TMPackDataBase::~TMPackDataBase()
 }
 
 // FUNCTION: MW2SHELL 0x10047fd4
+// FUNCTION: MW2SHELLGBL 0x1002efd2
 MechS32 TMPackDataBase::GetEntryCount()
 {
 	return m_entries->m_count;
@@ -109,6 +113,7 @@ MechS32 TMPackDataBase::GetEntryCount()
 
 // The ids are 1-based.
 // FUNCTION: MW2SHELL 0x10047ff6
+// FUNCTION: MW2SHELLGBL 0x1002eff4
 TMPackDataBase::TMPackDBEntry* TMPackDataBase::GetEntry(MechS32 p_id)
 {
 	TMPackDBEntry* entry;
@@ -122,6 +127,7 @@ TMPackDataBase::TMPackDBEntry* TMPackDataBase::GetEntry(MechS32 p_id)
 }
 
 // FUNCTION: MW2SHELL 0x10048051
+// FUNCTION: MW2SHELLGBL 0x1002f04f
 MechS32 TMPackDataBase::GetDBItem(MechS32 p_id, void** p_data, MechS32* p_size)
 {
 	TMPackDBEntry* entry;
@@ -149,6 +155,7 @@ MechS32 TMPackDataBase::GetDBItem(MechS32 p_id, void** p_data, MechS32* p_size)
 }
 
 // FUNCTION: MW2SHELL 0x1004813f
+// FUNCTION: MW2SHELLGBL 0x1002f13d
 MechS32 TMPackDataBase::GetDBItemLZ(MechS32 p_id, void** p_data, MechS32* p_size)
 {
 	MechU32 flags;
@@ -230,6 +237,7 @@ MechS32 TMPackDataBase::GetDBItemLZ(MechS32 p_id, void** p_data, MechS32* p_size
 
 // Reads p_size bytes of item p_id, from p_offset on.
 // FUNCTION: MW2SHELL 0x100483c8
+// FUNCTION: MW2SHELLGBL 0x1002f3c6
 MechS32 TMPackDataBase::ReadDBItemData(MechS32 p_id, MechS32 p_offset, void* p_buffer, size_t p_size)
 {
 	TMPackDBEntry* entry;
@@ -246,6 +254,7 @@ MechS32 TMPackDataBase::ReadDBItemData(MechS32 p_id, MechS32 p_offset, void* p_b
 
 // Reads a line; returns 2 if it ended at a NUL rather than a newline.
 // FUNCTION: MW2SHELL 0x1004843e
+// FUNCTION: MW2SHELLGBL 0x1002f43c
 MechS32 TMPackDataBase::ReadDBItemLine(MechS32 p_id, MechS32 p_offset, MechChar* p_buffer)
 {
 	TMPackDBEntry* entry;
@@ -274,6 +283,7 @@ MechS32 TMPackDataBase::ReadDBItemLine(MechS32 p_id, MechS32 p_offset, MechChar*
 
 // Reads a NUL-terminated string.
 // FUNCTION: MW2SHELL 0x10048501
+// FUNCTION: MW2SHELLGBL 0x1002f4ff
 MechS32 TMPackDataBase::ReadDBItemString(MechS32 p_id, MechS32 p_offset, MechChar* p_buffer)
 {
 	TMPackDBEntry* entry;
@@ -297,6 +307,7 @@ MechS32 TMPackDataBase::ReadDBItemString(MechS32 p_id, MechS32 p_offset, MechCha
 }
 
 // FUNCTION: MW2SHELL 0x100485a1
+// FUNCTION: MW2SHELLGBL 0x1002f59f
 TMPackDataBase::TMPackDBEntry::TMPackDBEntry(undefined4 p_offset, undefined4 p_size)
 {
 	m_offset = p_offset;
@@ -304,6 +315,7 @@ TMPackDataBase::TMPackDBEntry::TMPackDBEntry(undefined4 p_offset, undefined4 p_s
 }
 
 // FUNCTION: MW2SHELL 0x100485cd
+// FUNCTION: MW2SHELLGBL 0x1002f5cb
 TMPackDataBase::TMPackDBEntry::~TMPackDBEntry()
 {
 }

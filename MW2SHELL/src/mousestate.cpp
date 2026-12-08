@@ -17,6 +17,7 @@ DECOMP_SIZE_ASSERT(MouseState, 0x43)
 // "(x,y)". 0x80 bytes, in 1.1 and in the Matrox edition's shell, each with another global after
 // them.
 // GLOBAL: MW2SHELL 0x100904a8
+// GLOBAL: MW2SHELLGBL 0x1007e150
 MechChar g_cursorPositionText[0x80];
 
 // ReadMouseState's bounds test keeps a jmp per return: an /Ob1-expanded inline function.
@@ -33,6 +34,7 @@ inline MechS32 IsInsideWindow(POINT& p_point)
 }
 
 // FUNCTION: MW2SHELL 0x1003a790
+// FUNCTION: MW2SHELLGBL 0x100010a0
 MouseState::MouseState(VideoDriver* p_videoDriver, Font* p_font, void* p_cursorShape)
 {
 	m_videoDriver = p_videoDriver;
@@ -54,6 +56,7 @@ MouseState::MouseState(VideoDriver* p_videoDriver, Font* p_font, void* p_cursorS
 }
 
 // FUNCTION: MW2SHELL 0x1003a884
+// FUNCTION: MW2SHELLGBL 0x10001194
 void MouseState::MoveCursorTo(MechS32 p_x, MechS32 p_y)
 {
 	POINT point;
@@ -69,6 +72,7 @@ void MouseState::MoveCursorTo(MechS32 p_x, MechS32 p_y)
 }
 
 // FUNCTION: MW2SHELL 0x1003a8d8
+// FUNCTION: MW2SHELLGBL 0x100011e8
 MouseState::~MouseState()
 {
 	if (!m_enabled) {
@@ -77,6 +81,7 @@ MouseState::~MouseState()
 }
 
 // FUNCTION: MW2SHELL 0x1003a900
+// FUNCTION: MW2SHELLGBL 0x10001210
 undefined MouseState::GetDoubleClicked()
 {
 	return m_doubleClicked;
@@ -85,29 +90,34 @@ undefined MouseState::GetDoubleClicked()
 // Empty. The constructor calls it with 0, but neither the body nor the call says what it was
 // for, so it keeps its placeholder.
 // FUNCTION: MW2SHELL 0x1003a91c
+// FUNCTION: MW2SHELLGBL 0x1000122c
 void MouseState::FUN_1003a91c(undefined4)
 {
 }
 
 // FUNCTION: MW2SHELL 0x1003a934
+// FUNCTION: MW2SHELLGBL 0x10001244
 undefined4 MouseState::GetLeftPressed()
 {
 	return m_leftPressed;
 }
 
 // FUNCTION: MW2SHELL 0x1003a950
+// FUNCTION: MW2SHELLGBL 0x10001260
 undefined4 MouseState::GetRightPressed()
 {
 	return m_rightPressed;
 }
 
 // FUNCTION: MW2SHELL 0x1003a96c
+// FUNCTION: MW2SHELLGBL 0x1000127c
 undefined4 MouseState::GetMiddlePressed()
 {
 	return m_middlePressed;
 }
 
 // FUNCTION: MW2SHELL 0x1003a988
+// FUNCTION: MW2SHELLGBL 0x10001298
 void MouseState::DrawCursorPosition()
 {
 	if (m_rightDown == 1) {
@@ -122,6 +132,7 @@ void MouseState::DrawCursorPosition()
 }
 
 // FUNCTION: MW2SHELL 0x1003aa2a
+// FUNCTION: MW2SHELLGBL 0x1000133a
 void MouseState::PressButton(MechS32 p_button)
 {
 	switch (p_button) {
@@ -143,6 +154,7 @@ void MouseState::PressButton(MechS32 p_button)
 }
 
 // FUNCTION: MW2SHELL 0x1003aac5
+// FUNCTION: MW2SHELLGBL 0x100013d5
 void MouseState::ReadMouseState()
 {
 	POINT point;

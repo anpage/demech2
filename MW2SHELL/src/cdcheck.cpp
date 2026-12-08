@@ -8,13 +8,16 @@
 #include <windows.h>
 
 // GLOBAL: MW2SHELL 0x10066ddc
+// GLOBAL: MW2SHELLGBL 0x10066058
 MechChar g_cdDriveLetter = '\0';
 
 // The game CD's drive among the CD-ROM drives, from 1; 0 if not found.
 // GLOBAL: MW2SHELL 0x10066de0
+// GLOBAL: MW2SHELLGBL 0x1006605c
 MechS32 g_cdDriveNumber = 0;
 
 // FUNCTION: MW2SHELL 0x10030a20
+// FUNCTION: MW2SHELLGBL 0x1000fad0
 char CdCheck()
 {
 	WIN32_FIND_DATA findData;
@@ -29,7 +32,11 @@ char CdCheck()
 
 	driveStrings = (LPSTR) calloc(0x69, 1);
 	GetLogicalDriveStrings(0x69, driveStrings);
+#ifdef MW2SHELL_GBL_CD_DRIVER
+	sprintf(path, " :\\GBL_HERC.DRV");
+#else
 	sprintf(path, " :\\OLD_HERC.DRV");
+#endif
 
 	drive = driveStrings;
 	g_cdDriveNumber = 0;
@@ -59,6 +66,7 @@ char CdCheck()
 
 // Unused.
 // FUNCTION: MW2SHELL 0x10030b5b
+// FUNCTION: MW2SHELLGBL 0x1000fc0b
 MechS32 GetCdDriveNumber()
 {
 	if (g_cdDriveNumber == 0) {

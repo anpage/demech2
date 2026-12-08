@@ -18,6 +18,7 @@
 	else
 
 // FUNCTION: MW2SHELL 0x1003c0a0
+// FUNCTION: MW2SHELLGBL 0x10003220
 MechS32 CreateCollection(
 	Collection** p_collection,
 	MechS32 p_growBy,
@@ -62,6 +63,7 @@ MechS32 CreateCollection(
 }
 
 // FUNCTION: MW2SHELL 0x1003c1dc
+// FUNCTION: MW2SHELLGBL 0x1000335c
 MechS32 DestroyCollection(Collection* p_collection)
 {
 	MechS32 i;
@@ -82,6 +84,7 @@ MechS32 DestroyCollection(Collection* p_collection)
 }
 
 // FUNCTION: MW2SHELL 0x1003c296
+// FUNCTION: MW2SHELLGBL 0x10003416
 MechS32 ExpandCollection(Collection* p_collection, void* p_item)
 {
 	void** items;
@@ -120,6 +123,7 @@ MechS32 ExpandCollection(Collection* p_collection, void* p_item)
 }
 
 // FUNCTION: MW2SHELL 0x1003c3ba
+// FUNCTION: MW2SHELLGBL 0x1000353a
 void CollectionRemove(Collection* p_collection, void* p_item, MechU8 p_destroy)
 {
 	MechS32 index;
@@ -144,6 +148,7 @@ void CollectionRemove(Collection* p_collection, void* p_item, MechU8 p_destroy)
 }
 
 // FUNCTION: MW2SHELL 0x1003c45f
+// FUNCTION: MW2SHELLGBL 0x100035df
 MechS32 CollectionFind(Collection* p_collection, void* p_item)
 {
 	void** found;
@@ -179,6 +184,7 @@ MechS32 CollectionFind(Collection* p_collection, void* p_item)
 }
 
 // FUNCTION: MW2SHELL 0x1003c55d
+// FUNCTION: MW2SHELLGBL 0x100036dd
 void SortCollection(Collection* p_collection)
 {
 	if (p_collection->m_unsorted == 1) {
@@ -188,6 +194,7 @@ void SortCollection(Collection* p_collection)
 }
 
 // FUNCTION: MW2SHELL 0x1003c59e
+// FUNCTION: MW2SHELLGBL 0x1000371e
 void EnsureCollectionSorted(Collection* p_collection)
 {
 	if ((p_collection->m_flags & c_collectionSorted) && p_collection->m_unsorted == 1) {
@@ -197,6 +204,7 @@ void EnsureCollectionSorted(Collection* p_collection)
 }
 
 // FUNCTION: MW2SHELL 0x1003c5f0
+// FUNCTION: MW2SHELLGBL 0x10003770
 void* CollectionGet(Collection* p_collection, MechS32 p_index)
 {
 	EnsureCollectionSorted(p_collection);
@@ -209,6 +217,7 @@ void* CollectionGet(Collection* p_collection, MechS32 p_index)
 }
 
 // FUNCTION: MW2SHELL 0x1003c638
+// FUNCTION: MW2SHELLGBL 0x100037b8
 void MoveCollectionItems(Collection* p_collection, Collection* p_source)
 {
 	MechS32 i;
@@ -222,6 +231,7 @@ void MoveCollectionItems(Collection* p_collection, Collection* p_source)
 }
 
 // FUNCTION: MW2SHELL 0x1003c69e
+// FUNCTION: MW2SHELLGBL 0x1000381e
 void ClearCollection(Collection* p_collection)
 {
 	MechS32 i;

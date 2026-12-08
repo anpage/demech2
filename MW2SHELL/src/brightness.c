@@ -11,17 +11,21 @@
 // Display brightness: a gamma table with one row per brightness level, applied to the palette.
 
 // GLOBAL: MW2SHELL 0x100717a4
+// GLOBAL: MW2SHELLGBL 0x10060060
 MechS32 g_displayBrightness = 9;
 
 // GLOBAL: MW2SHELL 0x10095ed0
+// GLOBAL: MW2SHELLGBL 0x100a3ea0
 PaletteColor g_paletteColorsPreBrightness[0x100];
 
 // GLOBAL: MW2SHELL 0x100961d0
+// GLOBAL: MW2SHELLGBL 0x100a41a0
 MechU8 g_gammaTable[16][64];
 
 // Row i maps a 6-bit color component c to 63 * (c / 63) ^ (1 / (0.5 + i / 16)).
 // Unused.
 // FUNCTION: MW2SHELL 0x100460a0
+// FUNCTION: MW2SHELLGBL 0x10001630
 void InitGammaTable()
 {
 	double x;
@@ -43,6 +47,7 @@ void InitGammaTable()
 
 // Unused.
 // FUNCTION: MW2SHELL 0x10046147
+// FUNCTION: MW2SHELLGBL 0x100016e7
 void SavePreBrightnessPalette()
 {
 	GetPaletteColors(0, 0x100, g_paletteColorsPreBrightness);
@@ -50,6 +55,7 @@ void SavePreBrightnessPalette()
 
 // Sets the palette at brightness p_brightness without changing g_displayBrightness. Unused.
 // FUNCTION: MW2SHELL 0x10046166
+// FUNCTION: MW2SHELLGBL 0x10001706
 void PreviewBrightness(MechS32 p_brightness)
 {
 	MechS32 brightness;
@@ -61,6 +67,7 @@ void PreviewBrightness(MechS32 p_brightness)
 }
 
 // FUNCTION: MW2SHELL 0x1004619c
+// FUNCTION: MW2SHELLGBL 0x1000173c
 void CopyPaletteColorWithBrightness(PaletteColor* p_src, PaletteColor* p_dst)
 {
 	MechU8* row;

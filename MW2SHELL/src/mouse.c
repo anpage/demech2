@@ -36,29 +36,37 @@ __inline MechS32 IsInsideWindow(POINT* p_point)
 }
 
 // GLOBAL: MW2SHELL 0x10071d18
+// GLOBAL: MW2SHELLGBL 0x1006d9c0
 const MechChar* g_mouseAxisNames[] = {"Mouse Down/Up Movement", "Mouse Left/Right Movement"};
 
 // Named, since the joystick unit has strings with the same text.
 // GLOBAL: MW2SHELL 0x10058b78
+// GLOBAL: MW2SHELLGBL 0x1005d088
 const MechChar g_axisTypeDownUp[] = "Down/Up";
 
 // GLOBAL: MW2SHELL 0x10058b80
+// GLOBAL: MW2SHELLGBL 0x1005d090
 const MechChar g_axisTypeLeftRight[] = "Left/Right";
 
 // GLOBAL: MW2SHELL 0x10071d20
+// GLOBAL: MW2SHELLGBL 0x1006d9c8
 const MechChar* g_mouseAxisTypes[] = {g_axisTypeDownUp, g_axisTypeLeftRight};
 
 // GLOBAL: MW2SHELL 0x10071d28
+// GLOBAL: MW2SHELLGBL 0x1006d9d0
 const MechChar* g_mouseButtonNames[] = {"Left button", "Middle button", "Right button", NULL};
 
 // Three entries, no terminator: g_cursorClipped follows in the original.
 // GLOBAL: MW2SHELL 0x10071d38
+// GLOBAL: MW2SHELLGBL 0x1006d9e0
 const MechChar* g_mouseButtonTypes[] = {"LeftBtn", "MiddleBtn", "RightBtn"};
 
 // GLOBAL: MW2SHELL 0x10071d44
+// GLOBAL: MW2SHELLGBL 0x1006d9ec
 BOOL g_cursorClipped = FALSE;
 
 // GLOBAL: MW2SHELL 0x10071d48
+// GLOBAL: MW2SHELLGBL 0x1006d9f0
 undefined4 g_reclipCursor = 0;
 
 MechS32 GetMouseDeviceCount(void);
@@ -72,6 +80,7 @@ MechS32 MouseFlushKeyCodes(void);
 void GetClientScreenRect(RECT* p_rect, MechS32 p_width, MechS32 p_height);
 
 // GLOBAL: MW2SHELL 0x10071d50
+// GLOBAL: MW2SHELLGBL 0x1006d9f8
 InputDriverModule g_mouseDriver = {
 	GetMouseDeviceCount,
 	FillMouseDeviceInfo,
@@ -84,24 +93,30 @@ InputDriverModule g_mouseDriver = {
 };
 
 // GLOBAL: MW2SHELL 0x10071d70
+// GLOBAL: MW2SHELLGBL 0x1006da18
 MechChar g_mouseDeviceName[8] = "mouse";
 
 // GLOBAL: MW2SHELL 0x10071d78
+// GLOBAL: MW2SHELLGBL 0x1006da20
 MechChar g_mouseDisplayName[8] = "Mouse";
 
 // GLOBAL: MW2SHELL 0x10071d80
+// GLOBAL: MW2SHELLGBL 0x1006da28
 MechChar g_mouseTypeName[8] = "mouse";
 
 // GLOBAL: MW2SHELL 0x10095ec0
+// GLOBAL: MW2SHELLGBL 0x100a3d10
 RECT g_cursorClipRect;
 
 // FUNCTION: MW2SHELL 0x10046a70
+// FUNCTION: MW2SHELLGBL 0x1002ddd0
 MechS32 GetMouseDeviceCount(void)
 {
 	return 1;
 }
 
 // FUNCTION: MW2SHELL 0x10046a85
+// FUNCTION: MW2SHELLGBL 0x1002dde5
 MechS32 FillMouseDeviceInfo(MechS32 p_index, MouseDeviceInfo* p_info)
 {
 	p_info->m_axisCount = 2;
@@ -119,12 +134,14 @@ MechS32 FillMouseDeviceInfo(MechS32 p_index, MouseDeviceInfo* p_info)
 }
 
 // FUNCTION: MW2SHELL 0x10046b16
+// FUNCTION: MW2SHELLGBL 0x1002de76
 MechS32 MouseOpenDevice(void)
 {
 	return 0;
 }
 
 // FUNCTION: MW2SHELL 0x10046b28
+// FUNCTION: MW2SHELLGBL 0x1002de88
 MechS32 MouseCloseDevice(void)
 {
 	ClipCursor(NULL);
@@ -133,6 +150,7 @@ MechS32 MouseCloseDevice(void)
 }
 
 // FUNCTION: MW2SHELL 0x10046b4c
+// FUNCTION: MW2SHELLGBL 0x1002deac
 MechS32 CenterCursor(undefined4 p_unk0x00, MechS32 p_axis)
 {
 	POINT point;
@@ -155,6 +173,7 @@ MechS32 CenterCursor(undefined4 p_unk0x00, MechS32 p_axis)
 }
 
 // FUNCTION: MW2SHELL 0x10046bd9
+// FUNCTION: MW2SHELLGBL 0x1002df39
 MechS32 MousePoll(undefined4 p_unk0x00, MechS32* p_position, MechU32* p_buttons)
 {
 	MechS16 left;
@@ -217,18 +236,21 @@ MechS32 MousePoll(undefined4 p_unk0x00, MechS32* p_position, MechU32* p_buttons)
 }
 
 // FUNCTION: MW2SHELL 0x10046def
+// FUNCTION: MW2SHELLGBL 0x1002e14f
 MechS32 MouseReadKeyCode(void)
 {
 	return 0;
 }
 
 // FUNCTION: MW2SHELL 0x10046e01
+// FUNCTION: MW2SHELLGBL 0x1002e161
 MechS32 MouseFlushKeyCodes(void)
 {
 	return 0;
 }
 
 // FUNCTION: MW2SHELL 0x10046e13
+// FUNCTION: MW2SHELLGBL 0x1002e173
 void GetClientScreenRect(RECT* p_rect, MechS32 p_width, MechS32 p_height)
 {
 	POINT point;

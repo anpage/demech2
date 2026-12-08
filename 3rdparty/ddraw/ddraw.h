@@ -136,21 +136,24 @@ extern "C"
 		DWORD dwReserved1;                    // 0xa0
 		DWORD dwReserved2;                    // 0xa4
 		DWORD dwReserved3;                    // 0xa8
-		DWORD dwSVBCaps;                      // 0xac: system to video memory blits
-		DWORD dwSVBCKeyCaps;                  // 0xb0
-		DWORD dwSVBFXCaps;                    // 0xb4
-		DWORD dwSVBRops[8];                   // 0xb8
-		DWORD dwVSBCaps;                      // 0xd8: video to system memory blits
-		DWORD dwVSBCKeyCaps;                  // 0xdc
-		DWORD dwVSBFXCaps;                    // 0xe0
-		DWORD dwVSBRops[8];                   // 0xe4
-		DWORD dwSSBCaps;                      // 0x104: system to system memory blits
-		DWORD dwSSBCKeyCaps;                  // 0x108
-		DWORD dwSSBFXCaps;                    // 0x10c
-		DWORD dwSSBRops[8];                   // 0x110
-		DWORD dwReserved4;                    // 0x130
-		DWORD dwReserved5;                    // 0x134
-		DWORD dwReserved6;                    // 0x138
+#ifndef MW2SHELL_GBL
+		// Ghost Bear's Legacy's shell was built with DirectX 1's header: its DDCAPS ends here, 0xac bytes.
+		DWORD dwSVBCaps;     // 0xac: system to video memory blits
+		DWORD dwSVBCKeyCaps; // 0xb0
+		DWORD dwSVBFXCaps;   // 0xb4
+		DWORD dwSVBRops[8];  // 0xb8
+		DWORD dwVSBCaps;     // 0xd8: video to system memory blits
+		DWORD dwVSBCKeyCaps; // 0xdc
+		DWORD dwVSBFXCaps;   // 0xe0
+		DWORD dwVSBRops[8];  // 0xe4
+		DWORD dwSSBCaps;     // 0x104: system to system memory blits
+		DWORD dwSSBCKeyCaps; // 0x108
+		DWORD dwSSBFXCaps;   // 0x10c
+		DWORD dwSSBRops[8];  // 0x110
+		DWORD dwReserved4;   // 0x130
+		DWORD dwReserved5;   // 0x134
+		DWORD dwReserved6;   // 0x138
+#endif
 	} DDCAPS;
 	typedef DDCAPS* LPDDCAPS;
 

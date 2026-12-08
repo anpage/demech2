@@ -50,4 +50,11 @@ extern SoundConfig g_soundConfig;
 extern DifficultyConfig g_difficultyConfig;
 extern PilotRecord g_pilotRoster[20];
 
+#ifdef MW2SHELL_VIDEO_CHAINS
+extern MechS32 g_unk0x1006b810;
+#endif
+#ifdef MW2SHELL_CHEAT_CALLSIGNS
+extern MechChar* g_cheatCallsigns[9];
+#endif
+
 #endif // SHELLGLOBALS_H

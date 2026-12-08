@@ -83,6 +83,8 @@ struct Equipment {
 // takes 5000-5999 in steps of 50 (5850 an XL engine's side torso slots), heat sink #n is
 // 6000 + n, jump jet #n 7000 + n, Endo Steel and Ferro-Fibrous slots 8001-8007 and 9001-9007,
 // and ammunition ton #n of weapon id w is 10000 + w * 100 + n.
+// Ghost Bear's Legacy's has room for 14 weapons, not 10: its members after m_weapons are 0x10 higher
+// than the offsets given here.
 struct MekVariant {
 	// SIZE 0x08
 	// An item waiting for critical slots.
@@ -100,57 +102,57 @@ struct MekVariant {
 		MechS32 m_rear;     // 0x0c — negative when the location has none
 	};
 
-	MechChar m_title[0x100];             // 0x00 — '~' and the mech's name
-	MechChar m_variantName[0x40];        // 0x100
-	undefined m_unk0x140[0x200 - 0x140]; // 0x140 — never accessed on its own
-	MechS32 m_maxMass;                   // 0x200
-	MechS32 m_usedMass;                  // 0x204
-	MechS32 m_freeMass;                  // 0x208
-	MechS32 m_engine;                    // 0x20c — index into g_engines, + 10000 for an XL engine
-	MechS32 m_engineRating;              // 0x210
-	MechS32 m_engineMass;                // 0x214
-	MechS32 m_unk0x218;                  // 0x218 — 7 for an XL engine, else 0; never read
-	MechS32 m_unk0x21c;                  // 0x21c — m_maxMass less m_engineMass; never read
-	MechS32 m_gyroMass;                  // 0x220
-	MechS32 m_cockpitMass;               // 0x224
-	MechS32 m_heatSinkType;              // 0x228 — 1 single, 2 double
-	MechS32 m_heatSinkMass;              // 0x22c — ten heat sinks come free
-	MechS32 m_externalHeatSinks;         // 0x230 — heat sinks the engine can't hold, which take slots
-	MechS32 m_jumpJetUnitMass;           // 0x234 — mass of one jump jet
-	MechS32 m_jumpJetMass;               // 0x238
-	undefined4 m_unk0x23c;               // 0x23c — never accessed on its own
-	MechS32 m_endoSteel;                 // 0x240
-	MechS32 m_internalMass;              // 0x244
-	undefined4 m_unk0x248;               // 0x248 — never accessed on its own
-	MechS32 m_ferroFibrous;              // 0x24c
-	MechS32 m_armorMass;                 // 0x250
-	undefined4 m_unk0x254;               // 0x254 — never accessed on its own
-	MechS32 m_armorFactor;               // 0x258 — armor points m_armorMass buys
-	MechS32 m_armorAllocated;            // 0x25c
-	MechS32 m_weaponMass;                // 0x260
-	undefined4 m_unk0x264;               // 0x264 — never accessed on its own
-	MechS32 m_ammoMass;                  // 0x268
-	undefined4 m_unk0x26c;               // 0x26c — never accessed on its own
-	MechS32 m_equipmentMass;             // 0x270
-	undefined4 m_unk0x274;               // 0x274 — never accessed on its own
-	MechS32 m_walkingSpeed;              // 0x278 — shown as 10.8 kph per point
-	MechS32 m_runningSpeed;              // 0x27c
-	MechS32 m_jumpJets;                  // 0x280
-	MechS32 m_ammo[25];                  // 0x284 — ammunition ids, -1 past the last
-	MechS32 m_weapons[10];               // 0x2e8 — weapon ids, -1 past the last
-	MechS32 m_selectedWeapon;            // 0x310 — a weapon id, or a weapon type * 100; -1 for none
-	MechS32 m_selectedLocation;          // 0x314 — index into g_locationNames
-	MechS32 m_criticals[8][12];          // 0x318 — item ids per location and slot, 0 when free
-	undefined4 m_unk0x498;               // 0x498 — never accessed on its own
-	MechS32 m_unassignedCount;           // 0x49c
-	Item m_unassigned[78];               // 0x4a0
-	Armor m_armor[8];                    // 0x710
-	MechS32 m_masc;                      // 0x790
-	MechS32 m_rightLowerArm;             // 0x794 — the actuator is fitted
-	MechS32 m_rightHand;                 // 0x798
-	MechS32 m_leftLowerArm;              // 0x79c
-	MechS32 m_leftHand;                  // 0x7a0
-	MechS32 m_mascCriticals;             // 0x7a4 — MASC's slots (items 5001 and up) and tons
+	MechChar m_title[0x100];                     // 0x00 — '~' and the mech's name
+	MechChar m_variantName[0x40];                // 0x100
+	undefined m_unk0x140[0x200 - 0x140];         // 0x140 — never accessed on its own
+	MechS32 m_maxMass;                           // 0x200
+	MechS32 m_usedMass;                          // 0x204
+	MechS32 m_freeMass;                          // 0x208
+	MechS32 m_engine;                            // 0x20c — index into g_engines, + 10000 for an XL engine
+	MechS32 m_engineRating;                      // 0x210
+	MechS32 m_engineMass;                        // 0x214
+	MechS32 m_unk0x218;                          // 0x218 — 7 for an XL engine, else 0; never read
+	MechS32 m_unk0x21c;                          // 0x21c — m_maxMass less m_engineMass; never read
+	MechS32 m_gyroMass;                          // 0x220
+	MechS32 m_cockpitMass;                       // 0x224
+	MechS32 m_heatSinkType;                      // 0x228 — 1 single, 2 double
+	MechS32 m_heatSinkMass;                      // 0x22c — ten heat sinks come free
+	MechS32 m_externalHeatSinks;                 // 0x230 — heat sinks the engine can't hold, which take slots
+	MechS32 m_jumpJetUnitMass;                   // 0x234 — mass of one jump jet
+	MechS32 m_jumpJetMass;                       // 0x238
+	undefined4 m_unk0x23c;                       // 0x23c — never accessed on its own
+	MechS32 m_endoSteel;                         // 0x240
+	MechS32 m_internalMass;                      // 0x244
+	undefined4 m_unk0x248;                       // 0x248 — never accessed on its own
+	MechS32 m_ferroFibrous;                      // 0x24c
+	MechS32 m_armorMass;                         // 0x250
+	undefined4 m_unk0x254;                       // 0x254 — never accessed on its own
+	MechS32 m_armorFactor;                       // 0x258 — armor points m_armorMass buys
+	MechS32 m_armorAllocated;                    // 0x25c
+	MechS32 m_weaponMass;                        // 0x260
+	undefined4 m_unk0x264;                       // 0x264 — never accessed on its own
+	MechS32 m_ammoMass;                          // 0x268
+	undefined4 m_unk0x26c;                       // 0x26c — never accessed on its own
+	MechS32 m_equipmentMass;                     // 0x270
+	undefined4 m_unk0x274;                       // 0x274 — never accessed on its own
+	MechS32 m_walkingSpeed;                      // 0x278 — shown as 10.8 kph per point
+	MechS32 m_runningSpeed;                      // 0x27c
+	MechS32 m_jumpJets;                          // 0x280
+	MechS32 m_ammo[25];                          // 0x284 — ammunition ids, -1 past the last
+	MechS32 m_weapons[MW2SHELL_VARIANT_WEAPONS]; // 0x2e8 — weapon ids, -1 past the last
+	MechS32 m_selectedWeapon;                    // 0x310 — a weapon id, or a weapon type * 100; -1 for none
+	MechS32 m_selectedLocation;                  // 0x314 — index into g_locationNames
+	MechS32 m_criticals[8][12];                  // 0x318 — item ids per location and slot, 0 when free
+	undefined4 m_unk0x498;                       // 0x498 — never accessed on its own
+	MechS32 m_unassignedCount;                   // 0x49c
+	Item m_unassigned[78];                       // 0x4a0
+	Armor m_armor[8];                            // 0x710
+	MechS32 m_masc;                              // 0x790
+	MechS32 m_rightLowerArm;                     // 0x794 — the actuator is fitted
+	MechS32 m_rightHand;                         // 0x798
+	MechS32 m_leftLowerArm;                      // 0x79c
+	MechS32 m_leftHand;                          // 0x7a0
+	MechS32 m_mascCriticals;                     // 0x7a4 — MASC's slots (items 5001 and up) and tons
 };
 
 // SIZE 0x28
@@ -187,7 +189,7 @@ DECOMP_SIZE_ASSERT(EngineType, 0x0c)
 DECOMP_SIZE_ASSERT(Weapon, 0x28)
 DECOMP_SIZE_ASSERT(MekVariant::Item, 0x08)
 DECOMP_SIZE_ASSERT(MekVariant::Armor, 0x10)
-DECOMP_SIZE_ASSERT(MekVariant, 0x7a8)
+DECOMP_SIZE_ASSERT(MekVariant, 0x7a8 + (MW2SHELL_VARIANT_WEAPONS - 10) * 4)
 DECOMP_SIZE_ASSERT(MechChassis, 0x18)
 DECOMP_SIZE_ASSERT(MekLocation, 0x28)
 DECOMP_SIZE_ASSERT(Equipment, 0x08)
@@ -204,7 +206,17 @@ MechS32 PlayVideo(
 	MechU32 p_unk0x14
 );
 
+#ifdef MW2SHELL_CHEAT_CALLSIGNS
+// The two cheats a callsign switches on (SwitchCheat's 0x80 and 0x81).
+// GLOBAL: MW2SHELLGBL 0x1006f4c0
+MechS32 g_unk0x1006f4c0 = 0;
+
+// GLOBAL: MW2SHELLGBL 0x1006f4c4
+MechS32 g_unk0x1006f4c4 = 0;
+#endif
+
 // GLOBAL: MW2SHELL 0x1005c438
+// GLOBAL: MW2SHELLGBL 0x1006f648
 Equipment g_equipment[23] = {
 	{5000, "MASC"},
 	{5050, "Targeting Computer"},
@@ -232,10 +244,12 @@ Equipment g_equipment[23] = {
 };
 
 // GLOBAL: MW2SHELL 0x1005c4f0
+// GLOBAL: MW2SHELLGBL 0x1006f700
 MechChar* g_locationNames[8] =
 	{"Head", "Right Torso", "Center Torso", "Left Torso", "Right Arm", "Left Arm", "Right Leg", "Left Leg"};
 
 // GLOBAL: MW2SHELL 0x1005c510
+// GLOBAL: MW2SHELLGBL 0x1006f720
 InternalStructure g_internalStructure[19] = {
 	{4, 3, 1, 2},     {5, 4, 2, 3},     {6, 5, 3, 4},     {8, 6, 4, 6},     {10, 7, 5, 7},
 	{11, 8, 6, 8},    {12, 10, 6, 10},  {14, 11, 7, 11},  {16, 12, 8, 12},  {18, 13, 9, 13},
@@ -244,10 +258,12 @@ InternalStructure g_internalStructure[19] = {
 };
 
 // GLOBAL: MW2SHELL 0x1005c640
+// GLOBAL: MW2SHELLGBL 0x1006f850
 MekVariant g_variant = {0};
 
 // The variant LoadMekFile replaced.
 // GLOBAL: MW2SHELL 0x1005cde8
+// GLOBAL: MW2SHELLGBL 0x10070008
 MekVariant g_previousVariant = {0};
 
 // GLOBAL: MW2SHELL 0x1005d590
@@ -311,24 +327,30 @@ Weapon g_weapons[] = {
 
 // The field table of the component shown on the right, NULL for none.
 // GLOBAL: MW2SHELL 0x1005de28
+// GLOBAL: MW2SHELLGBL 0x100710f8
 ScreenField* g_componentFields = NULL;
 
 // The screen's own fields: the bay's or the customize screen's.
 // GLOBAL: MW2SHELL 0x1005de2c
+// GLOBAL: MW2SHELLGBL 0x100710fc
 ScreenField* g_screenFields = NULL;
 
 // The location UpdateArmor takes the next point of armor from.
 // GLOBAL: MW2SHELL 0x1005de30
+// GLOBAL: MW2SHELLGBL 0x10071100
 MechS32 g_armorTrimLocation = 0;
 
 // Where the location map's frame of each location goes.
 // GLOBAL: MW2SHELL 0x1005de38
+// GLOBAL: MW2SHELLGBL 0x10071108
 MechS32 g_locationMapLefts[8] = {75, 46, 86, 126, 10, 162, 39, 109};
 
 // GLOBAL: MW2SHELL 0x1005de58
+// GLOBAL: MW2SHELLGBL 0x10071128
 MechS32 g_locationMapTops[8] = {171, 206, 206, 206, 204, 204, 310, 310};
 
 // GLOBAL: MW2SHELL 0x1005de78
+// GLOBAL: MW2SHELLGBL 0x10071148
 AudioSample* g_locationSound = NULL;
 
 // GLOBAL: MW2SHELL 0x10061560
@@ -354,9 +376,10 @@ MechChassis g_mechChassis[] = {
 	{NULL, NULL, NULL, NULL, 0, 0},
 };
 
-// The chassis on offer: 15, and up to 18 in a trial (GetChassisCount).
+// The chassis on offer: 15, and up to 18 in a trial (GetChassisCount); 29 in Ghost Bear's Legacy.
 // GLOBAL: MW2SHELL 0x10061728
-MechS32 g_chassisCount = 15;
+// GLOBAL: MW2SHELLGBL 0x10074e08
+MechS32 g_chassisCount = MW2SHELL_CHASSIS_COUNT;
 
 // The chassis video of each campaign's bay, with the chassis code.
 // GLOBAL: MW2SHELL 0x10061730
@@ -372,9 +395,11 @@ MechChar g_trialChassisVideo[] = "aiamp%s";
 MechChar* g_chassisVideoFormat = g_wolfChassisVideo;
 
 // GLOBAL: MW2SHELL 0x1006176c
+// GLOBAL: MW2SHELLGBL 0x10074e4c
 MechS32 g_selectedChassis = 7;
 
 // GLOBAL: MW2SHELL 0x10061770
+// GLOBAL: MW2SHELLGBL 0x10074e50
 AudioSample* g_chassisNameSound = NULL;
 
 // Set by the star screen when it opens the bay to change one of the star's mechs.
@@ -403,9 +428,11 @@ MechS32 g_customizeTipShown = 0;
 MechS32 g_unk0x1006178c = 1;
 
 // GLOBAL: MW2SHELL 0x10079a98
+// GLOBAL: MW2SHELLGBL 0x1009fc70
 undefined4 g_chassisVideoLeft;
 
 // GLOBAL: MW2SHELL 0x10079a9c
+// GLOBAL: MW2SHELLGBL 0x1009fc74
 undefined4 g_chassisVideoTop;
 
 // g_pickStarMech as the bay was opened: ACCEPT MECH checks the star's tonnage, and the other
@@ -414,6 +441,7 @@ undefined4 g_chassisVideoTop;
 MechS32 g_pickingStarMech;
 
 // GLOBAL: MW2SHELL 0x10079aa8
+// GLOBAL: MW2SHELLGBL 0x1009fc80
 MechChar g_userMekName[0x20];
 
 // GLOBAL: MW2SHELL 0x10079ac8
@@ -424,53 +452,65 @@ AudioSample* g_acceptSound;
 MechChar g_callsignLine[0x80];
 
 // GLOBAL: MW2SHELL 0x10079b50
+// GLOBAL: MW2SHELLGBL 0x1009fd70
 MechChar g_tempBuffer[0x100];
 
 // The image of a .mek file, besides g_mekLocations: its header, the ammunition and weapons
 // and the variant name.
 // GLOBAL: MW2SHELL 0x10079c50
+// GLOBAL: MW2SHELLGBL 0x1009fe70
 MekItem g_mekAmmo[25];
 
 // GLOBAL: MW2SHELL 0x10079d18
 AudioSample* g_variantSound;
 
 // GLOBAL: MW2SHELL 0x10079d20
+// GLOBAL: MW2SHELLGBL 0x1009ff88
 MekHeader g_mekHeader;
 
 // GLOBAL: MW2SHELL 0x10079d38
+// GLOBAL: MW2SHELLGBL 0x1009ffa0
 MechChar g_chassisVideoName[0x10];
 
 // GLOBAL: MW2SHELL 0x10079d48
+// GLOBAL: MW2SHELLGBL 0x1009ffb0
 MechChar g_mekVariantName[0x32];
 
 // The chassis' variant files: its standard ones in 0-99, the user's in 100-199.
 // GLOBAL: MW2SHELL 0x10079d80
+// GLOBAL: MW2SHELLGBL 0x1009ffe8
 MechChar g_variantFiles[200][13];
 
 // GLOBAL: MW2SHELL 0x1007a7a8
-MekItem g_mekWeapons[10];
+// GLOBAL: MW2SHELLGBL 0x100a0a10
+MekItem g_mekWeapons[MW2SHELL_VARIANT_WEAPONS];
 
 // DrawMechBay's p_wParam. Never read.
 // GLOBAL: MW2SHELL 0x1007a7f8
 MechS32 g_mechBayMessage;
 
 // GLOBAL: MW2SHELL 0x1007a800
+// GLOBAL: MW2SHELLGBL 0x100a0a88
 MechChar g_variantFileName[0x20];
 
 // 0x2000 bytes, in 1.1 and in the Matrox edition's shell, each with another global after them;
 // LoadMekImage reads 0x800.
 // GLOBAL: MW2SHELL 0x1007a820
+// GLOBAL: MW2SHELLGBL 0x100a0aa8
 undefined g_mekFileBuffer[0x2000];
 
 // GLOBAL: MW2SHELL 0x1007c820
+// GLOBAL: MW2SHELLGBL 0x100a2aa8
 MekLocation g_mekLocations[8];
 
 // The color maps of the fields: over the maximum mass, clickable or highlighted, and plain
 // text.
 // GLOBAL: MW2SHELL 0x1007c960
+// GLOBAL: MW2SHELLGBL 0x100a2be8
 undefined g_warningColors[0x100];
 
 // GLOBAL: MW2SHELL 0x1007ca60
+// GLOBAL: MW2SHELLGBL 0x100a2ce8
 undefined g_activeColors[0x100];
 
 // GLOBAL: MW2SHELL 0x1007cb60
@@ -478,13 +518,35 @@ undefined g_textColors[0x100];
 
 // The path of the .mek file being saved.
 // GLOBAL: MW2SHELL 0x1007cc60
+// GLOBAL: MW2SHELLGBL 0x100a2ee8
 MechChar g_mekPath[0x20];
 
 // The variant shown, an index into g_variantFiles.
 // GLOBAL: MW2SHELL 0x1007cc80
+// GLOBAL: MW2SHELLGBL 0x100a2f08
 MechS32 g_selectedVariant;
 
+#ifdef MW2SHELL_CHEAT_CALLSIGNS
+// FUNCTION: MW2SHELLGBL 0x1003b0d0
+void SwitchCheat(MechS32 p_cheat, MechS32 p_on)
+{
+	switch (p_cheat) {
+	case 0x80:
+		g_unk0x1006f4c0 = p_on;
+		break;
+	case 0x81:
+		g_unk0x1006f4c4 = p_on;
+		break;
+	default:
+		fprintf(stdout, "SWITCH CHEAT error unknown cheat\n");
+		fflush(stdout);
+		break;
+	}
+}
+#endif
+
 // FUNCTION: MW2SHELL 0x10007850
+// FUNCTION: MW2SHELLGBL 0x1003b158
 MechS32 RoundUpTons(MechS32 p_value)
 {
 	MechS32 remainder;
@@ -494,18 +556,21 @@ MechS32 RoundUpTons(MechS32 p_value)
 }
 
 // FUNCTION: MW2SHELL 0x1000788c
+// FUNCTION: MW2SHELLGBL 0x1003b194
 MechS32 RoundDownTons(MechS32 p_value)
 {
 	return p_value - p_value % 100;
 }
 
 // FUNCTION: MW2SHELL 0x100078ae
+// FUNCTION: MW2SHELLGBL 0x1003b1b6
 MechS32 RoundTons(MechS32 p_value)
 {
 	return RoundDownTons(p_value + 50);
 }
 
 // FUNCTION: MW2SHELL 0x100078cd
+// FUNCTION: MW2SHELLGBL 0x1003b1d5
 void ShowFields(ScreenField* p_tabs)
 {
 	MechS32 top;
@@ -552,6 +617,7 @@ void ShowFields(ScreenField* p_tabs)
 }
 
 // FUNCTION: MW2SHELL 0x100079f8
+// FUNCTION: MW2SHELLGBL 0x1003b300
 void RedrawFields(ScreenField* p_tabs)
 {
 	ScreenField* tab;
@@ -575,6 +641,7 @@ void RedrawFields(ScreenField* p_tabs)
 }
 
 // FUNCTION: MW2SHELL 0x10007ac8
+// FUNCTION: MW2SHELLGBL 0x1003b3d0
 void HideFields(ScreenField* p_tabs)
 {
 	if (p_tabs == NULL) {
@@ -592,6 +659,7 @@ void HideFields(ScreenField* p_tabs)
 }
 
 // FUNCTION: MW2SHELL 0x10007b4d
+// FUNCTION: MW2SHELLGBL 0x1003b455
 MechS32 RemoveCriticals(MechS32 p_id)
 {
 	MechS32 count;
@@ -645,6 +713,7 @@ MechS32 PlaceCriticals(MechS32 p_location, MechS32 p_id, MechS32 p_count)
 }
 
 // FUNCTION: MW2SHELL 0x10007cd4
+// FUNCTION: MW2SHELLGBL 0x1003b767
 void RemoveUnassigned(MechS32 p_id)
 {
 	MechS32 j;
@@ -671,6 +740,7 @@ void RemoveUnassigned(MechS32 p_id)
 }
 
 // FUNCTION: MW2SHELL 0x10007d9e
+// FUNCTION: MW2SHELLGBL 0x1003b831
 void AddUnassigned(MechS32 p_id, MechS32 p_unk0x04)
 {
 	if (p_id <= 0) {
@@ -685,6 +755,7 @@ void AddUnassigned(MechS32 p_id, MechS32 p_unk0x04)
 }
 
 // FUNCTION: MW2SHELL 0x10007df0
+// FUNCTION: MW2SHELLGBL 0x1003b883
 void UnassignItem(MechS32 p_id)
 {
 	MechS32 count;
@@ -700,6 +771,7 @@ void UnassignItem(MechS32 p_id)
 }
 
 // FUNCTION: MW2SHELL 0x10007e3b
+// FUNCTION: MW2SHELLGBL 0x1003b8ce
 MechS32 AssignItem(MechS32 p_location, MechS32 p_id, MechS32 p_count)
 {
 	if (p_id <= 0) {
@@ -788,6 +860,7 @@ void DeleteItem(MechS32 p_id)
 }
 
 // FUNCTION: MW2SHELL 0x1000819f
+// FUNCTION: MW2SHELLGBL 0x1003bc32
 MechS32 AddAmmo(MechS32 p_id)
 {
 	MechS32 i;
@@ -813,6 +886,7 @@ MechS32 AddAmmo(MechS32 p_id)
 }
 
 // FUNCTION: MW2SHELL 0x10008254
+// FUNCTION: MW2SHELLGBL 0x1003bce7
 MechS32 CountAmmo(MechS32 p_id)
 {
 	MechS32 count;
@@ -834,6 +908,7 @@ MechS32 CountAmmo(MechS32 p_id)
 }
 
 // FUNCTION: MW2SHELL 0x100082de
+// FUNCTION: MW2SHELLGBL 0x1003bd71
 void RemoveAmmo(MechS32 p_id)
 {
 	MechS32 j;
@@ -860,13 +935,14 @@ void RemoveAmmo(MechS32 p_id)
 }
 
 // FUNCTION: MW2SHELL 0x100083d6
+// FUNCTION: MW2SHELLGBL 0x1003be69
 MechS32 AddWeapon(MechS32 p_id)
 {
 	MechS32 i;
 
 	p_id -= p_id % 100;
 	p_id++;
-	for (i = 0; i < 10; i++) {
+	for (i = 0; i < MW2SHELL_VARIANT_WEAPONS; i++) {
 		if (g_variant.m_weapons[i] == -1) {
 			g_variant.m_weapons[i] = p_id;
 			return p_id;
@@ -881,12 +957,13 @@ MechS32 AddWeapon(MechS32 p_id)
 }
 
 // FUNCTION: MW2SHELL 0x10008470
+// FUNCTION: MW2SHELLGBL 0x1003bf03
 void RemoveWeapon(MechS32 p_id)
 {
 	MechS32 j;
 	MechS32 i;
 
-	for (i = 0, j = 0; i < 10; i++) {
+	for (i = 0, j = 0; i < MW2SHELL_VARIANT_WEAPONS; i++) {
 		if (g_variant.m_weapons[i] == p_id) {
 			g_variant.m_weapons[i] = -1;
 		}
@@ -927,6 +1004,7 @@ void RemoveWeapon(MechS32 p_id)
 }
 
 // FUNCTION: MW2SHELL 0x10008686
+// FUNCTION: MW2SHELLGBL 0x1003c119
 void UpdateMass()
 {
 	g_variant.m_gyroMass = RoundUpTons((MechS32) (g_variant.m_engineRating / 100.0 * 100.0));
@@ -940,6 +1018,7 @@ void UpdateMass()
 }
 
 // FUNCTION: MW2SHELL 0x10008739
+// FUNCTION: MW2SHELLGBL 0x1003c1cc
 void UpdateSpeed()
 {
 	g_variant.m_walkingSpeed = g_variant.m_engineRating * 100 / g_variant.m_maxMass;
@@ -949,11 +1028,13 @@ void UpdateSpeed()
 // Empty. UpdateStats calls it after UpdateSpeed, so it is probably an update step whose body
 // was removed; nothing says which.
 // FUNCTION: MW2SHELL 0x10008776
+// FUNCTION: MW2SHELLGBL 0x1003c209
 void FUN_10008776()
 {
 }
 
 // FUNCTION: MW2SHELL 0x10008786
+// FUNCTION: MW2SHELLGBL 0x1003c219
 void UpdateHeatSinks()
 {
 	MechS32 count;
@@ -978,6 +1059,7 @@ void UpdateHeatSinks()
 }
 
 // FUNCTION: MW2SHELL 0x1000884c
+// FUNCTION: MW2SHELLGBL 0x1003c2df
 void UpdateEngine()
 {
 	g_variant.m_engineRating = g_engines[g_variant.m_engine % 10000].m_rating;
@@ -997,6 +1079,7 @@ void UpdateEngine()
 }
 
 // FUNCTION: MW2SHELL 0x100088ec
+// FUNCTION: MW2SHELLGBL 0x1003c37f
 void UpdateJumpJets()
 {
 	UpdateSpeed();
@@ -1019,6 +1102,7 @@ void UpdateJumpJets()
 }
 
 // FUNCTION: MW2SHELL 0x10008989
+// FUNCTION: MW2SHELLGBL 0x1003c41c
 void UpdateStats()
 {
 	UpdateMass();
@@ -1027,11 +1111,12 @@ void UpdateStats()
 }
 
 // FUNCTION: MW2SHELL 0x100089a8
+// FUNCTION: MW2SHELLGBL 0x1003c43b
 void UpdateWeaponMass()
 {
 	MechS32 i;
 
-	for (i = 0, g_variant.m_weaponMass = 0; i < 10; i++) {
+	for (i = 0, g_variant.m_weaponMass = 0; i < MW2SHELL_VARIANT_WEAPONS; i++) {
 		if (g_variant.m_weapons[i] != -1) {
 			g_variant.m_weaponMass += g_weapons[g_variant.m_weapons[i] / 100].m_mass;
 		}
@@ -1039,6 +1124,7 @@ void UpdateWeaponMass()
 }
 
 // FUNCTION: MW2SHELL 0x10008a16
+// FUNCTION: MW2SHELLGBL 0x1003c4a9
 void UpdateArmor()
 {
 	MechS32 i;
@@ -1081,6 +1167,7 @@ void UpdateArmor()
 }
 
 // FUNCTION: MW2SHELL 0x10008b76
+// FUNCTION: MW2SHELLGBL 0x1003c609
 void UpdateAmmoMass()
 {
 	MechS32 i;
@@ -1096,6 +1183,7 @@ void UpdateAmmoMass()
 }
 
 // FUNCTION: MW2SHELL 0x10008bce
+// FUNCTION: MW2SHELLGBL 0x1003c661
 TextGlyph* DrawLocationMap(ScreenField* p_tab)
 {
 	// An empty test of the unused parameter: the original compiles it to a cmp with a zero-length je.
@@ -1106,13 +1194,14 @@ TextGlyph* DrawLocationMap(ScreenField* p_tab)
 	MoveVideo(
 		12,
 		g_locationMapLefts[g_variant.m_selectedLocation] + 0xd8,
-		g_locationMapTops[g_variant.m_selectedLocation] + 0x34
+		g_locationMapTops[g_variant.m_selectedLocation] + MW2SHELL_LOCATION_MAP_TOP
 	);
 	ShowVideo(12);
 	return NULL;
 }
 
 // FUNCTION: MW2SHELL 0x10008c30
+// FUNCTION: MW2SHELLGBL 0x1003c6c3
 TextGlyph* DrawMass(ScreenField* p_tab)
 {
 	MechS32 value;
@@ -1123,6 +1212,7 @@ TextGlyph* DrawMass(ScreenField* p_tab)
 }
 
 // FUNCTION: MW2SHELL 0x10008cb0
+// FUNCTION: MW2SHELLGBL 0x1003c743
 TextGlyph* DrawUsedMass(ScreenField* p_tab)
 {
 	MechS32 value;
@@ -1140,6 +1230,7 @@ TextGlyph* DrawUsedMass(ScreenField* p_tab)
 
 // Draws a mass in hundredths of a ton. Unused.
 // FUNCTION: MW2SHELL 0x10008d4c
+// FUNCTION: MW2SHELLGBL 0x1003c7df
 TextGlyph* DrawTons(ScreenField* p_tab)
 {
 	MechS32 value;
@@ -1150,6 +1241,7 @@ TextGlyph* DrawTons(ScreenField* p_tab)
 }
 
 // FUNCTION: MW2SHELL 0x10008dcc
+// FUNCTION: MW2SHELLGBL 0x1003c85f
 TextGlyph* DrawEngineRating(ScreenField* p_tab)
 {
 	MechS32 value;
@@ -1160,6 +1252,7 @@ TextGlyph* DrawEngineRating(ScreenField* p_tab)
 }
 
 // FUNCTION: MW2SHELL 0x10008e4f
+// FUNCTION: MW2SHELLGBL 0x1003c8e2
 TextGlyph* DrawEngineType(ScreenField* p_tab)
 {
 	MechS32 value;
@@ -1170,6 +1263,7 @@ TextGlyph* DrawEngineType(ScreenField* p_tab)
 }
 
 // FUNCTION: MW2SHELL 0x10008eaa
+// FUNCTION: MW2SHELLGBL 0x1003c93d
 TextGlyph* DrawEngineMaker(ScreenField* p_tab)
 {
 	MechS32 value;
@@ -1180,6 +1274,7 @@ TextGlyph* DrawEngineMaker(ScreenField* p_tab)
 }
 
 // FUNCTION: MW2SHELL 0x10008f14
+// FUNCTION: MW2SHELLGBL 0x1003c9a7
 TextGlyph* DrawSpeed(ScreenField* p_tab)
 {
 	MechS32 value;
@@ -1191,6 +1286,7 @@ TextGlyph* DrawSpeed(ScreenField* p_tab)
 
 // Draws the field's data times 30 as meters. Unused.
 // FUNCTION: MW2SHELL 0x10008f7d
+// FUNCTION: MW2SHELLGBL 0x1003ca10
 TextGlyph* DrawMeters(ScreenField* p_tab)
 {
 	MechS32 value;
@@ -1201,6 +1297,7 @@ TextGlyph* DrawMeters(ScreenField* p_tab)
 }
 
 // FUNCTION: MW2SHELL 0x10008fdd
+// FUNCTION: MW2SHELLGBL 0x1003ca70
 TextGlyph* DrawHeatSinkCount(ScreenField* p_tab)
 {
 	MechS32 value;
@@ -1219,6 +1316,7 @@ TextGlyph* DrawHeatSinkCount(ScreenField* p_tab)
 }
 
 // FUNCTION: MW2SHELL 0x10009076
+// FUNCTION: MW2SHELLGBL 0x1003cb09
 TextGlyph* DrawHeatSinkType(ScreenField* p_tab)
 {
 	MechS32 value;
@@ -1229,6 +1327,7 @@ TextGlyph* DrawHeatSinkType(ScreenField* p_tab)
 }
 
 // FUNCTION: MW2SHELL 0x100090ce
+// FUNCTION: MW2SHELLGBL 0x1003cb61
 TextGlyph* DrawNumber(ScreenField* p_tab)
 {
 	MechS32 value;
@@ -1240,6 +1339,7 @@ TextGlyph* DrawNumber(ScreenField* p_tab)
 
 // DrawLabel for a field whose data points at the string. Unused.
 // FUNCTION: MW2SHELL 0x10009126
+// FUNCTION: MW2SHELLGBL 0x1003cbb9
 TextGlyph* DrawIndirectLabel(ScreenField* p_tab)
 {
 	MechChar* text;
@@ -1257,6 +1357,7 @@ TextGlyph* DrawIndirectLabel(ScreenField* p_tab)
 }
 
 // FUNCTION: MW2SHELL 0x1000918c
+// FUNCTION: MW2SHELLGBL 0x1003cc1f
 TextGlyph* DrawLabel(ScreenField* p_tab)
 {
 	MechChar* text;
@@ -1270,6 +1371,7 @@ TextGlyph* DrawLabel(ScreenField* p_tab)
 }
 
 // FUNCTION: MW2SHELL 0x100091dc
+// FUNCTION: MW2SHELLGBL 0x1003cc6f
 TextGlyph* DrawTitle(ScreenField* p_tab)
 {
 	MechChar* text;
@@ -1283,6 +1385,7 @@ TextGlyph* DrawTitle(ScreenField* p_tab)
 }
 
 // FUNCTION: MW2SHELL 0x1000922c
+// FUNCTION: MW2SHELLGBL 0x1003ccbf
 TextGlyph* DrawInternalType(ScreenField* p_tab)
 {
 	MechS32 value;
@@ -1293,6 +1396,7 @@ TextGlyph* DrawInternalType(ScreenField* p_tab)
 }
 
 // FUNCTION: MW2SHELL 0x10009284
+// FUNCTION: MW2SHELLGBL 0x1003cd17
 TextGlyph* DrawArmorType(ScreenField* p_tab)
 {
 	MechS32 value;
@@ -1303,6 +1407,7 @@ TextGlyph* DrawArmorType(ScreenField* p_tab)
 }
 
 // FUNCTION: MW2SHELL 0x100092dc
+// FUNCTION: MW2SHELLGBL 0x1003cd6f
 TextGlyph* DrawLocationArmor(ScreenField* p_tab)
 {
 	MekVariant::Armor* armor;
@@ -1324,6 +1429,7 @@ TextGlyph* DrawLocationArmor(ScreenField* p_tab)
 }
 
 // FUNCTION: MW2SHELL 0x100093a7
+// FUNCTION: MW2SHELLGBL 0x1003ce23
 TextGlyph* DrawArmorAllocation(ScreenField* p_tab)
 {
 	MekVariant::Armor* armor;
@@ -1340,6 +1446,7 @@ TextGlyph* DrawArmorAllocation(ScreenField* p_tab)
 }
 
 // FUNCTION: MW2SHELL 0x1000943f
+// FUNCTION: MW2SHELLGBL 0x1003cebb
 TextGlyph* DrawLocationMaxArmor(ScreenField* p_tab)
 {
 	MechS32 location;
@@ -1354,6 +1461,7 @@ TextGlyph* DrawLocationMaxArmor(ScreenField* p_tab)
 }
 
 // FUNCTION: MW2SHELL 0x100094ba
+// FUNCTION: MW2SHELLGBL 0x1003cf36
 TextGlyph* DrawSelectedLocation(ScreenField* p_tab)
 {
 	MechS32 location;
@@ -1368,6 +1476,7 @@ TextGlyph* DrawSelectedLocation(ScreenField* p_tab)
 }
 
 // FUNCTION: MW2SHELL 0x10009537
+// FUNCTION: MW2SHELLGBL 0x1003cfb3
 TextGlyph* DrawWeaponEntry(ScreenField* p_tab)
 {
 	MechS32 value;
@@ -1429,6 +1538,7 @@ TextGlyph* DrawWeaponTableEntry(ScreenField* p_tab)
 
 // Draws the name of the weapon the field's data holds (times 100, -1 for none). Unused.
 // FUNCTION: MW2SHELL 0x1000973c
+// FUNCTION: MW2SHELLGBL 0x1003d20f
 TextGlyph* DrawWeaponName(ScreenField* p_tab)
 {
 	MechS32 value;
@@ -1443,6 +1553,7 @@ TextGlyph* DrawWeaponName(ScreenField* p_tab)
 
 // Draws one statistic (p_tab->m_data) of the highlighted weapon.
 // FUNCTION: MW2SHELL 0x100097a0
+// FUNCTION: MW2SHELLGBL 0x1003d273
 TextGlyph* DrawWeaponInfo(ScreenField* p_tab)
 {
 	MechS32 weapon;
@@ -1547,6 +1658,7 @@ TextGlyph* DrawWeaponInfo(ScreenField* p_tab)
 }
 
 // FUNCTION: MW2SHELL 0x10009d50
+// FUNCTION: MW2SHELLGBL 0x1003d782
 TextGlyph* DrawLocationName(ScreenField* p_tab)
 {
 	MechS32 location;
@@ -1562,6 +1674,7 @@ TextGlyph* DrawLocationName(ScreenField* p_tab)
 // Draws the item in one critical slot (p_tab->m_data) of the selected location: a weapon, a
 // piece of equipment or ammunition (ids from 10000 up).
 // FUNCTION: MW2SHELL 0x10009da9
+// FUNCTION: MW2SHELLGBL 0x1003d7db
 TextGlyph* DrawCritical(ScreenField* p_tab)
 {
 	MechS32 id;
@@ -1604,6 +1717,7 @@ TextGlyph* DrawCritical(ScreenField* p_tab)
 
 // Draws one entry (p_tab->m_data) of the items list with its count, like DrawCritical.
 // FUNCTION: MW2SHELL 0x10009f92
+// FUNCTION: MW2SHELLGBL 0x1003d9ad
 TextGlyph* DrawUnassigned(ScreenField* p_tab)
 {
 	MechS32 id;
@@ -1642,6 +1756,7 @@ TextGlyph* DrawUnassigned(ScreenField* p_tab)
 }
 
 // FUNCTION: MW2SHELL 0x1000a161
+// FUNCTION: MW2SHELLGBL 0x1003db7c
 TextGlyph* DrawMore(ScreenField* p_tab)
 {
 	if (g_variant.m_unassigned[MECH_PTR_TO_S32(p_tab->m_data)].m_id <= 0) {
@@ -1652,6 +1767,7 @@ TextGlyph* DrawMore(ScreenField* p_tab)
 }
 
 // FUNCTION: MW2SHELL 0x1000a1b0
+// FUNCTION: MW2SHELLGBL 0x1003dbcb
 TextGlyph* DrawYesNo(ScreenField* p_tab)
 {
 	MechS32 value;
@@ -1662,6 +1778,7 @@ TextGlyph* DrawYesNo(ScreenField* p_tab)
 }
 
 // FUNCTION: MW2SHELL 0x1000a208
+// FUNCTION: MW2SHELLGBL 0x1003dc23
 TextGlyph* DrawEquipmentName(ScreenField* p_tab)
 {
 	MechS32 id;
@@ -1692,6 +1809,7 @@ TextGlyph* DrawEquipmentName(ScreenField* p_tab)
 }
 
 // FUNCTION: MW2SHELL 0x1000a2eb
+// FUNCTION: MW2SHELLGBL 0x1003dd06
 void ShowComponent(ScreenField* p_tab)
 {
 	ScreenField* tabs;
@@ -1708,6 +1826,7 @@ void ShowComponent(ScreenField* p_tab)
 }
 
 // FUNCTION: MW2SHELL 0x1000a36d
+// FUNCTION: MW2SHELLGBL 0x1003dd88
 void ShowWeapons(ScreenField* p_tab)
 {
 	g_variant.m_selectedWeapon = -1;
@@ -1718,6 +1837,7 @@ void ShowWeapons(ScreenField* p_tab)
 }
 
 // FUNCTION: MW2SHELL 0x1000a3b5
+// FUNCTION: MW2SHELLGBL 0x1003ddd0
 void ShowArmor(ScreenField* p_tab)
 {
 	ShowComponent(p_tab);
@@ -1727,6 +1847,7 @@ void ShowArmor(ScreenField* p_tab)
 }
 
 // FUNCTION: MW2SHELL 0x1000a3f3
+// FUNCTION: MW2SHELLGBL 0x1003de0e
 void ShowCriticals(ScreenField* p_tab)
 {
 	ShowComponent(p_tab);
@@ -1737,6 +1858,7 @@ void ShowCriticals(ScreenField* p_tab)
 }
 
 // FUNCTION: MW2SHELL 0x1000a43b
+// FUNCTION: MW2SHELLGBL 0x1003de56
 void EditVariantName(ScreenField* p_tab)
 {
 	if (p_tab->m_glyph != NULL) {
@@ -1756,6 +1878,7 @@ void EditVariantName(ScreenField* p_tab)
 }
 
 // FUNCTION: MW2SHELL 0x1000a4f0
+// FUNCTION: MW2SHELLGBL 0x1003df0b
 void ClickFaster(ScreenField* p_tab)
 {
 	MechS32 rating;
@@ -1786,6 +1909,7 @@ void ClickFaster(ScreenField* p_tab)
 }
 
 // FUNCTION: MW2SHELL 0x1000a5a3
+// FUNCTION: MW2SHELLGBL 0x1003dfbe
 void ClickSlower(ScreenField* p_tab)
 {
 	MechS32 rating;
@@ -1820,6 +1944,7 @@ void ClickSlower(ScreenField* p_tab)
 }
 
 // FUNCTION: MW2SHELL 0x1000a668
+// FUNCTION: MW2SHELLGBL 0x1003e083
 void ToggleEngineType(ScreenField* p_tab)
 {
 	MechS32 i;
@@ -1864,6 +1989,7 @@ void ToggleEngineType(ScreenField* p_tab)
 }
 
 // FUNCTION: MW2SHELL 0x1000a7ae
+// FUNCTION: MW2SHELLGBL 0x1003e1c9
 void AddJumpJet(ScreenField* p_tab)
 {
 	if (p_tab) {
@@ -1880,6 +2006,7 @@ void AddJumpJet(ScreenField* p_tab)
 }
 
 // FUNCTION: MW2SHELL 0x1000a803
+// FUNCTION: MW2SHELLGBL 0x1003e21e
 void RemoveJumpJet(ScreenField* p_tab)
 {
 	if (p_tab) {
@@ -1895,6 +2022,7 @@ void RemoveJumpJet(ScreenField* p_tab)
 }
 
 // FUNCTION: MW2SHELL 0x1000a84d
+// FUNCTION: MW2SHELLGBL 0x1003e268
 void AddHeatSink(ScreenField* p_tab)
 {
 	if (p_tab) {
@@ -1906,6 +2034,7 @@ void AddHeatSink(ScreenField* p_tab)
 }
 
 // FUNCTION: MW2SHELL 0x1000a878
+// FUNCTION: MW2SHELLGBL 0x1003e293
 void RemoveHeatSink(ScreenField* p_tab)
 {
 	if (p_tab) {
@@ -1920,6 +2049,7 @@ void RemoveHeatSink(ScreenField* p_tab)
 }
 
 // FUNCTION: MW2SHELL 0x1000a8b0
+// FUNCTION: MW2SHELLGBL 0x1003e2cb
 void ToggleHeatSinkType(ScreenField* p_tab)
 {
 	MechS32 i;
@@ -1940,6 +2070,7 @@ void ToggleHeatSinkType(ScreenField* p_tab)
 }
 
 // FUNCTION: MW2SHELL 0x1000a955
+// FUNCTION: MW2SHELLGBL 0x1003e370
 void ClickAddArmor(ScreenField* p_tab)
 {
 	if (p_tab) {
@@ -1951,6 +2082,7 @@ void ClickAddArmor(ScreenField* p_tab)
 }
 
 // FUNCTION: MW2SHELL 0x1000a980
+// FUNCTION: MW2SHELLGBL 0x1003e39b
 void ClickRemoveArmor(ScreenField* p_tab)
 {
 	if (p_tab) {
@@ -1965,6 +2097,7 @@ void ClickRemoveArmor(ScreenField* p_tab)
 }
 
 // FUNCTION: MW2SHELL 0x1000a9b8
+// FUNCTION: MW2SHELLGBL 0x1003e3d3
 void ToggleArmorType(ScreenField* p_tab)
 {
 	if (p_tab) {
@@ -1995,6 +2128,7 @@ void ToggleArmorType(ScreenField* p_tab)
 }
 
 // FUNCTION: MW2SHELL 0x1000aac2
+// FUNCTION: MW2SHELLGBL 0x1003e4dd
 void ToggleInternalType(ScreenField* p_tab)
 {
 	if (p_tab) {
@@ -2027,6 +2161,7 @@ void ToggleInternalType(ScreenField* p_tab)
 }
 
 // FUNCTION: MW2SHELL 0x1000abe8
+// FUNCTION: MW2SHELLGBL 0x1003e603
 void ClickAddWeapon(ScreenField* p_tab)
 {
 	MechS32 id;
@@ -2057,6 +2192,7 @@ void ClickAddWeapon(ScreenField* p_tab)
 }
 
 // FUNCTION: MW2SHELL 0x1000acc4
+// FUNCTION: MW2SHELLGBL 0x1003e6df
 void ClickDeleteWeapon(ScreenField* p_tab)
 {
 	if (p_tab) {
@@ -2078,6 +2214,7 @@ void ClickDeleteWeapon(ScreenField* p_tab)
 }
 
 // FUNCTION: MW2SHELL 0x1000ad3f
+// FUNCTION: MW2SHELLGBL 0x1003e75a
 void ClickAddAmmo(ScreenField* p_tab)
 {
 	MechS32 id;
@@ -2104,6 +2241,7 @@ void ClickAddAmmo(ScreenField* p_tab)
 }
 
 // FUNCTION: MW2SHELL 0x1000adf9
+// FUNCTION: MW2SHELLGBL 0x1003e814
 void ClickDeleteAmmo(ScreenField* p_tab)
 {
 	MechS32 count;
@@ -2130,6 +2268,7 @@ void ClickDeleteAmmo(ScreenField* p_tab)
 }
 
 // FUNCTION: MW2SHELL 0x1000aeaa
+// FUNCTION: MW2SHELLGBL 0x1003e8c5
 void SelectWeapon(ScreenField* p_tab)
 {
 	MechS32 id;
@@ -2147,10 +2286,21 @@ void SelectWeapon(ScreenField* p_tab)
 }
 
 // FUNCTION: MW2SHELL 0x1000af16
+// FUNCTION: MW2SHELLGBL 0x1003e931
 void SelectWeaponType(ScreenField* p_tab)
 {
 	if (p_tab) {
 	}
+
+#ifdef MW2SHELL_CHEAT_CALLSIGNS
+	// Weapon types 0x1e and 0x20 are on offer only with their cheat.
+	if (MECH_PTR_TO_S32(p_tab->m_data) == 0x1e && !g_unk0x1006f4c0) {
+		return;
+	}
+	if (MECH_PTR_TO_S32(p_tab->m_data) == 0x20 && !g_unk0x1006f4c4) {
+		return;
+	}
+#endif
 
 	if (MECH_PTR_TO_S32(p_tab->m_data) * 100 == g_variant.m_selectedWeapon) {
 		if (g_mouseState->GetDoubleClicked()) {
@@ -2163,12 +2313,19 @@ void SelectWeaponType(ScreenField* p_tab)
 }
 
 // FUNCTION: MW2SHELL 0x1000af87
+// FUNCTION: MW2SHELLGBL 0x1003e9e0
 void NextLocation(ScreenField* p_tab)
 {
 	if (p_tab) {
 	}
 
+#ifdef MW2SHELL_LOCATION_SOUND_CHECKED
+	if (g_locationSound) {
+		g_locationSound->Start();
+	}
+#else
 	g_locationSound->Start();
+#endif
 	g_variant.m_selectedLocation++;
 	if (g_variant.m_selectedLocation >= 8) {
 		g_variant.m_selectedLocation = 0;
@@ -2176,9 +2333,16 @@ void NextLocation(ScreenField* p_tab)
 }
 
 // FUNCTION: MW2SHELL 0x1000afc9
+// FUNCTION: MW2SHELLGBL 0x1003ea2f
 void SelectLocation(ScreenField* p_tab)
 {
+#ifdef MW2SHELL_LOCATION_SOUND_CHECKED
+	if (g_locationSound) {
+		g_locationSound->Start();
+	}
+#else
 	g_locationSound->Start();
+#endif
 	g_variant.m_selectedLocation = MECH_PTR_TO_S32(p_tab->m_data);
 }
 
@@ -2208,6 +2372,7 @@ void ClickUnassigned(ScreenField* p_tab)
 }
 
 // FUNCTION: MW2SHELL 0x1000b0c2
+// FUNCTION: MW2SHELLGBL 0x1003eb9e
 void ClickMore(ScreenField* p_tab)
 {
 	if (p_tab) {
@@ -2215,6 +2380,7 @@ void ClickMore(ScreenField* p_tab)
 }
 
 // FUNCTION: MW2SHELL 0x1000b0dc
+// FUNCTION: MW2SHELLGBL 0x1003ebb8
 void ClickCritical(ScreenField* p_tab)
 {
 	MechS32 id;
@@ -2237,6 +2403,7 @@ void ClickCritical(ScreenField* p_tab)
 }
 
 // FUNCTION: MW2SHELL 0x1000b166
+// FUNCTION: MW2SHELLGBL 0x1003ec42
 void AddFrontArmor(ScreenField* p_tab)
 {
 	MekVariant::Armor* armor;
@@ -2268,6 +2435,7 @@ void AddFrontArmor(ScreenField* p_tab)
 }
 
 // FUNCTION: MW2SHELL 0x1000b239
+// FUNCTION: MW2SHELLGBL 0x1003ed15
 void RemoveFrontArmor(ScreenField* p_tab)
 {
 	MekVariant::Armor* armor;
@@ -2283,6 +2451,7 @@ void RemoveFrontArmor(ScreenField* p_tab)
 }
 
 // FUNCTION: MW2SHELL 0x1000b284
+// FUNCTION: MW2SHELLGBL 0x1003ed60
 void AddRearArmor(ScreenField* p_tab)
 {
 	MekVariant::Armor* armor;
@@ -2312,6 +2481,7 @@ void AddRearArmor(ScreenField* p_tab)
 }
 
 // FUNCTION: MW2SHELL 0x1000b339
+// FUNCTION: MW2SHELLGBL 0x1003ee15
 void RemoveRearArmor(ScreenField* p_tab)
 {
 	MekVariant::Armor* armor;
@@ -2329,6 +2499,7 @@ void RemoveRearArmor(ScreenField* p_tab)
 // Toggles the flag at m_data and adds or removes the item id held in m_arg. The arm
 // actuators (5401, 5402, 5451, 5452) take a fixed slot in the arms, replacing what is there.
 // FUNCTION: MW2SHELL 0x1000b384
+// FUNCTION: MW2SHELLGBL 0x1003ee60
 void ToggleEquipment(ScreenField* p_tab)
 {
 	MechS32* flag;
@@ -2398,6 +2569,7 @@ void ToggleEquipment(ScreenField* p_tab)
 
 // Returns the first tab with a click callback that contains the point.
 // FUNCTION: MW2SHELL 0x1000b5ed
+// FUNCTION: MW2SHELLGBL 0x1003f0c9
 ScreenField* FindFieldAt(ScreenField* p_tabs, MechS32 p_x, MechS32 p_y)
 {
 	if (p_tabs) {
@@ -2415,6 +2587,7 @@ ScreenField* FindFieldAt(ScreenField* p_tabs, MechS32 p_x, MechS32 p_y)
 }
 
 // FUNCTION: MW2SHELL 0x1000b679
+// FUNCTION: MW2SHELLGBL 0x1003f155
 MechS32 FindMekItemInLocation(MechS32 p_id, MechS32 p_location, MechS32* p_slot)
 {
 	MechS32 i;
@@ -2432,6 +2605,7 @@ MechS32 FindMekItemInLocation(MechS32 p_id, MechS32 p_location, MechS32* p_slot)
 }
 
 // FUNCTION: MW2SHELL 0x1000b6f4
+// FUNCTION: MW2SHELLGBL 0x1003f1cf
 MechS32 FindMekItem(MechS32 p_id, MechS32* p_location, MechS32* p_slot)
 {
 	MechS32 location;
@@ -2455,6 +2629,7 @@ MechS32 FindMekItem(MechS32 p_id, MechS32* p_location, MechS32* p_slot)
 // Saves the variant being edited to the .mek file p_name in the mek directory, creating the
 // directory if needed. Returns 1, or 0 on failure.
 // FUNCTION: MW2SHELL 0x1000b771
+// FUNCTION: MW2SHELLGBL 0x1003f24c
 MechS32 SaveMekFile(MechChar* p_name)
 {
 	MechS32 ammo;
@@ -2469,7 +2644,7 @@ MechS32 SaveMekFile(MechChar* p_name)
 	memset(g_mekAmmo, 0, sizeof(g_mekAmmo));
 	memset(g_mekVariantName, 0, sizeof(g_mekVariantName));
 
-	for (i = 0; i < 10; i++) {
+	for (i = 0; i < MW2SHELL_VARIANT_WEAPONS; i++) {
 		if (g_variant.m_weapons[i] == -1) {
 			break;
 		}
@@ -2573,6 +2748,7 @@ MechS32 SaveMekFile(MechChar* p_name)
 // Returns the image of a .mek file: a user variant from the mek directory, or a standard one
 // ("…std") from the project file.
 // FUNCTION: MW2SHELL 0x1000bce5
+// FUNCTION: MW2SHELLGBL 0x1003f7be
 void* LoadMekImage(MechChar* p_name)
 {
 	FILE* file;
@@ -2599,6 +2775,7 @@ void* LoadMekImage(MechChar* p_name)
 }
 
 // FUNCTION: MW2SHELL 0x1000be09
+// FUNCTION: MW2SHELLGBL 0x1003f8a0
 void ReleaseMekImage(MechChar* p_name)
 {
 	if (!_strnicmp(p_name + 5, "std", 3)) {
@@ -2608,6 +2785,7 @@ void ReleaseMekImage(MechChar* p_name)
 
 // Copies p_size bytes and returns the source position after them.
 // FUNCTION: MW2SHELL 0x1000be4d
+// FUNCTION: MW2SHELLGBL 0x1003f8e4
 undefined* ReadBytes(undefined* p_dst, undefined* p_src, MechU32 p_size)
 {
 	memcpy(p_dst, p_src, p_size);
@@ -2615,6 +2793,7 @@ undefined* ReadBytes(undefined* p_dst, undefined* p_src, MechU32 p_size)
 }
 
 // FUNCTION: MW2SHELL 0x1000be7a
+// FUNCTION: MW2SHELLGBL 0x1003f90e
 void SetCritical(MechS32 p_location, MechS32 p_slot, MechS32 p_id)
 {
 	MechS32 count;
@@ -2656,7 +2835,12 @@ void LoadMekFile(MechChar* p_name)
 
 	data = ReadBytes((undefined*) &g_mekHeader, data, 0x18);
 	data = ReadBytes((undefined*) g_mekLocations, data, 0x140);
-	ReadBytes((undefined*) g_mekWeapons, data, (g_mekHeader.m_weaponCount < 10 ? g_mekHeader.m_weaponCount : 10) * 8);
+	ReadBytes(
+		(undefined*) g_mekWeapons,
+		data,
+		(g_mekHeader.m_weaponCount < MW2SHELL_VARIANT_WEAPONS ? g_mekHeader.m_weaponCount : MW2SHELL_VARIANT_WEAPONS) *
+			8
+	);
 	data += g_mekHeader.m_weaponCount * 8;
 	ReadBytes((undefined*) g_mekAmmo, data, (g_mekHeader.m_ammoCount < 25 ? g_mekHeader.m_ammoCount : 25) * 8);
 	data += g_mekHeader.m_ammoCount * 8;
@@ -2668,7 +2852,7 @@ void LoadMekFile(MechChar* p_name)
 		g_variant.m_unassigned[i].m_id = -1;
 	}
 
-	for (i = 0; i < 10; i++) {
+	for (i = 0; i < MW2SHELL_VARIANT_WEAPONS; i++) {
 		if (i < g_mekHeader.m_weaponCount) {
 			g_variant.m_weapons[i] = g_mekWeapons[i].m_id;
 		}
@@ -2852,6 +3036,7 @@ void LoadMekFile(MechChar* p_name)
 // Lists the variants of a mech: the standard ones from the project file in 1-99 (and the name
 // of the first in 0), the user's from the mek directory in 100-199.
 // FUNCTION: MW2SHELL 0x1000c8b8
+// FUNCTION: MW2SHELLGBL 0x10040343
 void LoadMechBuildList(MechChar* p_prefix)
 {
 	MechS32 i;
@@ -2901,12 +3086,14 @@ void LoadChassis()
 
 // Closes the chassis video after its next frame.
 // FUNCTION: MW2SHELL 0x1000cb4b
+// FUNCTION: MW2SHELLGBL 0x1004064d
 void CloseChassisVideo()
 {
 	SetVideoFlags(0x10, 0x40000000, 0x40000000);
 }
 
 // FUNCTION: MW2SHELL 0x1000cb6f
+// FUNCTION: MW2SHELLGBL 0x10040671
 void ShowChassisVideo()
 {
 	ShowVideo(0x10);
@@ -2914,6 +3101,7 @@ void ShowChassisVideo()
 
 // Unused.
 // FUNCTION: MW2SHELL 0x1000cb89
+// FUNCTION: MW2SHELLGBL 0x1004068b
 void HideChassisVideo()
 {
 	SetVideoFlags(0x10, 0x20, 0x20);
@@ -2921,6 +3109,7 @@ void HideChassisVideo()
 
 // Plays the selected mech's name.
 // FUNCTION: MW2SHELL 0x1000cba7
+// FUNCTION: MW2SHELLGBL 0x100406a9
 void PlayChassisName()
 {
 	void* audioData;
@@ -2942,6 +3131,7 @@ void PlayChassisName()
 }
 
 // FUNCTION: MW2SHELL 0x1000cce5
+// FUNCTION: MW2SHELLGBL 0x100407e7
 void NextChassis()
 {
 	g_selectedChassis++;
@@ -2955,6 +3145,7 @@ void NextChassis()
 }
 
 // FUNCTION: MW2SHELL 0x1000cd2a
+// FUNCTION: MW2SHELLGBL 0x1004082c
 void PreviousChassis()
 {
 	g_selectedChassis--;
@@ -3015,6 +3206,7 @@ void PreviousVariant()
 
 // Saves the variant under the first free user slot. Returns FALSE when the variant is invalid.
 // FUNCTION: MW2SHELL 0x1000cf4c
+// FUNCTION: MW2SHELLGBL 0x10040b72
 MechS32 SaveUserVariant()
 {
 	MechS32 i;

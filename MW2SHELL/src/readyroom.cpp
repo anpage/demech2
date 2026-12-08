@@ -56,6 +56,7 @@ WPARAM g_readyRoomMessage;
 
 // Play the second faction grid animation only when video slot zero is idle.
 // FUNCTION: MW2SHELL 0x10039de0
+// FUNCTION: MW2SHELLGBL 0x10023830
 void PlayReadyRoomGrid(MechS32 p_campaign)
 {
 	if (!IsVideoPlaying(0)) {

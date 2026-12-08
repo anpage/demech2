@@ -52,21 +52,26 @@ void InputWriteModifiers(MechS32* p_modifiers);
 
 // INPUT.MAP stream shared by the input-map writers.
 // GLOBAL: MW2SHELL 0x10067840
+// GLOBAL: MW2SHELLGBL 0x1006c618
 FILE* g_inputMapFile = NULL;
 
 // GLOBAL: MW2SHELL 0x10067844
+// GLOBAL: MW2SHELLGBL 0x1006c61c
 MechS32 g_inputDeviceCount = 0;
 
 // GLOBAL: MW2SHELL 0x10067848
+// GLOBAL: MW2SHELLGBL 0x1006c620
 MechS32 g_inputDeviceCapacity = 0;
 
 // GLOBAL: MW2SHELL 0x1006784c
+// GLOBAL: MW2SHELLGBL 0x1006c624
 InputDevice* g_inputDevices = NULL;
 
 // GLOBAL: MW2SHELL 0x10067850
 InputDriverModule* g_inputDrivers[3] = {&g_keyboardDriver, &g_mouseDriver, &g_joystickDriver};
 
 // GLOBAL: MW2SHELL 0x10067860
+// GLOBAL: MW2SHELLGBL 0x1006c638
 InputModifier g_inputModifiers[c_modifierCount] = {
 	{"Modifier 1", NULL, 0},
 	{"Modifier 2", NULL, 0},
@@ -77,6 +82,7 @@ InputModifier g_inputModifiers[c_modifierCount] = {
 
 #define CONTROL(label, name, isButton) {label, name, isButton, NULL, 0, 0, {0, 0, 0, 0, 0}}
 // GLOBAL: MW2SHELL 0x100678a0
+// GLOBAL: MW2SHELLGBL 0x1006c678
 InputControl g_inputControls[0x35] = {
 	CONTROL("Throttle", "throttle", 0),
 	CONTROL("Increase", "throttle_up", 1),
@@ -136,6 +142,7 @@ InputControl g_inputControls[0x35] = {
 
 // Enumerate the devices of every driver, once unless p_reset; returns the device count.
 // FUNCTION: MW2SHELL 0x10031bf0
+// FUNCTION: MW2SHELLGBL 0x1002c940
 MechS32 InputEnumDevices(MechS32 p_reset)
 {
 	MechS32 index;
@@ -176,6 +183,7 @@ MechS32 InputEnumDevices(MechS32 p_reset)
 }
 
 // FUNCTION: MW2SHELL 0x10031d34
+// FUNCTION: MW2SHELLGBL 0x1002ca84
 InputDevice* InputGetDevice(MechS32 p_index)
 {
 	if (p_index < 0 || p_index >= g_inputDeviceCount) {
@@ -186,6 +194,7 @@ InputDevice* InputGetDevice(MechS32 p_index)
 }
 
 // FUNCTION: MW2SHELL 0x10031d75
+// FUNCTION: MW2SHELLGBL 0x1002cac5
 void InputFreeDevices(void)
 {
 	MechS32 i;
@@ -206,6 +215,7 @@ void InputFreeDevices(void)
 }
 
 // FUNCTION: MW2SHELL 0x10031e32
+// FUNCTION: MW2SHELLGBL 0x1002cb82
 MechS32 InputGetModifierCount(void)
 {
 	return 5;
@@ -213,6 +223,7 @@ MechS32 InputGetModifierCount(void)
 
 // The modifier table accepts one index past its end.
 // FUNCTION: MW2SHELL 0x10031e47
+// FUNCTION: MW2SHELLGBL 0x1002cb97
 InputModifier* InputGetModifier(MechS32 p_index)
 {
 	if (p_index < 0 || p_index > c_modifierCount) {
@@ -223,12 +234,14 @@ InputModifier* InputGetModifier(MechS32 p_index)
 }
 
 // FUNCTION: MW2SHELL 0x10031e7f
+// FUNCTION: MW2SHELLGBL 0x1002cbcf
 MechS32 InputGetControlCount(void)
 {
 	return 0x35;
 }
 
 // FUNCTION: MW2SHELL 0x10031e94
+// FUNCTION: MW2SHELLGBL 0x1002cbe4
 InputControl* InputGetControl(MechS32 p_index)
 {
 	if (p_index < 0 || p_index >= sizeof(g_inputControls) / sizeof(g_inputControls[0])) {
@@ -239,6 +252,7 @@ InputControl* InputGetControl(MechS32 p_index)
 }
 
 // FUNCTION: MW2SHELL 0x10031ece
+// FUNCTION: MW2SHELLGBL 0x1002cc1e
 void InputOpenMap(void)
 {
 	if (g_inputMapFile != NULL) {
@@ -250,6 +264,7 @@ void InputOpenMap(void)
 
 // Write one control's binding to INPUT.MAP.
 // FUNCTION: MW2SHELL 0x10031f02
+// FUNCTION: MW2SHELLGBL 0x1002cc52
 void InputWriteControl(InputControl* p_control)
 {
 	if (g_inputMapFile == NULL) {
@@ -280,6 +295,7 @@ void InputWriteControl(InputControl* p_control)
 }
 
 // FUNCTION: MW2SHELL 0x10032033
+// FUNCTION: MW2SHELLGBL 0x1002cd83
 void InputCloseMap(void)
 {
 	if (g_inputMapFile == NULL) {
@@ -291,6 +307,7 @@ void InputCloseMap(void)
 }
 
 // FUNCTION: MW2SHELL 0x10032068
+// FUNCTION: MW2SHELLGBL 0x1002cdb8
 MechS32 InputGrowDeviceTable(void)
 {
 	if (g_inputDevices == NULL) {
@@ -317,6 +334,7 @@ MechS32 InputGrowDeviceTable(void)
 
 // Write an axis binding and its modifiers.
 // FUNCTION: MW2SHELL 0x1003210d
+// FUNCTION: MW2SHELLGBL 0x1002ce62
 void InputWriteAxisBinding(InputControl* p_control)
 {
 	InputDevice* device;
@@ -333,6 +351,7 @@ void InputWriteAxisBinding(InputControl* p_control)
 
 // Write a button binding and its modifiers.
 // FUNCTION: MW2SHELL 0x1003215d
+// FUNCTION: MW2SHELLGBL 0x1002ceb2
 void InputWriteButtonBinding(InputControl* p_control)
 {
 	InputDevice* device;
@@ -348,6 +367,7 @@ void InputWriteButtonBinding(InputControl* p_control)
 }
 
 // FUNCTION: MW2SHELL 0x100321ad
+// FUNCTION: MW2SHELLGBL 0x1002cf02
 void InputWriteModifiers(MechS32* p_modifiers)
 {
 	MechS32 i;

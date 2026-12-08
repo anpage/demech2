@@ -36,24 +36,29 @@ enum KeyStateWord {
 };
 
 // GLOBAL: MW2SHELL 0x10079690
+// GLOBAL: MW2SHELLGBL 0x1009f868
 static undefined4 g_keyCodeWriteIndex;
 
 // GLOBAL: MW2SHELL 0x1007968c
+// GLOBAL: MW2SHELLGBL 0x1009f864
 static undefined4 g_keyCodeReadIndex;
 
 // A ring buffer of key codes, filled by KeyboardQueueKeyCode.
 // GLOBAL: MW2SHELL 0x10096eb0
+// GLOBAL: MW2SHELLGBL 0x100a3c80
 MechS16 g_keyCodes[c_keyCodeBufferSize];
 
 // One bit per (remapped) scan code, set while the key is down. Word 3 also holds the modifier
 // bits (see KeyModifier): the original keeps them in the same memory, so clearing the states
 // clears the modifiers too, and a copy of the states carries them.
 // GLOBAL: MW2SHELL 0x10096ea0
+// GLOBAL: MW2SHELLGBL 0x100a3c70
 undefined4 g_keyStates[4];
 
 // clang-format off
 // The key code for each virtual key; 0 falls back to MapVirtualKey.
 // GLOBAL: MW2SHELL 0x1005bed8
+// GLOBAL: MW2SHELLGBL 0x1006f0f8
 MechS16 g_keyCodeMap[256] = {
 	0,     0,     0,     0,     0,     0,     0,     0,     0x08,  0x09,  0,     0,     0,     0x0d,  0,     0,
 	0,     0,     0,     0x1ff, 0,     0,     0,     0,     0,     0,     0,     0x1b,  0,     0,     0,     0,
@@ -69,6 +74,7 @@ MechS16 g_keyCodeMap[256] = {
 // clang-format off
 // The key state index of the extended (0xe0-prefixed) scan codes.
 // GLOBAL: MW2SHELL 0x1005c0d8
+// GLOBAL: MW2SHELLGBL 0x1006f2f8
 MechS32 g_extendedScanCodeMap[0x59] = {
 	0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
 	0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0x55,  0x70,  0,     0,
@@ -83,14 +89,17 @@ MechS32 g_extendedScanCodeMap[0x59] = {
 // the original, instead of an empty literal of their own. Like the strings, it is const data.
 // Being the empty string is their only role, so they keep their placeholders.
 // GLOBAL: MW2SHELL 0x10058030
+// GLOBAL: MW2SHELLGBL 0x1005d128
 const MechChar g_unk0x10058030[] = "";
 
 // GLOBAL: MW2SHELL 0x1005842c
+// GLOBAL: MW2SHELLGBL 0x1005d524
 const MechChar g_unk0x1005842c[] = "";
 
 // clang-format off
 // The short name of each key, as INPUT.MAP writes it.
 // GLOBAL: MW2SHELL 0x1005bb08
+// GLOBAL: MW2SHELLGBL 0x1006ed28
 MechChar* g_keyShortNames[0x79] = {
 	"*Esc", "*One", "*Two", "*Three", "*Four", "*Five", "*Six", "*Seven", "*Eight", "*Nine", "*Zero", "Minus", "Equal",
 	"*Backspace", "Tab", "*Q", "*W", "*E", "*R", "*T", "Y", "*U", "*I", "*O", "*P", "LeftBracket", "RightBracket",
@@ -109,6 +118,7 @@ MechChar* g_keyShortNames[0x79] = {
 // clang-format off
 // The display name of each key.
 // GLOBAL: MW2SHELL 0x1005bcf0
+// GLOBAL: MW2SHELLGBL 0x1006ef10
 MechChar* g_keyNames[0x79] = {
 	"Escape Key", "Number One", "Number Two", "Number Three", "Number Four", "Number Five", "Number Six",
 	"Number Seven", "Number Eight", "Number Nine", "Number Zero", "Minus (-) Key", "Equal (=) Key", "Backspace Key",
@@ -142,6 +152,7 @@ void KeyboardQueueKeyCode(WPARAM p_virtualKey, LPARAM p_lParam);
 void KeyboardRecordKeyState(WPARAM p_virtualKey, MechU32 p_lParam, BOOL p_pressed);
 
 // GLOBAL: MW2SHELL 0x1005c240
+// GLOBAL: MW2SHELLGBL 0x1006f460
 InputDriverModule g_keyboardDriver = {
 	GetKeyboardDeviceCount,
 	FillKeyboardDeviceInfo,
@@ -154,12 +165,14 @@ InputDriverModule g_keyboardDriver = {
 };
 
 // FUNCTION: MW2SHELL 0x10004a60
+// FUNCTION: MW2SHELLGBL 0x10039010
 MechS32 GetKeyboardDeviceCount(void)
 {
 	return 1;
 }
 
 // FUNCTION: MW2SHELL 0x10004a75
+// FUNCTION: MW2SHELLGBL 0x10039025
 MechS32 FillKeyboardDeviceInfo(MechS32 p_index, InputDeviceInfo* p_info)
 {
 	p_info->m_axisCount = 0;
@@ -176,24 +189,28 @@ MechS32 FillKeyboardDeviceInfo(MechS32 p_index, InputDeviceInfo* p_info)
 }
 
 // FUNCTION: MW2SHELL 0x10004b06
+// FUNCTION: MW2SHELLGBL 0x100390b6
 MechS32 KeyboardOpenDevice(void)
 {
 	return 0;
 }
 
 // FUNCTION: MW2SHELL 0x10004b18
+// FUNCTION: MW2SHELLGBL 0x100390c8
 MechS32 KeyboardCloseDevice(void)
 {
 	return 0;
 }
 
 // FUNCTION: MW2SHELL 0x10004b2a
+// FUNCTION: MW2SHELLGBL 0x100390da
 MechS32 KeyboardCenterAxis(void)
 {
 	return 0;
 }
 
 // FUNCTION: MW2SHELL 0x10004b3c
+// FUNCTION: MW2SHELLGBL 0x100390ec
 MechS32 KeyboardPoll(undefined4 p_unk0x00, undefined4 p_unk0x04, undefined4* p_keyStates)
 {
 	MechS32 i;
@@ -208,6 +225,7 @@ MechS32 KeyboardPoll(undefined4 p_unk0x00, undefined4 p_unk0x04, undefined4* p_k
 }
 
 // FUNCTION: MW2SHELL 0x10004b99
+// FUNCTION: MW2SHELLGBL 0x10039149
 MechS32 KeyboardReadKeyCode(MechS16* p_keyCode)
 {
 	if (g_keyCodeReadIndex == g_keyCodeWriteIndex) {
@@ -225,6 +243,7 @@ MechS32 KeyboardReadKeyCode(MechS16* p_keyCode)
 }
 
 // FUNCTION: MW2SHELL 0x10004bf9
+// FUNCTION: MW2SHELLGBL 0x100391a9
 MechS32 KeyboardFlushKeyCodes(void)
 {
 	MSG msg;
@@ -238,6 +257,7 @@ MechS32 KeyboardFlushKeyCodes(void)
 }
 
 // FUNCTION: MW2SHELL 0x10004c56
+// FUNCTION: MW2SHELLGBL 0x10039206
 void HandleKeyboardMessages(UINT p_msg, WPARAM p_wParam, LPARAM p_lParam)
 {
 	MSG msg;
@@ -274,6 +294,7 @@ void HandleKeyboardMessages(UINT p_msg, WPARAM p_wParam, LPARAM p_lParam)
 }
 
 // FUNCTION: MW2SHELL 0x10004d61
+// FUNCTION: MW2SHELLGBL 0x10039311
 void KeyboardQueueKeyCode(WPARAM p_virtualKey, LPARAM p_lParam)
 {
 	MechS16 keyCode;
@@ -310,6 +331,7 @@ void KeyboardQueueKeyCode(WPARAM p_virtualKey, LPARAM p_lParam)
 }
 
 // FUNCTION: MW2SHELL 0x10004e80
+// FUNCTION: MW2SHELLGBL 0x10039430
 void KeyboardRecordKeyState(WPARAM p_virtualKey, MechU32 p_lParam, BOOL p_pressed)
 {
 	MechS32 key;
@@ -361,6 +383,7 @@ void KeyboardRecordKeyState(WPARAM p_virtualKey, MechU32 p_lParam, BOOL p_presse
 }
 
 // FUNCTION: MW2SHELL 0x10005045
+// FUNCTION: MW2SHELLGBL 0x100395f5
 void KeyboardClearKeyStates(void)
 {
 	MechS32 i;
@@ -371,6 +394,7 @@ void KeyboardClearKeyStates(void)
 }
 
 // FUNCTION: MW2SHELL 0x1000507f
+// FUNCTION: MW2SHELLGBL 0x1003962f
 MechS16 KeyboardPollKeyCode(void)
 {
 	MSG msg;

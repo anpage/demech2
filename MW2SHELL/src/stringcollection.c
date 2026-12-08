@@ -14,6 +14,7 @@ MechU8 FindString(Collection* p_collection, MechChar* p_string, MechChar** p_fou
 int CompareStringEntries(const void* p_a, const void* p_b);
 
 // FUNCTION: MW2SHELL 0x10005970
+// FUNCTION: MW2SHELLGBL 0x100437a0
 Collection* CreateStringCollection(MechS32 p_flags)
 {
 	Collection* collection;
@@ -28,6 +29,7 @@ Collection* CreateStringCollection(MechS32 p_flags)
 }
 
 // FUNCTION: MW2SHELL 0x100059b6
+// FUNCTION: MW2SHELLGBL 0x100437e6
 MechU8 AddUniqueString(Collection* p_collection, MechChar* p_string)
 {
 	MechChar* copy;
@@ -46,6 +48,7 @@ MechU8 AddUniqueString(Collection* p_collection, MechChar* p_string)
 }
 
 // FUNCTION: MW2SHELL 0x10005a21
+// FUNCTION: MW2SHELLGBL 0x10043851
 MechU8 FindString(Collection* p_collection, MechChar* p_string, MechChar** p_found)
 {
 	MechS32 i;
@@ -87,6 +90,7 @@ MechU8 FindString(Collection* p_collection, MechChar* p_string, MechChar** p_fou
 
 // Moves every string of p_source into p_collection, freeing the ones it already holds.
 // FUNCTION: MW2SHELL 0x10005b4f
+// FUNCTION: MW2SHELLGBL 0x10043951
 void MoveStrings(Collection* p_collection, Collection* p_source)
 {
 	MechS32 i;
@@ -105,12 +109,14 @@ void MoveStrings(Collection* p_collection, Collection* p_source)
 }
 
 // FUNCTION: MW2SHELL 0x10005be8
+// FUNCTION: MW2SHELLGBL 0x100439ea
 void RemoveString(Collection* p_collection, MechChar* p_string)
 {
 	CollectionRemove(p_collection, p_string, TRUE);
 }
 
 // FUNCTION: MW2SHELL 0x10005c05
+// FUNCTION: MW2SHELLGBL 0x10043a07
 void AddString(Collection* p_collection, MechChar* p_string)
 {
 	MechChar* copy;
@@ -120,6 +126,7 @@ void AddString(Collection* p_collection, MechChar* p_string)
 }
 
 // FUNCTION: MW2SHELL 0x10005c32
+// FUNCTION: MW2SHELLGBL 0x10043a34
 MechU8 StringsEqualAt(Collection* p_a, MechS32 p_indexA, Collection* p_b, MechS32 p_indexB)
 {
 	MechChar* a;
@@ -135,6 +142,7 @@ MechU8 StringsEqualAt(Collection* p_a, MechS32 p_indexA, Collection* p_b, MechS3
 }
 
 // FUNCTION: MW2SHELL 0x10005cba
+// FUNCTION: MW2SHELLGBL 0x10043a8e
 void DumpStrings(MechChar* p_title, Collection* p_collection)
 {
 	MechS32 i;
@@ -151,6 +159,7 @@ void DumpStrings(MechChar* p_title, Collection* p_collection)
 }
 
 // FUNCTION: MW2SHELL 0x10005d79
+// FUNCTION: MW2SHELLGBL 0x10043b4d
 Collection* CopyStringCollection(Collection* p_source)
 {
 	MechChar* copy;
@@ -169,6 +178,7 @@ Collection* CopyStringCollection(Collection* p_source)
 }
 
 // FUNCTION: MW2SHELL 0x10005df8
+// FUNCTION: MW2SHELLGBL 0x10043bcc
 int CompareStringEntries(const void* p_a, const void* p_b)
 {
 	MechChar* a;

@@ -56,4 +56,8 @@ void UnregisterScreenFunction(void (*p_callback)(TMPackDataBase*, MechS32*, Mech
 void RegisterMenuFunction(void (*p_callback)(MechS32 p_active));
 void UnregisterMenuFunction(void (*p_callback)(MechS32 p_active));
 
+#ifdef MW2SHELL_VIDEO_CHAINS
+extern MechS32 g_cursorHidden;
+#endif
+
 #endif // SHELLMAIN_H

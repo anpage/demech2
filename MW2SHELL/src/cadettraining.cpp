@@ -43,14 +43,17 @@ AudioSample* g_trainingAmbience = NULL;
 
 // Set once the training screen's quick tips have been shown.
 // GLOBAL: MW2SHELL 0x1006acdc
+// GLOBAL: MW2SHELLGBL 0x10068464
 MechS32 g_trainingTipsShown = 0;
 
 // GLOBAL: MW2SHELL 0x10090668
+// GLOBAL: MW2SHELLGBL 0x10091dd8
 ButtonMenu* g_cadetTrainingMenu;
 
 // DrawCadetTraining's p_wParam: the quick tips show when it comes from the clan hall
 // (c_msgClanHall).
 // GLOBAL: MW2SHELL 0x1009066c
+// GLOBAL: MW2SHELLGBL 0x10091ddc
 WPARAM g_trainingMessage;
 
 void CadetTrainingCallback(TMPackDataBase*, MechS32*, MechU8*, MechChar**, MechS32);
@@ -58,6 +61,7 @@ void CadetTrainingCallback(TMPackDataBase*, MechS32*, MechU8*, MechChar**, MechS
 // Sets up the campaign's training screen: its first button, its background and the videos of
 // the trainer.
 // FUNCTION: MW2SHELL 0x1003c7e0
+// FUNCTION: MW2SHELLGBL 0x10025e70
 void DrawCadetTraining(TMPackDataBase* p_database, MechS32 p_campaign, char**, WPARAM p_wParam)
 {
 	g_trainingMessage = p_wParam;

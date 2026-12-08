@@ -13,20 +13,41 @@
 #include <string.h>
 #include <windows.h>
 
-DECOMP_SIZE_ASSERT(SimHandoffState, 0x218)
+DECOMP_SIZE_ASSERT(SimHandoffState, 0x118 + 2 * sizeof(CustomStar))
 
 // The mission's name, from its BWD file (ShellApplyMissionUiInfo), passed to the simulator as
 // "-b=".
 // GLOBAL: MW2SHELL 0x1006a550
+// GLOBAL: MW2SHELLGBL 0x10067d18
 MechChar g_missionName[0x10] = "xxxxxxxx.xxx";
 
 // GLOBAL: MW2SHELL 0x10090288
+// GLOBAL: MW2SHELLGBL 0x100919d0
 SimHandoffState g_simHandoff;
+
+#ifdef MW2SHELL_CHEAT_CALLSIGNS
+// Set by the third cheat callsign; WriteSimHandoff reads it.
+// GLOBAL: MW2SHELLGBL 0x10067d10
+MechS32 g_unk0x10067d10 = 0;
+
+// FUNCTION: MW2SHELLGBL 0x10022f40
+void FUN_10022f40()
+{
+	g_unk0x10067d10 = 1;
+}
+
+// FUNCTION: MW2SHELLGBL 0x10022f5a
+void FUN_10022f5a()
+{
+	g_unk0x10067d10 = 0;
+}
+#endif
 
 // Reads the shell's state back from mw2prm.cfg after a mission. With p_fromSim, posts the saved
 // message to the shell window; otherwise it returns to the campaign's start (2, no pilot, no
 // scenario).
 // FUNCTION: MW2SHELL 0x10039b50
+// FUNCTION: MW2SHELLGBL 0x10022f74
 void ReadSimHandoff(BOOL p_fromSim, MechS32* p_campaign, MechU8* p_pilotChosen, char** p_scenario)
 {
 	MechS32 i;
@@ -72,6 +93,7 @@ void ReadSimHandoff(BOOL p_fromSim, MechS32* p_campaign, MechU8* p_pilotChosen, 
 // campaign, the pilot, and the simulator's command line (the scenario and "-b=" the mission's
 // name).
 // FUNCTION: MW2SHELL 0x10039c92
+// FUNCTION: MW2SHELLGBL 0x100230b6
 void WriteSimHandoff(UINT p_msg, MechS32 p_campaign, MechU8 p_pilotChosen, const char* p_scenario)
 {
 	FILE* file;
@@ -82,6 +104,11 @@ void WriteSimHandoff(UINT p_msg, MechS32 p_campaign, MechU8 p_pilotChosen, const
 	strcpy(g_simHandoff.m_cmdLine, p_scenario);
 	strcat(g_simHandoff.m_cmdLine, " -b=");
 	strcat(g_simHandoff.m_cmdLine, g_missionName);
+#ifdef MW2SHELL_HANDOFF_MSG
+	if (g_unk0x10067d10) {
+		strcat(g_simHandoff.m_cmdLine, " -x");
+	}
+#endif
 
 	if (g_currentPilot) {
 		g_simHandoff.m_pilot = g_currentPilot - g_pilotRoster;
@@ -92,7 +119,11 @@ void WriteSimHandoff(UINT p_msg, MechS32 p_campaign, MechU8 p_pilotChosen, const
 	SaveStars();
 
 	if (p_msg != c_msgCadetTraining && p_msg != c_msgQuit) {
+#ifdef MW2SHELL_HANDOFF_MSG
+		WriteStarFiles(p_msg);
+#else
 		WriteStarFiles();
+#endif
 	}
 
 	file = fopen("mw2prm.cfg", "wb");

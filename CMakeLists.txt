@@ -145,7 +145,7 @@ demech2_add_dll(mw2shell
     MW2SHELL/src/refreshmode.c
     MW2SHELL/src/directdraw.c
     MW2SHELL/src/resourcecache.c
-    MW2SHELL/src/clanhall.cpp
+    MW2SHELL/src/31cc/clanhall.cpp
     MW2SHELL/src/rosterscreen.cpp
     MW2SHELL/src/debugprint.c
     MW2SHELL/src/video.cpp
@@ -249,6 +249,94 @@ else()
 endif()
 if (mw2shell_rc_definitions)
   set_property(SOURCE MW2SHELL/mw2shell.rc APPEND PROPERTY COMPILE_DEFINITIONS ${mw2shell_rc_definitions})
+endif()
+
+# MW2SHELL_GBL.DLL: Ghost Bear's Legacy's shell (the MW2SHELL.DLL of its discs, linked 1996-06-21 by
+# LINK 3.10, sixteen weeks before the 1.1 patch's), built like MW2SHELL.DLL but without /Oi
+# (DEMECH2_NO_INTRINSICS: it calls strlen, strcpy and memset where 1.1 expands them), as Ghost Bear's
+# Legacy's simulator is. MW2SHELL_GBL is defined.
+# Its units are the shell's, in its own order: what the two games share is in MW2SHELL/src, what
+# only 31st Century Combat has in MW2SHELL/src/31cc and what only Ghost Bear's Legacy has in
+# MW2SHELL/src/gbl (its hall, in place of the clan hall). Where its own version of a shared function
+# isn't decompiled yet, it compiles the 1.1 shell's, which carries no MW2SHELLGBL annotation.
+# Modern compilers don't build it: it is MW2SHELL.DLL's code.
+if (MSVC_FOR_DECOMP)
+  demech2_edition_masm_defines(shellgbl_masm_defines MW2SHELL_GBL)
+  demech2_add_dll(mw2shellgbl
+    ID MW2SHELLGBL
+    SOURCE_DIR MW2SHELL
+    OUTPUT_NAME MW2SHELL_GBL
+    # a short directory for LINK 3.10's response file (cmake/decomp_flags.cmake)
+    LINK_DIR sg
+    RUNTIME MultiThreaded
+    SOURCES
+      MW2SHELL/src/debugprint.c
+      MW2SHELL/src/mousestate.cpp
+      MW2SHELL/src/brightness.c
+      MW2SHELL/src/video.cpp
+      MW2SHELL/src/collection.c
+      MW2SHELL/src/archivereader.cpp
+      MW2SHELL/src/projectarchive.cpp
+      MW2SHELL/src/textpages.cpp
+      ${vfxa}
+      MW2SHELL/src/credits.cpp
+      MW2SHELL/src/pilotroster.cpp
+      MW2SHELL/src/prjfile.c
+      MW2SHELL/src/cdcheck.cpp
+      ${vfxrend}
+      MW2SHELL/src/mainmenu.cpp
+      MW2SHELL/src/missionui.cpp
+      MW2SHELL/src/simhandoff.cpp
+      MW2SHELL/src/font.cpp
+      MW2SHELL/src/readyroom.cpp
+      MW2SHELL/src/briefing.cpp
+      MW2SHELL/src/joystick.c
+      MW2SHELL/src/windowstate.c
+      MW2SHELL/src/mw2prj.c
+      MW2SHELL/src/textglyphlist.cpp
+      MW2SHELL/src/cadettraining.cpp
+      MW2SHELL/src/stringutil.c
+      MW2SHELL/src/cockpitcontrols.cpp
+      MW2SHELL/src/popuppicture.cpp
+      MW2SHELL/src/page.cpp
+      MW2SHELL/src/shellglobals.cpp
+      MW2SHELL/src/textglyph.cpp
+      MW2SHELL/src/input.c
+      MW2SHELL/src/options.cpp
+      MW2SHELL/src/mouse.c
+      MW2SHELL/src/resourcecache.c
+      MW2SHELL/src/tmpackdatabase.cpp
+      MW2SHELL/src/buttonmenu.cpp
+      MW2SHELL/src/dispdib.c
+      MW2SHELL/src/debrief.cpp
+      MW2SHELL/src/debugout.c
+      ${vfx3d}
+      MW2SHELL/src/mechvariant.cpp
+      MW2SHELL/src/keyboard.c
+      MW2SHELL/src/videodriver.cpp
+      MW2SHELL/src/mechbay.cpp
+      MW2SHELL/src/gdi.c
+      MW2SHELL/src/resourcename.c
+      MW2SHELL/src/resourcefile.c
+      MW2SHELL/src/stringcollection.c
+      MW2SHELL/src/audio.cpp
+      MW2SHELL/src/shellmain.cpp
+      MW2SHELL/src/menudata.cpp
+      MW2SHELL/src/hallofhonor.cpp
+      MW2SHELL/src/refreshmode.c
+      MW2SHELL/src/directdraw.c
+      MW2SHELL/src/tokenstream.c
+      MW2SHELL/src/keyboardinput.cpp
+      MW2SHELL/src/gbl/clanhall.cpp
+      MW2SHELL/src/rosterscreen.cpp
+      MW2SHELL/MW2SHELL.def
+      MW2SHELL/mw2shell.rc
+    COMPILE_OPTIONS "$<$<COMPILE_LANGUAGE:C,CXX>:/G5;/Ob1;/DMW2SHELL_GBL>" "$<$<COMPILE_LANGUAGE:CXX>:/GX>"
+      "$<$<COMPILE_LANGUAGE:ASM_MASM>:${shellgbl_masm_defines}>"
+    LINK_OPTIONS ${mw2shell_link_options}
+    LIBRARIES winmm.lib ddraw kernel32.lib user32.lib gdi32.lib advapi32.lib wail32 smackw32
+  )
+  set_property(TARGET mw2shellgbl PROPERTY DEMECH2_NO_INTRINSICS TRUE)
 endif()
 
 # MW2.DLL: C at /Od /Oi /G5, the debug CRT (4.1's LIBCMTD; /MTd predefines _DEBUG). The

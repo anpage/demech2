@@ -5,8 +5,8 @@ name: Verify retail targets and comment
 # comment on pull requests opened from forks) and with the repository's
 # secrets: the deploy key that checks out the retail targets' originals
 # (NETMECHW.DLL, MECH2.EXE, the Matrox, 3Dfx, ATI, S3 and PowerVR editions'
-# MW2_MATROX.DLL, MW2_3DFX.DLL, MW2_ATI.DLL, MW2_S3.DLL and MW2_POWERVR.DLL, and the unused early
-# Mercenaries build, MW2_PREMERCS.DLL), which aren't freely
+# MW2_MATROX.DLL, MW2_3DFX.DLL, MW2_ATI.DLL, MW2_S3.DLL and MW2_POWERVR.DLL, the unused early
+# Mercenaries build, MW2_PREMERCS.DLL, and Ghost Bear's Legacy's shell, MW2SHELL_GBL.DLL), which aren't freely
 # downloadable the way mw2bin.yml
 # fetches the 1.1 patch.
 #
@@ -37,11 +37,12 @@ env:
   # functions before its import thunks at 0x10051068, and MW2POWERVR: the 1423
   # functions before its import thunks at 0x10062e80, counted the same way;
   # MW2PREMERCS: the 1667 functions before its import thunks at 0x1008aa62,
-  # which precede its CRT, of which Ghidra finds 1640).
+  # which precede its CRT, of which Ghidra finds 1640; MW2SHELLGBL: the 820
+  # functions below its import thunks at 0x1004d802, of which Ghidra finds 792).
   # The list lives
   # here rather than in Build's targets job: a workflow_run job can't read the
   # Build run's outputs.
-  RETAIL_ENTRIES: "NETMECHW:NETMECHW.DLL:244 MECH2:MECH2.EXE:21 MW2MATROX:MW2_MATROX.DLL:1609 MW23DFX:MW2_3DFX.DLL:1574 MW2ATI:MW2_ATI.DLL:1427 MW2S3:MW2_S3.DLL:1396 MW2POWERVR:MW2_POWERVR.DLL:1423 MW2PREMERCS:MW2_PREMERCS.DLL:1667"
+  RETAIL_ENTRIES: "NETMECHW:NETMECHW.DLL:244 MECH2:MECH2.EXE:21 MW2MATROX:MW2_MATROX.DLL:1609 MW23DFX:MW2_3DFX.DLL:1574 MW2ATI:MW2_ATI.DLL:1427 MW2S3:MW2_S3.DLL:1396 MW2POWERVR:MW2_POWERVR.DLL:1423 MW2PREMERCS:MW2_PREMERCS.DLL:1667 MW2SHELLGBL:MW2SHELL_GBL.DLL:820"
   # The targets whose block layout check is reported but doesn't fail the
   # job yet: reccmp can't resolve some of the element types in the Matrox
   # edition's LINK 3.00 PDB, and falls back on the gap to the next symbol.
@@ -103,6 +104,7 @@ jobs:
           97ea9f9d10425cc2a7991e0d6f0079ed2e15c2d0e5c863f1d9811ed44b16e590 *MW2_S3.DLL
           4de37c948ce563d5fd00f51ecb5b710ad0b1b198401a4a3b916bcf8dd6a2f754 *MW2_POWERVR.DLL
           ab73bc22275a0d6fb48ff41172421148a4cfcb7d1c140928e42de2b069f00fdb *MW2_PREMERCS.DLL
+          57b5eda5e1aef0dacab537b670589283696a3184b93808be2b69c48c50bf7cb6 *MW2SHELL_GBL.DLL
           SUMS
 
       - name: Download the Build run's binaries
@@ -150,7 +152,7 @@ jobs:
       # retail targets are compared. The artifact keeps the nested builds'
       # layout: NETMECHW.DLL, MECH2.EXE, MW2_3DFX.DLL, MW2_ATI.DLL and MW2_POWERVR.DLL sit in build/vc22
       # (VC++ 2.2), MW2_MATROX.DLL in build/vc40 (VC++ 4.0), MW2_S3.DLL in build/vc41,
-      # MW2_PREMERCS.DLL in build (VC++ 4.1).
+      # MW2_PREMERCS.DLL and MW2SHELL_GBL.DLL in build (VC++ 4.1).
       - name: Detect binaries
         id: detection
         shell: bash

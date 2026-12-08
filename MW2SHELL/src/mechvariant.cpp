@@ -56,8 +56,8 @@ struct FormationPositions {
 	FormationSlot m_posts[3]; // 0x00
 };
 
-DECOMP_SIZE_ASSERT(StarMech, 0x24)
-DECOMP_SIZE_ASSERT(CustomStar, 0x80)
+DECOMP_SIZE_ASSERT(StarMech, 0x14 + MW2SHELL_STAR_PILOT_SIZE)
+DECOMP_SIZE_ASSERT(CustomStar, 0x14 + 3 * (0x14 + MW2SHELL_STAR_PILOT_SIZE))
 DECOMP_SIZE_ASSERT(FormationOption, 0x08)
 DECOMP_SIZE_ASSERT(FormationSlot, 0x10)
 DECOMP_SIZE_ASSERT(FormationPositions, 0x30)
@@ -106,17 +106,21 @@ MechChar g_jadeFalconStarVideo[] = "ajfsc%s";
 MechChar g_trialStarVideo[] = "aiasc%s";
 
 // GLOBAL: MW2SHELL 0x1005b718
+// GLOBAL: MW2SHELLGBL 0x1006e988
 CustomStar g_playerStar =
 	{0, 0, 3, 3, 100, {{12, "tbr00std", "MechWarrior"}, {0, "drw00std", "Friend 1"}, {1, "frm00std", "Friend 2"}}};
 
 // GLOBAL: MW2SHELL 0x1005b798
+// GLOBAL: MW2SHELLGBL 0x1006ea60
 CustomStar g_enemyStar =
 	{0, 0, 3, 3, 100, {{12, "tbr00std", "Enemy 1"}, {0, "drw00std", "Enemy 2"}, {1, "frm00std", "Enemy 3"}}};
 
 // GLOBAL: MW2SHELL 0x1005b818
+// GLOBAL: MW2SHELLGBL 0x1006eb34
 CustomStar* g_selectedStar = &g_playerStar;
 
 // GLOBAL: MW2SHELL 0x1005b820
+// GLOBAL: MW2SHELLGBL 0x1006eb38
 FormationOption g_formationOptions[6] = {
 	{"~Echelon Left", "echelonl"},
 	{"~Echelon Right", "echelonr"},
@@ -165,15 +169,18 @@ TextGlyph* g_positionGlyphs[3][3];
 
 // The mass of each mech of the star.
 // GLOBAL: MW2SHELL 0x10079460
+// GLOBAL: MW2SHELLGBL 0x1009f638
 MechS32 g_mechMasses[3];
 
 // GLOBAL: MW2SHELL 0x1007946c
+// GLOBAL: MW2SHELLGBL 0x1009f644
 FormationPositions* g_formationLayout;
 
 // GLOBAL: MW2SHELL 0x10079470
 AudioSample* g_mechLabSound;
 
 // GLOBAL: MW2SHELL 0x10079478
+// GLOBAL: MW2SHELLGBL 0x1009f650
 MechChar g_starInfoText[0x100];
 
 // GLOBAL: MW2SHELL 0x10079578
@@ -189,6 +196,7 @@ AudioSample* g_starSound;
 ButtonMenu* g_starMenu;
 
 // GLOBAL: MW2SHELL 0x10079588
+// GLOBAL: MW2SHELLGBL 0x1009f760
 MechChar g_fitTextBuffer[0x100];
 
 // GLOBAL: MW2SHELL 0x10079688
@@ -197,6 +205,7 @@ MechChar* g_starVideoFormat;
 // Saves both stars and which one is selected in the mw2prm.cfg record, for RestoreStars to
 // restore.
 // FUNCTION: MW2SHELL 0x10002d30
+// FUNCTION: MW2SHELLGBL 0x100380a0
 void SaveStars()
 {
 	if (g_selectedStar == &g_playerStar) {
@@ -211,6 +220,7 @@ void SaveStars()
 }
 
 // FUNCTION: MW2SHELL 0x10002d8d
+// FUNCTION: MW2SHELLGBL 0x100380fd
 void RestoreStars()
 {
 	if (g_simHandoff.m_playerStarSelected) {
@@ -227,7 +237,12 @@ void RestoreStars()
 // Sets a mech of the selected star: its pilot name and its variant file. A three-letter variant
 // name is the mech's standard variant. Returns 0 when the mech is too heavy for the star.
 // FUNCTION: MW2SHELL 0x10002de7
+// FUNCTION: MW2SHELLGBL 0x10038157
+#ifdef MW2SHELL_STAR_MECH_UNK0X2A
+MechS32 SetStarMech(MechS32 p_index, MechChar* p_variant, MechChar* p_name, MechChar* p_unk0x0c)
+#else
 MechS32 SetStarMech(MechS32 p_index, MechChar* p_variant, MechChar* p_name)
+#endif
 {
 	MechS32 type;
 
@@ -241,6 +256,12 @@ MechS32 SetStarMech(MechS32 p_index, MechChar* p_variant, MechChar* p_name)
 	if (p_name) {
 		strcpy(g_selectedStar->m_mechs[p_index].m_pilot, p_name);
 	}
+
+#ifdef MW2SHELL_STAR_MECH_UNK0X2A
+	if (p_unk0x0c) {
+		strcpy(g_selectedStar->m_mechs[p_index].m_unk0x2a, p_unk0x0c);
+	}
+#endif
 
 	if (p_variant) {
 		for (type = 0; g_mechChassis[type].m_prefix; type++) {
@@ -282,6 +303,7 @@ MechS32 SetStarMech(MechS32 p_index, MechChar* p_variant, MechChar* p_name)
 }
 
 // FUNCTION: MW2SHELL 0x10003013
+// FUNCTION: MW2SHELLGBL 0x10038371
 MechChar* GetStarMechVariant(MechS32 p_index)
 {
 	if (p_index < 0) {
@@ -297,6 +319,7 @@ MechChar* GetStarMechVariant(MechS32 p_index)
 }
 
 // FUNCTION: MW2SHELL 0x1000307c
+// FUNCTION: MW2SHELLGBL 0x100383d7
 MechS32 GetStarMechChassis(MechS32 p_index)
 {
 	if (p_index < 0) {
@@ -314,6 +337,7 @@ MechS32 GetStarMechChassis(MechS32 p_index)
 // Returns a star's formation: the selected star's for a negative p_star, else the player's (0) or
 // the enemy's.
 // FUNCTION: MW2SHELL 0x100030e5
+// FUNCTION: MW2SHELLGBL 0x1003843d
 MechS32 GetStarFormation(MechS32 p_star)
 {
 	if (p_star < 0) {
@@ -328,6 +352,7 @@ MechS32 GetStarFormation(MechS32 p_star)
 }
 
 // FUNCTION: MW2SHELL 0x1000312e
+// FUNCTION: MW2SHELLGBL 0x10038486
 CustomStar* GetStar(MechS32 p_star)
 {
 	if (p_star < 0) {
@@ -344,6 +369,7 @@ CustomStar* GetStar(MechS32 p_star)
 // Selects a star (negative arguments leave the setting alone) and sets its formation, its size,
 // its mech count and its tonnage limit.
 // FUNCTION: MW2SHELL 0x10003175
+// FUNCTION: MW2SHELLGBL 0x100384cd
 void SelectStar(MechS32 p_star, MechS32 p_formation, MechS32 p_size, MechS32 p_count, MechS32 p_tonnage)
 {
 	if (p_star >= 0) {
@@ -374,7 +400,12 @@ void SelectStar(MechS32 p_star, MechS32 p_formation, MechS32 p_size, MechS32 p_c
 
 // Adds the formations to the simulator's command line and writes the stars' .bwd files.
 // FUNCTION: MW2SHELL 0x10003221
+// FUNCTION: MW2SHELLGBL 0x10038579
+#ifdef MW2SHELL_HANDOFF_MSG
+void WriteStarFiles(MechS32 p_msg)
+#else
 void WriteStarFiles()
+#endif
 {
 	strcat(g_simHandoff.m_cmdLine, " -of=");
 	strcat(g_simHandoff.m_cmdLine, g_formationOptions[g_playerStar.m_formation].m_option);
@@ -383,13 +414,18 @@ void WriteStarFiles()
 		strcat(g_simHandoff.m_cmdLine, g_formationOptions[g_enemyStar.m_formation].m_option);
 	}
 
+#ifdef MW2SHELL_HANDOFF_MSG
+	PrjWriteStarTemplates(g_playerStar.m_count, g_playerStar.m_mechs, g_enemyStar.m_count, g_enemyStar.m_mechs, p_msg);
+#else
 	PrjWriteStarTemplates(g_playerStar.m_count, g_playerStar.m_mechs, g_enemyStar.m_count, g_enemyStar.m_mechs);
+#endif
 }
 
 #define STAR_LAYOUT(formation, i) g_formationLayout[formation].m_posts[i]
 
 // Returns the mech whose video is under a point, or -1.
 // FUNCTION: MW2SHELL 0x10003320
+// FUNCTION: MW2SHELLGBL 0x10038630
 MechS32 FindMechAt(MechS32 p_x, MechS32 p_y)
 {
 	MechS32 mech;
@@ -417,6 +453,7 @@ MechS32 FindMechAt(MechS32 p_x, MechS32 p_y)
 
 // Returns as much of p_text as fits in p_width pixels of p_font.
 // FUNCTION: MW2SHELL 0x1000345a
+// FUNCTION: MW2SHELLGBL 0x10038767
 MechChar* FitText(MechChar* p_text, Font* p_font, MechS32 p_width)
 {
 	MechChar* out = g_fitTextBuffer;
@@ -440,6 +477,7 @@ MechChar* FitText(MechChar* p_text, Font* p_font, MechS32 p_width)
 
 // A click on a pilot name edits it.
 // FUNCTION: MW2SHELL 0x100034de
+// FUNCTION: MW2SHELLGBL 0x100387eb
 void EditPilotName(MechS32 p_x, MechS32 p_y, MechS32 p_campaign)
 {
 	MechS32 i;
@@ -475,6 +513,7 @@ void EditPilotName(MechS32 p_x, MechS32 p_y, MechS32 p_campaign)
 // Shows the mech at a formation position: its video, pilot name, type and mass, or hides the
 // position when the star has fewer mechs.
 // FUNCTION: MW2SHELL 0x10003690
+// FUNCTION: MW2SHELLGBL 0x10038997
 void ShowFormationMech(MechS32 p_formation, MechS32 p_position, ButtonMenu* p_menu)
 {
 	MechS32 label;
@@ -529,6 +568,7 @@ void ShowFormationMech(MechS32 p_formation, MechS32 p_position, ButtonMenu* p_me
 
 // Redraws the formation, mission, star size, tonnage limit and star mass lines.
 // FUNCTION: MW2SHELL 0x10003a4e
+// FUNCTION: MW2SHELLGBL 0x10038d31
 void DrawStarInfo(MechS32 p_campaign)
 {
 	MechS32 i;

@@ -7,7 +7,8 @@
 
 // SIZE 0x218
 // The shell's state across a mission, saved to mw2prm.cfg before the simulator runs and read
-// back after it.
+// back after it. Ghost Bear's Legacy's stars are 0x54 bytes larger each (StarMech), so its members
+// after them are higher and it is 0x2c0 bytes.
 struct SimHandoffState {
 	undefined4 m_msg;             // 0x00 — the message to post on return
 	undefined4 m_campaign;        // 0x04

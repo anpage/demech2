@@ -48,6 +48,82 @@ typedef char MechChar;
 #define MECH_PTR_TO_S32(p_pointer) ((MechS32) (MECH_INTPTR) (p_pointer))
 #define MECH_S32_TO_PTR(p_value) ((void*) (MECH_INTPTR) (p_value))
 
+/* The shell's editions. The build defines MW2SHELL_GBL for Ghost Bear's Legacy's shell (linked
+   1996-06-21), which is 31st Century Combat's 1.1 shell sixteen weeks earlier with the expansion's
+   screens; nothing for the 1.1 shell. As for the simulator below, the code tests features, named
+   for what they do, and the identity where a whole screen is one game's. */
+#ifdef MW2SHELL_GBL
+/* A mech carries up to 14 weapons (MekVariant::m_weapons), where 31st Century Combat's has 10 */
+#define MW2SHELL_VARIANT_WEAPONS 14
+/* A star's mech has room for a 44-byte pilot name (StarMech::m_pilot), where 31st Century Combat's has 16 */
+#define MW2SHELL_STAR_PILOT_SIZE 0x2c
+/* A pilot's record keeps the callsign as typed, three counters, the pilot's star and one more word, and
+   is 0x204 bytes (PilotRecord), where 31st Century Combat's is 0x3c */
+#define MW2SHELL_PILOT_STAR
+/* Callsigns that cheat: a table of eight, XORed with 7 until ShellMain decodes them, which the roster,
+   the briefing and the debriefing compare a pilot's callsign with (g_cheatCallsigns, SwitchCheat) */
+#define MW2SHELL_CHEAT_CALLSIGNS
+/* The sound settings end in one more word, 1 by default (SoundConfig, 0x40 bytes) */
+#define MW2SHELL_SOUND_CONFIG_UNK0X3C
+/* Smacker's sound track flags: track 1 and all seven tracks (SmackOpen, SmackSoundInTrack,
+   SmackGetTrackData), sixteen times the 1.1 shell's, as its SMACKW32 has them; that SMACKW32's SmackWait and
+   SmackSoundInTrack return 32 bits (3rdparty/smacker) */
+#define MW2SHELL_SMACK_TRACK1 0x2000
+#define MW2SHELL_SMACK_TRACKS 0xfe000
+/* Videos: without the sound settings' last word only the introduction and the ending play
+   (PlayFullscreenVideo); a video the player lets run to its end sets g_unk0x1006b810, and ending one
+   shows the cursor again (FullscreenVideoCallback); a slot's frame buffer is the heap's, and its flags
+   are cleared by assignment (CloseVideo); a page's sound starts at volume 10 (Page::Restart) */
+#define MW2SHELL_VIDEO_CHAINS
+/* The handoff's command line ends in " -x" with the third cheat callsign, and the star files are written
+   for the message the shell leaves with (WriteSimHandoff, WriteStarFiles, PrjWriteStarTemplates) */
+#define MW2SHELL_HANDOFF_MSG
+/* The credits have 715 lines (g_creditLines), 543 in 31st Century Combat */
+#define MW2SHELL_CREDIT_LINES 0x2cb
+/* DdrawCreateSurfaces describes its surfaces without DDSD_CAPS, which the 1.1 shell sets */
+#define MW2SHELL_SURFACE_CAPS_UNFLAGGED
+/* TakeToken compares whole strings with the line break, where the 1.1 shell compares two bytes */
+#define MW2SHELL_TOKEN_STRCMP
+/* A star's mech has a second name after the pilot's (StarMech::m_unk0x2a), which SetStarMech's fourth
+   argument sets */
+#define MW2SHELL_STAR_MECH_UNK0X2A
+/* GdiRealizePalette doesn't reset the system palette's static colours */
+#define MW2SHELL_GDI_NO_SYSPAL_RESET
+/* A text glyph without text clears the string it was given instead of taking an empty one, and its
+   destructor clears the text pointer (TextGlyph) */
+#define MW2SHELL_GLYPH_TEXT_CLEARED
+/* The mech bay's location map sits three pixels lower (DrawLocationMap) */
+#define MW2SHELL_LOCATION_MAP_TOP 0x37
+/* CopyMemoryFast and FillMemoryFast call memcpy and memset, where the 1.1 shell's are assembly */
+#define MW2SHELL_MEMORY_FAST_CRT
+/* The mech bay's location sound may be missing (NextLocation, SelectLocation test it) */
+#define MW2SHELL_LOCATION_SOUND_CHECKED
+/* The game's CD is the drive with GBL_HERC.DRV */
+#define MW2SHELL_GBL_CD_DRIVER
+/* The debriefing's text is the mission's alone: no clan text for a pilot of the highest rank
+   (LayoutDebriefPages), and a trial's rank counts every successful objective (GetTrialRank) */
+#define MW2SHELL_DEBRIEF_NO_CLAN_TEXT
+/* The mech bay offers 29 chassis (g_chassisCount), where 31st Century Combat's offers 15 */
+#define MW2SHELL_CHASSIS_COUNT 29
+/* VFX as released (unaligned fills and runs, word-wise character copies), where the 1.1 shell's is
+   modified; the assembly gets it from cmake/editions.cmake */
+#define MW2_VFX_STOCK
+/* VFXA's VFX_lookaside_write, which sets one lookaside entry (cmake/editions.cmake) */
+#define MW2_VFX_LOOKASIDE_WRITE
+/* VFX3D's VFX_flat_polygon fills its spans with the destination aligned, as the 1.1 shell's modified
+   VFX does (cmake/editions.cmake) */
+#define MW2_VFX3D_ALIGNED_FILL
+#endif
+#ifndef MW2SHELL_VARIANT_WEAPONS
+#define MW2SHELL_VARIANT_WEAPONS 10
+#define MW2SHELL_STAR_PILOT_SIZE 0x10
+#define MW2SHELL_CHASSIS_COUNT 15
+#define MW2SHELL_SMACK_TRACK1 0x200
+#define MW2SHELL_SMACK_TRACKS 0xfe00
+#define MW2SHELL_CREDIT_LINES 0x21f
+#define MW2SHELL_LOCATION_MAP_TOP 0x34
+#endif
+
 /* The simulator's editions and their features. The build defines an edition's identity: nothing
    for 1.1, MW2_ACCEL for the accelerated (3D-card) editions, which share the Matrox edition's
    changes to 1.1, and with it MW2_MATROX (the Matrox Mystique edition), MW2_3DFX (the 3Dfx

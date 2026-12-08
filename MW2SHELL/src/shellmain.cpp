@@ -48,6 +48,7 @@
 // The current screen's function (RegisterScreenFunction): ShellMain's loop calls it every frame
 // with c_msgScreenFrame, and a menu command or leaving the shell with the message to move on to.
 // GLOBAL: MW2SHELL 0x10062978
+// GLOBAL: MW2SHELLGBL 0x10076e30
 void (*g_screenFunction)(
 	TMPackDataBase* p_database,
 	MechS32* p_campaign,
@@ -60,31 +61,40 @@ void (*g_screenFunction)(
 // g_screenFunction while set: every frame with p_active TRUE, and with FALSE to close it
 // (CloseMenuFunction).
 // GLOBAL: MW2SHELL 0x1006297c
+// GLOBAL: MW2SHELLGBL 0x10076e34
 void (*g_menuFunction)(MechS32 p_active) = NULL;
 
 // GLOBAL: MW2SHELL 0x10062980
+// GLOBAL: MW2SHELLGBL 0x10076e38
 MidiSequence* g_midiBackgroundMusic = NULL;
 
 // GLOBAL: MW2SHELL 0x10062984
+// GLOBAL: MW2SHELLGBL 0x10076e3c
 MechS32 g_cursorHidden = 0;
 
 // PlayMidiSong's state: whether the base song id is set, the base, and the song playing.
 // GLOBAL: MW2SHELL 0x10062988
+// GLOBAL: MW2SHELLGBL 0x10076e44
 MechU8 g_midiSongBaseSet = 0;
 
 // GLOBAL: MW2SHELL 0x1006298c
+// GLOBAL: MW2SHELLGBL 0x10076e48
 MechS32 g_midiSongBase = 0;
 
 // GLOBAL: MW2SHELL 0x10062990
+// GLOBAL: MW2SHELLGBL 0x10076e4c
 MechS32 g_midiSongPlaying = 0;
 
 // GLOBAL: MW2SHELL 0x1007cc84
+// GLOBAL: MW2SHELLGBL 0x100a3060
 char* g_scenario;
 
 // GLOBAL: MW2SHELL 0x1007cc88
+// GLOBAL: MW2SHELLGBL 0x100a3064
 MechS32 g_selectedCampaign;
 
 // GLOBAL: MW2SHELL 0x1007cc8c
+// GLOBAL: MW2SHELLGBL 0x100a3068
 MechU8 g_pilotChosen;
 
 void PlayMidiSong(UINT p_msg, MechS32 p_campaign);
@@ -579,6 +589,7 @@ extern "C" int __stdcall ShellMain(
 // Handles one pending message, waiting for one while the window is inactive. Returns 0 on
 // WM_QUIT (posting it again), 1 otherwise.
 // FUNCTION: MW2SHELL 0x1000fe0d
+// FUNCTION: MW2SHELLGBL 0x1004634d
 MechS32 PumpMessage()
 {
 	MSG msg;
@@ -605,6 +616,7 @@ MechS32 PumpMessage()
 // The table loads' displacements (each table less c_msgBriefing entries) land on unrelated data,
 // which reccmp names after whatever symbol is there on each side.
 // FUNCTION: MW2SHELL 0x1000fe86
+// FUNCTION: MW2SHELLGBL 0x100463c6
 void PlayMidiSong(UINT p_msg, MechS32 p_campaign)
 {
 	MechS32 size;
@@ -668,6 +680,7 @@ void PlayMidiSong(UINT p_msg, MechS32 p_campaign)
 }
 
 // FUNCTION: MW2SHELL 0x10010137
+// FUNCTION: MW2SHELLGBL 0x10046677
 void ParseCommandLineFlags(char* p_cmdLine)
 {
 	char* token;
@@ -698,6 +711,7 @@ void ParseCommandLineFlags(char* p_cmdLine)
 }
 
 // FUNCTION: MW2SHELL 0x1001023c
+// FUNCTION: MW2SHELLGBL 0x1004677c
 void EnableShellMenu(HMENU p_menu)
 {
 	MechS32 result;
@@ -715,6 +729,7 @@ void EnableShellMenu(HMENU p_menu)
 }
 
 // FUNCTION: MW2SHELL 0x10010320
+// FUNCTION: MW2SHELLGBL 0x10046860
 void DisableShellMenu(HMENU p_menu)
 {
 	MechS32 result;
@@ -731,6 +746,7 @@ void DisableShellMenu(HMENU p_menu)
 }
 
 // FUNCTION: MW2SHELL 0x100103e2
+// FUNCTION: MW2SHELLGBL 0x10046922
 MechS32 LoadSettingsFromRegistry(MechU32* p_quickTips, MechS32* p_showDialog, MechS32* p_littleMovies)
 {
 	DWORD size;
@@ -780,6 +796,7 @@ MechS32 LoadSettingsFromRegistry(MechU32* p_quickTips, MechS32* p_showDialog, Me
 }
 
 // FUNCTION: MW2SHELL 0x1001053e
+// FUNCTION: MW2SHELLGBL 0x10046a7e
 MechS32 SaveSettingsToRegistry(MechS32 p_quickTips, MechS32 p_showDialog, MechS32 p_littleMovies)
 {
 	MechS32 result;
@@ -828,6 +845,7 @@ MechS32 SaveSettingsToRegistry(MechS32 p_quickTips, MechS32 p_showDialog, MechS3
 }
 
 // FUNCTION: MW2SHELL 0x1001067f
+// FUNCTION: MW2SHELLGBL 0x10046bbf
 BOOL CALLBACK OkDialogProc(HWND p_hDlg, UINT p_msg, WPARAM p_wParam, LPARAM)
 {
 	MechS32 id;
@@ -857,6 +875,7 @@ enum {
 };
 
 // FUNCTION: MW2SHELL 0x10010724
+// FUNCTION: MW2SHELLGBL 0x10046c64
 BOOL CALLBACK LittleMoviesDialogProc(HWND p_hWnd, UINT p_msg, WPARAM p_wParam, LPARAM)
 {
 	UINT command;
@@ -909,12 +928,14 @@ BOOL CALLBACK LittleMoviesDialogProc(HWND p_hWnd, UINT p_msg, WPARAM p_wParam, L
 }
 
 // FUNCTION: MW2SHELL 0x100108e5
+// FUNCTION: MW2SHELLGBL 0x10046e25
 void RegisterScreenFunction(void (*p_callback)(TMPackDataBase*, MechS32*, MechU8*, char**, MechS32))
 {
 	g_screenFunction = p_callback;
 }
 
 // FUNCTION: MW2SHELL 0x100108fd
+// FUNCTION: MW2SHELLGBL 0x10046e3d
 void UnregisterScreenFunction(void (*p_callback)(TMPackDataBase*, MechS32*, MechU8*, char**, MechS32))
 {
 	g_screenFunction = p_callback;
@@ -927,6 +948,7 @@ void UnregisterScreenFunction(void (*p_callback)(TMPackDataBase*, MechS32*, Mech
 }
 
 // FUNCTION: MW2SHELL 0x1001093e
+// FUNCTION: MW2SHELLGBL 0x10046e7e
 void RunScreenFrame()
 {
 	if (g_menuFunction != NULL) {
@@ -941,12 +963,14 @@ void RunScreenFrame()
 }
 
 // FUNCTION: MW2SHELL 0x100109a0
+// FUNCTION: MW2SHELLGBL 0x10046ee0
 void RegisterMenuFunction(void (*p_callback)(MechS32 p_active))
 {
 	g_menuFunction = p_callback;
 }
 
 // FUNCTION: MW2SHELL 0x100109b8
+// FUNCTION: MW2SHELLGBL 0x10046ef8
 void UnregisterMenuFunction(void (*p_callback)(MechS32 p_active))
 {
 	g_menuFunction = p_callback;
@@ -959,9 +983,29 @@ void UnregisterMenuFunction(void (*p_callback)(MechS32 p_active))
 }
 
 // FUNCTION: MW2SHELL 0x100109f9
+// FUNCTION: MW2SHELLGBL 0x10046f39
 void CloseMenuFunction()
 {
 	if (g_menuFunction != NULL) {
 		g_menuFunction(FALSE);
 	}
 }
+
+#ifdef MW2SHELL_CHEAT_CALLSIGNS
+// Decodes the cheat callsigns in place.
+// FUNCTION: MW2SHELLGBL 0x10046f61
+void DecodeCheatCallsigns()
+{
+	MechS32 j;
+	MechS32 i;
+	MechS32 length;
+
+	for (i = 0; i < 8; i++) {
+		length = strlen(g_cheatCallsigns[i]);
+		for (j = 0; j < length; j++) {
+			g_cheatCallsigns[i][j] ^= 7;
+			g_cheatCallsigns[i][j] = toupper(g_cheatCallsigns[i][j]);
+		}
+	}
+}
+#endif

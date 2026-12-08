@@ -120,6 +120,7 @@ void ArchiveCallback(TMPackDataBase*, MechS32*, MechU8*, char**, MechS32 p_msg)
 }
 
 // FUNCTION: MW2SHELL 0x100292c2
+// FUNCTION: MW2SHELLGBL 0x1000601a
 void ArchiveReader::AddTopic(MechS16 p_entry, MechS32 p_index)
 {
 	Topic* topic = NULL;
@@ -132,12 +133,14 @@ void ArchiveReader::AddTopic(MechS16 p_entry, MechS32 p_index)
 
 // Clears the screen's glyphs, without deleting them.
 // FUNCTION: MW2SHELL 0x1002931d
+// FUNCTION: MW2SHELLGBL 0x10006075
 void ArchiveReader::ClearGlyphs()
 {
 	g_videoDriver->ClearGlyphs(FALSE);
 }
 
 // FUNCTION: MW2SHELL 0x10029340
+// FUNCTION: MW2SHELLGBL 0x10006098
 void ArchiveReader::FirstPage()
 {
 	Page* page = NULL;

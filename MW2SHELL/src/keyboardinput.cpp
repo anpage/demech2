@@ -28,9 +28,11 @@ enum {
 };
 
 // GLOBAL: MW2SHELL 0x10093978
+// GLOBAL: MW2SHELLGBL 0x100a31d0
 MechChar g_editTextBuffer[0x100];
 
 // FUNCTION: MW2SHELL 0x100440a0
+// FUNCTION: MW2SHELLGBL 0x1004b1c0
 KeyboardInput::KeyboardInput()
 {
 	m_key = 0;
@@ -39,11 +41,13 @@ KeyboardInput::KeyboardInput()
 }
 
 // FUNCTION: MW2SHELL 0x100440d7
+// FUNCTION: MW2SHELLGBL 0x1004b1f7
 KeyboardInput::~KeyboardInput()
 {
 }
 
 // FUNCTION: MW2SHELL 0x100440ed
+// FUNCTION: MW2SHELLGBL 0x1004b20d
 void KeyboardInput::FlushKeys()
 {
 	g_keyboardDriver.m_flushKeyCodes();
@@ -51,6 +55,7 @@ void KeyboardInput::FlushKeys()
 }
 
 // FUNCTION: MW2SHELL 0x10044112
+// FUNCTION: MW2SHELLGBL 0x1004b232
 MechS32 KeyboardInput::WaitForKey()
 {
 	while (!PollKey()) {
@@ -66,6 +71,7 @@ MechS32 KeyboardInput::WaitForKey()
 }
 
 // FUNCTION: MW2SHELL 0x1004416a
+// FUNCTION: MW2SHELLGBL 0x1004b28a
 undefined4 KeyboardInput::GetKeyPressed()
 {
 	return m_keyPressed;
@@ -73,6 +79,7 @@ undefined4 KeyboardInput::GetKeyPressed()
 
 // Returns 0 without a key, 3 for Escape and 1 for any other key.
 // FUNCTION: MW2SHELL 0x10044189
+// FUNCTION: MW2SHELLGBL 0x1004b2a9
 MechS32 KeyboardInput::PollKey()
 {
 	m_key = KeyboardPollKeyCode();
@@ -98,6 +105,7 @@ MechS32 KeyboardInput::PollKey()
 }
 
 // FUNCTION: MW2SHELL 0x10044230
+// FUNCTION: MW2SHELLGBL 0x1004b350
 void KeyboardInput::ResetText(undefined4 p_maxLength)
 {
 	m_key = 0;
@@ -117,6 +125,7 @@ void KeyboardInput::SetText(undefined4 p_maxLength, const MechChar* p_text)
 
 // Returns 1 after an edit, 2 when Return copies the text out, 3 for Escape and 0 otherwise.
 // FUNCTION: MW2SHELL 0x100442f7
+// FUNCTION: MW2SHELLGBL 0x1004b3e7
 MechS32 KeyboardInput::EditText(MechChar* p_text, MechU8 p_upperCase)
 {
 	if (PollKey() == 1) {
@@ -161,6 +170,7 @@ MechS32 KeyboardInput::EditText(MechChar* p_text, MechU8 p_upperCase)
 // Edits p_text with a cursor ('_') drawn after it. Return, a click or the window closing store
 // the text and return 1; Escape stores it and returns 0.
 // FUNCTION: MW2SHELL 0x10044451
+// FUNCTION: MW2SHELLGBL 0x1004b52c
 MechS32 EditTextField(
 	Font* p_font,
 	MechS32 p_left,

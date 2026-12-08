@@ -32,16 +32,20 @@
 MechChar g_unk0x10071cd8[0x04] = "";
 
 // GLOBAL: MW2SHELL 0x10071cdc
+// GLOBAL: MW2SHELLGBL 0x10067e80
 ButtonMenu* g_briefingMenu = NULL;
 
 // GLOBAL: MW2SHELL 0x10071ce0
+// GLOBAL: MW2SHELLGBL 0x10067e84
 Page* g_briefingPage = NULL;
 
 // GLOBAL: MW2SHELL 0x10071ce4
+// GLOBAL: MW2SHELLGBL 0x10067e88
 Collection* g_briefingPages = NULL;
 
 // The situation reader, while it is open.
 // GLOBAL: MW2SHELL 0x10071ce8
+// GLOBAL: MW2SHELLGBL 0x10067e8c
 ArchiveReader* g_situationReader = NULL;
 
 void BriefingCallback(TMPackDataBase*, MechS32* p_campaign, MechU8*, MechChar**, MechS32 p_msg);
@@ -138,6 +142,7 @@ void DrawBriefing(TMPackDataBase* p_database, char* p_scenario, MechS32 p_campai
 
 // The briefing screen's frame: ABORT, SITUATION (the text in a reader), LAUNCH and SKIP.
 // FUNCTION: MW2SHELL 0x10046653
+// FUNCTION: MW2SHELLGBL 0x1002456d
 void BriefingCallback(TMPackDataBase*, MechS32* p_campaign, MechU8*, MechChar**, MechS32 p_msg)
 {
 	MechS32 result;

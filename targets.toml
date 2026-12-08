@@ -67,6 +67,37 @@ game-code = "below the import thunks at `0x100492a2`: Ghidra's 770 functions and
 macros = []
 vfx-data = { VFXA = 0x100687cc, VFX3D = 0x100666a0, VFXREND = 0x10064cd8 }
 
+[targets.MW2SHELLGBL]
+binary = 'MW2SHELL_GBL.DLL'
+component = 'shell'
+edition = "Ghost Bear's Legacy"
+short = 'GBL'
+what = "Ghost Bear's Legacy's shell"
+about = '''
+The shell of the expansion Ghost Bear's Legacy: the `MW2SHELL.DLL` of its discs (linked 1996-06-21 by
+LINK 3.10), built with VC++ 4.1 at `/Od`, without `/Oi`. It builds the shell's sources (`MW2SHELL/`) with
+`MW2SHELL_GBL` defined: what the two games share is in `MW2SHELL/src`, what only one has in
+`MW2SHELL/src/31cc` or `MW2SHELL/src/gbl`.'''
+sha256 = '57b5eda5e1aef0dacab537b670589283696a3184b93808be2b69c48c50bf7cb6'
+size = 573440
+linked = 1996-06-21
+availability = 'retail'
+origin = '''
+The `MW2SHELL.DLL` of Ghost Bear's Legacy's [Windows 95 & MS-DOS](http://redump.org/disc/95676/)
+disc (the Alt 2 entry) and of its [Pentium Processor Edition](http://redump.org/disc/25205/)'''
+sources = ["MW2SHELL", "common"]
+compiler = '4.1'
+language = 'C++ (C files: no `/GX`)'
+cl = '`/Od /G5 /Ob1 /GX`'
+crt = '`/MT` (static)'
+link = '`/DLL` (comparison build adds `/DEBUG /OPT:REF /INCREMENTAL:no`)'
+built-in = ''
+output = 'MW2SHELL_GBL.dll'
+total = 820
+game-code = "below the import thunks at `0x1004d802`: Ghidra's 792 functions and the 28 VFX routines it makes no functions of (VFXREND's 25 primitives, which only its table calls, `mul_F30`, `VFX_polygon_clip_XY_and_render` and `VFX_pixel_fade`); every `/Od` prologue there starts one"
+macros = ["MW2SHELL_GBL"]
+vfx-data = { VFXA = 0x100610e4, VFX3D = 0x1006e560, VFXREND = 0x10066070 }
+
 [targets.MW2]
 binary = 'MW2.DLL'
 component = 'simulator'

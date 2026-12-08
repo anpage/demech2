@@ -24,6 +24,7 @@ enum {
 
 // The colors of the pages LoadTextPages lays out.
 // GLOBAL: MW2SHELL 0x1008f658
+// GLOBAL: MW2SHELLGBL 0x10091488
 MechU8 g_textPageColors[0x100];
 
 // The text with its escapes expanded: \\Q the quote, \\R0 to \\R2 the pilot's rank and the next
@@ -159,6 +160,7 @@ void LayoutTextPages(
 // Lays out the text (HTXT node) of the project file p_name on pages, in colors that draw 0
 // transparent and everything else in color 1.
 // FUNCTION: MW2SHELL 0x1002e1b1
+// FUNCTION: MW2SHELLGBL 0x10008a67
 void LoadTextPages(
 	Collection* p_pages,
 	MechS32 p_left,

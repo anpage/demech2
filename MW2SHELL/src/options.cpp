@@ -44,35 +44,47 @@ struct PewterPlaque0x9c {
 DECOMP_SIZE_ASSERT(PewterPlaque0x9c, 0x9c)
 
 // GLOBAL: MW2SHELL 0x10070d90
+// GLOBAL: MW2SHELLGBL 0x1006d5a8
 LoopingMovie* g_optionsMovie = NULL;
 
 // GLOBAL: MW2SHELL 0x1007116c
 MechChar g_optionsMovieName[0x10] = "amwlogo1";
 
+#ifdef MW2SHELL_SOUND_CONFIG_UNK0X3C
+DECOMP_SIZE_ASSERT(SoundConfig, 0x40)
+#else
 DECOMP_SIZE_ASSERT(SoundConfig, 0x3c)
+#endif
 DECOMP_SIZE_ASSERT(DifficultyConfig, 0x17)
 
 // GLOBAL: MW2SHELL 0x10092c18
+// GLOBAL: MW2SHELLGBL 0x10097810
 AudioSample* g_volumeTestSample;
 // GLOBAL: MW2SHELL 0x10092c30
+// GLOBAL: MW2SHELLGBL 0x10097828
 PaletteColor g_savedPalette[0x100];
 // GLOBAL: MW2SHELL 0x10092f30
+// GLOBAL: MW2SHELLGBL 0x10097b28
 void* g_sliderImages;
 
 // The lines of ShowDialog's message box...
 // GLOBAL: MW2SHELL 0x10092c20
+// GLOBAL: MW2SHELLGBL 0x10097818
 MechChar* g_dialogLines[3];
 
 // ...and the text they point into, which ShowDialog copies without a limit. 0xa40 bytes, in 1.1
 // and in the Matrox edition's shell, each with another global after them (there, g_dialogLines).
 // GLOBAL: MW2SHELL 0x10092f38
+// GLOBAL: MW2SHELLGBL 0x10097b30
 MechChar g_dialogText[0xa40];
 
 // GLOBAL: MW2SHELL 0x10070d98
+// GLOBAL: MW2SHELLGBL 0x1006d5b0
 MechChar* g_skillNames[] = {"~EASY", "~MEDIUM", "~HARD"};
 
 // Lay out a button: its rectangle around a center, and its caption centered in it. Unused.
 // FUNCTION: MW2SHELL 0x10043280
+// FUNCTION: MW2SHELLGBL 0x1002cfb0
 void LayoutButton(
 	PewterPlaque0x9c* p_plaque,
 	MechS32 p_centerX,
@@ -95,12 +107,14 @@ void LayoutButton(
 
 // Whether a point lies in a button. Unused.
 // FUNCTION: MW2SHELL 0x10043333
+// FUNCTION: MW2SHELLGBL 0x1002d063
 MechS32 IsPointInButton(PewterPlaque0x9c* p_plaque, MechS32 p_x, MechS32 p_y)
 {
 	return p_x >= p_plaque->m_left && p_x <= p_plaque->m_right && p_y >= p_plaque->m_top && p_y <= p_plaque->m_bottom;
 }
 
 // FUNCTION: MW2SHELL 0x1004338a
+// FUNCTION: MW2SHELLGBL 0x1002d0ba
 TextGlyph* DrawSkillOption(ScreenField* p_option)
 {
 	MechU8 value = *(MechU8*) p_option->m_data;
@@ -109,6 +123,7 @@ TextGlyph* DrawSkillOption(ScreenField* p_option)
 }
 
 // FUNCTION: MW2SHELL 0x100433dc
+// FUNCTION: MW2SHELLGBL 0x1002d10c
 TextGlyph* DrawIntToggle(ScreenField* p_option)
 {
 	MechS32 value = *(MechS32*) p_option->m_data;
@@ -122,6 +137,7 @@ TextGlyph* DrawIntToggle(ScreenField* p_option)
 }
 
 // FUNCTION: MW2SHELL 0x1004343c
+// FUNCTION: MW2SHELLGBL 0x1002d16c
 TextGlyph* DrawByteToggle(ScreenField* p_option)
 {
 	MechU8 value = *(MechU8*) p_option->m_data;
@@ -135,6 +151,7 @@ TextGlyph* DrawByteToggle(ScreenField* p_option)
 }
 
 // FUNCTION: MW2SHELL 0x1004349f
+// FUNCTION: MW2SHELLGBL 0x1002d1cf
 TextGlyph* DrawDishonorableToggle(ScreenField* p_option)
 {
 	MechU8 value = *(MechU8*) p_option->m_data;
@@ -148,6 +165,7 @@ TextGlyph* DrawDishonorableToggle(ScreenField* p_option)
 }
 
 // FUNCTION: MW2SHELL 0x10043517
+// FUNCTION: MW2SHELLGBL 0x1002d247
 TextGlyph* DrawInvertedDishonorableToggle(ScreenField* p_option)
 {
 	MechU8 value = *(MechU8*) p_option->m_data;
@@ -161,6 +179,7 @@ TextGlyph* DrawInvertedDishonorableToggle(ScreenField* p_option)
 }
 
 // FUNCTION: MW2SHELL 0x10043589
+// FUNCTION: MW2SHELLGBL 0x1002d2b9
 TextGlyph* DrawHighLowToggle(ScreenField* p_option)
 {
 	MechS32 value = *(MechS32*) p_option->m_data;
@@ -174,6 +193,7 @@ TextGlyph* DrawHighLowToggle(ScreenField* p_option)
 }
 
 // FUNCTION: MW2SHELL 0x100435e9
+// FUNCTION: MW2SHELLGBL 0x1002d319
 TextGlyph* DrawResolutionOption(ScreenField* p_option)
 {
 	MechChar* value;
@@ -191,6 +211,7 @@ TextGlyph* DrawResolutionOption(ScreenField* p_option)
 }
 
 // FUNCTION: MW2SHELL 0x10043651
+// FUNCTION: MW2SHELLGBL 0x1002d381
 void CycleByteOption(ScreenField* p_option)
 {
 	MechU8* value;
@@ -203,6 +224,7 @@ void CycleByteOption(ScreenField* p_option)
 }
 
 // FUNCTION: MW2SHELL 0x10043688
+// FUNCTION: MW2SHELLGBL 0x1002d3b8
 void ToggleIntOption(ScreenField* p_toggle)
 {
 	MechS32* value;
@@ -217,6 +239,7 @@ void ToggleIntOption(ScreenField* p_toggle)
 }
 
 // FUNCTION: MW2SHELL 0x100436c7
+// FUNCTION: MW2SHELLGBL 0x1002d3f7
 void ToggleByteOption(ScreenField* p_option)
 {
 	MechU8* value;
@@ -231,6 +254,7 @@ void ToggleByteOption(ScreenField* p_option)
 }
 
 // FUNCTION: MW2SHELL 0x10043703
+// FUNCTION: MW2SHELLGBL 0x1002d433
 void ToggleVesaDriver(ScreenField* p_option)
 {
 	MechChar* value = (MechChar*) p_option->m_data;
@@ -243,6 +267,7 @@ void ToggleVesaDriver(ScreenField* p_option)
 }
 
 // FUNCTION: MW2SHELL 0x10043758
+// FUNCTION: MW2SHELLGBL 0x1002d488
 TextGlyph* RestoreFieldBackground(ScreenField* p_option)
 {
 	g_videoDriver->RestoreBackground(p_option->m_left, p_option->m_top, p_option->m_width, p_option->m_height);
@@ -251,6 +276,7 @@ TextGlyph* RestoreFieldBackground(ScreenField* p_option)
 }
 
 // FUNCTION: MW2SHELL 0x10043790
+// FUNCTION: MW2SHELLGBL 0x1002d4c0
 TextGlyph* DrawVolumeSlider(ScreenField* p_option)
 {
 	MechS32 position;
@@ -267,6 +293,7 @@ TextGlyph* DrawVolumeSlider(ScreenField* p_option)
 // Drags a volume slider while the left button is held: the value follows the mouse, and a
 // change of 0xa00 or more plays the test sample at the new volume.
 // FUNCTION: MW2SHELL 0x1004381b
+// FUNCTION: MW2SHELLGBL 0x1002d54b
 void DragVolumeSlider(ScreenField* p_option)
 {
 	MechS32 previous;
@@ -304,6 +331,7 @@ void DragVolumeSlider(ScreenField* p_option)
 }
 
 // FUNCTION: MW2SHELL 0x10043926
+// FUNCTION: MW2SHELLGBL 0x1002d65a
 void LoadSoundConfig()
 {
 	FILE* file;
@@ -316,6 +344,7 @@ void LoadSoundConfig()
 }
 
 // FUNCTION: MW2SHELL 0x10043979
+// FUNCTION: MW2SHELLGBL 0x1002d6ad
 void LoadDifficultyConfig()
 {
 	FILE* file;
@@ -328,6 +357,7 @@ void LoadDifficultyConfig()
 }
 
 // FUNCTION: MW2SHELL 0x100439cc
+// FUNCTION: MW2SHELLGBL 0x1002d700
 void SaveDifficultyConfig()
 {
 	FILE* file;
@@ -340,6 +370,7 @@ void SaveDifficultyConfig()
 }
 
 // FUNCTION: MW2SHELL 0x10043a1f
+// FUNCTION: MW2SHELLGBL 0x1002d753
 void SaveSoundConfig()
 {
 	FILE* file;
@@ -377,6 +408,7 @@ void DrawOptions()
 // The options screen's per-frame callback: handles clicks on the options, and closes the
 // screen on a right click, a key, or when called with p_active FALSE, saving the settings.
 // FUNCTION: MW2SHELL 0x10043c1f
+// FUNCTION: MW2SHELLGBL 0x1002d953
 void OptionsCallback(MechS32 p_active)
 {
 	ScreenField* option;
@@ -461,6 +493,7 @@ BOOL CALLBACK ShowDialogProc(HWND p_hDlg, UINT p_msg, WPARAM p_wParam, LPARAM);
 // buttons, also separated by '|': two buttons pick the yes/no dialog (0x80), anything else the
 // OK dialog (0x81). A single line goes in the middle. Returns the dialog's result (0 for yes).
 // FUNCTION: MW2SHELL 0x10043e25
+// FUNCTION: MW2SHELLGBL 0x1002db59
 MechS32 ShowDialog(const char* p_text, MechS32)
 {
 	MechS32 count;
@@ -510,6 +543,7 @@ MechS32 ShowDialog(const char* p_text, MechS32)
 }
 
 // FUNCTION: MW2SHELL 0x10043f9a
+// FUNCTION: MW2SHELLGBL 0x1002dcce
 BOOL CALLBACK ShowDialogProc(HWND p_hDlg, UINT p_msg, WPARAM p_wParam, LPARAM)
 {
 	MechS32 id;

@@ -14,9 +14,11 @@
 #include <windows.h>
 
 // GLOBAL: MW2SHELL 0x10090528
+// GLOBAL: MW2SHELLGBL 0x10091c98
 static MechChar g_joystickOemName[0x40];
 
 // GLOBAL: MW2SHELL 0x10090568
+// GLOBAL: MW2SHELLGBL 0x10091cd8
 static MechChar g_joystickRegistryKey[0x100];
 
 // SIZE 0x88
@@ -34,6 +36,7 @@ typedef struct JoystickData {
 DECOMP_SIZE_ASSERT(JoystickData, 0x88)
 
 // FUNCTION: MW2SHELL 0x1003ad20
+// FUNCTION: MW2SHELLGBL 0x10024990
 MechS32 GetJoystickDeviceCount()
 {
 	return joyGetNumDevs();
@@ -258,6 +261,7 @@ MechS32 JoystickOpenDevice(InputDeviceInfo* p_info)
 }
 
 // FUNCTION: MW2SHELL 0x1003b7cf
+// FUNCTION: MW2SHELLGBL 0x100253d5
 MechS32 JoystickCloseDevice(InputDeviceInfo* p_device)
 {
 	if (p_device != NULL) {
@@ -288,6 +292,7 @@ MechS32 JoystickCloseDevice(InputDeviceInfo* p_device)
 }
 
 // FUNCTION: MW2SHELL 0x1003b8b7
+// FUNCTION: MW2SHELLGBL 0x100254bd
 MechS32 JoystickCenterAxis()
 {
 	return 0;
@@ -366,12 +371,14 @@ MechS32 JoystickPoll(JoystickData* p_data, MechS32* p_axes, MechU32* p_buttons)
 }
 
 // FUNCTION: MW2SHELL 0x1003bba0
+// FUNCTION: MW2SHELLGBL 0x10025793
 MechS32 JoystickReadKeyCode()
 {
 	return 2;
 }
 
 // FUNCTION: MW2SHELL 0x1003bbb5
+// FUNCTION: MW2SHELLGBL 0x100257a8
 MechS32 JoystickFlushKeyCodes()
 {
 	return 2;
@@ -379,6 +386,7 @@ MechS32 JoystickFlushKeyCodes()
 
 // Maps an axis reading to -0x10000..0x10000 around p_center, with a dead zone of p_deadZone.
 // FUNCTION: MW2SHELL 0x1003bbca
+// FUNCTION: MW2SHELLGBL 0x100257bd
 MechS32 JoystickScaleAxis(MechS32 p_value, MechS32 p_deadZone, MechS32 p_center, MechDouble p_scale)
 {
 	if ((p_value -= p_center) < 0) {
@@ -409,6 +417,7 @@ MechS32 JoystickScaleAxis(MechS32 p_value, MechS32 p_deadZone, MechS32 p_center,
 
 // Looks up the OEM name of joystick p_index (0-based) of the driver p_driver in the registry.
 // FUNCTION: MW2SHELL 0x1003bc87
+// FUNCTION: MW2SHELLGBL 0x1002587a
 BOOL GetJoystickRegistryName(MechS32 p_index, const MechChar* p_driver, MechChar* p_name, size_t p_size)
 {
 	LONG result;
