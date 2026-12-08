@@ -205,8 +205,16 @@ int CompareObjectives(const void* p_a, const void* p_b)
 	return 0;
 }
 
+// A debriefing text: 31st Century Combat's or Ghost Bear's Legacy's.
+#ifdef MW2SHELL_DEBRIEF_COLUMNS
+#define DEBRIEF_TEXT(p_31cc, p_gbl) p_gbl
+#else
+#define DEBRIEF_TEXT(p_31cc, p_gbl) p_31cc
+#endif
+
 // Appends the honor breakdown of the mission to p_text and returns the honor it earns.
 // FUNCTION: MW2SHELL 0x100010ed
+// FUNCTION: MW2SHELLGBL 0x100310dd
 MechS32 AppendHonorBreakdown(
 	DifficultyConfig* p_difficulty,
 	CareerRecord* p_career,
@@ -237,7 +245,13 @@ MechS32 AppendHonorBreakdown(
 
 	sprintf(g_honorPoints, "%d", points);
 	width = g_bodyFont->GetTextWidth(g_honorPoints);
-	sprintf(g_honorLine, "\\nMission Completion:\\g%03d\\b%03d%s\\n", 350, width, g_honorPoints);
+	sprintf(
+		g_honorLine,
+		DEBRIEF_TEXT("\\nMission Completion:\\g%03d\\b%03d%s\\n", "Mission Completion:\\g%03d\\b%03d%s\\n"),
+		350,
+		width,
+		g_honorPoints
+	);
 	strcat(p_text, g_honorLine);
 	honor += points;
 
@@ -302,7 +316,10 @@ MechS32 AppendHonorBreakdown(
 		width = g_bodyFont->GetTextWidth(g_honorPoints);
 		sprintf(
 			g_honorLine,
-			"Wingman Deaths:\\t\\t\\t\\t%d\\t(x%d)\\g%03d\\b%03d%s\\n",
+			DEBRIEF_TEXT(
+				"Wingman Deaths:\\t\\t\\t\\t%d\\t(x%d)\\g%03d\\b%03d%s\\n",
+				"Friendly Unit Deaths:\\t\\t\\t\\t%d\\t(x%d)\\g%03d\\b%03d%s\\n"
+			),
 			-4000,
 			p_career->m_wingmenLost,
 			350,
@@ -338,7 +355,10 @@ MechS32 AppendHonorBreakdown(
 	honor += points;
 	sprintf(
 		g_honorLine,
-		"Enemy Vehicles Destoyed:\\t\\t\\t%d\\t%d\\g%03d\\b%03d%s\\n",
+		DEBRIEF_TEXT(
+			"Enemy Vehicles Destoyed:\\t\\t\\t%d\\t%d\\g%03d\\b%03d%s\\n",
+			"Enemy Vehicles Destroyed:\\t\\t\\t%d\\t%d\\g%03d\\b%03d%s\\n"
+		),
 		p_career->m_directVehicleKills,
 		p_career->m_vehicleKills,
 		350,
@@ -418,14 +438,26 @@ MechS32 AppendHonorBreakdown(
 	}
 
 	if (!p_difficulty->m_heatTracking) {
-		strcpy(g_honorLine, "\\n\\cThe Keshik deems it Dishonorable to Alter Heat Tracking\\n");
+		strcpy(
+			g_honorLine,
+			DEBRIEF_TEXT(
+				"\\n\\cThe Keshik deems it Dishonorable to Alter Heat Tracking\\n",
+				"\\cThe Keshik deems it Dishonorable to Alter Heat Tracking\\n"
+			)
+		);
 		strcat(p_text, g_honorLine);
 		honor = 0;
 	}
 	else if (p_results->m_outcome == 2) {
 		sprintf(g_honorPoints, "%d", honor);
 		width = g_bodyFont->GetTextWidth(g_honorPoints);
-		sprintf(g_honorLine, "\\nMission Honor:\\g%03d\\b%03d%s\\n", 350, width, g_honorPoints);
+		sprintf(
+			g_honorLine,
+			DEBRIEF_TEXT("\\nMission Honor:\\g%03d\\b%03d%s\\n", "Mission Honor:\\g%03d\\b%03d%s\\n"),
+			350,
+			width,
+			g_honorPoints
+		);
 		strcat(p_text, g_honorLine);
 
 		bonus = (MechS32) (honor * multiplier) - honor;
@@ -445,7 +477,13 @@ MechS32 AppendHonorBreakdown(
 	}
 
 	if (HasEasyOptions() == 1) {
-		strcpy(g_honorLine, "\\n\\cNo Career Advancement with Altered Reality Enabled\\n");
+		strcpy(
+			g_honorLine,
+			DEBRIEF_TEXT(
+				"\\n\\cNo Career Advancement with Altered Reality Enabled\\n",
+				"\\cNo Career Advancement with Altered Reality Enabled\\n"
+			)
+		);
 		strcat(p_text, g_honorLine);
 		honor = 0;
 	}
@@ -485,6 +523,7 @@ void CollapseWhitespace(MechChar* p_dst, MechChar* p_src)
 // Builds the debriefing's text in p_text: the objectives, sorted by time, and the honor
 // breakdown, whose honor a completed mission adds to the pilot's.
 // FUNCTION: MW2SHELL 0x10001ca0
+// FUNCTION: MW2SHELLGBL 0x10031a27
 void BuildDebriefText(
 	CareerRecord* p_career,
 	MissionResults* p_results,
@@ -511,23 +550,26 @@ void BuildDebriefText(
 	}
 	qsort(g_sortedObjectives, p_results->m_objectiveCount, sizeof(MissionObjective*), CompareObjectives);
 
-	strcat(p_text, "Time\\g050Type\\g170Objective\\g370Status\\n\\n");
+	strcat(
+		p_text,
+		DEBRIEF_TEXT("Time\\g050Type\\g170Objective\\g370Status\\n\\n", "Time\\g040Type\\g110Objective\\g400Status\\n")
+	);
 	for (i = 0; i < p_results->m_objectiveCount; i++) {
 		switch (g_sortedObjectives[i]->m_type) {
 		case 0:
-			strcpy(g_objectiveType, "Default Objective");
+			strcpy(g_objectiveType, DEBRIEF_TEXT("Default Objective", "Default"));
 			break;
 		case 1:
-			strcpy(g_objectiveType, "Primary Objective");
+			strcpy(g_objectiveType, DEBRIEF_TEXT("Primary Objective", "Primary"));
 			break;
 		case 2:
-			strcpy(g_objectiveType, "Secondary Objective");
+			strcpy(g_objectiveType, DEBRIEF_TEXT("Secondary Objective", "Secondary"));
 			break;
 		case 4:
-			strcpy(g_objectiveType, "Tertiary Objective");
+			strcpy(g_objectiveType, DEBRIEF_TEXT("Tertiary Objective", "Tertiary"));
 			break;
 		case 8:
-			strcpy(g_objectiveType, "Return Objective");
+			strcpy(g_objectiveType, DEBRIEF_TEXT("Return Objective", "Return"));
 			break;
 		default:
 			strcpy(g_objectiveType, "Unknown");
@@ -563,7 +605,7 @@ void BuildDebriefText(
 
 		sprintf(
 			g_objectiveLine,
-			"%s\\g050%s\\g170%s\\g370%s\\n",
+			DEBRIEF_TEXT("%s\\g050%s\\g170%s\\g370%s\\n", "%s\\g040%s\\g110%s\\g400%s\\n"),
 			g_objectiveTime,
 			g_objectiveType,
 			g_objectiveDescription,
@@ -579,7 +621,13 @@ void BuildDebriefText(
 
 	sprintf(g_careerHonor, "%d", g_currentPilot->m_honor);
 	width = g_bodyFont->GetTextWidth(g_careerHonor);
-	sprintf(g_careerHonorLine, "\\nCareer Honor:\\g%03d\\b%03d%s\\n", 350, width, g_careerHonor);
+	sprintf(
+		g_careerHonorLine,
+		DEBRIEF_TEXT("\\nCareer Honor:\\g%03d\\b%03d%s\\n", "Career Honor:\\g%03d\\b%03d%s\\n"),
+		350,
+		width,
+		g_careerHonor
+	);
 	strcat(p_text, g_careerHonorLine);
 }
 

@@ -184,6 +184,61 @@ void LoadStar(MechS32 p_star, BwdStar* p_data)
 
 // Reads the mission's BWD file (the scenario's first four letters + "brf2"): its briefing
 // name, optionally its two stars (p_stars) and its briefing video and text (p_video).
+#ifdef MW2SHELL_BRIEFING_VIDEO_ONLY
+// FUNCTION: MW2SHELLGBL 0x10021a39
+void ShellApplyMissionUiInfo(MechChar* p_scenario, MechS32 p_stars, MechS32 p_video)
+{
+	MechS32* briefing;
+	MechChar name[16];
+	MechS32* star;
+	MechS32* file;
+	MechS32* title;
+
+	strcpy(name, p_scenario);
+	name[4] = '\0';
+	strcat(name, "brf2");
+
+	file = (MechS32*) g_projectArchive->GetResourceByName(name, 0xe, "BWD");
+	if (!file) {
+		return;
+	}
+
+	title = g_projectArchive->FindNextBwdNode(file, 0x47, NULL);
+	if (title) {
+		strcpy(g_missionName, (MechChar*) (title + 2));
+	}
+
+	if (p_stars) {
+		star = g_projectArchive->FindNextBwdNode(file, 0x46, NULL);
+		if (star) {
+			LoadStar(0, (BwdStar*) (star + 2));
+		}
+
+		star = g_projectArchive->FindNextBwdNode(file, 0x46, star);
+		if (star) {
+			LoadStar(1, (BwdStar*) (star + 2));
+			g_enemyStarDifficulty = star[2];
+		}
+	}
+
+	SelectStar(0, -1, -1, -1, -1);
+	SetStarMech(0, NULL, NULL);
+
+	if (p_video) {
+		briefing = g_projectArchive->FindNextBwdNode(file, 0x45, NULL);
+		if (briefing) {
+			g_briefingVideo = briefing[2] - 1;
+			if (g_briefingVideo < 0 || g_briefingVideo >= 12) {
+				g_briefingVideo = 0;
+			}
+
+			PlayVideo(0, g_briefingVideos[g_briefingVideo][0], 0x9c, 0x34, 0x42, 0);
+		}
+	}
+
+	g_projectArchive->ReleaseResourceByName(name, 0xe, "BWD");
+}
+#else
 // FUNCTION: MW2SHELL 0x10037cf7
 void ShellApplyMissionUiInfo(MechChar* p_scenario, MechS32 p_stars, MechS32 p_video)
 {
@@ -253,8 +308,33 @@ void ShellApplyMissionUiInfo(MechChar* p_scenario, MechS32 p_stars, MechS32 p_vi
 
 	g_projectArchive->ReleaseResourceByName(name, 0xe, "BWD");
 }
+#endif
+
+// The colours the mission screens' mech name tags are drawn in.
+#ifdef MW2SHELL_MECH_NAME_COLORS
+#define MECH_NAME_COLORS , (undefined*) g_briefingTextColors
+#else
+#define MECH_NAME_COLORS
+#endif
 
 // Shows the name of mech type p_type at (p_left, p_top), replacing the tag's previous glyph.
+#ifdef MW2SHELL_MECH_NAME_COLORS
+// FUNCTION: MW2SHELLGBL 0x10021bfa
+void ShowMechName(MechNameTag* p_tag, MechS32 p_type, MechS32 p_left, MechS32 p_top, undefined* p_colors)
+{
+	p_tag->m_type = p_type;
+	if (p_tag->m_glyph) {
+		delete p_tag->m_glyph;
+	}
+
+	p_tag->m_glyph = g_textFont->AddText(
+		p_left,
+		p_top,
+		p_type >= 0 ? g_mechChassis[p_tag->m_type].m_name : (MechChar*) " MECH LAB      ",
+		p_colors
+	);
+}
+#else
 // FUNCTION: MW2SHELL 0x10037feb
 void ShowMechName(MechNameTag* p_tag, MechS32 p_type, MechS32 p_left, MechS32 p_top)
 {
@@ -270,6 +350,7 @@ void ShowMechName(MechNameTag* p_tag, MechS32 p_type, MechS32 p_left, MechS32 p_
 		g_briefingTextColors
 	);
 }
+#endif
 
 // Shows the formation names of both stars.
 // FUNCTION: MW2SHELL 0x10038093
@@ -364,12 +445,12 @@ void DrawMissionBriefing(TMPackDataBase* p_database, MechChar** p_scenario, WPAR
 		g_playerMechTags[i].m_glyph = NULL;
 		pos = &g_missionBriefingButtons[i + 3].m_textPos;
 		SelectStar(0, -1, -1, -1, -1);
-		ShowMechName(&g_playerMechTags[i], GetStarMechChassis(i), pos->x, pos->y);
+		ShowMechName(&g_playerMechTags[i], GetStarMechChassis(i), pos->x, pos->y MECH_NAME_COLORS);
 
 		g_enemyMechTags[i].m_glyph = NULL;
 		pos = &g_missionBriefingButtons[i + 0xe].m_textPos;
 		SelectStar(1, -1, -1, -1, -1);
-		ShowMechName(&g_enemyMechTags[i], GetStarMechChassis(i), pos->x, pos->y);
+		ShowMechName(&g_enemyMechTags[i], GetStarMechChassis(i), pos->x, pos->y MECH_NAME_COLORS);
 	}
 	SelectStar(0, -1, -1, -1, -1);
 
@@ -440,11 +521,11 @@ void MissionBriefingCallback(TMPackDataBase*, MechS32*, MechU8*, MechChar** p_sc
 		for (i = 0; i < 3; i++) {
 			pos = &g_missionBriefingButtons[i + 3].m_textPos;
 			SelectStar(0, -1, -1, -1, -1);
-			ShowMechName(&g_playerMechTags[i], GetStarMechChassis(i), pos->x, pos->y);
+			ShowMechName(&g_playerMechTags[i], GetStarMechChassis(i), pos->x, pos->y MECH_NAME_COLORS);
 
 			pos = &g_missionBriefingButtons[i + 0xe].m_textPos;
 			SelectStar(1, -1, -1, -1, -1);
-			ShowMechName(&g_enemyMechTags[i], GetStarMechChassis(i), pos->x, pos->y);
+			ShowMechName(&g_enemyMechTags[i], GetStarMechChassis(i), pos->x, pos->y MECH_NAME_COLORS);
 		}
 		SelectStar(0, -1, -1, -1, -1);
 		ShowFormationNames();
@@ -500,7 +581,7 @@ void MissionBriefingCallback(TMPackDataBase*, MechS32*, MechU8*, MechChar** p_sc
 			}
 			SelectStar(0, -1, -1, -1, -1);
 		} while (!SetStarMech(i, variant, NULL));
-		ShowMechName(&g_playerMechTags[i], GetStarMechChassis(i), pos->x, pos->y);
+		ShowMechName(&g_playerMechTags[i], GetStarMechChassis(i), pos->x, pos->y MECH_NAME_COLORS);
 		break;
 	case 7:
 	case 8:
@@ -523,7 +604,7 @@ void MissionBriefingCallback(TMPackDataBase*, MechS32*, MechU8*, MechChar** p_sc
 			}
 			SelectStar(0, -1, -1, -1, -1);
 		} while (!SetStarMech(i, variant, NULL));
-		ShowMechName(&g_playerMechTags[i], GetStarMechChassis(i), pos->x, pos->y);
+		ShowMechName(&g_playerMechTags[i], GetStarMechChassis(i), pos->x, pos->y MECH_NAME_COLORS);
 		break;
 	case 14:
 	case 15:
@@ -544,7 +625,7 @@ void MissionBriefingCallback(TMPackDataBase*, MechS32*, MechU8*, MechChar** p_sc
 			}
 			SelectStar(1, -1, -1, -1, -1);
 		} while (!SetStarMech(i, variant, NULL));
-		ShowMechName(&g_enemyMechTags[i], GetStarMechChassis(i), pos->x, pos->y);
+		ShowMechName(&g_enemyMechTags[i], GetStarMechChassis(i), pos->x, pos->y MECH_NAME_COLORS);
 		break;
 	case 18:
 	case 19:
@@ -567,7 +648,7 @@ void MissionBriefingCallback(TMPackDataBase*, MechS32*, MechU8*, MechChar** p_sc
 			}
 			SelectStar(1, -1, -1, -1, -1);
 		} while (!SetStarMech(i, variant, NULL));
-		ShowMechName(&g_enemyMechTags[i], GetStarMechChassis(i), pos->x, pos->y);
+		ShowMechName(&g_enemyMechTags[i], GetStarMechChassis(i), pos->x, pos->y MECH_NAME_COLORS);
 		break;
 	case 6:
 		if (g_mouseState->GetLeftPressed() != 1) {

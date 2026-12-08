@@ -124,6 +124,7 @@ MechChar* ExpandTextEscapes(MechChar* p_text, MechChar* p_quote)
 // Lays out p_text (p_size bytes, the last of which becomes its terminator) on as many pages as
 // it takes, adding them to p_pages. With p_quote, the text's escapes are expanded first.
 // FUNCTION: MW2SHELL 0x1002e09b
+// FUNCTION: MW2SHELLGBL 0x10008959
 void LayoutTextPages(
 	MechChar* p_text,
 	MechS32 p_size,
@@ -150,11 +151,19 @@ void LayoutTextPages(
 
 	do {
 		page = new Page(p_font, g_videoDriver, p_colors, p_left, p_top, p_width, p_height);
+#ifdef MW2SHELL_GBL
+		if (text) {
+			text = page->Layout(text);
+			ExpandCollection(p_pages, page);
+		}
+	} while (text);
+#else
 		text = page->Layout(text);
 		ExpandCollection(p_pages, page);
 	} while (text);
 
 	HeapFree(g_primaryHeap, HEAP_NO_SERIALIZE, text);
+#endif
 }
 
 // Lays out the text (HTXT node) of the project file p_name on pages, in colors that draw 0

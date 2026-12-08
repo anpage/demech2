@@ -265,6 +265,44 @@ void ArchiveReader::NextPage()
 }
 
 // Follows a topic link: opens its entry in a child reader.
+#ifdef MW2SHELL_ARCHIVE_TOPIC_RUN
+MechS32 ArchiveReader::OpenTopic(MechS32 p_id)
+{
+	Page* page = NULL;
+	Topic* topic = NULL;
+	MechS32 i;
+	ArchiveReader* child = NULL;
+	MechS32 result;
+
+	page = (Page*) CollectionGet(m_pages, m_page);
+	page->Hide();
+
+	for (i = 0; i < m_topics->m_count; i++) {
+		topic = (Topic*) CollectionGet(m_topics, i);
+		if (topic->m_id == p_id) {
+			if (m_titleGlyph) {
+				delete m_titleGlyph;
+				m_titleGlyph = NULL;
+			}
+
+			child =
+				new ArchiveReader(m_title, g_archiveFont, topic->m_entry, FALSE, m_database, NULL, m_buttons, m_count);
+			do {
+				result = child->Run();
+				if (result == c_msgReaderBack) {
+					delete child;
+					return c_msgArchive;
+				}
+			} while (result == c_msgArchive);
+
+			delete child;
+			return result;
+		}
+	}
+
+	return c_msgReaderBack;
+}
+#else
 // FUNCTION: MW2SHELL 0x1002991e
 void ArchiveReader::OpenTopic(MechS32 p_id)
 {
@@ -294,6 +332,7 @@ void ArchiveReader::OpenTopic(MechS32 p_id)
 		m_child = NULL;
 	}
 }
+#endif
 
 // Returns c_msgArchive while the reader stays open.
 // FUNCTION: MW2SHELL 0x10029ade
@@ -384,6 +423,20 @@ MechS32 ArchiveReader::Run()
 	return c_msgArchive;
 }
 
+// Moves an entry's offset past a string and its terminator.
+#ifdef MW2SHELL_GBL
+#define SKIP_STRING(p_offset, p_text) p_offset = p_offset + 1 + strlen(p_text)
+#else
+#define SKIP_STRING(p_offset, p_text) p_offset += (MechS32) strlen(p_text) + 1
+#endif
+
+// The 1.1 shell's reader polls the mouse while it loads an entry.
+#ifdef MW2SHELL_ARCHIVE_TOPIC_RUN
+#define LOAD_POLL_MOUSE()
+#else
+#define LOAD_POLL_MOUSE() g_mouseState->ReadMouseState()
+#endif
+
 // Reads an archive entry: a title command, then text, picture and topic commands up to the end
 // command. The text is laid out into as many pages as it needs.
 // FUNCTION: MW2SHELL 0x10029db5
@@ -434,13 +487,13 @@ void ArchiveReader::Load(MechS32 p_entry)
 	}
 
 	result = m_database->ReadDBItemString(p_entry, offset, g_archiveTitle);
-	offset += (MechS32) strlen(g_archiveTitle) + 1;
+	SKIP_STRING(offset, g_archiveTitle);
 	strcpy(m_title, "~");
 	strcat(m_title, g_archiveTitle);
 
 	command = -1;
 	while (command != -0x100) {
-		g_mouseState->ReadMouseState();
+		LOAD_POLL_MOUSE();
 		result = m_database->ReadDBItemData(p_entry, offset, &command, 2);
 		offset += 2;
 
@@ -450,7 +503,7 @@ void ArchiveReader::Load(MechS32 p_entry)
 			text = g_archiveText;
 			do {
 				result = m_database->ReadDBItemLine(p_entry, offset, g_archiveLine);
-				g_mouseState->ReadMouseState();
+				LOAD_POLL_MOUSE();
 				if (result != 2) {
 					wordLength = strlen(g_archiveLine);
 					length += wordLength;
@@ -480,7 +533,7 @@ void ArchiveReader::Load(MechS32 p_entry)
 					ExpandCollection(m_pages, page);
 				}
 
-				g_mouseState->ReadMouseState();
+				LOAD_POLL_MOUSE();
 				if (rest != NULL) {
 					rest = page->Layout(rest);
 				}
@@ -494,7 +547,7 @@ void ArchiveReader::Load(MechS32 p_entry)
 			result = m_database->ReadDBItemData(p_entry, offset, &topicEntry, 2);
 			offset += 2;
 			result = m_database->ReadDBItemString(p_entry, offset, g_archiveTopicName);
-			offset += (MechS32) strlen(g_archiveTopicName) + 1;
+			SKIP_STRING(offset, g_archiveTopicName);
 			AddTopic(topicEntry, topics++);
 			break;
 		case 0x300:
@@ -522,6 +575,7 @@ void ArchiveReader::Load(MechS32 p_entry)
 }
 
 // FUNCTION: MW2SHELL 0x1002a490
+// FUNCTION: MW2SHELLGBL 0x10007447
 ArchiveReader::ArchiveReader(
 	MechChar* p_name,
 	Font* p_font,
@@ -545,7 +599,9 @@ ArchiveReader::ArchiveReader(
 	strcpy(m_title, p_name);
 	m_buttons = p_buttons;
 	m_count = p_count;
+#ifndef MW2SHELL_ARCHIVE_TOPIC_RUN
 	m_child = NULL;
+#endif
 	CreateCollection(&m_pages, 10, NULL, 4, NULL);
 	CreateCollection(&m_topics, 3, NULL, 4, NULL);
 	ClearGlyphs();
@@ -580,14 +636,17 @@ ArchiveReader::ArchiveReader(
 }
 
 // FUNCTION: MW2SHELL 0x1002a7b0
+// FUNCTION: MW2SHELLGBL 0x10007747
 ArchiveReader::~ArchiveReader()
 {
 	MechS32 i;
 	Page* page;
 
+#ifndef MW2SHELL_ARCHIVE_TOPIC_RUN
 	if (m_child) {
 		delete m_child;
 	}
+#endif
 
 	for (i = 0; i < m_pages->m_count; i++) {
 		page = (Page*) CollectionGet(m_pages, i);

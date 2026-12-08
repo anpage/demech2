@@ -1307,8 +1307,16 @@ TextGlyph* CpcDrawDeviceName(ScreenField* p_tab)
 	return g_textFont->AddText(p_tab->m_left, p_tab->m_top, name, p_tab->m_colors);
 }
 
+// Where a device name too wide for its column is cut for the "...".
+#ifdef MW2SHELL_GBL
+#define ELLIPSIS_AT(p_name) ((p_name) + (strlen(p_name) - 4))
+#else
+#define ELLIPSIS_AT(p_name) ((p_name) + strlen(p_name) - 4)
+#endif
+
 // An input device of the bindings screen, its name shortened to fit.
 // FUNCTION: MW2SHELL 0x1004067c
+// FUNCTION: MW2SHELLGBL 0x100281ee
 TextGlyph* CpcDrawBindingDevice(ScreenField* p_tab)
 {
 	InputDevice* device;
@@ -1336,7 +1344,7 @@ TextGlyph* CpcDrawBindingDevice(ScreenField* p_tab)
 	}
 
 	while (g_textFont->GetTextWidth(device->m_info.m_displayName) > 175) {
-		strcpy(device->m_info.m_displayName + strlen(device->m_info.m_displayName) - 4, "...");
+		strcpy(ELLIPSIS_AT(device->m_info.m_displayName), "...");
 	}
 
 	return g_textFont->AddText(p_tab->m_left, p_tab->m_top, device->m_info.m_displayName, colors);
@@ -1344,6 +1352,7 @@ TextGlyph* CpcDrawBindingDevice(ScreenField* p_tab)
 
 // An input device of the devices screen: highlighted when active, disabled while four are.
 // FUNCTION: MW2SHELL 0x1004079f
+// FUNCTION: MW2SHELLGBL 0x100282f9
 TextGlyph* CpcDrawDeviceEntry(ScreenField* p_tab)
 {
 	InputDevice* device;
@@ -1371,7 +1380,7 @@ TextGlyph* CpcDrawDeviceEntry(ScreenField* p_tab)
 	}
 
 	while (g_textFont->GetTextWidth(device->m_info.m_displayName) > 175) {
-		strcpy(device->m_info.m_displayName + strlen(device->m_info.m_displayName) - 4, "...");
+		strcpy(ELLIPSIS_AT(device->m_info.m_displayName), "...");
 	}
 
 	return g_textFont->AddText(p_tab->m_left, p_tab->m_top, device->m_info.m_displayName, colors);

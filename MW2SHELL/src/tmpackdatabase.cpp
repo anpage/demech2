@@ -2,6 +2,10 @@
 
 #include "windowstate.h"
 
+#ifdef MW2SHELL_DATABASE_ON_DATA_DRIVE
+#include "shellglobals.h"
+#endif
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -43,6 +47,7 @@ void TMPackDataBase::DumpEntries()
 }
 
 // FUNCTION: MW2SHELL 0x10047c6c
+// FUNCTION: MW2SHELLGBL 0x1002ec2c
 TMPackDataBase::TMPackDataBase(char* p_name)
 {
 	MechS32 result;
@@ -53,13 +58,28 @@ TMPackDataBase::TMPackDataBase(char* p_name)
 	size_t count;
 	MechS32 i;
 	undefined4 offset;
+#ifdef MW2SHELL_DATABASE_ON_DATA_DRIVE
+	MechChar path[0x20];
+#endif
 
 	strcpy(m_name, p_name);
 	m_file = fopen(m_name, "rb");
 	if (m_file == NULL) {
+#ifdef MW2SHELL_DATABASE_ON_DATA_DRIVE
+		if (g_dataDrivePath[0]) {
+			sprintf(path, "%ssmk\\%s", g_dataDrivePath, p_name);
+		}
+		m_file = fopen(path, "rb");
+		if (m_file == NULL) {
+			fprintf(stderr, "Could not open mpack DB: %s\n", m_name);
+			fflush(stderr);
+			exit(1);
+		}
+#else
 		fprintf(stderr, "Could not open mpack DB: %s\n", m_name);
 		fflush(stderr);
 		exit(1);
+#endif
 	}
 
 	setvbuf(m_file, NULL, _IOFBF, 0x4000);

@@ -49,6 +49,7 @@ MechS32 JoystickCloseDevice(InputDeviceInfo* p_device);
 // Fills in joystick p_index: its names, its axes (a tracker's third axis is its head roll) and
 // its buttons and POV hat. Returns 0, or 1 on failure.
 // FUNCTION: MW2SHELL 0x1003ad36
+// FUNCTION: MW2SHELLGBL 0x100249a6
 MechS32 FillJoystickDeviceInfo(MechS32 p_index, InputDeviceInfo* p_info)
 {
 	JOYCAPS caps;
@@ -93,7 +94,11 @@ MechS32 FillJoystickDeviceInfo(MechS32 p_index, InputDeviceInfo* p_info)
 	axisShortNames[1] = "Left/Right";
 	count = 2;
 	if (caps.wCaps & JOYCAPS_HASZ) {
+#ifdef MW2SHELL_JOYSTICK_NAME_STRINGS
+		if (!strcmp(p_info->m_matchName, "tracker")) {
+#else
 		if (!memcmp(p_info->m_matchName, "tracker", 8)) {
+#endif
 			axisNames[count] = "Left/Right Head Roll";
 			axisShortNames[count] = "HeadRoll";
 			count++;
@@ -159,16 +164,25 @@ MechS32 FillJoystickDeviceInfo(MechS32 p_index, InputDeviceInfo* p_info)
 // scales, and the button words and bits of the POV hat's four directions. Returns 0, or 1
 // when the joystick is missing or unplugged.
 // FUNCTION: MW2SHELL 0x1003b246
+// FUNCTION: MW2SHELLGBL 0x10024eba
 MechS32 JoystickOpenDevice(InputDeviceInfo* p_info)
 {
 	JOYINFOEX infoEx;
 	JOYCAPS caps;
 	MechDouble range;
+#ifndef MW2_JOYSTICK_OPEN_POSEX
 	JOYINFO info;
+#endif
 	MechS32 button;
 	JoystickData* data;
 
 	data = (JoystickData*) p_info->m_driverData;
+#ifdef MW2_JOYSTICK_OPEN_POSEX
+	if (!data || joyGetDevCaps(data->m_id, &caps, sizeof(caps)) ||
+		joyGetPosEx(data->m_id, &infoEx) == JOYERR_UNPLUGGED) {
+		return 1;
+	}
+#else
 	if (!data) {
 		return 1;
 	}
@@ -189,6 +203,7 @@ MechS32 JoystickOpenDevice(InputDeviceInfo* p_info)
 			return 1;
 		}
 	}
+#endif
 
 	data->m_flags = JOY_RETURNX | JOY_RETURNY | JOY_RETURNBUTTONS | JOY_RETURNCENTERED;
 	data->m_center[0] = caps.wXmin + (MechS32) ((range = caps.wXmax - caps.wXmin + 1) / 2.0);
@@ -303,13 +318,16 @@ MechS32 JoystickScaleAxis(MechS32 p_value, MechS32 p_deadZone, MechS32 p_center,
 // Polls a joystick: its six axes into p_axes (y and x first, then the ones it has) and its
 // buttons, with the POV hat's directions mapped to buttons, into p_buttons.
 // FUNCTION: MW2SHELL 0x1003b8c9
+// FUNCTION: MW2SHELLGBL 0x100254cf
 MechS32 JoystickPoll(JoystickData* p_data, MechS32* p_axes, MechU32* p_buttons)
 {
 	JOYINFOEX info;
 	MechS32 i;
 
+#ifndef MW2_JOYSTICK_OPEN_POSEX
 	memset(&info, 0, sizeof(info));
 	info.dwSize = sizeof(info);
+#endif
 
 	if (!p_buttons || !p_axes) {
 		return 1;
@@ -461,38 +479,45 @@ BOOL GetJoystickRegistryName(MechS32 p_index, const MechChar* p_driver, MechChar
 	return result == ERROR_SUCCESS ? TRUE : FALSE;
 }
 
+#ifdef MW2SHELL_JOYSTICK_NAME_STRINGS
+#define COPY_MATCH_NAME(p_dest, p_name) strcpy(p_dest, p_name)
+#else
+#define COPY_MATCH_NAME(p_dest, p_name) memcpy(p_dest, p_name, sizeof(p_name))
+#endif
+
 // Picks the name INPUT.MAP matches the joystick by, from its OEM name or failing that from
 // its capabilities.
 // FUNCTION: MW2SHELL 0x1003bdea
+// FUNCTION: MW2SHELLGBL 0x100259dd
 void JoystickSetMatchName(InputDeviceInfo* p_info, JOYCAPS* p_caps)
 {
 	MechU16 caps;
 
 	caps = p_caps->wCaps;
 	if (strstr(p_info->m_displayName, "Tracker")) {
-		memcpy(p_info->m_matchName, "tracker", sizeof("tracker"));
+		COPY_MATCH_NAME(p_info->m_matchName, "tracker");
 	}
 	else if (
 		strstr(p_info->m_displayName, "SideWinder") ||
 		((caps & JOYCAPS_HASZ) && (caps & JOYCAPS_HASR) && (caps & JOYCAPS_HASPOV) && (caps & JOYCAPS_POV4DIR) &&
 		 p_caps->wNumButtons == 8)
 	) {
-		memcpy(p_info->m_matchName, "sidewind", sizeof("sidewind"));
+		COPY_MATCH_NAME(p_info->m_matchName, "sidewind");
 	}
 	else if (
 		strstr(p_info->m_displayName, "Flightstick Pro") ||
 		((caps & JOYCAPS_HASZ) && (caps & JOYCAPS_HASPOV) && (caps & JOYCAPS_POV4DIR) && p_caps->wNumButtons == 4)
 	) {
-		memcpy(p_info->m_matchName, "fltstick", sizeof("fltstick"));
+		COPY_MATCH_NAME(p_info->m_matchName, "fltstick");
 	}
 	else if (
 		strstr(p_info->m_displayName, "Thrustmaster") ||
 		((caps & JOYCAPS_HASR) && (caps & JOYCAPS_HASPOV) && (caps & JOYCAPS_POV4DIR) && p_caps->wNumButtons == 4)
 	) {
-		memcpy(p_info->m_matchName, "tmaster", sizeof("tmaster"));
+		COPY_MATCH_NAME(p_info->m_matchName, "tmaster");
 	}
 	else {
-		memcpy(p_info->m_matchName, "joystick", sizeof("joystick"));
+		COPY_MATCH_NAME(p_info->m_matchName, "joystick");
 	}
 }
 

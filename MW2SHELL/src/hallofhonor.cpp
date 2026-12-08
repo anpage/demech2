@@ -65,6 +65,7 @@ MechChar g_hallOfHonorText[0x20];
 
 // Draw the eight highest-ranking active pilots from both clan rosters.
 // FUNCTION: MW2SHELL 0x1003e3c9
+// FUNCTION: MW2SHELLGBL 0x100470f9
 void DrawHallOfHonor()
 {
 	PilotRecord* pilots[20];
@@ -84,7 +85,9 @@ void DrawHallOfHonor()
 
 	top = 0x96;
 	g_videoDriver->DrawString(0, top, g_buttonFont->m_dataCopy, "Pilot", NULL);
+#ifndef MW2SHELL_HALL_NO_CLAN
 	g_videoDriver->DrawString(0x7d, top, g_buttonFont->m_dataCopy, "Clan", NULL);
+#endif
 	g_videoDriver->DrawString(200, top, g_buttonFont->m_dataCopy, "Rank", NULL);
 	g_videoDriver->DrawString(0x145, top, g_buttonFont->m_dataCopy, "Honor", NULL);
 	g_videoDriver->DrawString(400, top, g_buttonFont->m_dataCopy, "Kills", NULL);
@@ -98,7 +101,9 @@ void DrawHallOfHonor()
 		}
 
 		g_videoDriver->DrawString(0, top, g_defaultFont->m_dataCopy, pilots[i]->m_callsign, NULL);
+#ifndef MW2SHELL_HALL_NO_CLAN
 		g_videoDriver->DrawString(0x7d, top, g_defaultFont->m_dataCopy, g_clanNames[pilots[i]->m_clan], NULL);
+#endif
 		g_videoDriver->DrawString(200, top, g_defaultFont->m_dataCopy, g_rankNames[pilots[i]->m_rank], NULL);
 		sprintf(g_hallOfHonorText, "%d", pilots[i]->m_honor);
 		g_videoDriver->DrawString(0x145, top, g_defaultFont->m_dataCopy, g_hallOfHonorText, NULL);

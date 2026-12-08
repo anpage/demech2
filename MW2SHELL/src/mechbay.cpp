@@ -526,6 +526,19 @@ MechChar g_mekPath[0x20];
 // GLOBAL: MW2SHELLGBL 0x100a2f08
 MechS32 g_selectedVariant;
 
+#ifdef MW2SHELL_IS_CHASSIS_NAMES
+// The chassis name up to its first double space, for an Inner Sphere chassis's title: LoadChassis's,
+// NextVariant's and PreviousVariant's.
+// GLOBAL: MW2SHELLGBL 0x100a2f10
+MechChar g_loadChassisName[0x50];
+
+// GLOBAL: MW2SHELLGBL 0x1009ff38
+MechChar g_nextVariantName[0x50];
+
+// GLOBAL: MW2SHELLGBL 0x1009fca0
+MechChar g_previousVariantName[0x50];
+#endif
+
 #ifdef MW2SHELL_CHEAT_CALLSIGNS
 // FUNCTION: MW2SHELLGBL 0x1003b0d0
 void SwitchCheat(MechS32 p_cheat, MechS32 p_on)
@@ -684,9 +697,13 @@ MechS32 RemoveCriticals(MechS32 p_id)
 }
 
 // FUNCTION: MW2SHELL 0x10007bee
+// FUNCTION: MW2SHELLGBL 0x1003b4f6
 MechS32 PlaceCriticals(MechS32 p_location, MechS32 p_id, MechS32 p_count)
 {
 	MechS32 i;
+#ifdef MW2SHELL_ARROW_IV_SECTIONS
+	MechS32 other;
+#endif
 
 	if (p_id <= 0) {
 		return FALSE;
@@ -699,7 +716,49 @@ MechS32 PlaceCriticals(MechS32 p_location, MechS32 p_id, MechS32 p_count)
 		}
 	}
 
+#ifdef MW2SHELL_ARROW_IV_SECTIONS
+	if (p_id - p_id % 100 == 3400 && p_count) {
+		switch (p_location) {
+		case 1:
+			other = 4;
+			break;
+		case 4:
+			other = 1;
+			break;
+		case 3:
+			other = 5;
+			break;
+		case 5:
+			other = 3;
+			break;
+		case 2:
+			break;
+		}
+
+		for (i = 0; p_count && i < 12; i++) {
+			if (g_variant.m_criticals[other][i] == 0) {
+				g_variant.m_criticals[other][i] = p_id;
+				p_count--;
+			}
+		}
+
+		if (p_count) {
+			for (i = 0; i < 12; i++) {
+				if (g_variant.m_criticals[p_location][i] == p_id) {
+					g_variant.m_criticals[p_location][i] = 0;
+				}
+				if (g_variant.m_criticals[other][i] == p_id) {
+					g_variant.m_criticals[other][i] = 0;
+				}
+			}
+
+			return FALSE;
+		}
+	}
+	else if (p_count) {
+#else
 	if (p_count) {
+#endif
 		for (i = 0; i < 12; i++) {
 			if (g_variant.m_criticals[p_location][i] == p_id) {
 				g_variant.m_criticals[p_location][i] = 0;
@@ -787,13 +846,14 @@ MechS32 AssignItem(MechS32 p_location, MechS32 p_id, MechS32 p_count)
 }
 
 // FUNCTION: MW2SHELL 0x10007e90
+// FUNCTION: MW2SHELLGBL 0x1003b923
 void DeleteItem(MechS32 p_id)
 {
-	MechS32 id;
 	MechS32 group;
 	MechS32 index;
 	MechS32 i;
 	MechS32 j;
+	MechS32 id;
 
 	group = p_id / 100;
 	index = p_id % 100;
@@ -1518,10 +1578,14 @@ TextGlyph* DrawWeaponEntry(ScreenField* p_tab)
 }
 
 // FUNCTION: MW2SHELL 0x100096bd
+// FUNCTION: MW2SHELLGBL 0x1003d122
 TextGlyph* DrawWeaponTableEntry(ScreenField* p_tab)
 {
 	MechS32 index;
 	undefined* colors;
+#ifdef MW2SHELL_CHEAT_CALLSIGNS
+	TextGlyph* glyph;
+#endif
 
 	index = MECH_PTR_TO_S32(p_tab->m_data);
 	colors = p_tab->m_colors;
@@ -1529,11 +1593,33 @@ TextGlyph* DrawWeaponTableEntry(ScreenField* p_tab)
 		return NULL;
 	}
 
+#ifdef MW2SHELL_CHEAT_CALLSIGNS
+	// Weapon types 0x1e and 0x20 are listed only with their cheat, and take the size of their name.
+	if (index == 0x1e && !g_unk0x1006f4c0) {
+		return NULL;
+	}
+	if (index == 0x20 && !g_unk0x1006f4c4) {
+		return NULL;
+	}
+
+	if (g_variant.m_selectedWeapon == index * 100) {
+		colors = g_activeColors;
+	}
+
+	glyph = g_defaultFont->AddOverlayText(p_tab->m_left, p_tab->m_top, g_weapons[index].m_name, colors);
+	if (index == 0x1e || index == 0x20) {
+		p_tab->m_width = glyph->m_width;
+		p_tab->m_height = glyph->m_height;
+	}
+
+	return glyph;
+#else
 	if (g_variant.m_selectedWeapon == index * 100) {
 		colors = g_activeColors;
 	}
 
 	return g_defaultFont->AddOverlayText(p_tab->m_left, p_tab->m_top, g_weapons[index].m_name, colors);
+#endif
 }
 
 // Draws the name of the weapon the field's data holds (times 100, -1 for none). Unused.
@@ -2347,6 +2433,7 @@ void SelectLocation(ScreenField* p_tab)
 }
 
 // FUNCTION: MW2SHELL 0x1000afef
+// FUNCTION: MW2SHELLGBL 0x1003ea62
 void ClickUnassigned(ScreenField* p_tab)
 {
 	MechS32 id;
@@ -2364,6 +2451,15 @@ void ClickUnassigned(ScreenField* p_tab)
 			ShowDialog("Jump Jets may only|be assigned to torso|or leg sections.#Ok", 0);
 			return;
 		}
+#ifdef MW2SHELL_ARROW_IV_SECTIONS
+		else if (
+			id - id % 100 == 3400 && g_variant.m_selectedLocation != 3 && g_variant.m_selectedLocation != 1 &&
+			g_variant.m_selectedLocation != 4 && g_variant.m_selectedLocation != 5
+		) {
+			ShowDialog("Arrow IV may only|be assigned to left/right torso|or arm sections.#Ok", 0);
+			return;
+		}
+#endif
 
 		if (!AssignItem(g_variant.m_selectedLocation, id, count)) {
 			ShowDialog("Insufficient criticals|for item placement.#Ok", 0);
@@ -3073,8 +3169,32 @@ void LoadMechBuildList(MechChar* p_prefix)
 }
 
 // FUNCTION: MW2SHELL 0x1000ca74
+// FUNCTION: MW2SHELLGBL 0x100404d9
 void LoadChassis()
 {
+#ifdef MW2SHELL_IS_CHASSIS_NAMES
+	MechU32 i;
+
+	sprintf(g_chassisVideoName, g_chassisVideoFormat, g_mechChassis[g_selectedChassis].m_code);
+	SetVideoFlags(0x10, 0x40000000, 0x40000000);
+	PlayVideo(0x10, g_chassisVideoName, g_chassisVideoLeft, g_chassisVideoTop, 0x88, 0x14);
+	LoadMechBuildList(g_mechChassis[g_selectedChassis].m_prefix);
+	LoadMekFile(g_variantFiles[g_selectedVariant]);
+	g_variant.m_title[0] = '~';
+
+	strcpy(g_loadChassisName, g_mechChassis[g_selectedChassis].m_name);
+	for (i = 0; i < strlen(g_loadChassisName) && (g_loadChassisName[i] != ' ' || g_loadChassisName[i + 1] != ' ');
+		 i++) {
+	}
+	g_loadChassisName[i] = '\0';
+
+	if (g_selectedChassis > 0x17 && g_selectedChassis < 0x1d) {
+		sprintf(&g_variant.m_title[1], "I.S. - %s", g_loadChassisName);
+	}
+	else {
+		strcpy(&g_variant.m_title[1], g_mechChassis[g_selectedChassis].m_name);
+	}
+#else
 	sprintf(g_chassisVideoName, g_chassisVideoFormat, g_mechChassis[g_selectedChassis].m_code);
 	SetVideoFlags(0x10, 0x40000000, 0x40000000);
 	PlayVideo(0x10, g_chassisVideoName, g_chassisVideoLeft, g_chassisVideoTop, 0x88, 0xe);
@@ -3082,6 +3202,7 @@ void LoadChassis()
 	LoadMekFile(g_variantFiles[g_selectedVariant]);
 	g_variant.m_title[0] = '~';
 	strcpy(&g_variant.m_title[1], g_mechChassis[g_selectedChassis].m_name);
+#endif
 }
 
 // Closes the chassis video after its next frame.
@@ -3159,8 +3280,13 @@ void PreviousChassis()
 }
 
 // FUNCTION: MW2SHELL 0x1000cd65
+// FUNCTION: MW2SHELLGBL 0x10040867
 void NextVariant()
 {
+#ifdef MW2SHELL_IS_CHASSIS_NAMES
+	MechU32 i;
+
+#endif
 	for (g_selectedVariant++; g_selectedVariant < 200; g_selectedVariant++) {
 		if (g_variantFiles[g_selectedVariant][0]) {
 			break;
@@ -3173,15 +3299,35 @@ void NextVariant()
 
 	LoadMekFile(g_variantFiles[g_selectedVariant]);
 	g_variant.m_title[0] = '~';
+#ifdef MW2SHELL_IS_CHASSIS_NAMES
+	strcpy(g_nextVariantName, g_mechChassis[g_selectedChassis].m_name);
+	for (i = 0; i < strlen(g_nextVariantName) && (g_nextVariantName[i] != ' ' || g_nextVariantName[i + 1] != ' ');
+		 i++) {
+	}
+	g_nextVariantName[i] = '\0';
+
+	if (g_selectedChassis > 0x17 && g_selectedChassis < 0x1d) {
+		sprintf(&g_variant.m_title[1], "I.S. - %s", g_nextVariantName);
+	}
+	else {
+		strcpy(&g_variant.m_title[1], g_nextVariantName);
+	}
+#else
 	strcpy(&g_variant.m_title[1], g_mechChassis[g_selectedChassis].m_name);
+#endif
 	HideFields(g_componentFields);
 	g_componentFields = NULL;
 	RedrawFields(g_screenFields);
 }
 
 // FUNCTION: MW2SHELL 0x1000ce50
+// FUNCTION: MW2SHELLGBL 0x100409e4
 void PreviousVariant()
 {
+#ifdef MW2SHELL_IS_CHASSIS_NAMES
+	MechU32 i;
+
+#endif
 	if (g_selectedVariant == 0) {
 		g_selectedVariant = 200;
 	}
@@ -3198,7 +3344,23 @@ void PreviousVariant()
 
 	LoadMekFile(g_variantFiles[g_selectedVariant]);
 	g_variant.m_title[0] = '~';
+#ifdef MW2SHELL_IS_CHASSIS_NAMES
+	strcpy(g_previousVariantName, g_mechChassis[g_selectedChassis].m_name);
+	for (i = 0;
+		 i < strlen(g_previousVariantName) && (g_previousVariantName[i] != ' ' || g_previousVariantName[i + 1] != ' ');
+		 i++) {
+	}
+	g_previousVariantName[i] = '\0';
+
+	if (g_selectedChassis > 0x17 && g_selectedChassis < 0x1d) {
+		sprintf(&g_variant.m_title[1], "I.S. - %s", g_previousVariantName);
+	}
+	else {
+		strcpy(&g_variant.m_title[1], g_previousVariantName);
+	}
+#else
 	strcpy(&g_variant.m_title[1], g_mechChassis[g_selectedChassis].m_name);
+#endif
 	HideFields(g_componentFields);
 	g_componentFields = NULL;
 	RedrawFields(g_screenFields);
@@ -3251,7 +3413,10 @@ MechS32 SaveUserVariant()
 #define MB_ROW(row, offset) ((MechS32) (0x80000000 | ((row) << 4) | (offset)))
 #define MB_TAB(left, top, width, height, colors, draw, click, data, next)                                              \
 	{left, top, width, height, 0, colors, NULL, draw, click, (void*) (data), next}
-#define MB_END {-1, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL}
+#define MB_END                                                                                                         \
+	{                                                                                                                  \
+		-1, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL                                                             \
+	}
 
 extern ScreenField g_engineFields[];
 extern ScreenField g_heatSinkFields[];

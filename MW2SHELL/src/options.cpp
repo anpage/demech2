@@ -47,8 +47,13 @@ DECOMP_SIZE_ASSERT(PewterPlaque0x9c, 0x9c)
 // GLOBAL: MW2SHELLGBL 0x1006d5a8
 LoopingMovie* g_optionsMovie = NULL;
 
+#ifdef MW2SHELL_GBL
+// GLOBAL: MW2SHELLGBL 0x1006d9b4
+MechChar g_optionsMovieName[] = "amwlogo1";
+#else
 // GLOBAL: MW2SHELL 0x1007116c
 MechChar g_optionsMovieName[0x10] = "amwlogo1";
+#endif
 
 #ifdef MW2SHELL_SOUND_CONFIG_UNK0X3C
 DECOMP_SIZE_ASSERT(SoundConfig, 0x40)
@@ -383,6 +388,7 @@ void SaveSoundConfig()
 }
 
 // FUNCTION: MW2SHELL 0x10043a72
+// FUNCTION: MW2SHELLGBL 0x1002d7a6
 void DrawOptions()
 {
 	MechS32 paletteSize;
@@ -390,7 +396,7 @@ void DrawOptions()
 	MechS32 audioSize;
 	g_videoDriver->GetPalette(g_savedPalette);
 	g_mw2Database->GetDBItem(8, &g_sliderImages, &paletteSize);
-	g_mw2Database->GetDBItem(0x66, &audioData, &audioSize);
+	g_mw2Database->GetDBItem(MW2SHELL_ITEM(0x66, 0x77), &audioData, &audioSize);
 	g_volumeTestSample = new AudioSample(g_audioSubsystem, audioData, audioSize);
 	g_volumeTestSample->SetVolume(0x32);
 	g_videoDriver->LoadPalette(3);

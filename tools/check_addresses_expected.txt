@@ -227,7 +227,6 @@ MW2SHELLGBL g_trialsSongs  # not yet checked
 MW2SHELLGBL g_wolfSongs  # not yet checked
 MW2SHELLGBL g_jadeFalconSongs  # not yet checked
 MW2SHELLGBL g_inputDrivers  # not yet checked
-MW2SHELLGBL g_optionsMovieName  # not yet checked
 MW2SHELLGBL g_optionFields  # not yet checked
 MW2SHELLGBL g_debriefMenu  # not yet checked
 MW2SHELLGBL g_debriefPage  # not yet checked

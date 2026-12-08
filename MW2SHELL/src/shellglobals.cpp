@@ -205,6 +205,16 @@ PilotRecord* g_currentPilot = NULL;
 // GLOBAL: MW2SHELLGBL 0x1006b93c
 MechS32 g_newPilotRegistered = 0;
 
+#ifdef MW2SHELL_PAGE_SHARED_SOUND
+// Nothing refers to it.
+// GLOBAL: MW2SHELLGBL 0x1006b940
+undefined4 g_unk0x1006b940 = 0;
+
+// The typing sound of the current screen's pages (Page::Page), which each screen loads.
+// GLOBAL: MW2SHELLGBL 0x1006b944
+AudioSample* g_pageSound = NULL;
+#endif
+
 // The palette the leaderboard, credits and cockpit controls screens, which load palettes of
 // their own, restore on exit.
 // GLOBAL: MW2SHELL 0x10071378

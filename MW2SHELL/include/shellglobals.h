@@ -45,6 +45,10 @@ extern MechS32 g_wolfSongs[18];
 extern MechS32 g_jadeFalconSongs[18];
 extern PilotRecord* g_currentPilot;
 extern MechS32 g_newPilotRegistered;
+#ifdef MW2SHELL_PAGE_SHARED_SOUND
+class AudioSample;
+extern AudioSample* g_pageSound;
+#endif
 extern PaletteColor g_savedScreenPalette[0x100];
 extern SoundConfig g_soundConfig;
 extern DifficultyConfig g_difficultyConfig;

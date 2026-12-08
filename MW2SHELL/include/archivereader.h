@@ -55,7 +55,11 @@ public:
 	void FirstPage();
 	void PrevPage();
 	void NextPage();
+#ifdef MW2SHELL_ARCHIVE_TOPIC_RUN
+	MechS32 OpenTopic(MechS32 p_id);
+#else
 	void OpenTopic(MechS32 p_id);
+#endif
 	MechS32 Run();
 	void Load(MechS32 p_entry);
 

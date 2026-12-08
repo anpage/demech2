@@ -14,7 +14,11 @@
 #include <string.h>
 #include <windows.h>
 
+#ifdef MW2SHELL_PAGE_SHARED_SOUND
+DECOMP_SIZE_ASSERT(Page, 0x38)
+#else
 DECOMP_SIZE_ASSERT(Page, 0x34)
+#endif
 DECOMP_SIZE_ASSERT(Page::Link, 0x14)
 
 // Set by a \A escape and never read.
@@ -69,6 +73,7 @@ MechChar g_pageTemp[0x400];
 	}
 
 // FUNCTION: MW2SHELL 0x10044880
+// FUNCTION: MW2SHELLGBL 0x1002ae10
 Page::Page(
 	Font* p_font,
 	VideoDriver* p_videoDriver,
@@ -79,6 +84,18 @@ Page::Page(
 	MechS32 p_height
 )
 {
+#ifdef MW2SHELL_PAGE_SHARED_SOUND
+	void* data = NULL;
+	Collection* glyphs;
+	MechS32 result;
+
+	m_font = p_font;
+	m_videoDriver = p_videoDriver;
+	m_left = p_left;
+	m_top = p_top;
+	m_width = p_width;
+	m_sample = g_pageSound;
+#else
 	Collection* glyphs;
 	MechS32 result;
 	void* data;
@@ -93,6 +110,7 @@ Page::Page(
 	g_mw2Database->GetDBItem(0x4d, &data, &size);
 	m_sample = new AudioSample(g_audioSubsystem, data, size);
 	m_sample->EnableLoop();
+#endif
 	CreateCollection(&m_links, 10, NULL, 4, NULL);
 
 	if (p_height < 0) {
@@ -542,6 +560,7 @@ void Page::SetBanner(undefined* p_data, MechS32 p_size)
 }
 
 // FUNCTION: MW2SHELL 0x10045be7
+// FUNCTION: MW2SHELLGBL 0x1002bfc5
 Page::~Page()
 {
 	TextGlyph* glyph;
@@ -553,7 +572,9 @@ Page::~Page()
 
 	if (m_sample) {
 		m_sample->Stop();
+#ifndef MW2SHELL_PAGE_SHARED_SOUND
 		delete m_sample;
+#endif
 	}
 
 	for (i = 0; i < m_glyphs->m_count; i++) {

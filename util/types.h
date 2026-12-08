@@ -78,6 +78,51 @@ typedef char MechChar;
 /* The handoff's command line ends in " -x" with the third cheat callsign, and the star files are written
    for the message the shell leaves with (WriteSimHandoff, WriteStarFiles, PrjWriteStarTemplates) */
 #define MW2SHELL_HANDOFF_MSG
+/* JoystickOpenDevice probes with joyGetPosEx alone, on an uncleared JOYINFOEX, and JoystickPoll doesn't
+   clear its JOYINFOEX either (as the simulator's feature of the same name) */
+#define MW2_JOYSTICK_OPEN_POSEX
+/* The joystick driver copies and compares its device names with strcpy and strcmp, where the 1.1 shell's
+   memcpy and memcmp take the length */
+#define MW2SHELL_JOYSTICK_NAME_STRINGS
+/* A page's typing sound is the screen's (g_pageSound), which the page only stops; the 1.1 shell's pages
+   load and delete their own. Its Page is 0x38 bytes */
+#define MW2SHELL_PAGE_SHARED_SOUND
+/* An archive reader runs a topic's reader itself until it is done (OpenTopic), where the 1.1 shell's keeps
+   it as its child for Run; and it doesn't poll the mouse while it loads an entry (Load) */
+#define MW2SHELL_ARCHIVE_TOPIC_RUN
+/* The Inner Sphere chassis (24 to 28) are named "I.S. - " and the chassis name up to its first double
+   space (LoadChassis, NextVariant, PreviousVariant), and the chassis video's last argument is 0x14 */
+#define MW2SHELL_IS_CHASSIS_NAMES
+/* Arrow IV only goes to the arm and side torso sections (ClickUnassigned), and what doesn't fit goes to
+   the section beside it (PlaceCriticals) */
+#define MW2SHELL_ARROW_IV_SECTIONS
+/* A campaign's last mission, after which a pilot of rank 6 or higher gets the clan's own briefing
+   (DrawBriefing) */
+#define MW2SHELL_LAST_MISSION 21
+/* The ready room leaves the pilot's star and the briefing as they are (DrawReadyRoom), and its exit
+   goes to the clan hall once the Jade Falcon door video has played out (ReadyRoomCallback) */
+#define MW2SHELL_READY_ROOM_KEEPS_STAR
+/* A briefing's mech name tag takes its colours from the caller and shows " MECH LAB" for no mech
+   (ShowMechName) */
+#define MW2SHELL_MECH_NAME_COLORS
+/* The Hall of Honor has no Clan column */
+#define MW2SHELL_HALL_NO_CLAN
+/* The debriefing's texts: the objective table's columns at 40, 110 and 400 (50, 170 and 370) and its types
+   without " Objective", the honour breakdown's lines without blank lines between them, "Friendly Unit Deaths"
+   for "Wingman Deaths" and "Destroyed" spelt right */
+#define MW2SHELL_DEBRIEF_COLUMNS
+/* Full screen and back toggle only for a screen at least a minimum size, or when allowed outright
+   (ToggleFullScreen's three globals, which nothing sets) */
+#define MW2SHELL_FULL_SCREEN_MINIMUM
+/* A database that isn't in the game's folder is looked for in the data drive's smk folder
+   (TMPackDataBase::TMPackDataBase) */
+#define MW2SHELL_DATABASE_ON_DATA_DRIVE
+/* A mission's briefing shows its video at (0x9c, 0x34), without the briefing's text lines
+   (ShellApplyMissionUiInfo) */
+#define MW2SHELL_BRIEFING_VIDEO_ONLY
+/* Cadet training keeps its ambience playing while a chosen mission's door video plays
+   (CadetTrainingCallback) */
+#define MW2SHELL_TRAINING_AMBIENCE_KEPT
 /* The credits have 715 lines (g_creditLines), 543 in 31st Century Combat */
 #define MW2SHELL_CREDIT_LINES 0x2cb
 /* DdrawCreateSurfaces describes its surfaces without DDSD_CAPS, which the 1.1 shell sets */
@@ -114,6 +159,13 @@ typedef char MechChar;
    VFX does (cmake/editions.cmake) */
 #define MW2_VFX3D_ALIGNED_FILL
 #endif
+/* A database item of the shell's: 31st Century Combat's id or Ghost Bear's Legacy's (the two databases
+   hold other items) */
+#ifdef MW2SHELL_GBL
+#define MW2SHELL_ITEM(p_31cc, p_gbl) (p_gbl)
+#else
+#define MW2SHELL_ITEM(p_31cc, p_gbl) (p_31cc)
+#endif
 #ifndef MW2SHELL_VARIANT_WEAPONS
 #define MW2SHELL_VARIANT_WEAPONS 10
 #define MW2SHELL_STAR_PILOT_SIZE 0x10
@@ -122,6 +174,7 @@ typedef char MechChar;
 #define MW2SHELL_SMACK_TRACKS 0xfe00
 #define MW2SHELL_CREDIT_LINES 0x21f
 #define MW2SHELL_LOCATION_MAP_TOP 0x34
+#define MW2SHELL_LAST_MISSION 15
 #endif
 
 /* The simulator's editions and their features. The build defines an edition's identity: nothing
