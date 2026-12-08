@@ -522,6 +522,7 @@ void JoystickSetMatchName(InputDeviceInfo* p_info, JOYCAPS* p_caps)
 }
 
 // GLOBAL: MW2SHELL 0x1006a800
+// GLOBAL: MW2SHELLGBL 0x10068010
 InputDriverModule g_joystickDriver = {
 	GetJoystickDeviceCount,
 	(MechS32 (*)()) FillJoystickDeviceInfo,

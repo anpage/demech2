@@ -173,16 +173,28 @@ MechChar* g_rankNames[10] = {
 };
 
 // GLOBAL: MW2SHELL 0x10071280
+// GLOBAL: MW2SHELLGBL 0x1006b848
 MechChar* g_clanNames[6] = {"Wolf", "Jade Falcon", "Ghost Bear", "Smoke Jaguar", "Nova Cat", "Steel Vipers"};
 
 // The song of each shell message from c_msgBriefing (0x406) up, per campaign (PlayMidiSong): a
 // database item (plus the base), 0 to keep the current one, 0x20000000 to stop the music.
 // 0x10000000 restarts the song. The Trials of Grievance's...
+#ifdef MW2SHELL_GBL_SONGS
+// GLOBAL: MW2SHELLGBL 0x1006b860
+MechS32 g_trialsSongs[18] =
+	{0, 0, 0, 0, 0x20000000, 0, 0, 0, 0x20000000, 0, 0x20000000, 0, 0, 0, 0, 0x20000000, 0x20000000, 0};
+#else
 // GLOBAL: MW2SHELL 0x10071298
 MechS32 g_trialsSongs[18] =
 	{0x23, 0, 0, 0, 0x20000000, 0, 0, 0x23, 0x20000000, 0x23, 0x20000000, 0, 0, 0x23, 0, 0x20000000, 0x20000000, 0};
+#endif
 
 // ...Wolf's...
+#ifdef MW2SHELL_GBL_SONGS
+// GLOBAL: MW2SHELLGBL 0x1006b8a8
+MechS32 g_wolfSongs[18] =
+	{0, 0, 0, 0, 0x20000000, 0, 0, 0, 0x20000000, 0, 0x20000000, 0, 0, 0, 0, 0x20000000, 0x20000000, 0};
+#else
 // GLOBAL: MW2SHELL 0x100712e0
 MechS32 g_wolfSongs[18] = {
 	0x25,
@@ -204,8 +216,32 @@ MechS32 g_wolfSongs[18] = {
 	0x20000000,
 	0
 };
+#endif
 
 // ...and Jade Falcon's.
+#ifdef MW2SHELL_GBL_SONGS
+// GLOBAL: MW2SHELLGBL 0x1006b8f0
+MechS32 g_jadeFalconSongs[18] = {
+	0x2a,
+	0x29,
+	0,
+	0,
+	0x20000000,
+	0x29,
+	0,
+	0x25,
+	0x20000000,
+	0x2a,
+	0x20000000,
+	0x2a,
+	0x29,
+	0x2a,
+	0x2b,
+	0x20000000,
+	0x20000000,
+	0
+};
+#else
 // GLOBAL: MW2SHELL 0x10071328
 MechS32 g_jadeFalconSongs[18] = {
 	0x28,
@@ -227,6 +263,7 @@ MechS32 g_jadeFalconSongs[18] = {
 	0x20000000,
 	0
 };
+#endif
 
 // GLOBAL: MW2SHELL 0x10071370
 // GLOBAL: MW2SHELLGBL 0x1006b938

@@ -24,21 +24,26 @@
 
 // The trainer's idle video alternates between two takes; a countdown to the next.
 // GLOBAL: MW2SHELL 0x1006acc8
+// GLOBAL: MW2SHELLGBL 0x10068450
 MechS32 g_trainerTake = 0;
 
 // GLOBAL: MW2SHELL 0x1006accc
+// GLOBAL: MW2SHELLGBL 0x10068454
 MechS32 g_trainerIdleCountdown = -1;
 
 // Set once the trainer's welcome video is over and the mission buttons are up.
 // GLOBAL: MW2SHELL 0x1006acd0
+// GLOBAL: MW2SHELLGBL 0x10068458
 MechS32 g_trainingButtonsShown = 0;
 
 // The trainer's video playing before a training mission starts, -1 for none.
 // GLOBAL: MW2SHELL 0x1006acd4
+// GLOBAL: MW2SHELLGBL 0x1006845c
 MechS32 g_trainingExitVideo = -1;
 
 // The room's sound, database item 0x4c, looped once the welcome is over.
 // GLOBAL: MW2SHELL 0x1006acd8
+// GLOBAL: MW2SHELLGBL 0x10068460
 AudioSample* g_trainingAmbience = NULL;
 
 // Set once the training screen's quick tips have been shown.

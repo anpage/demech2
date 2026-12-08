@@ -242,6 +242,7 @@ void ClickMissionListEntry(ScreenField* p_tab)
 
 // The selected pilot's record.
 // GLOBAL: MW2SHELL 0x10063c78
+// GLOBAL: MW2SHELLGBL 0x1007bca0
 ScreenField g_pilotRecordFields[8] = {
 	ROSTER_TAB(0x1d4, 0x5c, -1, DrawPilotCallsign, NULL, NULL),
 	ROSTER_TAB(0x1d4, 0xd1, -1, DrawRosterLabel, NULL, "~RANK"),
@@ -255,8 +256,35 @@ ScreenField g_pilotRecordFields[8] = {
 
 // The mission list.
 // GLOBAL: MW2SHELL 0x10063dd8
+// GLOBAL: MW2SHELLGBL 0x1007be00
 ScreenField g_missionListFields[] = {
 	ROSTER_TAB(0x1d4, 0x5c, -1, DrawPilotCallsign, NULL, NULL),
+#ifdef MW2SHELL_GBL_ROSTER
+	ROSTER_TAB(0x184, 0xc8, -1, DrawRosterLabel, NULL, "~Select Mission"),
+	ROSTER_TAB(0x152, TAB_BELOW(2, 15), 100, DrawMissionListEntry, ClickMissionListEntry, 0),
+	ROSTER_TAB(0x152, TAB_BELOW(1, 2), 100, DrawMissionListEntry, ClickMissionListEntry, 1),
+	ROSTER_TAB(0x152, TAB_BELOW(1, 2), 100, DrawMissionListEntry, ClickMissionListEntry, 2),
+	ROSTER_TAB(0x152, TAB_BELOW(1, 2), 100, DrawMissionListEntry, ClickMissionListEntry, 3),
+	ROSTER_TAB(0x152, TAB_BELOW(1, 2), 100, DrawMissionListEntry, ClickMissionListEntry, 4),
+	ROSTER_TAB(0x152, TAB_BELOW(1, 2), 100, DrawMissionListEntry, ClickMissionListEntry, 5),
+	ROSTER_TAB(0x152, TAB_BELOW(1, 2), 100, DrawMissionListEntry, ClickMissionListEntry, 6),
+	ROSTER_TAB(0x152, TAB_BELOW(1, 2), 100, DrawMissionListEntry, ClickMissionListEntry, 7),
+	ROSTER_TAB(0x152, TAB_BELOW(1, 2), 100, DrawMissionListEntry, ClickMissionListEntry, 8),
+	ROSTER_TAB(0x152, TAB_BELOW(1, 2), 100, DrawMissionListEntry, ClickMissionListEntry, 9),
+	ROSTER_TAB(0x152, TAB_BELOW(1, 2), 100, DrawMissionListEntry, ClickMissionListEntry, 10),
+	ROSTER_TAB(0x21a, 0xc8, -1, DrawRosterLabel, NULL, "~Select Mission"),
+	ROSTER_TAB(0x1e8, TAB_BELOW(2, 15), 100, DrawMissionListEntry, ClickMissionListEntry, 11),
+	ROSTER_TAB(0x1e8, TAB_BELOW(1, 2), 100, DrawMissionListEntry, ClickMissionListEntry, 12),
+	ROSTER_TAB(0x1e8, TAB_BELOW(1, 2), 100, DrawMissionListEntry, ClickMissionListEntry, 13),
+	ROSTER_TAB(0x1e8, TAB_BELOW(1, 2), 100, DrawMissionListEntry, ClickMissionListEntry, 14),
+	ROSTER_TAB(0x1e8, TAB_BELOW(1, 2), 100, DrawMissionListEntry, ClickMissionListEntry, 15),
+	ROSTER_TAB(0x1e8, TAB_BELOW(1, 2), 100, DrawMissionListEntry, ClickMissionListEntry, 16),
+	ROSTER_TAB(0x1e8, TAB_BELOW(1, 2), 100, DrawMissionListEntry, ClickMissionListEntry, 17),
+	ROSTER_TAB(0x1e8, TAB_BELOW(1, 2), 100, DrawMissionListEntry, ClickMissionListEntry, 18),
+	ROSTER_TAB(0x1e8, TAB_BELOW(1, 2), 100, DrawMissionListEntry, ClickMissionListEntry, 19),
+	ROSTER_TAB(0x1e8, TAB_BELOW(1, 2), 100, DrawMissionListEntry, ClickMissionListEntry, 20),
+	ROSTER_TAB(0x1e8, TAB_BELOW(1, 2), 100, DrawMissionListEntry, ClickMissionListEntry, 21),
+#else
 	ROSTER_TAB(0x1d4, 0xc8, -1, DrawRosterLabel, NULL, "~Select Mission"),
 	ROSTER_TAB(0x1a2, TAB_BELOW(1, 3), 100, DrawMissionListEntry, ClickMissionListEntry, 0),
 	ROSTER_TAB(0x1a2, TAB_BELOW(1, 2), 100, DrawMissionListEntry, ClickMissionListEntry, 1),
@@ -274,6 +302,7 @@ ScreenField g_missionListFields[] = {
 	ROSTER_TAB(0x1a2, TAB_BELOW(1, 2), 100, DrawMissionListEntry, ClickMissionListEntry, 13),
 	ROSTER_TAB(0x1a2, TAB_BELOW(1, 2), 100, DrawMissionListEntry, ClickMissionListEntry, 14),
 	ROSTER_TAB(0x1a2, TAB_BELOW(1, 2), 100, DrawMissionListEntry, ClickMissionListEntry, 15),
+#endif
 	ROSTER_END,
 };
 

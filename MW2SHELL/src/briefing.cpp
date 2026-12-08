@@ -29,6 +29,7 @@
 // The briefing's p_quote for LoadTextPages: empty, so the quote escapes in a briefing's text
 // expand to nothing. That is its only use, and it gives no name.
 // GLOBAL: MW2SHELL 0x10071cd8
+// GLOBAL: MW2SHELLGBL 0x10067e7c
 MechChar g_unk0x10071cd8[0x04] = "";
 
 // GLOBAL: MW2SHELL 0x10071cdc

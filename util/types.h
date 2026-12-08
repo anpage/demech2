@@ -64,7 +64,7 @@ typedef char MechChar;
    the briefing and the debriefing compare a pilot's callsign with (g_cheatCallsigns, SwitchCheat) */
 #define MW2SHELL_CHEAT_CALLSIGNS
 /* The sound settings end in one more word, 1 by default (SoundConfig, 0x40 bytes), and ShellMain loads them
-   when the shell starts */
+   when the shell starts; the options screen toggles it on a row of its own (g_optionFields) */
 #define MW2SHELL_SOUND_CONFIG_UNK0X3C
 /* The missions' sounds are a database of their own, DBSOUND.MW2, which ShellMain opens after the game's
    and deletes after it, and the debriefing and the mission screen read (g_soundDatabase) */
@@ -100,8 +100,8 @@ typedef char MechChar;
 /* The archive screen (c_msgArchive) is the mission screen, which opens an archive reader on the mission's
    text (archivereader.cpp); a reader shows its page arrows as videos 0x1b and 0x1f (PrevPage, NextPage). The
    window procedure sets up the stars before it (from the clan hall, the debriefing or the roster) and has no star
-   configuration screen, and the launch goes on to the debriefing from the mission videos and the mech bay, or
-   back to the roster (ShellWindowProc) */
+   configuration screen (DrawStarConfig: its data stays, unused, but for g_starTipShown), and the launch goes on to the
+   debriefing from the mission videos and the mech bay, or back to the roster (ShellWindowProc) */
 #define MW2SHELL_MISSION_SCREEN
 /* The clan hall plays no registration video: a pilot from the roster or the trials enters it with a star of
    one mech, and the landing message plays an unnamed video before it (ShellWindowProc) */
@@ -118,7 +118,8 @@ typedef char MechChar;
 #define MW2SHELL_INTRO_VIDEOS
 /* The pilot roster plays agball02 before it first opens, has no exit button (its 14 buttons start at the
    pilot slots), loops its sound, shows no quick tips, selects a pilot's star with the pilot, and lists the
-   missions past the 17th only to the eighth cheat callsign (DrawPilotRoster, PilotRosterCallback) */
+   missions past the 17th only to the eighth cheat callsign, its 22 in two columns (DrawPilotRoster,
+   PilotRosterCallback, g_missionListFields) */
 #define MW2SHELL_GBL_ROSTER
 /* The Inner Sphere chassis (24 to 28) are named "I.S. - " and the chassis name up to its first double
    space (LoadChassis, NextVariant, PreviousVariant), and the chassis video's last argument is 0x14 */
@@ -157,8 +158,11 @@ typedef char MechChar;
    PrjWriteStarTemplates), a star's mech templates carry the mech's second name (BwdGpsNode, 0x68 bytes),
    and the sixth and seventh cheat callsigns offer two more chassis (GetChassisCount: 29, 30 or 31) */
 #define MW2SHELL_RANDOM_ENEMIES
-/* The credits have 715 lines (g_creditLines), 543 in 31st Century Combat */
+/* The credits are Ghost Bear's Legacy's, 715 lines (g_creditLines), 543 in 31st Century Combat */
 #define MW2SHELL_CREDIT_LINES 0x2cb
+#define MW2SHELL_GBL_CREDITS
+/* The shell's window class is "Ghost Bear's Legacy" (g_windowClassName, 0x14 bytes) */
+#define MW2SHELL_GBL_WINDOW_CLASS
 /* DdrawCreateSurfaces describes its surfaces without DDSD_CAPS, which the 1.1 shell sets */
 #define MW2SHELL_SURFACE_CAPS_UNFLAGGED
 /* TakeToken compares whole strings with the line break, where the 1.1 shell compares two bytes */
@@ -188,8 +192,16 @@ typedef char MechChar;
 /* The mech bay is Ghost Bear's Legacy's own: one bay (its videos, "ashmp%s" for the chassis), a
    video for each button lit while the mouse is over it, no STAR CONFIG (the buttons renumbered),
    the variant and accept sounds tested and defined with the bay's other state, and two flags for
-   DELETE and the customize screen (DrawMechBay, MechBayCallback) */
+   DELETE and the customize screen (DrawMechBay, MechBayCallback), and the engine's "Manufacturer"
+   spelled out (g_engineFields) */
 #define MW2SHELL_GBL_MECH_BAY
+/* The weapons are Ghost Bear's Legacy's 35 (g_weapons): the Flamer's ranges, NARC's, AMS's and the
+   Nuke's values and names changed, and the Inferno SRM-2, Torpedo, Inferno SSRM-2 and ARROW IV added; the
+   weapon screen lists all 35 in one run (g_weaponFields) */
+#define MW2SHELL_GBL_WEAPONS
+/* The songs (g_trialsSongs, g_wolfSongs, g_jadeFalconSongs) are Ghost Bear's Legacy's: only the second
+   campaign's table starts songs, items 0x25 and 0x29 to 0x2b; the others only stop the music */
+#define MW2SHELL_GBL_SONGS
 /* The debriefing is Ghost Bear's Legacy's own (DrawMissionDebrief, MissionDebriefCallback): videos, a
    statistics page beside the text, its sounds, the mission's outcome scored once (the pilot's
    reinstatement count and death video after a failure, the debriefing videos after a success), Alt+W

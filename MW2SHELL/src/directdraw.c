@@ -59,6 +59,7 @@ LPDIRECTDRAWSURFACE g_ddrawStretch = NULL;
 
 // Never accessed: there is nothing to name it after.
 // GLOBAL: MW2SHELL 0x1006321c
+// GLOBAL: MW2SHELLGBL 0x1007adec
 undefined4 g_unk0x1006321c = 0;
 
 // GLOBAL: MW2SHELL 0x10063220
@@ -75,6 +76,7 @@ MechS32 g_ddrawLocked = FALSE;
 MechS32 g_ddrawInitialized = FALSE;
 
 // GLOBAL: MW2SHELL 0x10063230
+// GLOBAL: MW2SHELLGBL 0x1007ae00
 DisplayBackend g_directDrawBackend = {
 	c_displayBackendDirectDraw,
 	c_windowModeFullscreen,
@@ -90,6 +92,7 @@ DisplayBackend g_directDrawBackend = {
 
 // Draws into the back buffer and flips.
 // GLOBAL: MW2SHELL 0x10063258
+// GLOBAL: MW2SHELLGBL 0x1007ae28
 RefreshMode g_ddrawFlipRefreshMode = {
 	0,
 	c_displayBackendDirectDraw,
@@ -104,6 +107,7 @@ RefreshMode g_ddrawFlipRefreshMode = {
 
 // Draws into an offscreen surface in system memory, blits it to the back buffer and flips.
 // GLOBAL: MW2SHELL 0x10063280
+// GLOBAL: MW2SHELLGBL 0x1007ae50
 RefreshMode g_ddrawBlitFlipRefreshMode = {
 	1,
 	c_displayBackendDirectDraw,
@@ -118,6 +122,7 @@ RefreshMode g_ddrawBlitFlipRefreshMode = {
 
 // Draws into an offscreen surface in video memory and blits it to the primary surface.
 // GLOBAL: MW2SHELL 0x100632a8
+// GLOBAL: MW2SHELLGBL 0x1007ae78
 RefreshMode g_ddrawVideoMemoryRefreshMode = {
 	2,
 	c_displayBackendDirectDraw,
@@ -133,6 +138,7 @@ RefreshMode g_ddrawVideoMemoryRefreshMode = {
 // Draws into an offscreen surface in system memory and blits it to the primary surface; the
 // primary falls back to system memory when video memory fails.
 // GLOBAL: MW2SHELL 0x100632d0
+// GLOBAL: MW2SHELLGBL 0x1007aea0
 RefreshMode g_ddrawSystemMemoryRefreshMode = {
 	3,
 	c_displayBackendDirectDraw,

@@ -267,6 +267,7 @@ MekVariant g_variant = {0};
 MekVariant g_previousVariant = {0};
 
 // GLOBAL: MW2SHELL 0x1005d590
+// GLOBAL: MW2SHELLGBL 0x100707c0
 EngineType g_engines[] = {
 	{10, 50, "Omni"},      {15, 50, "GM"},          {20, 50, "Pitban"},    {25, 50, "Omni"},
 	{30, 100, "Nissan"},   {35, 100, "VOX"},        {40, 100, "GM"},       {45, 100, "GM"},
@@ -291,6 +292,7 @@ EngineType g_engines[] = {
 };
 
 // GLOBAL: MW2SHELL 0x1005d950
+// GLOBAL: MW2SHELLGBL 0x10070b80
 Weapon g_weapons[] = {
 	{6, -1, -1, 7, 14, 1000, 500, 4, 6, "LRM 20"},
 	{5, -1, -1, 7, 14, 1000, 350, 2, 8, "LRM 15"},
@@ -312,7 +314,11 @@ Weapon g_weapons[] = {
 	{1, 5, -1, 7, 14, 600, 700, 3, 20, "Ultra AC/5"},
 	{3, 10, -1, 6, 12, 500, 1000, 4, 10, "Ultra AC/10"},
 	{7, 20, -1, 4, 8, 400, 1200, 8, 5, "Ultra AC/20"},
+#ifdef MW2SHELL_GBL_WEAPONS
+	{3, 2, -1, 2, 4, 10, 50, 1, 0, "Flamer"},
+#else
 	{3, 2, -1, 1, 2, 3, 50, 1, 0, "Flamer"},
+#endif
 	{15, 15, -1, 7, 14, 746, 600, 2, 0, "ER PPC"},
 	{12, 10, -1, 8, 15, 1019, 400, 1, 0, "ER Laser (Large)"},
 	{5, 7, -1, 5, 10, 510, 100, 1, 0, "ER Laser (Medium)"},
@@ -320,9 +326,19 @@ Weapon g_weapons[] = {
 	{10, 10, -1, 6, 14, 815, 600, 2, 0, "Pulse Laser (Large)"},
 	{4, 7, -1, 4, 8, 408, 200, 1, 0, "Pulse Laser (Medium)"},
 	{2, 3, -1, 2, 4, 204, 100, 1, 0, "Pulse Laser (Small)"},
+#ifdef MW2SHELL_GBL_WEAPONS
+	{0, 0, -1, 4, 8, 450, 200, 1, 6, "NARC"},
+	{1, 2, -1, -1, -1, -1, 50, 1, 20, "AMS"},
+	{0, 0, -1, -1, -1, -1, 2000, 5, 1, "Nuke"},
+	{2, -2, -1, 3, 6, 497, 50, 1, 50, "Inferno SRM-2"},
+	{4, -2, -1, 4, 8, 497, 300, 2, 15, "Torpedo"},
+	{2, -2, -1, 4, 8, 497, 100, 1, 50, "Inferno SSRM-2"},
+	{10, -20, -1, -1, -1, 1000, 1200, 12, 5, "ARROW IV"},
+#else
 	{0, 0, -1, 4, 8, 12, 200, 1, 0, "Narc Missile Beacon"},
 	{1, 0, -1, -1, -1, -1, 50, 1, 0, "Anti-Missile System"},
 	{0, 0, -1, -1, -1, -1, 0, 1, 0, "Nuke"},
+#endif
 };
 
 // The field table of the component shown on the right, NULL for none.
@@ -3517,13 +3533,18 @@ extern ScreenField g_customizeFields[];
 extern ScreenField g_mechBayFields[];
 
 // GLOBAL: MW2SHELL 0x1005de80
+// GLOBAL: MW2SHELLGBL 0x10071150
 ScreenField g_engineFields[] = {
 	MB_TAB(444, 64, -1, -1, g_textColors, DrawLabel, NULL, "ENGINE", NULL),
 	MB_TAB(444, MB_ROW(2, 2), -1, -1, g_textColors, DrawLabel, NULL, "Rating", NULL),
 	MB_TAB(544, MB_ROW(0, 0), -1, -1, g_textColors, DrawEngineRating, NULL, &g_variant.m_engine, NULL),
 	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawLabel, NULL, "Type", NULL),
 	MB_TAB(544, MB_ROW(0, 0), 50, -1, g_activeColors, DrawEngineType, ToggleEngineType, &g_variant.m_engine, NULL),
+#ifdef MW2SHELL_GBL_MECH_BAY
+	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawLabel, NULL, "Manufacturer", NULL),
+#else
 	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawLabel, NULL, "Manufactur", NULL),
+#endif
 	MB_TAB(544, MB_ROW(0, 0), -1, -1, g_textColors, DrawEngineMaker, NULL, &g_variant.m_engine, NULL),
 	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawLabel, NULL, "Mass", NULL),
 	MB_TAB(544, MB_ROW(0, 0), -1, -1, g_textColors, DrawMass, NULL, &g_variant.m_engineMass, NULL),
@@ -3537,6 +3558,7 @@ ScreenField g_engineFields[] = {
 };
 
 // GLOBAL: MW2SHELL 0x1005e140
+// GLOBAL: MW2SHELLGBL 0x10071410
 ScreenField g_heatSinkFields[] = {
 	MB_TAB(444, 64, -1, -1, g_textColors, DrawLabel, NULL, "HEAT SINKS", NULL),
 	MB_TAB(444, MB_ROW(2, 2), -1, -1, g_textColors, DrawLabel, NULL, "Count", NULL),
@@ -3561,6 +3583,7 @@ ScreenField g_heatSinkFields[] = {
 };
 
 // GLOBAL: MW2SHELL 0x1005e2f8
+// GLOBAL: MW2SHELLGBL 0x100715c8
 ScreenField g_jumpJetFields[] = {
 	MB_TAB(444, 64, -1, -1, g_textColors, DrawLabel, NULL, "JUMP JETS", NULL),
 	MB_TAB(444, MB_ROW(2, 2), -1, -1, g_textColors, DrawLabel, NULL, "Count", NULL),
@@ -3573,6 +3596,7 @@ ScreenField g_jumpJetFields[] = {
 };
 
 // GLOBAL: MW2SHELL 0x1005e458
+// GLOBAL: MW2SHELLGBL 0x10071728
 ScreenField g_internalFields[] = {
 	MB_TAB(444, 64, -1, -1, g_textColors, DrawLabel, NULL, "INTERNAL STRUCTURE", NULL),
 	MB_TAB(444, MB_ROW(2, 2), -1, -1, g_textColors, DrawLabel, NULL, "Type", NULL),
@@ -3609,6 +3633,7 @@ ScreenField g_internalFields[] = {
 };
 
 // GLOBAL: MW2SHELL 0x1005e820
+// GLOBAL: MW2SHELLGBL 0x10071af0
 ScreenField g_armorFields[] = {
 	MB_TAB(0, 0, -1, -1, g_textColors, DrawLocationMap, NULL, 0, NULL),
 	MB_TAB(444, 64, -1, -1, g_textColors, DrawLabel, NULL, "ARMOR", NULL),
@@ -3668,6 +3693,7 @@ ScreenField g_armorFields[] = {
 };
 
 // GLOBAL: MW2SHELL 0x1005efe0
+// GLOBAL: MW2SHELLGBL 0x100722b0
 ScreenField g_equipmentFields[] = {
 	MB_TAB(444, 64, -1, -1, g_textColors, DrawLabel, NULL, "EQUIPMENT", NULL),
 	MB_TAB(444, MB_ROW(2, 2), -1, -1, g_textColors, DrawLabel, NULL, "Yes", NULL),
@@ -3736,6 +3762,7 @@ ScreenField g_equipmentFields[] = {
 };
 
 // GLOBAL: MW2SHELL 0x1005f248
+// GLOBAL: MW2SHELLGBL 0x10072518
 ScreenField g_weaponFields[] = {
 	MB_TAB(224, 64, -1, -1, g_textColors, DrawLabel, NULL, "WEAPONS AND AMMO", NULL),
 	MB_TAB(224, MB_ROW(2, 2), 130, -1, g_textColors, DrawWeaponEntry, SelectWeapon, &g_variant.m_weapons[0], NULL),
@@ -3748,6 +3775,12 @@ ScreenField g_weaponFields[] = {
 	MB_TAB(224, MB_ROW(1, 1), 130, -1, g_textColors, DrawWeaponEntry, SelectWeapon, &g_variant.m_weapons[7], NULL),
 	MB_TAB(224, MB_ROW(1, 1), 130, -1, g_textColors, DrawWeaponEntry, SelectWeapon, &g_variant.m_weapons[8], NULL),
 	MB_TAB(224, MB_ROW(1, 1), 130, -1, g_textColors, DrawWeaponEntry, SelectWeapon, &g_variant.m_weapons[9], NULL),
+#if MW2SHELL_VARIANT_WEAPONS > 10
+	MB_TAB(224, MB_ROW(1, 1), 130, -1, g_textColors, DrawWeaponEntry, SelectWeapon, &g_variant.m_weapons[10], NULL),
+	MB_TAB(224, MB_ROW(1, 1), 130, -1, g_textColors, DrawWeaponEntry, SelectWeapon, &g_variant.m_weapons[11], NULL),
+	MB_TAB(224, MB_ROW(1, 1), 130, -1, g_textColors, DrawWeaponEntry, SelectWeapon, &g_variant.m_weapons[12], NULL),
+	MB_TAB(224, MB_ROW(1, 1), 130, -1, g_textColors, DrawWeaponEntry, SelectWeapon, &g_variant.m_weapons[13], NULL),
+#endif
 	MB_TAB(224, MB_ROW(2, 2), -1, -1, g_activeColors, DrawLabel, ClickAddWeapon, "ADD WEAPON", NULL),
 	MB_TAB(324, MB_ROW(0, 0), -1, -1, g_activeColors, DrawLabel, ClickAddAmmo, "ADD AMMO", NULL),
 	MB_TAB(224, MB_ROW(1, 1), -1, -1, g_activeColors, DrawLabel, ClickDeleteWeapon, "DELETE WEAPON", NULL),
@@ -3768,6 +3801,43 @@ ScreenField g_weaponFields[] = {
 	MB_TAB(324, MB_ROW(0, 0), -1, -1, g_textColors, DrawLabel, NULL, "Ammo", NULL),
 	MB_TAB(374, MB_ROW(0, 0), -1, -1, g_textColors, DrawWeaponInfo, NULL, 9, NULL),
 	MB_TAB(444, 64, -1, -1, g_textColors, DrawLabel, NULL, "WEAPONS TABLE", NULL),
+#ifdef MW2SHELL_GBL_WEAPONS
+	MB_TAB(444, MB_ROW(2, 2), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 22, NULL),
+	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 23, NULL),
+	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 24, NULL),
+	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 21, NULL),
+	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 20, NULL),
+	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 25, NULL),
+	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 26, NULL),
+	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 27, NULL),
+	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 29, NULL),
+	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 11, NULL),
+	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 12, NULL),
+	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 13, NULL),
+	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 14, NULL),
+	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 15, NULL),
+	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 10, NULL),
+	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 16, NULL),
+	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 17, NULL),
+	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 18, NULL),
+	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 19, NULL),
+	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 6, NULL),
+	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 5, NULL),
+	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 4, NULL),
+	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 9, NULL),
+	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 8, NULL),
+	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 7, NULL),
+	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 3, NULL),
+	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 2, NULL),
+	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 1, NULL),
+	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 0, NULL),
+	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 28, NULL),
+	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 31, NULL),
+	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 33, NULL),
+	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 34, NULL),
+	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 30, NULL),
+	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 32, NULL),
+#else
 	MB_TAB(444, MB_ROW(2, 2), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 22, NULL),
 	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 23, NULL),
 	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 24, NULL),
@@ -3795,10 +3865,12 @@ ScreenField g_weaponFields[] = {
 	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 2, NULL),
 	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 1, NULL),
 	MB_TAB(444, MB_ROW(1, 1), -1, -1, g_textColors, DrawWeaponTableEntry, SelectWeaponType, 0, NULL),
+#endif
 	MB_END,
 };
 
 // GLOBAL: MW2SHELL 0x1005fc70
+// GLOBAL: MW2SHELLGBL 0x10073150
 ScreenField g_criticalFields[] = {
 	MB_TAB(0, 0, -1, -1, g_textColors, DrawLocationMap, NULL, 0, NULL),
 	MB_TAB(224, 64, 100, -1, g_activeColors, DrawLocationName, NextLocation, &g_variant.m_selectedLocation, NULL),
@@ -3862,6 +3934,7 @@ ScreenField g_criticalFields[] = {
 };
 
 // GLOBAL: MW2SHELL 0x10060698
+// GLOBAL: MW2SHELLGBL 0x10073b78
 ScreenField g_customizeFields[] = {
 	MB_TAB(320, 4, -1, -1, g_textColors, DrawTitle, NULL, "~CUSTOMIZING", NULL),
 	MB_TAB(320, 28, -1, -1, g_textColors, DrawTitle, NULL, g_variant.m_title, NULL),
@@ -3904,6 +3977,7 @@ ScreenField g_customizeFields[] = {
 };
 
 // GLOBAL: MW2SHELL 0x10060d20
+// GLOBAL: MW2SHELLGBL 0x10074200
 ScreenField g_mechBayFields[] = {
 	MB_TAB(320, 4, -1, -1, g_textColors, DrawTitle, NULL, g_callsignLine, NULL),
 	MB_TAB(320, 28, -1, -1, g_textColors, DrawTitle, NULL, g_variant.m_title, NULL),
@@ -3952,6 +4026,12 @@ ScreenField g_mechBayFields[] = {
 	MB_TAB(444, MB_ROW(1, 1), 130, -1, g_textColors, DrawWeaponEntry, SelectWeapon, &g_variant.m_weapons[7], NULL),
 	MB_TAB(444, MB_ROW(1, 1), 130, -1, g_textColors, DrawWeaponEntry, SelectWeapon, &g_variant.m_weapons[8], NULL),
 	MB_TAB(444, MB_ROW(1, 1), 130, -1, g_textColors, DrawWeaponEntry, SelectWeapon, &g_variant.m_weapons[9], NULL),
+#if MW2SHELL_VARIANT_WEAPONS > 10
+	MB_TAB(444, MB_ROW(1, 1), 130, -1, g_textColors, DrawWeaponEntry, SelectWeapon, &g_variant.m_weapons[10], NULL),
+	MB_TAB(444, MB_ROW(1, 1), 130, -1, g_textColors, DrawWeaponEntry, SelectWeapon, &g_variant.m_weapons[11], NULL),
+	MB_TAB(444, MB_ROW(1, 1), 130, -1, g_textColors, DrawWeaponEntry, SelectWeapon, &g_variant.m_weapons[12], NULL),
+	MB_TAB(444, MB_ROW(1, 1), 130, -1, g_textColors, DrawWeaponEntry, SelectWeapon, &g_variant.m_weapons[13], NULL),
+#endif
 	MB_END,
 };
 

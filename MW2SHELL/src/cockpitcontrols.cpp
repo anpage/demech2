@@ -142,6 +142,7 @@ MechS32 g_cpcSelectedPart = 0;
 MechS32 g_curInputDeviceIdx = -1;
 
 // GLOBAL: MW2SHELL 0x1006af28
+// GLOBAL: MW2SHELLGBL 0x10068518
 MechChar* g_cpcControlLabels[c_bindingCount] = {
 	"Throttle ",      "Chassis ",        "Turret Turn",    "Turret Tilt",     "Eye Point ",      "Eye Point ",
 	"Eye Point ",     "Recenter Torso",  "Glance Left",    "Glance Right",    "Glance Up",       "Glance Down",
@@ -325,6 +326,7 @@ undefined g_cpcSelectedColors[0x100];
 
 // The bindings screen.
 // GLOBAL: MW2SHELL 0x1006b0d8
+// GLOBAL: MW2SHELLGBL 0x100686c8
 ScreenField g_cpcBindingsFields[169] = {
 	CPC_TEXT(172, 0x78, -1, CpcDrawDivider, NULL, 1),
 	CPC_TEXT(477, 0x78, -1, CpcDrawDivider, NULL, 1),
@@ -423,6 +425,7 @@ ScreenField g_cpcBindingsFields[169] = {
 
 // The input devices screen.
 // GLOBAL: MW2SHELL 0x1006cde8
+// GLOBAL: MW2SHELLGBL 0x1006a3d8
 ScreenField g_cpcDevicesFields[24] = {
 	CPC_TEXT(172, 0x78, -1, CpcDrawDivider, NULL, 1),
 	CPC_TEXT(477, 0x78, -1, CpcDrawDivider, NULL, 1),

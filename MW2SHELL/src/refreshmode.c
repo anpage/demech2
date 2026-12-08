@@ -30,9 +30,11 @@ void PauseTimer(MechS32 p_flags, MechS32 p_pause);
 
 // Indexed by DisplayBackend::m_id.
 // GLOBAL: MW2SHELL 0x10062ca0
+// GLOBAL: MW2SHELLGBL 0x1007a868
 DisplayBackend* g_displayBackends[3] = {&g_directDrawBackend, &g_dispDibBackend, &g_gdiBackend};
 
 // GLOBAL: MW2SHELL 0x10062cb0
+// GLOBAL: MW2SHELLGBL 0x1007a878
 RefreshMode* g_refreshModes[6] = {
 	&g_ddrawFlipRefreshMode,
 	&g_ddrawBlitFlipRefreshMode,

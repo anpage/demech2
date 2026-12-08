@@ -20,6 +20,7 @@ char* g_resourceTypeTags[26] = {"SNDS", "CEL",  "XYC",  "SHP",  "FONT", "MENU", 
 								"BWD",  "VER",  "AIT",  "MEK",  "LUMA", "MUS",  "GIF",  "NTXT"};
 
 // GLOBAL: MW2SHELL 0x1006aa60
+// GLOBAL: MW2SHELLGBL 0x10068274
 char* g_resourceTypeExtensions[25] = {".sfl", ".xel", ".xyc", ".shp", ".fnt", ".dll", ".dll", ".xmi", ".col",
 									  ".tbl", ".wtb", ".xxt", ".3di", ".mgi", ".hdi", ".cpi", ".vpi", ".pit",
 									  ".bwd", ".ait", ".mek", ".lum", ".mus", ".gif", ".txt"};

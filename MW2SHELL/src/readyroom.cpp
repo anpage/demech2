@@ -34,24 +34,30 @@
 
 // The video playing before the screen moves on, -1 for none, and the message it moves on with.
 // GLOBAL: MW2SHELL 0x1006a588
+// GLOBAL: MW2SHELLGBL 0x10067d5c
 MechS32 g_readyRoomExitVideo = -1;
 
 // GLOBAL: MW2SHELL 0x1006a58c
+// GLOBAL: MW2SHELLGBL 0x10067d60
 MechS32 g_readyRoomExitMessage = c_msgScreenFrame;
 
 // Database item 0x64, played with the mech bay's video.
 // GLOBAL: MW2SHELL 0x1006a590
+// GLOBAL: MW2SHELLGBL 0x10067d64
 AudioSample* g_readyRoomSound = NULL;
 
 // Set once the ready room's quick tips have been shown.
 // GLOBAL: MW2SHELL 0x1006a594
+// GLOBAL: MW2SHELLGBL 0x10067d68
 MechS32 g_readyRoomTipsShown = 0;
 
 // GLOBAL: MW2SHELL 0x100904a0
+// GLOBAL: MW2SHELLGBL 0x10091c90
 ButtonMenu* g_readyRoomMenu;
 
 // DrawReadyRoom's p_wParam: the quick tips show when it comes from the clan hall (c_msgClanHall).
 // GLOBAL: MW2SHELL 0x100904a4
+// GLOBAL: MW2SHELLGBL 0x10091c94
 WPARAM g_readyRoomMessage;
 
 // Play the second faction grid animation only when video slot zero is idle.

@@ -61,6 +61,7 @@ void HallOfHonorCallback(MechS32 p_active);
 LoopingMovie* g_hallOfHonorMovie = NULL;
 
 // GLOBAL: MW2SHELL 0x10090670
+// GLOBAL: MW2SHELLGBL 0x100a3070
 MechChar g_hallOfHonorText[0x20];
 
 // Draw the eight highest-ranking active pilots from both clan rosters.

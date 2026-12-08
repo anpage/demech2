@@ -9,8 +9,13 @@
 // and mw2prj.c's.
 
 // The window class name.
+#ifdef MW2SHELL_GBL_WINDOW_CLASS
+// GLOBAL: MW2SHELLGBL 0x100681d0
+char g_windowClassName[0x14] = "Ghost Bear's Legacy";
+#else
 // GLOBAL: MW2SHELL 0x1006a9c0
 char g_windowClassName[0x10] = "MECHWARRIOR 2";
+#endif
 
 // GLOBAL: MW2SHELL 0x1006a9d0
 // GLOBAL: MW2SHELLGBL 0x100681e4

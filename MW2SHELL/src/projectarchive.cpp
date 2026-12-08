@@ -172,6 +172,7 @@ MechS32 g_bwdRegistrySize = 0;
 MechS32 g_bwdLargestTemplate = 0;
 
 // GLOBAL: MW2SHELL 0x100669e8
+// GLOBAL: MW2SHELLGBL 0x10060e80
 MechS16 g_bwdDifficultySettings[9][5] = {
 	{0, 0, 0, 0, 0},
 	{1, 850, 1, 850, 1},
@@ -187,10 +188,12 @@ MechS16 g_bwdDifficultySettings[9][5] = {
 // The enemy star's difficulty, from the mission's BWD file (ShellApplyMissionUiInfo).
 // PrjWriteStarTemplates starts the enemy templates at this less 2, adjusted by the enemy skill.
 // GLOBAL: MW2SHELL 0x10066a44
+// GLOBAL: MW2SHELLGBL 0x10060edc
 MechS32 g_enemyStarDifficulty = 8;
 
 // The clans' type 8 resources, by clan; the player's clan and rival go into instmap1.bwd.
 // GLOBAL: MW2SHELL 0x10066a48
+// GLOBAL: MW2SHELLGBL 0x10060ee0
 char* g_clanBitmapNames[] = {"l1wolfcl", "l1jadefn", "l1gostbr", "l1smojag", "l1novact", "l1steelv"};
 
 // GLOBAL: MW2SHELL 0x1008f758

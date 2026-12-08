@@ -68,6 +68,7 @@ MechS32 g_inputDeviceCapacity = 0;
 InputDevice* g_inputDevices = NULL;
 
 // GLOBAL: MW2SHELL 0x10067850
+// GLOBAL: MW2SHELLGBL 0x1006c628
 InputDriverModule* g_inputDrivers[3] = {&g_keyboardDriver, &g_mouseDriver, &g_joystickDriver};
 
 // GLOBAL: MW2SHELL 0x10067860

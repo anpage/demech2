@@ -77,6 +77,7 @@ MechS32 PlayVideo(
 // The formations of the Wolf and Inner Sphere stars (Jade Falcon's differ): six formations of
 // three mechs.
 // GLOBAL: MW2SHELL 0x1005b4c0
+// GLOBAL: MW2SHELLGBL 0x1006e730
 FormationPositions g_formationLayouts[6] = {
 	{{{2, 430, 346, 2}, {1, 333, 353, 1}, {0, 204, 359, 0}}},
 	{{{2, 295, 330, 0}, {1, 332, 352, 1}, {0, 385, 395, 2}}},
@@ -87,6 +88,7 @@ FormationPositions g_formationLayouts[6] = {
 };
 
 // GLOBAL: MW2SHELL 0x1005b5e0
+// GLOBAL: MW2SHELLGBL 0x1006e850
 FormationPositions g_jadeFalconFormationLayouts[6] = {
 	{{{2, 425, 345, 2}, {1, 325, 354, 1}, {0, 181, 362, 0}}},
 	{{{2, 297, 329, 0}, {1, 325, 354, 1}, {0, 377, 408, 2}}},
@@ -97,12 +99,15 @@ FormationPositions g_jadeFalconFormationLayouts[6] = {
 };
 
 // GLOBAL: MW2SHELL 0x1005b700
+// GLOBAL: MW2SHELLGBL 0x1006e970
 MechChar g_wolfStarVideo[] = "awosc%s";
 
 // GLOBAL: MW2SHELL 0x1005b708
+// GLOBAL: MW2SHELLGBL 0x1006e978
 MechChar g_jadeFalconStarVideo[] = "ajfsc%s";
 
 // GLOBAL: MW2SHELL 0x1005b710
+// GLOBAL: MW2SHELLGBL 0x1006e980
 MechChar g_trialStarVideo[] = "aiasc%s";
 
 // GLOBAL: MW2SHELL 0x1005b718
@@ -133,38 +138,50 @@ FormationOption g_formationOptions[6] = {
 // Where the name labels go, by position: left edges and tops, for the Wolf and Inner Sphere
 // screens and for the Jade Falcon one.
 // GLOBAL: MW2SHELL 0x1005b850
+// GLOBAL: MW2SHELLGBL 0x1006eb68
 MechS32 g_starLabelLefts[4] = {81, 313, 508, 0};
 
 // GLOBAL: MW2SHELL 0x1005b860
+// GLOBAL: MW2SHELLGBL 0x1006eb78
 MechS32 g_starLabelTops[4] = {166, 133, 189, 0};
 
 // GLOBAL: MW2SHELL 0x1005b870
+// GLOBAL: MW2SHELLGBL 0x1006eb88
 MechS32 g_jadeFalconLabelLefts[4] = {47, 280, 495, 0};
 
 // GLOBAL: MW2SHELL 0x1005b880
+// GLOBAL: MW2SHELLGBL 0x1006eb98
 MechS32 g_jadeFalconLabelTops[3] = {172, 127, 217};
 
 // The formation, mission, star size, tonnage limit and star mass lines.
 // GLOBAL: MW2SHELL 0x1005b88c
+// GLOBAL: MW2SHELLGBL 0x1006eba4
 TextGlyph* g_formationLine = NULL;
 
 // GLOBAL: MW2SHELL 0x1005b890
+// GLOBAL: MW2SHELLGBL 0x1006eba8
 TextGlyph* g_missionLine = NULL;
 
 // GLOBAL: MW2SHELL 0x1005b894
+// GLOBAL: MW2SHELLGBL 0x1006ebac
 TextGlyph* g_starSizeLine = NULL;
 
 // GLOBAL: MW2SHELL 0x1005b898
+// GLOBAL: MW2SHELLGBL 0x1006ebb0
 TextGlyph* g_tonnageLine = NULL;
 
 // GLOBAL: MW2SHELL 0x1005b89c
+// GLOBAL: MW2SHELLGBL 0x1006ebb4
 TextGlyph* g_starMassLine = NULL;
 
+#ifndef MW2SHELL_MISSION_SCREEN
 // GLOBAL: MW2SHELL 0x1005b8a0
 MechS32 g_starTipShown = 0;
+#endif
 
 // Per position: the name, type and mass glyphs.
 // GLOBAL: MW2SHELL 0x10079438
+// GLOBAL: MW2SHELLGBL 0x1009f610
 TextGlyph* g_positionGlyphs[3][3];
 
 // The mass of each mech of the star.
@@ -177,6 +194,7 @@ MechS32 g_mechMasses[3];
 FormationPositions* g_formationLayout;
 
 // GLOBAL: MW2SHELL 0x10079470
+// GLOBAL: MW2SHELLGBL 0x1009f648
 AudioSample* g_mechLabSound;
 
 // GLOBAL: MW2SHELL 0x10079478
@@ -184,15 +202,19 @@ AudioSample* g_mechLabSound;
 MechChar g_starInfoText[0x100];
 
 // GLOBAL: MW2SHELL 0x10079578
+// GLOBAL: MW2SHELLGBL 0x1009f750
 MechS32* g_labelTops;
 
 // GLOBAL: MW2SHELL 0x1007957c
+// GLOBAL: MW2SHELLGBL 0x1009f754
 MechS32* g_labelLefts;
 
 // GLOBAL: MW2SHELL 0x10079580
+// GLOBAL: MW2SHELLGBL 0x1009f758
 AudioSample* g_starSound;
 
 // GLOBAL: MW2SHELL 0x10079584
+// GLOBAL: MW2SHELLGBL 0x1009f75c
 ButtonMenu* g_starMenu;
 
 // GLOBAL: MW2SHELL 0x10079588
@@ -200,6 +222,7 @@ ButtonMenu* g_starMenu;
 MechChar g_fitTextBuffer[0x100];
 
 // GLOBAL: MW2SHELL 0x10079688
+// GLOBAL: MW2SHELLGBL 0x1009f860
 MechChar* g_starVideoFormat;
 
 // Saves both stars and which one is selected in the mw2prm.cfg record, for RestoreStars to
@@ -612,6 +635,7 @@ void DrawStarInfo(MechS32 p_campaign)
 	g_starMassLine = g_textFont->AddText(0x140, 0x50, g_starInfoText, NULL);
 }
 
+#ifndef MW2SHELL_MISSION_SCREEN
 void StarConfigCallback(TMPackDataBase*, MechS32* p_campaign, MechU8*, char**, MechS32 p_msg);
 
 // Opens the star screen of a campaign (2: a trial of grievance).
@@ -861,5 +885,6 @@ done:
 		UnregisterScreenFunction(StarConfigCallback);
 	}
 }
+#endif
 
 #undef STAR_LAYOUT

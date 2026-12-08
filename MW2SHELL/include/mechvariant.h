@@ -23,6 +23,8 @@ void WriteStarFiles(MechS32 p_msg);
 #else
 void WriteStarFiles();
 #endif
+#ifndef MW2SHELL_MISSION_SCREEN
 void DrawStarConfig(TMPackDataBase* p_database, MechS32 p_campaign);
+#endif
 
 #endif // MECHVARIANT_H
